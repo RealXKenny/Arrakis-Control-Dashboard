@@ -5559,6 +5559,16 @@
     "DEMO MODE: sample data only. Nothing here reaches a game server, Discord or live records.": "데모 모드: 샘플 데이터 전용. 게임 서버, Discord, 실제 기록에는 아무것도 전달되지 않습니다.",
     "minutes between new fields this cycle": "이번 주기의 새 지대 간격(분)",
     "Last new field": "마지막 새 지대",
-    "Based on past spawns; the game publishes no next spawn time.": "과거 생성 기록 기준이며, 게임은 다음 생성 시간을 알려주지 않습니다."
+    "Based on past spawns; the game publishes no next spawn time.": "과거 생성 기록 기준이며, 게임은 다음 생성 시간을 알려주지 않습니다.",
+    "Guild checklists": "길드 체크리스트",
+    "Shared lists of what is left to do. Any member can tick an item off.": "남은 할 일을 함께 보는 목록입니다. 모든 길드원이 항목을 체크할 수 있습니다.",
+    "Refresh checklists": "체크리스트 새로고침",
+    "Loading checklists…": "체크리스트 불러오는 중…",
+    "No checklists yet.": "아직 체크리스트가 없습니다.",
+    "Remove item": "항목 제거",
+    "New item": "새 항목",
+    "Delete checklist": "체크리스트 삭제",
+    "New checklist name": "새 체크리스트 이름",
+    "Add checklist": "체크리스트 추가"
   }
 }

@@ -1819,11 +1819,12 @@
       "project": "dashboard",
       "number": 209,
       "title": "Guild checklists",
-      "status": "planned",
+      "status": "testing",
       "target": "2027-06",
       "summary": "Shared checklists for a guild, so members can see what is left to do.",
       "area": "community",
-      "kind": "feature"
+      "kind": "feature",
+      "version": "3.0.2"
     },
     {
       "id": "f23002d2",

@@ -55,6 +55,7 @@ export async function removeGuildStorage(guildId: string) {
       guildKeys.support(guildId),
       guildKeys.supportUnread,
       guildKeys.noticeboard(guildId),
+      guildKeys.checklists(guildId),
       guildKeys.operations(guildId),
       guildKeys.resourceRequests(guildId),
       guildKeys.baseDirectory(guildId),

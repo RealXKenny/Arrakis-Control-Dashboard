@@ -9834,4 +9834,18 @@ export const PAGE_ROWS: ReadonlyArray<readonly [en: string, de: string, fr: stri
     'Basiert auf früheren Spawns; das Spiel nennt keinen nächsten Zeitpunkt.',
     "D'après les apparitions passées ; le jeu n'annonce pas la prochaine.",
   ],
+  ['Guild checklists', 'Gilden-Checklisten', 'Listes de guilde'],
+  [
+    'Shared lists of what is left to do. Any member can tick an item off.',
+    'Gemeinsame Listen offener Aufgaben. Jedes Mitglied kann Punkte abhaken.',
+    'Des listes partagées de ce qui reste à faire. Chaque membre peut cocher un élément.',
+  ],
+  ['Refresh checklists', 'Checklisten aktualisieren', 'Actualiser les listes'],
+  ['Loading checklists…', 'Checklisten werden geladen…', 'Chargement des listes…'],
+  ['No checklists yet.', 'Noch keine Checklisten.', 'Pas encore de liste.'],
+  ['Remove item', 'Punkt entfernen', 'Retirer l’élément'],
+  ['New item', 'Neuer Punkt', 'Nouvel élément'],
+  ['Delete checklist', 'Checkliste löschen', 'Supprimer la liste'],
+  ['New checklist name', 'Name der neuen Checkliste', 'Nom de la nouvelle liste'],
+  ['Add checklist', 'Checkliste hinzufügen', 'Ajouter une liste'],
 ];

@@ -5559,6 +5559,16 @@
     "DEMO MODE: sample data only. Nothing here reaches a game server, Discord or live records.": "示範模式：僅使用範例資料。此處的任何操作都不會影響遊戲伺服器、Discord 或真實紀錄。",
     "minutes between new fields this cycle": "本週期新香料田出現間隔（分鐘）",
     "Last new field": "最近出現的香料田",
-    "Based on past spawns; the game publishes no next spawn time.": "依據過往生成紀錄；遊戲不公布下次生成時間。"
+    "Based on past spawns; the game publishes no next spawn time.": "依據過往生成紀錄；遊戲不公布下次生成時間。",
+    "Guild checklists": "公會清單",
+    "Shared lists of what is left to do. Any member can tick an item off.": "共享的待辦清單。任何成員都可以勾選項目。",
+    "Refresh checklists": "重新整理清單",
+    "Loading checklists…": "正在載入清單…",
+    "No checklists yet.": "還沒有清單。",
+    "Remove item": "移除項目",
+    "New item": "新項目",
+    "Delete checklist": "刪除清單",
+    "New checklist name": "新清單名稱",
+    "Add checklist": "新增清單"
   }
 }

@@ -59,7 +59,7 @@ a counts hash, one voter set per entry and one entry set per member, all changed
 Cluster too. Members are stored only as a salted SHA-256 of their account ID. A vote is accepted only for an entry on the current
 cached roadmap, so voting never makes a GitHub request. `GET /api/v2/roadmap/votes` is public (counts, plus your own votes when
 signed in) and uses the shared read budget; `POST` with `{entry, vote}` needs a session, same origin and allows 30 votes per
-minute. Votes on an entry stay if it is later released. 
+minute. Votes on an entry stay if it is later released.
 
 ## Follow
 

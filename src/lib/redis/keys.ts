@@ -92,6 +92,7 @@ export const guildKeys = {
   logistics: (guildId: string, section: 'templates' | 'availability' | 'fleet' | 'landsraad') =>
     `arrakis:${GUILD_TAG}:logistics:${section}:${guildId}`,
   noticeboard: (guildId: string) => `arrakis:${GUILD_TAG}:noticeboard:${guildId}`,
+  checklists: (guildId: string) => `arrakis:${GUILD_TAG}:checklists:${guildId}`,
   applications: (guildId: string) => `arrakis:${GUILD_TAG}:applications:${guildId}`,
   applicationsIndex: (guildId: string) => `arrakis:${GUILD_TAG}:applications-index:${guildId}`,
   requirements: (guildId: string) => `arrakis:${GUILD_TAG}:requirements:${guildId}`,

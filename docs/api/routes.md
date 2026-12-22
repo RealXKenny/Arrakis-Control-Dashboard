@@ -168,6 +168,7 @@ edit this page by hand. What each route takes and returns is in the other pages 
 | `/api/v2/guilds/[guildId]/bank` | GET, POST | `src/app/api/v2/guilds/[guildId]/bank/route.ts` |
 | `/api/v2/guilds/[guildId]/bank/history` | GET | `src/app/api/v2/guilds/[guildId]/bank/history/route.ts` |
 | `/api/v2/guilds/[guildId]/base-directory` | GET, POST | `src/app/api/v2/guilds/[guildId]/base-directory/route.ts` |
+| `/api/v2/guilds/[guildId]/checklists` | GET, POST | `src/app/api/v2/guilds/[guildId]/checklists/route.ts` |
 | `/api/v2/guilds/[guildId]/discord-reminders` | GET, POST | `src/app/api/v2/guilds/[guildId]/discord-reminders/route.ts` |
 | `/api/v2/guilds/[guildId]/logistics` | GET, POST | `src/app/api/v2/guilds/[guildId]/logistics/route.ts` |
 | `/api/v2/guilds/[guildId]/noticeboard` | GET, POST | `src/app/api/v2/guilds/[guildId]/noticeboard/route.ts` |

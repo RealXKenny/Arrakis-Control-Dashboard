@@ -20,6 +20,7 @@ import { RankPermissionsEditor } from '../../../features/guilds/components/rank-
 import { GuildEmblem } from '../../../features/guilds/components/logo-uploader';
 import { Roster } from '../../../features/guilds/components/roster';
 import { SettingsForm } from '../../../features/guilds/components/settings-form';
+import { GuildChecklists } from '../../../features/guilds/components/checklists';
 import { GuildNoticeboard } from '../../../features/guilds/components/noticeboard';
 import { GuildOperationsPlanner } from '../../../features/guilds/components/operations-planner';
 import { GuildResourceRequests } from '../../../features/guilds/components/resource-requests';
@@ -242,6 +243,7 @@ async function MyGuild({
             </div>
           </Card>
           <GuildNoticeboard key={guild.id} guildId={guild.id} />
+          <GuildChecklists key={`checklists-${guild.id}`} guildId={guild.id} />
           <Roster guildId={guild.id} guildName={guild.name} groups={groups} canEdit={canEdit} />
         </div>
       ) : (

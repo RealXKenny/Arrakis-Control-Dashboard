@@ -5559,6 +5559,16 @@
     "DEMO MODE: sample data only. Nothing here reaches a game server, Discord or live records.": "DEMO MODU: yalnızca örnek veriler. Buradaki hiçbir şey oyun sunucusuna, Discord'a veya gerçek kayıtlara ulaşmaz.",
     "minutes between new fields this cycle": "bu döngüde yeni alanlar arasındaki dakika",
     "Last new field": "Son yeni alan",
-    "Based on past spawns; the game publishes no next spawn time.": "Geçmiş çıkışlara göre; oyun bir sonraki zamanı bildirmez."
+    "Based on past spawns; the game publishes no next spawn time.": "Geçmiş çıkışlara göre; oyun bir sonraki zamanı bildirmez.",
+    "Guild checklists": "Lonca kontrol listeleri",
+    "Shared lists of what is left to do. Any member can tick an item off.": "Yapılacakların ortak listeleri. Her üye bir maddeyi işaretleyebilir.",
+    "Refresh checklists": "Listeleri yenile",
+    "Loading checklists…": "Listeler yükleniyor…",
+    "No checklists yet.": "Henüz liste yok.",
+    "Remove item": "Maddeyi kaldır",
+    "New item": "Yeni madde",
+    "Delete checklist": "Listeyi sil",
+    "New checklist name": "Yeni liste adı",
+    "Add checklist": "Liste ekle"
   }
 }

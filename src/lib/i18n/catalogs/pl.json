@@ -5559,6 +5559,16 @@
     "DEMO MODE: sample data only. Nothing here reaches a game server, Discord or live records.": "TRYB DEMO: tylko przykładowe dane. Nic nie trafia na serwer gry, do Discorda ani do prawdziwych danych.",
     "minutes between new fields this cycle": "minuty między nowymi polami w tym cyklu",
     "Last new field": "Ostatnie nowe pole",
-    "Based on past spawns; the game publishes no next spawn time.": "Na podstawie wcześniejszych pojawień; gra nie podaje następnego terminu."
+    "Based on past spawns; the game publishes no next spawn time.": "Na podstawie wcześniejszych pojawień; gra nie podaje następnego terminu.",
+    "Guild checklists": "Listy zadań gildii",
+    "Shared lists of what is left to do. Any member can tick an item off.": "Wspólne listy rzeczy do zrobienia. Każdy członek może odhaczyć pozycję.",
+    "Refresh checklists": "Odśwież listy",
+    "Loading checklists…": "Wczytywanie list…",
+    "No checklists yet.": "Nie ma jeszcze list.",
+    "Remove item": "Usuń pozycję",
+    "New item": "Nowa pozycja",
+    "Delete checklist": "Usuń listę",
+    "New checklist name": "Nazwa nowej listy",
+    "Add checklist": "Dodaj listę"
   }
 }

@@ -5559,6 +5559,16 @@
     "DEMO MODE: sample data only. Nothing here reaches a game server, Discord or live records.": "ДЕМО-РЕЖИМ: только примеры данных. Ничто не попадает на игровой сервер, в Discord или в реальные записи.",
     "minutes between new fields this cycle": "минут между новыми полями в этом цикле",
     "Last new field": "Последнее новое поле",
-    "Based on past spawns; the game publishes no next spawn time.": "По прошлым появлениям; игра не сообщает время следующего."
+    "Based on past spawns; the game publishes no next spawn time.": "По прошлым появлениям; игра не сообщает время следующего.",
+    "Guild checklists": "Списки дел гильдии",
+    "Shared lists of what is left to do. Any member can tick an item off.": "Общие списки того, что осталось сделать. Отмечать пункты может любой участник.",
+    "Refresh checklists": "Обновить списки",
+    "Loading checklists…": "Загрузка списков…",
+    "No checklists yet.": "Списков пока нет.",
+    "Remove item": "Удалить пункт",
+    "New item": "Новый пункт",
+    "Delete checklist": "Удалить список",
+    "New checklist name": "Название нового списка",
+    "Add checklist": "Добавить список"
   }
 }

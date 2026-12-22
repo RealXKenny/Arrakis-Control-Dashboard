@@ -5559,6 +5559,16 @@
     "DEMO MODE: sample data only. Nothing here reaches a game server, Discord or live records.": "デモモード：サンプルデータのみ。ゲームサーバー、Discord、実データには一切届きません。",
     "minutes between new fields this cycle": "このサイクルで新しいフィールドが現れる間隔（分）",
     "Last new field": "最後の新しいフィールド",
-    "Based on past spawns; the game publishes no next spawn time.": "過去の出現に基づく値です。次の出現時刻はゲームから公開されません。"
+    "Based on past spawns; the game publishes no next spawn time.": "過去の出現に基づく値です。次の出現時刻はゲームから公開されません。",
+    "Guild checklists": "ギルドのチェックリスト",
+    "Shared lists of what is left to do. Any member can tick an item off.": "残りの作業を共有するリストです。どのメンバーも項目にチェックを入れられます。",
+    "Refresh checklists": "チェックリストを更新",
+    "Loading checklists…": "チェックリストを読み込み中…",
+    "No checklists yet.": "チェックリストはまだありません。",
+    "Remove item": "項目を削除",
+    "New item": "新しい項目",
+    "Delete checklist": "チェックリストを削除",
+    "New checklist name": "新しいチェックリスト名",
+    "Add checklist": "チェックリストを追加"
   }
 }
