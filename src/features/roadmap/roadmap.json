@@ -96,11 +96,12 @@
       "project": "bot",
       "number": 98,
       "title": "Shared API examples from one source",
-      "status": "planned",
+      "status": "testing",
       "target": "2027-03",
       "summary": "Keep one set of example API responses that both the bot and the dashboard test against, generated from a single source. Today matching copies live in both repositories and have to be kept identical by hand.",
       "area": "integrations",
-      "kind": "improvement"
+      "kind": "improvement",
+      "version": "3.0.2"
     },
     {
       "id": "c4e9b77e",
@@ -1687,11 +1688,12 @@
       "project": "dashboard",
       "number": 195,
       "title": "Phone map controls",
-      "status": "planned",
+      "status": "testing",
       "target": "2027-05",
       "summary": "Make the live map easier to control on a phone, with larger controls and better gestures.",
       "area": "dashboard",
-      "kind": "improvement"
+      "kind": "improvement",
+      "version": "3.0.2"
     },
     {
       "id": "febd7c7b",

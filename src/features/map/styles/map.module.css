@@ -1728,3 +1728,15 @@
   color: #f6e7c8;
   font-size: 13px;
 }
+
+/* Touch screens get finger-sized map controls and a thicker zoom slider (#195). */
+@media (pointer: coarse) {
+  .workspace .mapButton,
+  .workspace .zoomControls .mapButton {
+    min-width: 44px;
+    min-height: 44px;
+  }
+  .workspace .zoomRange {
+    min-height: 44px;
+  }
+}
