@@ -9603,5 +9603,14 @@ export const PAGE_ROWS: ReadonlyArray<readonly [en: string, de: string, fr: stri
   ['By Solaris held right now.', 'Nach aktuellem Solari-Bestand.', 'Selon les Solaris détenus actuellement.'],
   ['Your year on one card', 'Dein Jahr auf einer Karte', 'Votre année sur une carte'],
   ['Checking incidents…', 'Vorfälle werden geprüft…', 'Vérification des incidents…'],
+  ['Sound on', 'Ton an', 'Son activé'],
+  ['Sound off', 'Ton aus', 'Son coupé'],
+  ['Create a share link', 'Link zum Teilen erstellen', 'Créer un lien de partage'],
+  ['Update the shared page', 'Geteilte Seite aktualisieren', 'Mettre à jour la page partagée'],
+  [
+    'Anyone with the link can see your character name, Solaris, dungeon records and progress as of when you share.',
+    'Jeder mit dem Link sieht den Namen deiner Figur, Solaris, Dungeon-Rekorde und Fortschritt zum Zeitpunkt des Teilens.',
+    'Toute personne ayant le lien voit le nom de votre personnage, les Solaris, les records de donjon et la progression au moment du partage.',
+  ],
   ['Support Project', 'Projekt unterstützen', 'Soutenir le projet'],
 ];

@@ -164,6 +164,12 @@ export const playerCardKeys = {
   slug: (slug: string) => `arrakis:{card}:v1:slug:${slug}`,
 };
 
+/** Shared Unwrapped pages: the member's snapshot and the link that points at it, in one slot. */
+export const unwrappedShareKeys = {
+  owner: (userId: string) => `arrakis:{wrapped}:v1:owner:${userId}`,
+  slug: (slug: string) => `arrakis:{wrapped}:v1:slug:${slug}`,
+};
+
 /** Staff backends (mod/admin/owner): site settings, dashboard staff grants, member restrictions and staff notes. */
 export const staffKeys = {
   settings: 'arrakis:{staff}:v1:settings',

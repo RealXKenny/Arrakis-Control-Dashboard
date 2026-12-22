@@ -62,7 +62,7 @@ function secureResponse(request: NextRequest) {
   requestHeaders.set('Content-Security-Policy', contentSecurityPolicy);
   // Only the proxy decides the surface; a client-supplied value is always replaced.
   // Public player cards preview with their own picture in Discord, not the site-wide card.
-  const card = !activity && request.nextUrl.pathname.startsWith('/card/');
+  const card = !activity && /^\/(card|wrapped)\//.test(request.nextUrl.pathname);
   requestHeaders.set('x-arrakis-surface', activity ? 'activity' : card ? 'card' : 'site');
   const response = rewrite
     ? NextResponse.rewrite(rewrite, { request: { headers: requestHeaders } })

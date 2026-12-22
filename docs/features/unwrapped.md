@@ -34,6 +34,14 @@ A member without a linked character gets one card that points to the Character p
 
 The year is the current year in New York. Casino rounds are not part of Unwrapped.
 
+## Sound
+
+The story has its own soundtrack, synthesized in the browser, with a chime for each new card. It starts when the story does and pauses with it. **Sound on** and **Sound off** switch it.
+
+## Sharing
+
+Under **You**, **Create a share link** makes a page at `/wrapped/<code>` that anyone with the link can open, without signing in. It is off until the member asks. The page holds a snapshot of their year taken at that moment: character name, dungeon records, Solaris rank and balance and journal progress. Other players' names are left out. **Update the shared page** takes a new snapshot behind the same link, and **Stop sharing** ends the link at once. A link expires 180 days after its last update. Search engines are asked not to index it.
+
 ## Privacy
 
 Only character names reach the browser. The personal recap resolves the member's linked character freshly through the Discord adapter on every request and reads only that character's records and the member's own journal; a client-supplied player or character id is never accepted.

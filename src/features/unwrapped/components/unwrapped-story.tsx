@@ -21,6 +21,7 @@ import {
   type ServerRecap,
   type ServerResponse,
 } from '../model';
+import { startScore, type Score } from './score';
 import styles from './unwrapped.module.css';
 import { useFormat, type Formatters } from '../../../lib/i18n/use-format';
 
@@ -625,7 +626,7 @@ function personalSlides(fmt: Formatters, recap: PersonalRecap): Slide[] {
   return slides;
 }
 
-function Story({ slides, label }: { slides: Slide[]; label: string }) {
+function Story({ slides, label, sound }: { slides: Slide[]; label: string; sound: boolean }) {
   const [index, setIndex] = useState(0);
   const [playing, setPlaying] = useState(true);
   const start = useRef<number | null>(null);
@@ -644,6 +645,24 @@ function Story({ slides, label }: { slides: Slide[]; label: string }) {
     setPlaying(false);
     show(next);
   };
+
+  // The soundtrack follows the story: it plays while the cards do, with a chime for each new card.
+  const score = useRef<Score | null>(null);
+  useEffect(() => {
+    if (!sound) return;
+    score.current = startScore();
+    return () => {
+      score.current?.stop();
+      score.current = null;
+    };
+  }, [sound]);
+  useEffect(() => {
+    if (playing) score.current?.resume();
+    else score.current?.pause();
+  }, [playing, sound]);
+  useEffect(() => {
+    if (current > 0) score.current?.chime();
+  }, [current]);
 
   const onKey = (event: KeyboardEvent) => {
     if (event.key === 'ArrowRight') go(current + 1);
@@ -718,6 +737,108 @@ function Story({ slides, label }: { slides: Slide[]; label: string }) {
   );
 }
 
+function SoundButton({ on, onToggle }: { on: boolean; onToggle: () => void }) {
+  return (
+    <Button type="button" variant="secondary" aria-pressed={on} onClick={onToggle}>
+      {on ? <Phrase>{'Sound on'}</Phrase> : <Phrase>{'Sound off'}</Phrase>}
+    </Button>
+  );
+}
+
+/** A shared year, as its owner saw it. Silent until the visitor asks for sound. */
+export function SharedStory({ recap }: { recap: PersonalRecap }) {
+  const fmt = useFormat();
+  const tr = usePhrase();
+  const [sound, setSound] = useState(false);
+  return (
+    <div className="grid justify-items-center gap-4">
+      <SoundButton on={sound} onToggle={() => setSound(!sound)} />
+      <div className="w-full">
+        <Story label={tr('Your recap')} slides={personalSlides(fmt, recap)} sound={sound} />
+      </div>
+    </div>
+  );
+}
+
+/** Off until the member asks: a link anyone can open, holding their year as it is today. */
+function ShareYear() {
+  const [slug, setSlug] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState('');
+  const [copied, setCopied] = useState(false);
+  const call = useCallback(async (action?: 'enable' | 'disable') => {
+    setBusy(true);
+    setError('');
+    setCopied(false);
+    try {
+      const response = await fetch('/api/v2/unwrapped/share', {
+        method: action ? 'PUT' : 'GET',
+        cache: 'no-store',
+        headers: action ? { 'Content-Type': 'application/json' } : undefined,
+        body: action ? JSON.stringify({ action }) : undefined,
+      });
+      const data = (await response.json()) as { ok: boolean; slug?: string | null; error?: string };
+      if (data.ok) setSlug(data.slug ?? null);
+      else setError(data.error ?? '');
+    } catch {
+      setError('Sharing is unavailable right now. Try again.');
+    }
+    setBusy(false);
+  }, []);
+  useEffect(() => {
+    void call();
+  }, [call]);
+  const link = slug && typeof window !== 'undefined' ? `${window.location.origin}/wrapped/${slug}` : null;
+
+  return (
+    <section aria-label="Share" className="mx-auto mt-6 grid max-w-sm justify-items-center gap-3 text-center text-sm">
+      {link ? (
+        <>
+          <a href={link} className="break-all text-spice-300 underline">
+            {link}
+          </a>
+          <div className="flex flex-wrap justify-center gap-2">
+            <Button
+              type="button"
+              variant="secondary"
+              onClick={() =>
+                void navigator.clipboard
+                  ?.writeText(link)
+                  .then(() => setCopied(true))
+                  .catch(() => undefined)
+              }
+            >
+              {copied ? <Phrase>{'Copied'}</Phrase> : <Phrase>{'Copy link'}</Phrase>}
+            </Button>
+            <Button type="button" variant="secondary" disabled={busy} onClick={() => void call('enable')}>
+              <Phrase>{'Update the shared page'}</Phrase>
+            </Button>
+            <Button type="button" variant="danger" disabled={busy} onClick={() => void call('disable')}>
+              <Phrase>{'Stop sharing'}</Phrase>
+            </Button>
+          </div>
+        </>
+      ) : (
+        <Button type="button" variant="secondary" disabled={busy} onClick={() => void call('enable')}>
+          <Phrase>{'Create a share link'}</Phrase>
+        </Button>
+      )}
+      <p className="text-xs text-sand-400">
+        <Phrase>
+          {
+            'Anyone with the link can see your character name, Solaris, dungeon records and progress as of when you share.'
+          }
+        </Phrase>
+      </p>
+      {error && (
+        <p role="alert" className="text-status-danger">
+          {error}
+        </p>
+      )}
+    </section>
+  );
+}
+
 /** The closed card shown first: the story starts when the reader opens it. */
 function Sealed({ year, onOpen }: { year: number; onOpen: () => void }) {
   return (
@@ -740,6 +861,7 @@ export function UnwrappedStory() {
   const [deck, setDeck] = useState<Deck>('server');
   const [personalOpened, setPersonalOpened] = useState(false);
   const [opened, setOpened] = useState(false);
+  const [sound, setSound] = useState(true);
   useEffect(() => {
     if (deck === 'personal') setPersonalOpened(true);
   }, [deck]);
@@ -766,6 +888,7 @@ export function UnwrappedStory() {
           key="server"
           label={tr('Server recap')}
           slides={serverSlides(fmt, server.data.recap, () => setDeck('personal'))}
+          sound={sound}
         />
       ) : server.loading ? (
         <StatePanel kind="loading" title="Unwrapping the year…" />
@@ -776,7 +899,15 @@ export function UnwrappedStory() {
       );
   } else {
     content = personal.data ? (
-      <Story key="personal" label={tr('Your recap')} slides={personalSlides(fmt, personal.data.recap)} />
+      <>
+        <Story
+          key="personal"
+          label={tr('Your recap')}
+          slides={personalSlides(fmt, personal.data.recap)}
+          sound={sound}
+        />
+        {personal.data.recap.linked && <ShareYear />}
+      </>
     ) : personal.loading || !personalOpened ? (
       <StatePanel kind="loading" title="Looking up your year…" />
     ) : (
@@ -805,6 +936,7 @@ export function UnwrappedStory() {
         >
           <Phrase>{'You'}</Phrase>
         </Button>
+        <SoundButton on={sound} onToggle={() => setSound(!sound)} />
       </div>
       {content}
     </div>

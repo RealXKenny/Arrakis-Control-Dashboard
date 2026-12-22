@@ -33,3 +33,22 @@ test('Unwrapped steps through the server recap and opens the member recap', asyn
   await expect(page.getByRole('button', { name: 'You', pressed: true })).toBeVisible();
   await expect(page.getByRole('region', { name: 'Your recap' })).toBeVisible();
 });
+
+test('a member can share their year by link and take it back', async ({ page, browser }) => {
+  const member = await fakeConsole.newMember('Arrakis Demo');
+  await page.context().setExtraHTTPHeaders({ Cookie: member.cookie });
+  await page.goto('/unwrapped');
+  await page.getByRole('button', { name: 'You' }).click();
+  await page.getByRole('button', { name: 'Create a share link' }).click();
+  const link = page.getByRole('link', { name: /\/wrapped\// });
+  const url = (await link.getAttribute('href'))!;
+
+  const visitor = await (await browser.newContext()).newPage();
+  await visitor.goto(url);
+  await expect(visitor.getByRole('region', { name: 'Your recap' })).toBeVisible();
+
+  await page.getByRole('button', { name: 'Stop sharing' }).click();
+  await expect(page.getByRole('button', { name: 'Create a share link' })).toBeVisible();
+  expect((await visitor.goto(url))!.status()).toBe(404);
+  await visitor.context().close();
+});
