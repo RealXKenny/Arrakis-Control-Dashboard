@@ -9589,5 +9589,18 @@ export const PAGE_ROWS: ReadonlyArray<readonly [en: string, de: string, fr: stri
     'Daten und Uhrzeiten sind New Yorker Zeit (ET). Die Wartungsquelle umfasst nur aktive geplante Neustarts; für Änderungen neu laden.',
     'Les dates et heures sont à l’heure de New York (ET). La source de maintenance ne couvre que les redémarrages en file active ; rechargez pour voir les changements.',
   ],
+  ['Unwrap', 'Auspacken', 'Déballer'],
+  ['Play', 'Abspielen', 'Lecture'],
+  ['Time on Arrakis', 'Zeit auf Arrakis', 'Temps sur Arrakis'],
+  ['hours played', 'Stunden gespielt', 'heures jouées'],
+  [
+    'All time, not only this year: play sessions carry no date.',
+    'Gesamtzeit, nicht nur dieses Jahr: Spielsitzungen haben kein Datum.',
+    'Depuis toujours, pas seulement cette année : les sessions ne sont pas datées.',
+  ],
+  ['Where you stand', 'Wo du stehst', 'Où vous vous situez'],
+  ['You are in the top', 'Du gehörst zu den besten', 'Vous êtes dans le top'],
+  ['By Solaris held right now.', 'Nach aktuellem Solari-Bestand.', 'Selon les Solaris détenus actuellement.'],
+  ['Your year on one card', 'Dein Jahr auf einer Karte', 'Votre année sur une carte'],
   ['Support Project', 'Projekt unterstützen', 'Soutenir le projet'],
 ];

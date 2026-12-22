@@ -11,6 +11,8 @@ test('Unwrapped steps through the server recap and opens the member recap', asyn
   await page.goto('/unwrapped');
   await expect(page.getByRole('heading', { level: 1, name: /^Unwrapped \d{4}$/ })).toBeVisible();
 
+  // The year starts sealed; opening it starts the story.
+  await page.getByRole('button', { name: 'Unwrap' }).click();
   const server = page.getByRole('region', { name: 'Server recap' });
   await expect(server.getByRole('group', { name: /^1 of \d+:/ })).toBeVisible();
   await expect(server.getByRole('button', { name: 'Previous' })).toBeDisabled();
@@ -24,6 +26,8 @@ test('Unwrapped steps through the server recap and opens the member recap', asyn
   await expect(server.getByText('36', { exact: true })).toBeVisible();
   await expect(server.getByText(/does not record when a run happened/)).toBeVisible();
 
+  // Moving by hand pauses the story.
+  await expect(server.getByRole('button', { name: 'Play' })).toBeVisible();
   await page.keyboard.press('End');
   await server.getByRole('button', { name: 'See your own year' }).click();
   await expect(page.getByRole('button', { name: 'You', pressed: true })).toBeVisible();

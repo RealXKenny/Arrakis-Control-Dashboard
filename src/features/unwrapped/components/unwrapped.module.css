@@ -7,7 +7,8 @@
   position: relative;
   display: flex;
   flex-direction: column;
-  min-height: min(36rem, 78vh);
+  height: min(40rem, calc(100dvh - 18rem));
+  min-height: 26rem;
   overflow: hidden;
   border: 1px solid color-mix(in srgb, var(--color-sand-200) 12%, transparent);
   border-radius: var(--radius-control);
@@ -22,33 +23,28 @@
 }
 
 .dawn {
-  background:
-    radial-gradient(circle at 80% 10%, color-mix(in srgb, var(--color-spice-300) 55%, transparent), transparent 55%),
-    linear-gradient(160deg, var(--color-spice-700), var(--color-obsidian-900) 75%);
+  --ridge: #ffb257;
+  background: radial-gradient(circle at 50% 18%, #c2560a, transparent 62%), #451703;
 }
 
 .dune {
-  background:
-    radial-gradient(ellipse at 20% 110%, color-mix(in srgb, var(--color-sand-300) 45%, transparent), transparent 60%),
-    linear-gradient(200deg, var(--color-sand-800), var(--color-obsidian-950) 80%);
+  --ridge: #ffd666;
+  background: radial-gradient(circle at 50% 18%, #9a6a08, transparent 62%), #3a2702;
 }
 
 .night {
-  background:
-    radial-gradient(circle at 75% 20%, color-mix(in srgb, var(--color-obsidian-300) 25%, transparent), transparent 40%),
-    linear-gradient(180deg, var(--color-obsidian-800), var(--color-obsidian-950));
+  --ridge: #8f7bff;
+  background: radial-gradient(circle at 50% 18%, #3f2fae, transparent 62%), #130d3d;
 }
 
 .ember {
-  background:
-    radial-gradient(circle at 15% 15%, color-mix(in srgb, var(--color-spice-400) 50%, transparent), transparent 50%),
-    linear-gradient(135deg, var(--color-spice-900), var(--color-obsidian-950) 70%);
+  --ridge: #ff6b8a;
+  background: radial-gradient(circle at 50% 18%, #b3173c, transparent 62%), #3d0513;
 }
 
 .oasis {
-  background:
-    radial-gradient(circle at 85% 85%, color-mix(in srgb, var(--color-sand-200) 30%, transparent), transparent 50%),
-    linear-gradient(20deg, var(--color-obsidian-900), var(--color-sand-700));
+  --ridge: #4fe3bd;
+  background: radial-gradient(circle at 50% 18%, #0f7a63, transparent 62%), #032a22;
 }
 
 .progress {
@@ -60,6 +56,7 @@
 .segment {
   flex: 1;
   height: 0.25rem;
+  overflow: hidden;
   border-radius: 999px;
   background: color-mix(in srgb, var(--color-sand-50) 22%, transparent);
 }
@@ -68,27 +65,44 @@
   background: var(--color-sand-50);
 }
 
-.segmentCurrent {
+.fill {
+  display: block;
+  height: 100%;
   background: var(--color-spice-300);
+  transform-origin: left;
+  animation: fill 7s linear both;
+}
+
+.paused .fill {
+  animation-play-state: paused;
 }
 
 .slide {
   display: flex;
   flex: 1;
   flex-direction: column;
-  justify-content: center;
+  justify-content: safe center;
+  align-items: center;
   gap: 1rem;
+  text-align: center;
+  overflow-y: auto;
   padding: 1.5rem clamp(1.25rem, 5vw, 3rem) 2rem;
   animation: rise 360ms ease-out both;
 }
 
 .big {
-  font-size: clamp(3rem, 11vw, 6rem);
+  font-size: clamp(4.5rem, 22vw, 7.5rem);
   font-weight: 800;
   line-height: 0.95;
   letter-spacing: -0.02em;
   color: var(--color-sand-50);
   overflow-wrap: anywhere;
+  /* Stacked copies behind the number, like layers of sandstone. */
+  text-shadow:
+    4px 4px 0 var(--ridge),
+    8px 8px 0 color-mix(in srgb, var(--ridge) 60%, black),
+    12px 12px 0 color-mix(in srgb, var(--ridge) 30%, black);
+  animation: pop 520ms cubic-bezier(0.2, 1.4, 0.4, 1) both;
 }
 
 .medium {
@@ -112,6 +126,105 @@
   border-radius: var(--radius-control);
 }
 
+.water {
+  --ridge: #6fd0ff;
+  background: radial-gradient(circle at 50% 18%, #0b69b8, transparent 62%), #04213d;
+}
+
+.bloom {
+  --ridge: #ff77e0;
+  background: radial-gradient(circle at 50% 18%, #8d2478, transparent 62%), #22083a;
+}
+
+/* Rings of sand rising from the foot of every card, in the card's own colour. */
+.stage::after {
+  content: '';
+  position: absolute;
+  inset: auto -20% 0;
+  height: 9rem;
+  pointer-events: none;
+  opacity: 0.35;
+  background: repeating-radial-gradient(ellipse at 50% 140%, var(--ridge) 0 0.5rem, transparent 0.5rem 1.4rem);
+  mask: linear-gradient(transparent, black);
+}
+
+.sealed {
+  align-items: center;
+  justify-content: center;
+}
+
+.wordmark {
+  position: absolute;
+  font-size: 9rem;
+  font-weight: 800;
+  color: var(--color-sand-50);
+  filter: blur(10px);
+  opacity: 0.45;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  animation: rise 420ms ease-out both;
+}
+
+.place {
+  min-width: 1.5rem;
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--color-spice-300);
+}
+
+.ring {
+  width: 7rem;
+  height: 7rem;
+  border-radius: 50%;
+  background: conic-gradient(
+    var(--color-spice-300) var(--share),
+    color-mix(in srgb, var(--color-sand-50) 15%, transparent) 0
+  );
+  mask: radial-gradient(circle, transparent 55%, black 56%);
+}
+
+.grains {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  gap: 0.4rem;
+}
+
+.grains span {
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--color-sand-50) 25%, transparent);
+}
+
+.grains .mine {
+  background: var(--color-spice-300);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-spice-300) 40%, transparent);
+  transform: scale(1.4);
+}
+
+@keyframes fill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
 @keyframes rise {
   from {
     opacity: 0;
@@ -124,7 +237,39 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .slide {
+  .slide,
+  .big,
+  .row {
     animation: none;
   }
+  .fill {
+    animation: none;
+    transform: none;
+  }
+}
+
+/* Lists and figure grids keep the card's full width, with names read from the left. */
+.slide > ol,
+.slide > div {
+  align-self: stretch;
+}
+
+.slide ol {
+  text-align: left;
+}
+
+.slide > .ring {
+  align-self: center;
+}
+
+.slide ol + *,
+.slide > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* A clock reading is long; keep it on one line. */
+.slide .time {
+  font-size: clamp(2.75rem, 13vw, 4.5rem);
+  white-space: nowrap;
 }

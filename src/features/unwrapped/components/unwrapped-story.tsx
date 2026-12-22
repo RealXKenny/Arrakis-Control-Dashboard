@@ -9,8 +9,10 @@ import { StatePanel } from '../../../components/ui/state-panel';
 import { useSharedReading } from '../../../lib/ui/use-shared-reading';
 import { difficultyLabel, dungeonName, formatDuration } from '../../dungeons/model';
 import { compactSolaris, formatSolaris } from '../../solaris/model';
+import { formatPlaytime } from '../../playtime/model';
 import {
   groupDigits,
+  topPercent,
   plural,
   projectLabel,
   shortDate,
@@ -22,12 +24,14 @@ import {
 import styles from './unwrapped.module.css';
 import { useFormat, type Formatters } from '../../../lib/i18n/use-format';
 
-type Tone = 'dawn' | 'dune' | 'night' | 'ember' | 'oasis';
+type Tone = 'dawn' | 'dune' | 'night' | 'ember' | 'oasis' | 'water' | 'bloom';
 type Slide = { id: string; label: string; tone: Tone; body: ReactNode };
 type Deck = 'server' | 'personal';
 
 const REFRESH_MS = 10 * 60_000;
 const SWIPE_PX = 48;
+/** A press shorter than this distance is a tap: the left third goes back, the rest goes on. */
+const TAP_PX = 8;
 
 function isObject(value: unknown): value is Record<string, unknown> {
   return Boolean(value) && typeof value === 'object' && !Array.isArray(value);
@@ -56,10 +60,27 @@ function Chip({ label, value }: { label: string; value: string }) {
   );
 }
 
+/** A share of a whole as a ring. The number beside it says the same, so the ring is decoration. */
+function Ring({ percent }: { percent: number }) {
+  return <div aria-hidden="true" className={styles.ring} style={{ ['--share' as string]: `${percent}%` }} />;
+}
+
+/** A hundred grains of sand with one marked where the member stands. */
+function Grains({ percent }: { percent: number }) {
+  const mine = Math.min(99, Math.max(0, Math.ceil(percent) - 1));
+  return (
+    <div aria-hidden="true" className={styles.grains}>
+      {Array.from({ length: 100 }, (_, index) => (
+        <span key={index} className={index === mine ? styles.mine : undefined} />
+      ))}
+    </div>
+  );
+}
+
 function serverSlides(fmt: Formatters, recap: ServerRecap, onPersonal: () => void): Slide[] {
   const slides: Slide[] = [];
-  const { year, releases, dungeons, solaris, roadmap } = recap;
-  const any = Boolean(releases || dungeons || solaris || roadmap);
+  const { year, releases, dungeons, solaris, roadmap, playtime } = recap;
+  const any = Boolean(releases || dungeons || solaris || roadmap || playtime);
   slides.push({
     id: 'intro',
     label: `Arrakis Control ${year}`,
@@ -187,7 +208,7 @@ function serverSlides(fmt: Formatters, recap: ServerRecap, onPersonal: () => voi
             <Eyebrow>
               <Phrase>{'Fastest clear on the server'}</Phrase>
             </Eyebrow>
-            <p className={`${styles.big} font-mono`}>{formatDuration(dungeons.fastest.durationMs)}</p>
+            <p className={`${styles.big} ${styles.time} font-mono`}>{formatDuration(dungeons.fastest.durationMs)}</p>
             <p className="text-xl text-sand-100">
               {dungeonName(dungeons.fastest.dungeonId)} · {difficultyLabel(dungeons.fastest.difficulty)}
             </p>
@@ -219,6 +240,37 @@ function serverSlides(fmt: Formatters, recap: ServerRecap, onPersonal: () => voi
       });
   }
 
+  if (playtime) {
+    slides.push({
+      id: 'playtime',
+      label: 'Time played',
+      tone: 'water',
+      body: (
+        <>
+          <Eyebrow>
+            <Phrase>{'Time on Arrakis'}</Phrase>
+          </Eyebrow>
+          <p className={styles.big}>{fmt.integer(Math.floor(playtime.totalSeconds / 3600))}</p>
+          <p className="text-xl text-sand-100">
+            <Phrase>{'hours played'}</Phrase>
+          </p>
+          <ol className="grid gap-2 text-sand-50">
+            {playtime.top.map((entry, index) => (
+              <li key={index} className={styles.row} style={{ animationDelay: `${index * 140}ms` }}>
+                <span className={styles.place}>{index + 1}</span>
+                <span className="min-w-0 flex-1 truncate">{entry.name ?? <Phrase>{'Unknown character'}</Phrase>}</span>
+                <span className="font-mono text-sand-200">{formatPlaytime(entry.seconds, fmt.locale)}</span>
+              </li>
+            ))}
+          </ol>
+          <Note>
+            <Phrase>{'All time, not only this year: play sessions carry no date.'}</Phrase>
+          </Note>
+        </>
+      ),
+    });
+  }
+
   if (solaris)
     slides.push({
       id: 'solaris',
@@ -242,6 +294,7 @@ function serverSlides(fmt: Formatters, recap: ServerRecap, onPersonal: () => voi
               {formatSolaris(solaris.top.balance, fmt.locale)} <Phrase>{'Solaris'}</Phrase>
             </p>
           )}
+          {solaris.topTenShare !== null && <Ring percent={solaris.topTenShare} />}
           {solaris.topTenShare !== null && (
             <p className="text-sand-200">
               <Phrase>{'The top ten hold'}</Phrase> {solaris.topTenShare}
@@ -420,6 +473,28 @@ function personalSlides(fmt: Formatters, recap: PersonalRecap): Slide[] {
       ),
     });
 
+  const top = solaris ? topPercent(solaris.rank, solaris.of) : null;
+  if (top !== null)
+    slides.push({
+      id: 'standing',
+      label: 'Your standing',
+      tone: 'bloom',
+      body: (
+        <>
+          <Eyebrow>
+            <Phrase>{'Where you stand'}</Phrase>
+          </Eyebrow>
+          <Grains percent={top} />
+          <p className={styles.medium}>
+            <Phrase>{'You are in the top'}</Phrase> {top}%
+          </p>
+          <Note>
+            <Phrase>{'By Solaris held right now.'}</Phrase>
+          </Note>
+        </>
+      ),
+    });
+
   if (journey) {
     const levelled = journey.levelFrom !== null && journey.levelTo !== null && journey.levelFrom !== journey.levelTo;
     slides.push({
@@ -510,6 +585,28 @@ function personalSlides(fmt: Formatters, recap: PersonalRecap): Slide[] {
       ),
     });
 
+  if (dungeons || solaris)
+    slides.push({
+      id: 'card',
+      label: 'Your card',
+      tone: 'ember',
+      body: (
+        <>
+          <Eyebrow>
+            <Phrase>{'Your year on one card'}</Phrase>
+          </Eyebrow>
+          <p className={styles.medium}>{recap.character ?? year}</p>
+          <div className={styles.chips}>
+            {solaris && <Chip label="Solaris rank" value={`#${fmt.integer(solaris.rank)}`} />}
+            {solaris && <Chip label="Solaris" value={compactSolaris(solaris.balance, fmt.locale)} />}
+            {dungeons && <Chip label="Dungeon bests" value={fmt.integer(dungeons.records)} />}
+            {dungeons && <Chip label="Server records" value={fmt.integer(dungeons.serverRecords)} />}
+          </div>
+          <p className="font-mono text-xs uppercase tracking-[0.2em] text-sand-300">Arrakis Control · {year}</p>
+        </>
+      ),
+    });
+
   slides.push({
     id: 'outro',
     label: 'See you next year',
@@ -530,10 +627,23 @@ function personalSlides(fmt: Formatters, recap: PersonalRecap): Slide[] {
 
 function Story({ slides, label }: { slides: Slide[]; label: string }) {
   const [index, setIndex] = useState(0);
+  const [playing, setPlaying] = useState(true);
   const start = useRef<number | null>(null);
+  const frame = useRef<HTMLElement>(null);
+  // Bring the whole card into view when the story opens, below the page heading.
+  useEffect(() => {
+    // Braces matter: some browsers return a promise here, which React would take for a cleanup function.
+    void frame.current?.scrollIntoView({ block: 'center' });
+  }, []);
   const current = Math.min(index, slides.length - 1);
   const slide = slides[current]!;
-  const go = useCallback((next: number) => setIndex(Math.min(Math.max(0, next), slides.length - 1)), [slides.length]);
+  const last = current === slides.length - 1;
+  const show = useCallback((next: number) => setIndex(Math.min(Math.max(0, next), slides.length - 1)), [slides.length]);
+  // Moving by hand stops the clock, so a card never leaves while it is being read.
+  const go = (next: number) => {
+    setPlaying(false);
+    show(next);
+  };
 
   const onKey = (event: KeyboardEvent) => {
     if (event.key === 'ArrowRight') go(current + 1);
@@ -546,18 +656,22 @@ function Story({ slides, label }: { slides: Slide[]; label: string }) {
   const onPointerDown = (event: PointerEvent) => {
     start.current = event.clientX;
   };
-  const onPointerUp = (event: PointerEvent) => {
+  const onPointerUp = (event: PointerEvent<HTMLDivElement>) => {
     if (start.current === null) return;
     const dx = event.clientX - start.current;
     start.current = null;
     if (dx <= -SWIPE_PX) go(current + 1);
     else if (dx >= SWIPE_PX) go(current - 1);
+    else if (Math.abs(dx) <= TAP_PX && !(event.target as Element).closest('a, button')) {
+      const box = event.currentTarget.getBoundingClientRect();
+      go(event.clientX - box.left < box.width / 3 ? current - 1 : current + 1);
+    }
   };
 
   return (
-    <section aria-label={label} aria-roledescription="carousel" className="mx-auto max-w-xl">
+    <section ref={frame} aria-label={label} aria-roledescription="carousel" className="mx-auto max-w-sm">
       <div
-        className={`${styles.stage} ${styles[slide.tone]}`}
+        className={`${styles.stage} ${styles[slide.tone]} ${playing ? '' : styles.paused}`}
         tabIndex={0}
         onKeyDown={onKey}
         onPointerDown={onPointerDown}
@@ -566,10 +680,13 @@ function Story({ slides, label }: { slides: Slide[]; label: string }) {
       >
         <div className={styles.progress} aria-hidden="true">
           {slides.map((entry, position) => (
-            <span
-              key={entry.id}
-              className={`${styles.segment} ${position < current ? styles.segmentDone : ''} ${position === current ? styles.segmentCurrent : ''}`}
-            />
+            <span key={entry.id} className={`${styles.segment} ${position < current ? styles.segmentDone : ''}`}>
+              {position === current && (
+                // The bar is the clock: when it has filled, the next card is shown. With reduced motion it does not
+                // run, so cards only move when the reader moves them.
+                <span className={styles.fill} onAnimationEnd={() => (last ? setPlaying(false) : show(current + 1))} />
+              )}
+            </span>
           ))}
         </div>
         <div
@@ -578,7 +695,7 @@ function Story({ slides, label }: { slides: Slide[]; label: string }) {
           role="group"
           aria-roledescription="slide"
           aria-label={`${current + 1} of ${slides.length}: ${slide.label}`}
-          aria-live="polite"
+          aria-live={playing ? 'off' : 'polite'}
         >
           {slide.body}
         </div>
@@ -587,19 +704,33 @@ function Story({ slides, label }: { slides: Slide[]; label: string }) {
         <Button type="button" variant="secondary" disabled={current === 0} onClick={() => go(current - 1)}>
           <Phrase>{'Previous'}</Phrase>
         </Button>
+        <Button type="button" variant="secondary" aria-pressed={!playing} onClick={() => setPlaying(!playing)}>
+          {playing ? <Phrase>{'Pause'}</Phrase> : <Phrase>{'Play'}</Phrase>}
+        </Button>
         <span>
           {current + 1} / {slides.length}
         </span>
-        <Button
-          type="button"
-          variant="secondary"
-          disabled={current === slides.length - 1}
-          onClick={() => go(current + 1)}
-        >
+        <Button type="button" variant="secondary" disabled={last} onClick={() => go(current + 1)}>
           <Phrase>{'Next'}</Phrase>
         </Button>
       </nav>
     </section>
+  );
+}
+
+/** The closed card shown first: the story starts when the reader opens it. */
+function Sealed({ year, onOpen }: { year: number; onOpen: () => void }) {
+  return (
+    <div className="mx-auto max-w-sm">
+      <div className={`${styles.stage} ${styles.bloom} ${styles.sealed}`}>
+        <p aria-hidden="true" className={styles.wordmark}>
+          {year}
+        </p>
+        <Button type="button" variant="primary" className="relative" onClick={onOpen}>
+          <Phrase>{'Unwrap'}</Phrase>
+        </Button>
+      </div>
+    </div>
   );
 }
 
@@ -608,6 +739,7 @@ export function UnwrappedStory() {
   const tr = usePhrase();
   const [deck, setDeck] = useState<Deck>('server');
   const [personalOpened, setPersonalOpened] = useState(false);
+  const [opened, setOpened] = useState(false);
   useEffect(() => {
     if (deck === 'personal') setPersonalOpened(true);
   }, [deck]);
@@ -626,19 +758,22 @@ export function UnwrappedStory() {
 
   let content: ReactNode;
   if (deck === 'server') {
-    content = server.data ? (
-      <Story
-        key="server"
-        label={tr('Server recap')}
-        slides={serverSlides(fmt, server.data.recap, () => setDeck('personal'))}
-      />
-    ) : server.loading ? (
-      <StatePanel kind="loading" title="Unwrapping the year…" />
-    ) : (
-      <StatePanel kind="error" title="The server recap is unavailable" onRetry={server.retry}>
-        <Phrase>{'Nothing is shown rather than guessed. Try again in a moment.'}</Phrase>
-      </StatePanel>
-    );
+    content =
+      server.data && !opened ? (
+        <Sealed year={server.data.recap.year} onOpen={() => setOpened(true)} />
+      ) : server.data ? (
+        <Story
+          key="server"
+          label={tr('Server recap')}
+          slides={serverSlides(fmt, server.data.recap, () => setDeck('personal'))}
+        />
+      ) : server.loading ? (
+        <StatePanel kind="loading" title="Unwrapping the year…" />
+      ) : (
+        <StatePanel kind="error" title="The server recap is unavailable" onRetry={server.retry}>
+          <Phrase>{'Nothing is shown rather than guessed. Try again in a moment.'}</Phrase>
+        </StatePanel>
+      );
   } else {
     content = personal.data ? (
       <Story key="personal" label={tr('Your recap')} slides={personalSlides(fmt, personal.data.recap)} />

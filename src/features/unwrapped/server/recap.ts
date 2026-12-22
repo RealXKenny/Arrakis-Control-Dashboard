@@ -1,4 +1,5 @@
 import '../../../lib/assert-server';
+import { peekPlaytimeBoard } from '../../playtime/server/leaderboard';
 import { readProjectReleases } from '../../changelog/server/public-api';
 import {
   boardSummary as dungeonSummary,
@@ -20,6 +21,7 @@ import {
   type PersonalDungeons,
   type PersonalRecap,
   type PersonalSolaris,
+  type PlaytimeSection,
   type RoadmapSection,
   type ServerRecap,
   type SolarisSection,
@@ -98,6 +100,16 @@ async function solarisSection(): Promise<SolarisSection | null> {
   };
 }
 
+async function playtimeSection(): Promise<PlaytimeSection | null> {
+  const { entries, totalSeconds } = (await peekPlaytimeBoard())?.data ?? { entries: [], totalSeconds: 0 };
+  if (!entries.length) return null;
+  return {
+    characters: entries.length,
+    totalSeconds,
+    top: entries.slice(0, 5).map(({ name, seconds }) => ({ name, seconds })),
+  };
+}
+
 async function roadmapSection(): Promise<RoadmapSection | null> {
   const { entries } = (await readRoadmap()).data;
   if (!entries.length) return null;
@@ -114,13 +126,14 @@ export const currentYear = () => recapYear(Date.now());
 
 export async function serverRecap(now = Date.now()): Promise<ServerRecap> {
   const year = recapYear(now);
-  const [releases, dungeons, solaris, roadmap] = await Promise.all([
+  const [releases, dungeons, solaris, roadmap, playtime] = await Promise.all([
     optional(() => releasesSection(year)),
     optional(async () => dungeonsSection((await readDungeonBoard()).data)),
     optional(solarisSection),
     optional(roadmapSection),
+    optional(playtimeSection),
   ]);
-  return { year, releases, dungeons, solaris, roadmap };
+  return { year, releases, dungeons, solaris, roadmap, playtime };
 }
 
 export function personalDungeons(personal: DungeonBoard, server: DungeonBoard | null): PersonalDungeons | null {
