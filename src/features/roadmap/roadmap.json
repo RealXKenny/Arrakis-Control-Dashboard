@@ -295,12 +295,13 @@
       "project": "bot",
       "number": 130,
       "title": "Rate your ticket",
-      "status": "planned",
+      "status": "released",
       "target": "2027-05",
       "summary": "Ask members to rate how a ticket was handled once it closes, so staff can see where support falls short. Ticket review ratings already exist in the bot, so the remaining scope needs to be confirmed before work starts.",
       "area": "community",
       "kind": "feature",
-      "related": ["5ac54d73"]
+      "related": ["5ac54d73"],
+      "version": "3.0.1"
     },
     {
       "id": "5e838724",
@@ -1259,12 +1260,13 @@
       "project": "bot",
       "number": 237,
       "title": "Advent calendar",
-      "status": "planned",
+      "status": "released",
       "target": "2027-12",
       "summary": "The advent calendar in Discord. The bot already has /advent, which shows today's door; the remaining scope for this item needs to be confirmed.",
       "area": "community",
       "kind": "feature",
-      "related": ["5cf3e0f3"]
+      "related": ["5cf3e0f3"],
+      "version": "3.0.1"
     },
     {
       "id": "ad22f6ab",
@@ -2213,12 +2215,13 @@
       "project": "dashboard",
       "number": 251,
       "title": "Hall of fame",
-      "status": "planned",
+      "status": "released",
       "target": "2027-08",
       "summary": "A hall of fame of past winners. The dashboard already has a Hall of fame page; the remaining scope needs to be confirmed.",
       "area": "community",
       "kind": "feature",
-      "related": ["0874e19a"]
+      "related": ["0874e19a"],
+      "version": "3.0.1"
     },
     {
       "id": "3e05542b",
@@ -2259,11 +2262,12 @@
       "project": "dashboard",
       "number": 259,
       "title": "Installable app",
-      "status": "planned",
+      "status": "released",
       "target": "2027-08",
       "summary": "Install the dashboard as an app. A web app manifest already allows installing it; the remaining scope needs to be confirmed.",
       "area": "dashboard",
-      "kind": "feature"
+      "kind": "feature",
+      "version": "3.0.1"
     },
     {
       "id": "fe84505b",
@@ -2720,13 +2724,14 @@
       "project": "dashboard",
       "number": 307,
       "title": "Unwrapped",
-      "status": "planned",
+      "status": "released",
       "target": "2027-11",
       "priority": "high",
       "summary": "A look back at your year. The dashboard already has Unwrapped, including a video; the remaining scope needs to be confirmed.",
       "area": "community",
       "kind": "feature",
-      "related": ["038b0115"]
+      "related": ["038b0115"],
+      "version": "3.0.1"
     },
     {
       "id": "669a6623",
@@ -2903,23 +2908,25 @@
       "project": "dashboard",
       "number": 324,
       "title": "Advent",
-      "status": "planned",
+      "status": "released",
       "target": "2027-12",
       "summary": "The advent calendar. The dashboard already has one with a gift behind each door from December 1 to 25; the remaining scope needs to be confirmed.",
       "area": "community",
       "kind": "feature",
-      "related": ["41e571d1"]
+      "related": ["41e571d1"],
+      "version": "3.0.1"
     },
     {
       "id": "6d38c46f",
       "project": "dashboard",
       "number": 325,
       "title": "Holiday themes",
-      "status": "planned",
+      "status": "released",
       "target": "2027-12",
       "summary": "Holiday looks for the dashboard. Christmas and New Year looks already exist, switched by HOLIDAY_THEME; further themes need to be decided.",
       "area": "dashboard",
-      "kind": "feature"
+      "kind": "feature",
+      "version": "3.0.1"
     },
     {
       "id": "eaaf42e1",
