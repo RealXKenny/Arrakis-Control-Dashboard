@@ -9787,4 +9787,9 @@ export const PAGE_ROWS: ReadonlyArray<readonly [en: string, de: string, fr: stri
     'Selon le nombre de membres qui surveillent leur prix.',
   ],
   ['Suggested goals', 'Vorgeschlagene Ziele', 'Objectifs suggérés'],
+  [
+    'Download your bank and casino records',
+    'Bank- und Casino-Aufzeichnungen herunterladen',
+    'Télécharger vos relevés de banque et de casino',
+  ],
 ];

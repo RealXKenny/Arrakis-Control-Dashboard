@@ -34,6 +34,7 @@
 | `npm run redis:backup`                    | Redis backups: `create`, `list`, `verify <file>`, `restore <file>` (dry run; `--apply`, `--replace`)                                                                                                                                  |
 | `npm run push:keys`                       | Prints a new VAPID key pair for device notifications (`WEB_PUSH_PUBLIC_KEY`, `WEB_PUSH_PRIVATE_KEY`)                                                                                                                                  |
 | `npm run translations:apply`              | Writes accepted translation suggestions from the `/translations` download into the phrase catalog (`<file> [--dry-run]`, #218)                                                                                                        |
+| `npm run translations:coverage`           | List page text that no language can translate yet                                                                                                                                                                                     |
 | `npm run seasons:import`                  | Validate/import a season draft (dry run; `--apply --target <target>` to write)                                                                                                                                                        |
 
 ## Scripts that are not npm scripts

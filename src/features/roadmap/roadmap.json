@@ -3078,11 +3078,12 @@
       "project": "dashboard",
       "number": 341,
       "title": "Data export covers bank/casino",
-      "status": "planned",
+      "status": "testing",
       "target": "2027-12",
       "summary": "The personal data export also includes bank and casino records.",
       "area": "security",
-      "kind": "improvement"
+      "kind": "improvement",
+      "version": "3.0.2"
     }
   ]
 }

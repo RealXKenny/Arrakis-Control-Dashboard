@@ -219,6 +219,7 @@ edit this page by hand. What each route takes and returns is in the other pages 
 | `/api/v2/personal-data` | GET | `src/app/api/v2/personal-data/route.ts` |
 | `/api/v2/personal-data/delete` | POST | `src/app/api/v2/personal-data/delete/route.ts` |
 | `/api/v2/personal-data/export` | POST | `src/app/api/v2/personal-data/export/route.ts` |
+| `/api/v2/personal-data/records` | GET | `src/app/api/v2/personal-data/records/route.ts` |
 | `/api/v2/player-card` | GET, PUT | `src/app/api/v2/player-card/route.ts` |
 | `/api/v2/poker/session` | POST | `src/app/api/v2/poker/session/route.ts` |
 | `/api/v2/poker/table` | GET, POST | `src/app/api/v2/poker/table/route.ts` |
