@@ -1190,11 +1190,12 @@
       "project": "bot",
       "number": 232,
       "title": "Performance alerts",
-      "status": "planned",
+      "status": "testing",
       "target": "2027-11",
       "summary": "Tell the owner when the bot becomes slow or uses unusual resources. Command reply times are already measured; this adds alerting.",
       "area": "infrastructure",
-      "kind": "feature"
+      "kind": "feature",
+      "version": "3.0.2"
     },
     {
       "id": "9b322f9b",
