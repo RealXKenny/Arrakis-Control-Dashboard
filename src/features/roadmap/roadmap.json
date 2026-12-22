@@ -342,11 +342,12 @@
       "project": "bot",
       "number": 136,
       "title": "/server queue",
-      "status": "planned",
+      "status": "testing",
       "target": "2027-06",
       "summary": "/server queue shows the queue for joining the game server, so members can decide when to log in. Depends on the server Console exposing queue information.",
       "area": "community",
-      "kind": "feature"
+      "kind": "feature",
+      "version": "3.0.2"
     },
     {
       "id": "f2c71ec9",
