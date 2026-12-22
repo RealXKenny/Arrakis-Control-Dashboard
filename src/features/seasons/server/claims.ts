@@ -22,14 +22,15 @@ import { commit, fail, loadMember, readRecord, seasonKeys } from './store';
 
 const log = createLogger('SEASON CLAIMS');
 /** The recipient is always the member's own verified linked character, resolved server-side. */
-async function linked(owner: string) {
+async function linked(owner: string, roleIds: string[]) {
   const player = await getLinkedPlayer(
     {
       guildId: getServerEnv().DISCORD_GUILD_ID,
       channelId: 'dashboard',
       userId: owner,
       username: owner,
-      roleIds: [],
+      // The game server decides from these whether the member may be looked up; with none it refuses at once.
+      roleIds,
       interactionId: `season-claim-${randomUUID()}`,
       commandName: 'portal',
     },
@@ -131,7 +132,12 @@ function parkInterrupted(claims: Claims) {
   return changed;
 }
 export type ClaimResult = { rewardId: string; state: ClaimState; message?: string };
-export async function claimGameReward(id: string, owner: string, rewardId: string): Promise<ClaimResult> {
+export async function claimGameReward(
+  id: string,
+  owner: string,
+  rewardId: string,
+  roleIds: string[] = [],
+): Promise<ClaimResult> {
   const limit = await checkRateLimit(`v2:seasons:claim:${owner}`, { limit: 60, windowMs: 60000 });
   if (!limit.allowed || limit.storageUnavailable)
     fail('Reward claiming is temporarily limited.', limit.storageUnavailable ? 503 : 429);
@@ -159,7 +165,7 @@ export async function claimGameReward(id: string, owner: string, rewardId: strin
     await markAttention(id, owner, rewardId, true);
     fail('An earlier delivery has an uncertain outcome and needs administrator verification. Nothing was resent.', 409);
   }
-  const target = await linked(owner);
+  const target = await linked(owner, roleIds);
   if (!offline(target.status))
     fail('Log out of Dune: Awakening before claiming in-game rewards. Nothing was sent.', 409);
   const sameCharacter = (r: ClaimRecord) => r.pawnId === target.pawnId && r.controllerId === target.controllerId;
@@ -219,7 +225,7 @@ export async function claimGameReward(id: string, owner: string, rewardId: strin
   return { rewardId, state: finalState };
 }
 /** Claims unlocked rewards in level order, a bounded batch per request. Stops at the first uncertain or blocking result. */
-export async function claimAllAvailable(id: string, owner: string) {
+export async function claimAllAvailable(id: string, owner: string, roleIds: string[] = []) {
   const data = await loadMember(id, owner);
   const { definition } = data.season.value;
   const claims = await loadGameClaims(id, owner);
@@ -243,7 +249,7 @@ export async function claimAllAvailable(id: string, owner: string) {
     };
   for (const reward of todo.slice(0, CLAIM_ALL_BATCH)) {
     try {
-      const result = await claimGameReward(id, owner, reward.id);
+      const result = await claimGameReward(id, owner, reward.id, roleIds);
       results.push(result);
       if (result.state === 'uncertain' || result.state === 'pending') break;
     } catch (error) {

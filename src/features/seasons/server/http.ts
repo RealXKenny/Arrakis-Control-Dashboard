@@ -122,9 +122,12 @@ export async function mutateSeasons(request: Request) {
     return json({ ok: true, ...(await noGatewayStatus(syncSeasonObjectives(session, id, request.signal))) });
   if (action.action === 'claim') return json({ ok: true, ...(await claimReward(id, owner, action.rewardId)) });
   if (action.action === 'claim-rewards')
-    return json({ ok: true, result: await noGatewayStatus(claimGameReward(id, owner, action.rewardId)) });
+    return json({
+      ok: true,
+      result: await noGatewayStatus(claimGameReward(id, owner, action.rewardId, session.roleIds)),
+    });
   if (action.action === 'claim-all')
-    return json({ ok: true, ...(await noGatewayStatus(claimAllAvailable(id, owner))) });
+    return json({ ok: true, ...(await noGatewayStatus(claimAllAvailable(id, owner, session.roleIds))) });
   if (action.action === 'equip') return json({ ok: true, progress: await equipReward(id, owner, action.rewardId) });
   return json({
     ok: true,

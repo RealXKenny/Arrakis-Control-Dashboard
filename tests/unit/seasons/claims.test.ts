@@ -87,6 +87,15 @@ async function setup(mutate?: (d: Definition) => void, startOffsetHours = 1) {
   return season;
 }
 describe('manual direct claims', () => {
+  it('looks the member up with their Discord roles, for one reward and for Claim All', async () => {
+    const season = await setup();
+    await claimGameReward(season.id, 'member', 'wayfarer', ['role-a']);
+    expect(mock.linked).toHaveBeenLastCalledWith(expect.objectContaining({ roleIds: ['role-a'] }), expect.anything());
+    mock.linked.mockClear();
+    await claimAllAvailable(season.id, 'member', ['role-b']);
+    expect(mock.linked).toHaveBeenLastCalledWith(expect.objectContaining({ roleIds: ['role-b'] }), expect.anything());
+  });
+
   it('delivers each component once, tracks it, and makes repeats and concurrent clicks harmless', async () => {
     const season = await setup();
     const results = await Promise.allSettled(
