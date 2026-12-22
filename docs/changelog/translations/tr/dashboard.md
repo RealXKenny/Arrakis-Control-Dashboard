@@ -2,13 +2,24 @@
 
 <!-- docs/changelog/dashboard.md çevirisi. Orijinalle aynı bölümler ve aynı sayıda madde olmalı; yoksa çeviri kullanılmaz. -->
 
+## [3.0.1] - 2026-12-21
+
+### Yeni Özellikler
+
+- **Discord’da banka geçmişi**: `/bank history` geçmiş yatırma ve çekme işlemlerini sayfa başına on tane listeler. Bot 3.0.1 gerekir.
+- **Discord’da ödüllerin**: `/bounty mine` koyduğun ödülleri ve biten her birinin nasıl sonuçlandığını gösterir. Bot 3.0.1 gerekir.
+
+### Düzeltmeler
+
+- **Çevrilmiş 3.0.0 notları doğru bot sürümünü belirtiyor**: hiç yayımlanmamış bir sürüm isteniyordu; artık bot 3.0.0 yazıyor.
+
 ## [3.0.0] - 2026-12-21
 
 ### Yeni Özellikler
 
-- **Discord’dan üyelere ödeme**: `/bank pay`, bankandaki Solaris’i isteğe bağlı bir notla bağlı başka bir üyeye gönderir; büyük ödemeler onay ister. Bot 2.1.3 gerekir.
+- **Discord’dan üyelere ödeme**: `/bank pay`, bankandaki Solaris’i isteğe bağlı bir notla bağlı başka bir üyeye gönderir; büyük ödemeler onay ister. Bot 3.0.0 gerekir.
 - **Haritada Coriolis fırtınası**: fırtına oluşurken veya zirvedeyken Deep Desert canlı haritası aşamasını ve silinmeye kalan süreyi gösterir.
-- **XP artışları ve seviye rolleri**: yöneticiler Discord botu sayfasında çift XP planlar ve seviye rollerini seçer. Bot 2.1.3 gerekir.
+- **XP artışları ve seviye rolleri**: yöneticiler Discord botu sayfasında çift XP planlar ve seviye rollerini seçer. Bot 3.0.0 gerekir.
 
 ## [2.1.1] - 2026-12-16
 

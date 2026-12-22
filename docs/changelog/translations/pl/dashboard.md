@@ -2,13 +2,24 @@
 
 <!-- Tłumaczenie docs/changelog/dashboard.md. Te same sekcje i tyle samo punktów co w oryginale, inaczej tłumaczenie nie jest używane. -->
 
+## [3.0.1] - 2026-12-21
+
+### Nowe funkcje
+
+- **Historia banku na Discordzie**: `/bank history` pokazuje twoje wcześniejsze wpłaty i wypłaty, po dziesięć na stronę. Wymaga bota 3.0.1.
+- **Twoje nagrody na Discordzie**: `/bounty mine` pokazuje wystawione przez ciebie nagrody i jak skończyła się każda z nich. Wymaga bota 3.0.1.
+
+### Poprawki
+
+- **Przetłumaczone informacje o 3.0.0 podają właściwą wersję bota**: wymagały wersji, która nigdy nie wyszła; teraz podają bota 3.0.0.
+
 ## [3.0.0] - 2026-12-21
 
 ### Nowe funkcje
 
-- **Płatności z Discorda**: `/bank pay` wysyła Solaris z twojego banku do innego połączonego członka, z opcjonalną notatką; duże płatności wymagają potwierdzenia. Wymaga bota 2.1.3.
+- **Płatności z Discorda**: `/bank pay` wysyła Solaris z twojego banku do innego połączonego członka, z opcjonalną notatką; duże płatności wymagają potwierdzenia. Wymaga bota 3.0.0.
 - **Burza Coriolisa na mapie**: gdy burza się tworzy lub osiąga szczyt, mapa na żywo Deep Desert pokazuje jej etap i odliczanie do wipe’u.
-- **Bonusy XP i role za poziom**: administratorzy planują podwójne XP i wybierają role za poziomy na stronie bota Discord. Wymaga bota 2.1.3.
+- **Bonusy XP i role za poziom**: administratorzy planują podwójne XP i wybierają role za poziomy na stronie bota Discord. Wymaga bota 3.0.0.
 
 ## [2.1.1] - 2026-12-16
 

@@ -2,13 +2,24 @@
 
 <!-- Traduzione di docs/changelog/dashboard.md. Stesse sezioni e stesso numero di punti dell'originale, altrimenti la traduzione non viene usata. -->
 
+## [3.0.1] - 2026-12-21
+
+### Novità
+
+- **Cronologia della banca su Discord**: `/bank history` elenca i tuoi depositi e prelievi passati, dieci per pagina. Richiede il bot 3.0.1.
+- **Le tue taglie su Discord**: `/bounty mine` mostra le taglie che hai messo e come è finita ciascuna. Richiede il bot 3.0.1.
+
+### Correzioni
+
+- **Le note tradotte della 3.0.0 indicano la versione corretta del bot**: chiedevano una versione mai pubblicata; ora indicano il bot 3.0.0.
+
 ## [3.0.0] - 2026-12-21
 
 ### Novità
 
-- **Paga i membri da Discord**: `/bank pay` invia Solaris dalla tua banca a un altro membro collegato, con una nota facoltativa; i pagamenti grandi chiedono conferma. Richiede il bot 2.1.3.
+- **Paga i membri da Discord**: `/bank pay` invia Solaris dalla tua banca a un altro membro collegato, con una nota facoltativa; i pagamenti grandi chiedono conferma. Richiede il bot 3.0.0.
 - **Tempesta di Coriolis sulla mappa**: mentre la tempesta si forma o è al culmine, la mappa live del Deep Desert mostra la fase e un conto alla rovescia fino al wipe.
-- **Bonus XP e ruoli di livello**: gli amministratori programmano XP doppia e scelgono i ruoli per livello nella pagina del bot Discord. Richiede il bot 2.1.3.
+- **Bonus XP e ruoli di livello**: gli amministratori programmano XP doppia e scelgono i ruoli per livello nella pagina del bot Discord. Richiede il bot 3.0.0.
 
 ## [2.1.1] - 2026-12-16
 

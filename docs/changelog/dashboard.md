@@ -2,6 +2,17 @@
 
 All notable changes to Arrakis Control Dashboard are documented here.
 
+## [3.0.1] - 2026-12-21
+
+### New Features
+
+- **Bank history in Discord**: `/bank history` lists your past deposits and withdrawals, ten to a page. Needs bot 3.0.1.
+- **Your bounties in Discord**: `/bounty mine` shows the bounties you posted and how each finished one ended. Needs bot 3.0.1.
+
+### Fixes
+
+- **Translated 3.0.0 notes name the right bot version**: they asked for a bot release that was never published; they now say bot 3.0.0.
+
 ## [3.0.0] - 2026-12-21
 
 ### New Features
