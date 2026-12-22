@@ -9612,5 +9612,18 @@ export const PAGE_ROWS: ReadonlyArray<readonly [en: string, de: string, fr: stri
     'Jeder mit dem Link sieht den Namen deiner Figur, Solaris, Dungeon-Rekorde und Fortschritt zum Zeitpunkt des Teilens.',
     'Toute personne ayant le lien voit le nom de votre personnage, les Solaris, les records de donjon et la progression au moment du partage.',
   ],
+  ['Play as video', 'Als Video abspielen', 'Lire en vidéo'],
+  ['Download video', 'Video herunterladen', 'Télécharger la vidéo'],
+  ['Your Unwrapped video', 'Dein Unwrapped-Video', 'Votre vidéo Unwrapped'],
+  [
+    'Making your video. Keep this tab open until it finishes.',
+    'Dein Video wird erstellt. Lass diesen Tab offen, bis es fertig ist.',
+    'Création de votre vidéo. Gardez cet onglet ouvert jusqu’à la fin.',
+  ],
+  [
+    'This browser cannot make videos. Try an up to date Chrome, Edge or Safari.',
+    'Dieser Browser kann keine Videos erstellen. Nutze ein aktuelles Chrome, Edge oder Safari.',
+    'Ce navigateur ne peut pas créer de vidéos. Essayez une version récente de Chrome, Edge ou Safari.',
+  ],
   ['Support Project', 'Projekt unterstützen', 'Soutenir le projet'],
 ];

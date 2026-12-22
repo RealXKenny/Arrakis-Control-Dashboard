@@ -52,3 +52,16 @@ test('a member can share their year by link and take it back', async ({ page, br
   expect((await visitor.goto(url))!.status()).toBe(404);
   await visitor.context().close();
 });
+
+test('the year can be made into a video in the browser', async ({ page }) => {
+  test.setTimeout(120_000);
+  const member = await fakeConsole.newMember('Arrakis Demo');
+  await page.context().setExtraHTTPHeaders({ Cookie: member.cookie });
+  await page.goto('/unwrapped');
+  await page.getByRole('button', { name: 'You', exact: true }).click();
+  await page.getByRole('button', { name: 'Play as video' }).click();
+  await expect(page.getByRole('img', { name: 'Your Unwrapped video' })).toBeVisible();
+  const download = page.getByRole('link', { name: 'Download video' });
+  await expect(download).toBeVisible({ timeout: 90_000 });
+  await expect(download).toHaveAttribute('download', /^unwrapped-\d{4}\.(mp4|webm)$/);
+});

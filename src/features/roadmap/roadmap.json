@@ -131,8 +131,9 @@
       "project": "bot",
       "number": 131,
       "title": "Ticket helper suggests similar tickets",
-      "status": "planned",
-      "target": "2027-05"
+      "status": "testing",
+      "target": "2027-05",
+      "version": "3.0.1"
     },
     {
       "project": "bot",
@@ -192,9 +193,10 @@
       "project": "bot",
       "number": 168,
       "title": "Cross-channel spam detection",
-      "status": "planned",
+      "status": "testing",
       "target": "2027-07",
-      "priority": "high"
+      "priority": "high",
+      "version": "3.0.1"
     },
     { "project": "bot", "number": 169, "title": "Staff thread summaries", "status": "planned", "target": "2027-07" },
     {
@@ -272,11 +274,25 @@
       "target": "2027-09",
       "priority": "high"
     },
-    { "project": "bot", "number": 192, "title": "Member spotlight", "status": "planned", "target": "2027-09" },
+    {
+      "project": "bot",
+      "number": 192,
+      "title": "Member spotlight",
+      "status": "testing",
+      "target": "2027-09",
+      "version": "3.0.1"
+    },
     { "project": "bot", "number": 193, "title": "Twitch announcements", "status": "planned", "target": "2027-09" },
     { "project": "bot", "number": 194, "title": "Top clips", "status": "planned", "target": "2027-09" },
     { "project": "bot", "number": 195, "title": "Autumn event", "status": "planned", "target": "2027-09" },
-    { "project": "bot", "number": 197, "title": "Maintenance announcements", "status": "planned", "target": "2027-09" },
+    {
+      "project": "bot",
+      "number": 197,
+      "title": "Maintenance announcements",
+      "status": "testing",
+      "target": "2027-09",
+      "version": "3.0.1"
+    },
     {
       "project": "bot",
       "number": 198,
@@ -285,7 +301,14 @@
       "target": "2027-09"
     },
     { "project": "bot", "number": 199, "title": "Weekly AutoMod summary", "status": "planned", "target": "2027-09" },
-    { "project": "bot", "number": 200, "title": "Staff ticket queue", "status": "planned", "target": "2027-09" },
+    {
+      "project": "bot",
+      "number": 200,
+      "title": "Staff ticket queue",
+      "status": "testing",
+      "target": "2027-09",
+      "version": "3.0.1"
+    },
     { "project": "bot", "number": 201, "title": "Chatbot knows patch notes", "status": "planned", "target": "2027-09" },
     {
       "project": "bot",
@@ -310,7 +333,14 @@
       "target": "2027-09"
     },
     { "project": "bot", "number": 206, "title": "Halloween", "status": "planned", "target": "2027-10" },
-    { "project": "bot", "number": 207, "title": "Trivia", "status": "planned", "target": "2027-10" },
+    {
+      "project": "bot",
+      "number": 207,
+      "title": "Trivia",
+      "status": "testing",
+      "target": "2027-10",
+      "version": "3.0.1"
+    },
     { "project": "bot", "number": 208, "title": "Weekly goals DM", "status": "planned", "target": "2027-10" },
     {
       "project": "bot",
@@ -396,8 +426,9 @@
       "project": "bot",
       "number": 230,
       "title": "Ticket priority/escalation",
-      "status": "planned",
-      "target": "2027-11"
+      "status": "testing",
+      "target": "2027-11",
+      "version": "3.0.1"
     },
     {
       "project": "bot",
@@ -692,7 +723,14 @@
     { "project": "dashboard", "number": 251, "title": "Hall of fame", "status": "planned", "target": "2027-08" },
     { "project": "dashboard", "number": 253, "title": "Own webhook alerts", "status": "planned", "target": "2027-08" },
     { "project": "dashboard", "number": 255, "title": "Group alerts", "status": "planned", "target": "2027-08" },
-    { "project": "dashboard", "number": 257, "title": "Share from phone", "status": "planned", "target": "2027-08" },
+    {
+      "project": "dashboard",
+      "number": 257,
+      "title": "Share from phone",
+      "status": "testing",
+      "target": "2027-08",
+      "version": "3.0.1"
+    },
     { "project": "dashboard", "number": 259, "title": "Installable app", "status": "planned", "target": "2027-08" },
     { "project": "dashboard", "number": 261, "title": "Two-step sign-in", "status": "planned", "target": "2027-08" },
     { "project": "dashboard", "number": 263, "title": "Account recovery", "status": "planned", "target": "2027-08" },

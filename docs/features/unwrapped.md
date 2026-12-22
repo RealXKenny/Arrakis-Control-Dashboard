@@ -38,6 +38,10 @@ The year is the current year in New York. Casino rounds are not part of Unwrappe
 
 The story has its own soundtrack, synthesized in the browser, with a chime for each new card. It starts when the story does and pauses with it. **Sound on** and **Sound off** switch it.
 
+## Video
+
+**Play as video** draws the recap as a vertical video in the member's own browser and records it with the soundtrack, about three seconds a card. It plays while it is made; the tab has to stay open. **Download video** saves it (MP4 where the browser can record it, otherwise WebM) and **Share** hands the file to the device's share sheet where there is one. Nothing is uploaded and no server renders it.
+
 ## Sharing
 
 Under **You**, **Create a share link** makes a page at `/wrapped/<code>` that anyone with the link can open, without signing in. It is off until the member asks. The page holds a snapshot of their year taken at that moment: character name, dungeon records, Solaris rank and balance and journal progress. Other players' names are left out. **Update the shared page** takes a new snapshot behind the same link, and **Stop sharing** ends the link at once. A link expires 180 days after its last update. Search engines are asked not to index it.

@@ -21,7 +21,9 @@ import {
   type ServerRecap,
   type ServerResponse,
 } from '../model';
+import { personalCards, serverCards } from '../video';
 import { startScore, type Score } from './score';
+import { UnwrappedVideo } from './unwrapped-video';
 import styles from './unwrapped.module.css';
 import { useFormat, type Formatters } from '../../../lib/i18n/use-format';
 
@@ -884,12 +886,20 @@ export function UnwrappedStory() {
       server.data && !opened ? (
         <Sealed year={server.data.recap.year} onOpen={() => setOpened(true)} />
       ) : server.data ? (
-        <Story
-          key="server"
-          label={tr('Server recap')}
-          slides={serverSlides(fmt, server.data.recap, () => setDeck('personal'))}
-          sound={sound}
-        />
+        <>
+          <UnwrappedVideo
+            key="server-video"
+            cards={serverCards(server.data.recap, tr, fmt.locale)}
+            name={`arrakis-unwrapped-${server.data.recap.year}`}
+            onMake={() => setSound(false)}
+          />
+          <Story
+            key="server"
+            label={tr('Server recap')}
+            slides={serverSlides(fmt, server.data.recap, () => setDeck('personal'))}
+            sound={sound}
+          />
+        </>
       ) : server.loading ? (
         <StatePanel kind="loading" title="Unwrapping the year…" />
       ) : (
@@ -900,6 +910,14 @@ export function UnwrappedStory() {
   } else {
     content = personal.data ? (
       <>
+        {personal.data.recap.linked && (
+          <UnwrappedVideo
+            key="personal-video"
+            cards={personalCards(personal.data.recap, tr, fmt.locale)}
+            name={`unwrapped-${personal.data.recap.year}`}
+            onMake={() => setSound(false)}
+          />
+        )}
         <Story
           key="personal"
           label={tr('Your recap')}

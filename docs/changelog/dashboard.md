@@ -6,6 +6,7 @@ All notable changes to Arrakis Control Dashboard are documented here.
 
 ### New Features
 
+- **Unwrapped video**: play your year as a video made in your own browser, then download or share it.
 - **Unwrapped sound and sharing**: the story has a soundtrack you can switch off, and you can share your year by a link that you can stop at any time.
 - **Christmas scenery**: the lit trees stand in front of the page with the snow in front of them, and the Santa hat sits on the logo.
 - Easier to read cards: Portal and base cards no longer cut text off, the journey card shows progress bars and the season showcase is compact.
