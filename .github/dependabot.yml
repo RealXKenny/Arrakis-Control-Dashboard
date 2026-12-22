@@ -11,6 +11,9 @@ updates:
       - dependency-name: typescript
         update-types: [version-update:semver-major]
     groups:
+      security:
+        applies-to: security-updates
+        patterns: ["*"]
       minor-and-patch:
         update-types:
           - minor
@@ -22,6 +25,9 @@ updates:
       day: monday
     open-pull-requests-limit: 3
     groups:
+      security:
+        applies-to: security-updates
+        patterns: ["*"]
       minor-and-patch:
         update-types:
           - minor
