@@ -6,6 +6,7 @@
 
 ### Nuevas funciones
 
+- All times on the site are now New York time (ET), including daily economy, price and uptime totals, audit date filters and repeating events.
 - **Historial bancario en Discord**: `/bank history` muestra tus depósitos y retiradas anteriores, diez por página. Requiere el bot 3.0.1.
 - **Tus recompensas en Discord**: `/bounty mine` muestra las recompensas que publicaste y cómo terminó cada una. Requiere el bot 3.0.1.
 - **Duelos en Discord**: `/duel` resuelve un cara o cruz o una tirada de dados entre dos miembros con apuestas iguales de su banco de jugador, sin comisión. Requiere el bot 3.0.1, el banco y el juego con Solaris.

@@ -2,7 +2,8 @@
 
 <!-- docs/changelog/bot.md 번역입니다. 원문과 같은 섹션, 같은 항목 수여야 하며, 다르면 이 번역은 쓰이지 않습니다. -->
 
-## [3.0.1] - 2026-12-21
+## [3.0.1] - Times are now New York time (ET): reminders, game chat, charts, message log dates, the daily cleanup and command counts. Slow mode schedules, the time counter and the daily tip default to America/New_York when no zone is set.
+- 2026-12-21
 
 ### Added
 

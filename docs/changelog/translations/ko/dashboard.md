@@ -6,6 +6,7 @@
 
 ### 새 기능
 
+- All times on the site are now New York time (ET), including daily economy, price and uptime totals, audit date filters and repeating events.
 - **Discord에서 은행 내역**: `/bank history`로 지난 입금과 출금을 한 페이지에 10건씩 봅니다. 봇 3.0.1이 필요합니다.
 - **Discord에서 내 현상금**: `/bounty mine`으로 내가 건 현상금과 종료된 현상금의 결과를 봅니다. 봇 3.0.1이 필요합니다.
 - **Discord 결투**: `/duel`은 두 멤버가 플레이어 은행에서 같은 금액을 걸고 동전 던지기나 주사위로 승부합니다. 수수료는 없습니다. 봇 3.0.1, 은행, 솔라리 플레이가 필요합니다.

@@ -6,6 +6,7 @@
 
 ### Nowe funkcje
 
+- All times on the site are now New York time (ET), including daily economy, price and uptime totals, audit date filters and repeating events.
 - **Historia banku na Discordzie**: `/bank history` pokazuje twoje wcześniejsze wpłaty i wypłaty, po dziesięć na stronę. Wymaga bota 3.0.1.
 - **Twoje nagrody na Discordzie**: `/bounty mine` pokazuje wystawione przez ciebie nagrody i jak skończyła się każda z nich. Wymaga bota 3.0.1.
 - **Pojedynki na Discordzie**: `/duel` rozstrzyga rzut monetą lub kośćmi między dwoma członkami o równe stawki z ich banków graczy, bez prowizji. Wymaga bota 3.0.1, banku i gry za Solari.

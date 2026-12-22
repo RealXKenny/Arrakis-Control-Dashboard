@@ -6,6 +6,7 @@
 
 ### Neue Funktionen
 
+- All times on the site are now New York time (ET), including daily economy, price and uptime totals, audit date filters and repeating events.
 - **Bankverlauf in Discord**: `/bank history` listet deine früheren Einzahlungen und Abhebungen, zehn pro Seite. Benötigt Bot 3.0.1.
 - **Deine Kopfgelder in Discord**: `/bounty mine` zeigt deine ausgesetzten Kopfgelder und wie jedes beendete ausging. Benötigt Bot 3.0.1.
 - **Duelle in Discord**: `/duel` entscheidet einen Münzwurf oder Würfelwurf zwischen zwei Mitgliedern um gleiche Einsätze aus ihrer Spielerbank, ohne Abzug. Benötigt Bot 3.0.1, die Bank und Solaris-Spiele.
