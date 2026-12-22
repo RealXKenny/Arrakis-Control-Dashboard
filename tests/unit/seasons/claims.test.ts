@@ -29,6 +29,7 @@ vi.mock('../../../src/features/seasons/server/delivery-gateway', () => ({
 vi.mock('../../../src/server/http', async (importOriginal) => ({
   ...(await importOriginal<typeof import('../../../src/server/http')>()),
   requireApiSession: async () => ({ user: { id: 'member' } }),
+  assertSameOrigin: () => undefined,
 }));
 import { saveSeason, transitionSeason } from '../../../src/features/seasons/server/engine';
 import { commit, loadMember, seasonKeys } from '../../../src/features/seasons/server/store';
@@ -39,7 +40,8 @@ import {
   claimState,
   loadGameClaims,
 } from '../../../src/features/seasons/server/claims';
-import { getSeasons } from '../../../src/features/seasons/server/http';
+import { getSeasons, mutateSeasons } from '../../../src/features/seasons/server/http';
+import { DiscordAdapterApiError } from '../../../src/server/integrations/dunedocker/transport';
 import { claimSummary } from '../../../src/features/seasons/claim-view';
 import type { Definition } from '../../../src/features/seasons/contracts';
 
@@ -159,6 +161,20 @@ describe('manual direct claims', () => {
     await expect(claimGameReward(season.id, 'member', 'wayfarer')).rejects.toThrow('administrator');
     expect(mock.grant).not.toHaveBeenCalled();
     expect((await loadGameClaims(season.id, 'member')).value.wayfarer.components[0].status).toBe('uncertain');
+  });
+  it('tells the member why when the game server does not answer, instead of a server error (regression)', async () => {
+    const season = await setup();
+    mock.linked.mockRejectedValue(new DiscordAdapterApiError(undefined, 503));
+    const post = (body: object) =>
+      mutateSeasons(new Request('http://localhost/api/v2/seasons', { method: 'POST', body: JSON.stringify(body) }));
+    await expect(post({ action: 'claim-rewards', seasonId: season.id, rewardId: 'wayfarer' })).rejects.toMatchObject({
+      statusCode: 424,
+      expose: true,
+      message: expect.stringContaining('nothing was sent'),
+    });
+    const all = await (await post({ action: 'claim-all', seasonId: season.id })).json();
+    expect(all.results[0]).toMatchObject({ state: 'pending', message: expect.stringContaining('nothing was sent') });
+    expect(mock.grant).not.toHaveBeenCalled();
   });
   it('binds a season to one character and refuses another', async () => {
     const season = await setup();

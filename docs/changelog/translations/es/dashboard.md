@@ -14,6 +14,8 @@
 ### Correcciones
 
 - **Las notas traducidas de 3.0.0 indican la versión correcta del bot**: pedían una versión nunca publicada; ahora dicen bot 3.0.0.
+- **Reclamar recompensa explica un servidor de juego mudo**: en vez de «Internal server error», espera más y dice que no se envió nada.
+- **Página de temporada precisa**: el contador de reclamadas coincide con lo pendiente, el texto es correcto, las fechas se leen bien y el historial omite temporadas sin empezar.
 
 ## [3.0.0] - 2026-12-21
 

@@ -5524,7 +5524,13 @@ export const PAGE_ROWS: ReadonlyArray<readonly [en: string, de: string, fr: stri
   ],
   ['orders ·', 'Aufträge ·', 'ordres ·'],
   ['partial coverage', 'teilweise Abdeckung', 'couverture partielle'],
+  ['participant', 'Teilnehmer', 'participant'],
   ['participants', 'Teilnehmer', 'participants'],
+  [
+    'Game progress is verified automatically while you view this season. Claim unlocked rewards yourself; no evidence submission is required.',
+    'Der Spielfortschritt wird automatisch geprüft, während du diese Saison ansiehst. Freigeschaltete Belohnungen holst du selbst ab; kein Nachweis nötig.',
+    'La progression en jeu est vérifiée automatiquement pendant que vous consultez cette saison. Récupérez vous-même les récompenses débloquées ; aucune preuve n’est requise.',
+  ],
   ['past or closed', 'vergangen oder geschlossen', 'passé ou clos'],
   ['personal', 'persönlich', 'personnel'],
   ['pieces ·', 'Teile ·', 'pièces ·'],

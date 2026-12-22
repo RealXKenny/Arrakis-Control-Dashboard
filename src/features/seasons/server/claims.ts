@@ -2,6 +2,7 @@ import '../../../lib/assert-server';
 import { randomUUID } from 'node:crypto';
 import { z } from 'zod';
 import { getServerEnv } from '../../../config/env';
+import { DiscordAdapterApiError } from '../../../server/integrations/dunedocker/transport';
 import { getLinkedPlayer } from '../../player/server/linked-player';
 import { createLogger } from '../../../lib/logger';
 import { checkRateLimit } from '../../../lib/security/rate-limit';
@@ -32,7 +33,7 @@ async function linked(owner: string) {
       interactionId: `season-claim-${randomUUID()}`,
       commandName: 'portal',
     },
-    { timeout: 4000 },
+    { timeout: 10000 },
   );
   if (
     !player.linked ||
@@ -249,7 +250,12 @@ export async function claimAllAvailable(id: string, owner: string) {
       results.push({
         rewardId: reward.id,
         state: 'pending',
-        message: error instanceof Error ? error.message.slice(0, 200) : 'Claim failed.',
+        message:
+          error instanceof DiscordAdapterApiError
+            ? 'The game server did not answer, so nothing was sent in game. Try again in a moment.'
+            : error instanceof Error
+              ? error.message.slice(0, 200)
+              : 'Claim failed.',
       });
       break;
     }

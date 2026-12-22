@@ -4,12 +4,15 @@ import { assertSameOrigin, json, requireApiSession } from '../../../server/http'
 import { readBoundedBody } from '../../../lib/http/bounded-body';
 import { checkRateLimit } from '../../../lib/security/rate-limit';
 import { AppError } from '../../../lib/errors';
+import { createLogger } from '../../../lib/logger';
+import { DiscordAdapterApiError } from '../../../server/integrations/dunedocker/transport';
 import { verifyObjective, syncSeasonObjectives } from './observations';
 import { identifier } from '../contracts';
 import { claimAllAvailable, claimGameReward, loadGameClaims } from './claims';
 import { fail, listSeasons, loadAssignment, loadMember } from './store';
 import { claimReward, equipReward } from './engine';
 
+const log = createLogger('SEASONS');
 const memberAction = z.discriminatedUnion('action', [
   z.object({ action: z.literal('sync'), seasonId: identifier }).strict(),
   z.object({ action: z.literal('verify'), seasonId: identifier, challengeId: identifier }).strict(),
@@ -39,6 +42,16 @@ async function noGatewayStatus<T>(work: Promise<T>): Promise<T> {
   try {
     return await work;
   } catch (error) {
+    // The linked-character read is the only adapter call here and it runs before anything is sent to the game.
+    if (error instanceof DiscordAdapterApiError) {
+      log.warn('Linked character read failed', { status: error.status });
+      throw new AppError(
+        'The game server did not answer, so nothing was sent in game. Try again in a moment.',
+        424,
+        'GAME_UNAVAILABLE',
+        true,
+      );
+    }
     if (error instanceof AppError && error.expose && (error.statusCode === 502 || error.statusCode === 504))
       throw new AppError(error.message, 424, error.code, true);
     throw error;
@@ -109,8 +122,9 @@ export async function mutateSeasons(request: Request) {
     return json({ ok: true, ...(await noGatewayStatus(syncSeasonObjectives(session, id, request.signal))) });
   if (action.action === 'claim') return json({ ok: true, ...(await claimReward(id, owner, action.rewardId)) });
   if (action.action === 'claim-rewards')
-    return json({ ok: true, result: await claimGameReward(id, owner, action.rewardId) });
-  if (action.action === 'claim-all') return json({ ok: true, ...(await claimAllAvailable(id, owner)) });
+    return json({ ok: true, result: await noGatewayStatus(claimGameReward(id, owner, action.rewardId)) });
+  if (action.action === 'claim-all')
+    return json({ ok: true, ...(await noGatewayStatus(claimAllAvailable(id, owner))) });
   if (action.action === 'equip') return json({ ok: true, progress: await equipReward(id, owner, action.rewardId) });
   return json({
     ok: true,

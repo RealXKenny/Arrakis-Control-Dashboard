@@ -16,6 +16,7 @@ const symbols: Record<ObjectiveCategory, string> = {
 
 /** Original vector illustrations; category structure is credited in the battle-pass provenance guide. */
 export function ObjectiveDeck({
+  claimed,
   definition,
   progress,
   assignment,
@@ -23,6 +24,7 @@ export function ObjectiveDeck({
   selected,
   onSelect,
 }: {
+  claimed?: number;
   definition: Definition;
   progress: Progress;
   assignment?: Assignment | null;
@@ -31,7 +33,8 @@ export function ObjectiveDeck({
   onSelect: (category: ObjectiveCategory) => void;
 }) {
   const fmt = useFormat();
-  const summary = rewardSummary(definition, progress);
+  const totals = rewardSummary(definition, progress);
+  const summary = { ...totals, claimed: claimed ?? totals.claimed };
   const shown = new Set(visibleCategories(definition, assignment));
   const personal = definition.challenges.some((c) => c.personalized);
   const stats = categoryStats(definition, progress, now, assignment).filter((stat) => shown.has(stat.category));
