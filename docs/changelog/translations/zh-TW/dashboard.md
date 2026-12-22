@@ -6,6 +6,7 @@
 
 ### 新功能
 
+- The desktop top bar is now a solid bar across the page that stays at the top while you scroll.
 - Christmas: the snow that builds up along the bottom of the screen now lies in front of the cards.
 - All times on the site are now New York time (ET), including daily economy, price and uptime totals, audit date filters and repeating events.
 - **在 Discord 查看銀行紀錄**：`/bank history` 列出你過去的存入和取出紀錄，每頁十筆。需要機器人 3.0.1。

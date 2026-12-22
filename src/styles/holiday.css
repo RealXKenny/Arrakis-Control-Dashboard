@@ -466,8 +466,8 @@ html[data-holiday='new-year'] .console-sidebar-version {
 }
 
 /*
- * Desktop with the sidebar: the top bar is open on the canvas with no box of its own (2.0.29), so a festive glow
- * would paint a rectangle there. Only the lights hang from its bottom edge, fading out at both ends.
+ * Desktop with the sidebar: the top bar keeps its plain solid fill. Only the lights hang from its bottom edge, fading
+ * out at both ends.
  */
 @media (min-width: 1280px) {
   html[data-holiday] .app-frame[data-sidebar] .command-header {

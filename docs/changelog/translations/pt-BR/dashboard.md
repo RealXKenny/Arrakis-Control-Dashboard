@@ -6,6 +6,7 @@
 
 ### Novos recursos
 
+- The desktop top bar is now a solid bar across the page that stays at the top while you scroll.
 - Christmas: the snow that builds up along the bottom of the screen now lies in front of the cards.
 - All times on the site are now New York time (ET), including daily economy, price and uptime totals, audit date filters and repeating events.
 - **Histórico do banco no Discord**: `/bank history` lista seus depósitos e retiradas anteriores, dez por página. Requer o bot 3.0.1.

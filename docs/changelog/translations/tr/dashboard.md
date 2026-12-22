@@ -6,6 +6,7 @@
 
 ### Yeni Özellikler
 
+- The desktop top bar is now a solid bar across the page that stays at the top while you scroll.
 - Christmas: the snow that builds up along the bottom of the screen now lies in front of the cards.
 - All times on the site are now New York time (ET), including daily economy, price and uptime totals, audit date filters and repeating events.
 - **Discord’da banka geçmişi**: `/bank history` geçmiş yatırma ve çekme işlemlerini sayfa başına on tane listeler. Bot 3.0.1 gerekir.

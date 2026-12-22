@@ -6,6 +6,7 @@
 
 ### Новые функции
 
+- The desktop top bar is now a solid bar across the page that stays at the top while you scroll.
 - Christmas: the snow that builds up along the bottom of the screen now lies in front of the cards.
 - All times on the site are now New York time (ET), including daily economy, price and uptime totals, audit date filters and repeating events.
 - **История банка в Discord**: `/bank history` показывает прошлые пополнения и снятия по десять на странице. Нужен бот 3.0.1.

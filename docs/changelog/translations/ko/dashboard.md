@@ -6,6 +6,7 @@
 
 ### 새 기능
 
+- The desktop top bar is now a solid bar across the page that stays at the top while you scroll.
 - Christmas: the snow that builds up along the bottom of the screen now lies in front of the cards.
 - All times on the site are now New York time (ET), including daily economy, price and uptime totals, audit date filters and repeating events.
 - **Discord에서 은행 내역**: `/bank history`로 지난 입금과 출금을 한 페이지에 10건씩 봅니다. 봇 3.0.1이 필요합니다.
