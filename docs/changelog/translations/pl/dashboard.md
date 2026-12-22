@@ -6,6 +6,7 @@
 
 ### Nowe funkcje
 
+- Christmas: the snow that builds up along the bottom of the screen now lies in front of the cards.
 - All times on the site are now New York time (ET), including daily economy, price and uptime totals, audit date filters and repeating events.
 - **Historia banku na Discordzie**: `/bank history` pokazuje twoje wcześniejsze wpłaty i wypłaty, po dziesięć na stronę. Wymaga bota 3.0.1.
 - **Twoje nagrody na Discordzie**: `/bounty mine` pokazuje wystawione przez ciebie nagrody i jak skończyła się każda z nich. Wymaga bota 3.0.1.

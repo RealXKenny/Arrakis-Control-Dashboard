@@ -6,6 +6,7 @@
 
 ### Novos recursos
 
+- Christmas: the snow that builds up along the bottom of the screen now lies in front of the cards.
 - All times on the site are now New York time (ET), including daily economy, price and uptime totals, audit date filters and repeating events.
 - **Histórico do banco no Discord**: `/bank history` lista seus depósitos e retiradas anteriores, dez por página. Requer o bot 3.0.1.
 - **Suas recompensas no Discord**: `/bounty mine` mostra as recompensas que você publicou e como cada uma terminou. Requer o bot 3.0.1.

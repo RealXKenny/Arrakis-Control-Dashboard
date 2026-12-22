@@ -6,6 +6,7 @@
 
 ### Новые функции
 
+- Christmas: the snow that builds up along the bottom of the screen now lies in front of the cards.
 - All times on the site are now New York time (ET), including daily economy, price and uptime totals, audit date filters and repeating events.
 - **История банка в Discord**: `/bank history` показывает прошлые пополнения и снятия по десять на странице. Нужен бот 3.0.1.
 - **Ваши награды за головы в Discord**: `/bounty mine` показывает назначенные вами награды и чем закончилась каждая. Нужен бот 3.0.1.

@@ -6,6 +6,7 @@ All notable changes to Arrakis Control Dashboard are documented here.
 
 ### New Features
 
+- Christmas: the snow that builds up along the bottom of the screen now lies in front of the cards.
 - All times on the site are now New York time (ET), including daily economy, price and uptime totals, audit date filters and repeating events.
 - **Bank history in Discord**: `/bank history` lists your past deposits and withdrawals, ten to a page. Needs bot 3.0.1.
 - **Your bounties in Discord**: `/bounty mine` shows the bounties you posted and how each finished one ended. Needs bot 3.0.1.

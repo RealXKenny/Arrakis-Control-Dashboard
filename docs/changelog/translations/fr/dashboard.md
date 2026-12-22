@@ -6,6 +6,7 @@
 
 ### Nouveautés
 
+- Christmas: the snow that builds up along the bottom of the screen now lies in front of the cards.
 - All times on the site are now New York time (ET), including daily economy, price and uptime totals, audit date filters and repeating events.
 - **Historique bancaire sur Discord** : `/bank history` liste vos anciens dépôts et retraits, dix par page. Nécessite le bot 3.0.1.
 - **Vos primes sur Discord** : `/bounty mine` montre les primes que vous avez lancées et l’issue de chacune. Nécessite le bot 3.0.1.

@@ -128,13 +128,13 @@ html[data-holiday='christmas'] body::after {
  * fixed to the bottom edge, that grows from a dusting to a full bank over a couple of minutes and then stays. It grows
  * with a `transform` scale anchored at the bottom, so it is composited like the flakes and never reflows the page. In
  * the app the <html> element survives client navigation, so the bank keeps its depth from page to page. Same gates as
- * the falling snow: Christmas only, behind the page, never takes a click, left out under reduced motion, forced colours
- * and print.
+ * the falling snow: Christmas only, never takes a click, left out under reduced motion, forced colours and print.
+ * Unlike the falling flakes it lies in front of the page, cards included (Kenny, 2026-12-22).
  */
 html[data-holiday='christmas']::after {
   content: '';
   position: fixed;
-  z-index: 0;
+  z-index: 2;
   left: 0;
   right: 0;
   bottom: 0;
@@ -161,13 +161,20 @@ html[data-holiday='christmas']::after {
 }
 
 /*
- * The page frame (sidebar, top bar, page and footer) sits one layer above the snow. Panels have their own surface, so
+ * The page frame (sidebar, top bar, page and footer) sits one layer above the falling snow. Panels have their own surface, so
  * they hide the flakes behind them; the canvas between them stays clear and shows the snow. Menus, drawers and dialogs
  * keep their order: they are inside the frame, portalled above it, or in the browser's top layer.
  */
 html[data-holiday='christmas'] .app-frame {
   position: relative;
   z-index: 1;
+}
+
+/* On phones the bank rests on top of the tab bar, so it never hides the tabs. */
+@media (max-width: 767px) {
+  html[data-holiday='christmas']:has(.phone-tab-bar)::after {
+    bottom: calc(3.75rem + env(safe-area-inset-bottom, 0px));
+  }
 }
 
 @media (prefers-reduced-motion: no-preference) and (forced-colors: none) {

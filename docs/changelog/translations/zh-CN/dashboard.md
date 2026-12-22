@@ -6,6 +6,7 @@
 
 ### 新功能
 
+- Christmas: the snow that builds up along the bottom of the screen now lies in front of the cards.
 - All times on the site are now New York time (ET), including daily economy, price and uptime totals, audit date filters and repeating events.
 - **在 Discord 查看银行记录**：`/bank history` 列出你过去的存入和取出记录，每页十条。需要机器人 3.0.1。
 - **在 Discord 查看你的悬赏**：`/bounty mine` 显示你发布的悬赏以及已结束悬赏的结果。需要机器人 3.0.1。
