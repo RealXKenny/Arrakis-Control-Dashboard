@@ -9758,4 +9758,11 @@ export const PAGE_ROWS: ReadonlyArray<readonly [en: string, de: string, fr: stri
     'Manches terminées parmi vos 100 dernières.',
   ],
   ['Achievement badges', 'Erfolgsabzeichen', 'Badges de succès'],
+  ['Solari price index', 'Solari-Preisindex', 'Indice des prix en Solari'],
+  ['Started at 100 on', 'Startwert 100 am', 'Base 100 le'],
+  [
+    'It follows the typical change in lowest asking prices of the most listed items.',
+    'Er folgt der typischen Änderung der niedrigsten Angebotspreise der meistgelisteten Gegenstände.',
+    'Il suit la variation typique des prix demandés les plus bas des objets les plus proposés.',
+  ],
 ];

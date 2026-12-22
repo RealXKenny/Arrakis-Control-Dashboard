@@ -1,6 +1,7 @@
 import { Phrase } from '../../../lib/i18n/context';
 import { Button } from '../../../components/ui/button';
 import type { Metadata } from 'next';
+import { Suspense } from 'react';
 import Link from 'next/link';
 import { MARKET_OWNERS, MARKET_SORTS, marketHref, parseMarketQuery } from '../../../features/market/normalize';
 import { formatDecimalFor } from '../../../lib/format';
@@ -8,6 +9,7 @@ import { loadMarket } from '../../../features/market/server/load';
 import { requireSession } from '../../../features/auth/server/session';
 import { Notice, PageHeader } from '../../../components/ui/page-header';
 import { RetryNotice } from '../../../components/ui/retry-notice';
+import { PriceIndexCard } from '../../../features/market/components/price-index-card';
 import { MarketTable } from '../../../features/market/components/market-table';
 import { recordSearch } from '../../../features/market/server/planner-store';
 import { requestLocale } from '../../../features/language/server/locale';
@@ -46,6 +48,12 @@ export default async function MarketPage({
           </Link>
         </div>
       </PageHeader>
+
+      {!query.q && query.page === 1 && (
+        <Suspense fallback={null}>
+          <PriceIndexCard />
+        </Suspense>
+      )}
 
       {/* Plain GET form: search, sort and filter live in the URL, so no client JS is needed. */}
       <form action="/market" method="get" className="mb-8 grid gap-4 sm:grid-cols-[1fr_auto_auto_auto]">

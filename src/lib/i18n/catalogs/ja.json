@@ -5527,6 +5527,9 @@
     "Biggest win": "最高獲得額",
     "Your statistics": "あなたの統計",
     "Finished rounds among your last 100.": "直近100回のうち終了した回。",
-    "Achievement badges": "実績バッジ"
+    "Achievement badges": "実績バッジ",
+    "Solari price index": "ソラリ物価指数",
+    "Started at 100 on": "100を基準にした日：",
+    "It follows the typical change in lowest asking prices of the most listed items.": "出品数の多いアイテムの最安値の標準的な変化を追います。"
   }
 }

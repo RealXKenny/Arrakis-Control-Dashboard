@@ -5527,6 +5527,9 @@
     "Biggest win": "Крупнейший выигрыш",
     "Your statistics": "Ваша статистика",
     "Finished rounds among your last 100.": "Завершённые раунды из последних 100.",
-    "Achievement badges": "Значки достижений"
+    "Achievement badges": "Значки достижений",
+    "Solari price index": "Индекс цен в солари",
+    "Started at 100 on": "Начальное значение 100 на",
+    "It follows the typical change in lowest asking prices of the most listed items.": "Показывает типичное изменение минимальных цен самых часто выставляемых предметов."
   }
 }

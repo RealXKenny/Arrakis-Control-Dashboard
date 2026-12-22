@@ -1616,11 +1616,12 @@
       "project": "dashboard",
       "number": 189,
       "title": "Solari price index",
-      "status": "planned",
+      "status": "testing",
       "target": "2027-05",
       "summary": "An index showing how market prices in Solari change over time.",
       "area": "economy",
-      "kind": "feature"
+      "kind": "feature",
+      "version": "3.0.2"
     },
     {
       "id": "c145c099",

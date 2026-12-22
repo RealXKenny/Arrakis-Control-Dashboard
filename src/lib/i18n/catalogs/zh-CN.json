@@ -5527,6 +5527,9 @@
     "Biggest win": "最大赢额",
     "Your statistics": "你的统计",
     "Finished rounds among your last 100.": "最近100局中已结束的局。",
-    "Achievement badges": "成就徽章"
+    "Achievement badges": "成就徽章",
+    "Solari price index": "索拉里价格指数",
+    "Started at 100 on": "起始值100的日期：",
+    "It follows the typical change in lowest asking prices of the most listed items.": "反映挂单最多物品的最低要价的典型变化。"
   }
 }
