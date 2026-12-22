@@ -5484,6 +5484,23 @@
     "Add boost": "Добавить бонус",
     "Level roles": "Роли за уровни",
     "Role": "Роль",
-    "Add level role": "Добавить роль за уровень"
+    "Add level role": "Добавить роль за уровень",
+    "Hours": "Часы",
+    "Minutes": "Минуты",
+    "Seconds": "Секунды",
+    "Christmas event": "Рождественское событие",
+    "The countdown to Christmas has begun": "Обратный отсчёт до Рождества начался",
+    "There is a gift waiting for you under the tree.": "Под ёлкой тебя ждёт подарок.",
+    "A little surprise is waiting for you on December 25, at midnight Eastern Time.": "25 декабря в полночь по восточному времени США тебя ждёт небольшой сюрприз.",
+    "Make smaller": "Свернуть",
+    "See your gift again": "Посмотреть подарок ещё раз",
+    "Open your gift": "Открыть подарок",
+    "Merry Christmas, {0}": "С Рождеством, {0}",
+    "Thank you for being part of Arrakis Control. Every base you shared, every trade, race and guild night, and every question you answered for someone new made this a better place to play.": "Спасибо, что ты часть Arrakis Control. Каждая база, которой ты поделился, каждая сделка, гонка и вечер гильдии и каждый ответ новичку сделали это место лучше для игры.",
+    "Wherever you are today, we hope it is warm, the water is plentiful and the worms stay quiet. We are glad you are here.": "Где бы ты сегодня ни был, пусть будет тепло, воды вдоволь, а черви спят. Мы рады, что ты с нами.",
+    "Christmas {0} keepsake": "Рождественский сувенир {0}",
+    "You were here for it.": "Ты был с нами.",
+    "The last door of the advent calendar is open": "Последнее окошко адвент-календаря открыто",
+    "Unwrap the gift": "Распаковать подарок"
   }
 }

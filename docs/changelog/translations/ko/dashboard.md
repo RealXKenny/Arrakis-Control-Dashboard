@@ -2,6 +2,15 @@
 
 <!-- docs/changelog/dashboard.md 번역입니다. 원문과 같은 섹션, 같은 항목 수여야 하며, 다르면 이 번역은 쓰이지 않습니다. -->
 
+## [3.0.2] - 2026-12-22
+
+### New Features
+
+- **Christmas countdown**: from December 1 a banner counts down to midnight Eastern Time on December 25. It can be made smaller and links to the advent calendar.
+- **A Christmas Day surprise**: on December 25 the banner offers a gift to unwrap, with a thank-you message and a keepsake card. It gives no in-game reward.
+- **Santa takes new routes**: the sleigh now appears on phones too, comes in from different places on different paths, flies above everything without blocking clicks, and sometimes has an elf peeking out.
+- **Lights that flicker one by one**: every light on the corner pines now flickers on its own.
+
 ## [3.0.1] - 2026-12-21
 
 ### 새 기능

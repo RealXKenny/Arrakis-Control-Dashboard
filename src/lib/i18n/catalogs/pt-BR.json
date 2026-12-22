@@ -5484,6 +5484,23 @@
     "Add boost": "Adicionar bônus",
     "Level roles": "Cargos de nível",
     "Role": "Cargo",
-    "Add level role": "Adicionar cargo de nível"
+    "Add level role": "Adicionar cargo de nível",
+    "Hours": "Horas",
+    "Minutes": "Minutos",
+    "Seconds": "Segundos",
+    "Christmas event": "Evento de Natal",
+    "The countdown to Christmas has begun": "A contagem regressiva para o Natal começou",
+    "There is a gift waiting for you under the tree.": "Há um presente esperando por você embaixo da árvore.",
+    "A little surprise is waiting for you on December 25, at midnight Eastern Time.": "Uma pequena surpresa espera por você em 25 de dezembro à meia-noite, horário do leste dos EUA.",
+    "Make smaller": "Diminuir",
+    "See your gift again": "Ver seu presente de novo",
+    "Open your gift": "Abrir seu presente",
+    "Merry Christmas, {0}": "Feliz Natal, {0}",
+    "Thank you for being part of Arrakis Control. Every base you shared, every trade, race and guild night, and every question you answered for someone new made this a better place to play.": "Obrigado por fazer parte do Arrakis Control. Cada base compartilhada, cada troca, corrida e noite de guilda, e cada pergunta que você respondeu a alguém novo tornaram este um lugar melhor para jogar.",
+    "Wherever you are today, we hope it is warm, the water is plentiful and the worms stay quiet. We are glad you are here.": "Onde quer que você esteja hoje, que esteja quente, que não falte água e que os vermes fiquem quietos. Que bom ter você aqui.",
+    "Christmas {0} keepsake": "Lembrança de Natal {0}",
+    "You were here for it.": "Você esteve aqui.",
+    "The last door of the advent calendar is open": "A última porta do calendário do Advento está aberta",
+    "Unwrap the gift": "Desembrulhar o presente"
   }
 }

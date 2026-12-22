@@ -905,8 +905,8 @@ html[data-appearance='high-contrast'] * {
  * readers) see one solid colour behind every line of text.
  */
 html[data-appearance='high-contrast'][data-holiday]::after,
-html[data-appearance='high-contrast'][data-holiday]::before,
-html[data-appearance='high-contrast'][data-holiday] .app-column::before,
+html[data-appearance='high-contrast'][data-holiday] .holiday-pines,
+html[data-appearance='high-contrast'][data-holiday] .santa-sky,
 html[data-appearance='high-contrast'][data-holiday] .console-sidebar-title::before,
 html[data-appearance='high-contrast'][data-holiday] body::before,
 html[data-appearance='high-contrast'][data-holiday] body::after,

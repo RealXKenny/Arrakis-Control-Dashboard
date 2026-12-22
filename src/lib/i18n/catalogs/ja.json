@@ -5484,6 +5484,23 @@
     "Add boost": "ブーストを追加",
     "Level roles": "レベルロール",
     "Role": "ロール",
-    "Add level role": "レベルロールを追加"
+    "Add level role": "レベルロールを追加",
+    "Hours": "時間",
+    "Minutes": "分",
+    "Seconds": "秒",
+    "Christmas event": "クリスマスイベント",
+    "The countdown to Christmas has begun": "クリスマスへのカウントダウンが始まりました",
+    "There is a gift waiting for you under the tree.": "ツリーの下にあなたへのプレゼントがあります。",
+    "A little surprise is waiting for you on December 25, at midnight Eastern Time.": "12月25日の午前0時（米国東部時間）に、ささやかなサプライズが待っています。",
+    "Make smaller": "小さくする",
+    "See your gift again": "プレゼントをもう一度見る",
+    "Open your gift": "プレゼントを開ける",
+    "Merry Christmas, {0}": "メリークリスマス、{0}さん",
+    "Thank you for being part of Arrakis Control. Every base you shared, every trade, race and guild night, and every question you answered for someone new made this a better place to play.": "Arrakis Controlの仲間でいてくれてありがとうございます。共有してくれた拠点、取引、レース、ギルドの夜、そして新しい仲間の質問に答えてくれたことのすべてが、ここをより楽しい場所にしてくれました。",
+    "Wherever you are today, we hope it is warm, the water is plentiful and the worms stay quiet. We are glad you are here.": "今日あなたがどこにいても、暖かく、水がたっぷりあり、サンドワームが静かでありますように。あなたがいてくれて嬉しいです。",
+    "Christmas {0} keepsake": "{0}年クリスマスの記念",
+    "You were here for it.": "あなたもこの日を一緒に過ごしました。",
+    "The last door of the advent calendar is open": "アドベントカレンダーの最後の扉が開きました",
+    "Unwrap the gift": "包みを開ける"
   }
 }

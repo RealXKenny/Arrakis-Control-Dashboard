@@ -26,6 +26,10 @@ import { requestLocale } from '../features/language/server/locale';
 import { requestDisplay } from '../features/appearance/server/display';
 import { displayAttributes } from '../features/appearance/display';
 import { holidayTheme } from '../features/advent/calendar';
+import { holidayNow } from '../features/holiday/event';
+import { ChristmasBanner } from '../features/holiday/components/christmas-banner';
+import { HolidayPines } from '../features/holiday/components/holiday-pines';
+import { SantaFlyover } from '../features/holiday/components/santa-flyover';
 import { kofiPage } from '../features/support/kofi';
 import { SupportPageProvider } from '../components/navigation/support-project';
 import { LocaleProvider } from '../lib/i18n/context';
@@ -117,7 +121,9 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
   // Feature switches (#211): switched-off features leave every menu. Never fails: unreadable settings mean all on.
   const switchedOff = session ? [...(await featuresOff())] : [];
   // Christmas lights, then the New Year look, on the top bar (HOLIDAY_THEME); styles live in styles/holiday.css.
-  const holiday = holidayTheme(getServerEnv().HOLIDAY_THEME) ?? undefined;
+  const holidayClock = holidayNow(process.env.HOLIDAY_CLOCK, process.env.NODE_ENV === 'production');
+  const holiday = holidayTheme(getServerEnv().HOLIDAY_THEME, holidayClock) ?? undefined;
+  const christmas = holiday === 'christmas' && !activity;
   // The Ko-fi page behind the Support Project button (KOFI_WIDGET); never inside Discord's Activity.
   const kofi = activity ? null : kofiPage(getServerEnv().KOFI_WIDGET);
   // Site-wide game server outage banner (#177); a failed read shows no banner rather than a false alarm.
@@ -178,6 +184,13 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
                     />
                   )}
                   {activity ? null : <SiteBanner />}
+                  {christmas && (
+                    <ChristmasBanner
+                      serverNow={holidayClock}
+                      name={session?.user.guild_nickname || session?.user.global_name || session?.user.username || null}
+                      calendar={Boolean(session) && getServerEnv().ADVENT_CALENDAR}
+                    />
+                  )}
                   {/* The installed app's offline copies (#115): switches them on or clears them, and on a saved copy shows
                     the "offline, last updated" banner. */}
                   {activity ? null : <OfflineCopy owner={session?.user.id ?? null} />}
@@ -189,6 +202,12 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
                   {activity ? null : <SiteFooter locale={locale} />}
                 </div>
               </div>
+              {christmas && (
+                <>
+                  <HolidayPines />
+                  <SantaFlyover />
+                </>
+              )}
             </NavigationVisibilityProvider>
           </SupportPageProvider>
         </LocaleProvider>

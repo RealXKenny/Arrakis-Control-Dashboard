@@ -116,3 +116,13 @@ Below the board, **Discord bot, last 24 hours** (#95) charts the bot's commands 
 When staff pause a Discord bot module on **Admin > Discord bot**, the board lists it under **Paused bot features** with the time it was paused (each module keeps its own pause time in the switches record; switches saved before 2.0.43 show the time of their last change). The list never says who paused it, and a module drops off as soon as it is resumed (within the board's 30-second cache).
 
 The same worker also records the health observation for the health and restart timeline, so the Console status is read once per minute, not twice. No third-party frame or script is involved; the old HetrixTools report and its `iframe-resizer` helper were removed in 2.0.23.
+
+## Christmas
+
+`HOLIDAY_THEME` controls the seasonal looks (`auto` by default). With the Christmas look on:
+
+- A banner counts down from December 1 to 12:00 AM Eastern Time on December 25. On December 25 it offers a gift to unwrap: a thank-you message and a keepsake card, with no in-game reward. It is gone from December 26 and returns the next December. The dates are in `src/features/holiday/event.ts`.
+- Santa's sleigh flies across now and then. It never blocks clicks, and it stays away when motion is reduced.
+- The corner pines (wider screens only) flicker light by light.
+
+To preview another moment while developing, set `HOLIDAY_CLOCK`, for example `2026-12-25T12:00:00-05:00`. It is ignored in production.

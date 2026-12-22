@@ -5484,6 +5484,23 @@
     "Add boost": "부스트 추가",
     "Level roles": "레벨 역할",
     "Role": "역할",
-    "Add level role": "레벨 역할 추가"
+    "Add level role": "레벨 역할 추가",
+    "Hours": "시간",
+    "Minutes": "분",
+    "Seconds": "초",
+    "Christmas event": "크리스마스 이벤트",
+    "The countdown to Christmas has begun": "크리스마스 카운트다운이 시작됐어요",
+    "There is a gift waiting for you under the tree.": "트리 아래에 선물이 기다리고 있어요.",
+    "A little surprise is waiting for you on December 25, at midnight Eastern Time.": "12월 25일 0시(미국 동부 시간)에 작은 깜짝 선물이 기다려요.",
+    "Make smaller": "작게 보기",
+    "See your gift again": "선물 다시 보기",
+    "Open your gift": "선물 열기",
+    "Merry Christmas, {0}": "메리 크리스마스, {0}님",
+    "Thank you for being part of Arrakis Control. Every base you shared, every trade, race and guild night, and every question you answered for someone new made this a better place to play.": "Arrakis Control과 함께해 주셔서 감사합니다. 공유해 준 기지, 거래와 레이스, 길드의 밤, 그리고 새로 온 이에게 답해 준 모든 질문이 이곳을 더 즐거운 곳으로 만들었어요.",
+    "Wherever you are today, we hope it is warm, the water is plentiful and the worms stay quiet. We are glad you are here.": "오늘 어디에 있든 따뜻하고 물이 넉넉하며 모래벌레가 조용하길 바라요. 함께해 줘서 기뻐요.",
+    "Christmas {0} keepsake": "{0}년 크리스마스 기념",
+    "You were here for it.": "이 순간을 함께했어요.",
+    "The last door of the advent calendar is open": "어드벤트 캘린더의 마지막 문이 열렸어요",
+    "Unwrap the gift": "포장 풀기"
   }
 }

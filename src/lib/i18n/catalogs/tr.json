@@ -5484,6 +5484,23 @@
     "Add boost": "Artış ekle",
     "Level roles": "Seviye rolleri",
     "Role": "Rol",
-    "Add level role": "Seviye rolü ekle"
+    "Add level role": "Seviye rolü ekle",
+    "Hours": "Saat",
+    "Minutes": "Dakika",
+    "Seconds": "Saniye",
+    "Christmas event": "Noel etkinliği",
+    "The countdown to Christmas has begun": "Noel için geri sayım başladı",
+    "There is a gift waiting for you under the tree.": "Ağacın altında seni bekleyen bir hediye var.",
+    "A little surprise is waiting for you on December 25, at midnight Eastern Time.": "25 Aralık gece yarısı (ABD Doğu saati) seni küçük bir sürpriz bekliyor.",
+    "Make smaller": "Küçült",
+    "See your gift again": "Hediyeni tekrar gör",
+    "Open your gift": "Hediyeni aç",
+    "Merry Christmas, {0}": "Mutlu Noeller, {0}",
+    "Thank you for being part of Arrakis Control. Every base you shared, every trade, race and guild night, and every question you answered for someone new made this a better place to play.": "Arrakis Control’ün bir parçası olduğun için teşekkürler. Paylaştığın her üs, her takas, yarış ve lonca gecesi ve yeni birine verdiğin her cevap burayı oynamak için daha güzel bir yer yaptı.",
+    "Wherever you are today, we hope it is warm, the water is plentiful and the worms stay quiet. We are glad you are here.": "Bugün neredeysen ora sıcak olsun, suyun bol olsun ve solucanlar sessiz kalsın. İyi ki buradasın.",
+    "Christmas {0} keepsake": "{0} Noel hatırası",
+    "You were here for it.": "Sen de oradaydın.",
+    "The last door of the advent calendar is open": "Advent takviminin son kapısı açıldı",
+    "Unwrap the gift": "Paketi aç"
   }
 }
