@@ -35,6 +35,18 @@ export default function SpiceSectorsPanel({ markers }: { markers: readonly unkno
     return () => abort.abort();
   }, []);
 
+  const [pace, setPace] = React.useState<SpiceCycleView['pace']>(null);
+  const currentId = cycles?.find((entry) => entry.current)?.id;
+  React.useEffect(() => {
+    if (currentId === undefined) return;
+    const abort = new AbortController();
+    void readHistory(currentId, abort.signal)
+      .then((body) => setPace(body.cycle?.pace ?? null))
+      // No estimate is better than a broken one.
+      .catch(() => undefined);
+    return () => abort.abort();
+  }, [currentId]);
+
   React.useEffect(() => {
     setCycle(null);
     setError(null);
@@ -72,6 +84,16 @@ export default function SpiceSectorsPanel({ markers }: { markers: readonly unkno
             ))}
           </select>
         </label>
+      )}
+      {!showingHistory && pace && (
+        <p className={styles.sidebarHint} data-spice-pace>
+          <strong>
+            <Phrase>{'Estimate'}</Phrase>:
+          </strong>{' '}
+          {tr('minutes between new fields this cycle')}: {fmt.integer(pace.typicalMinutes)} · {tr('Last new field')}{' '}
+          {fmt.dateTime(new Date(pace.lastNewAt).toISOString())}.{' '}
+          <Phrase>{'Based on past spawns; the game publishes no next spawn time.'}</Phrase>
+        </p>
       )}
       {!showingHistory ? (
         live.length ? (

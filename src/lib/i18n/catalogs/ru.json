@@ -5556,6 +5556,9 @@
     "This needs the game database, which is not available right now.": "Нужна база данных игры, сейчас она недоступна.",
     "No player kills recorded yet.": "Убийства игроков ещё не записаны.",
     "No discoveries recorded yet.": "Открытия ещё не записаны.",
-    "DEMO MODE: sample data only. Nothing here reaches a game server, Discord or live records.": "ДЕМО-РЕЖИМ: только примеры данных. Ничто не попадает на игровой сервер, в Discord или в реальные записи."
+    "DEMO MODE: sample data only. Nothing here reaches a game server, Discord or live records.": "ДЕМО-РЕЖИМ: только примеры данных. Ничто не попадает на игровой сервер, в Discord или в реальные записи.",
+    "minutes between new fields this cycle": "минут между новыми полями в этом цикле",
+    "Last new field": "Последнее новое поле",
+    "Based on past spawns; the game publishes no next spawn time.": "По прошлым появлениям; игра не сообщает время следующего."
   }
 }

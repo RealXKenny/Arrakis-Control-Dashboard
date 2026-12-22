@@ -5556,6 +5556,9 @@
     "This needs the game database, which is not available right now.": "これにはゲームのデータベースが必要ですが、現在利用できません。",
     "No player kills recorded yet.": "プレイヤーの撃破はまだ記録されていません。",
     "No discoveries recorded yet.": "発見はまだ記録されていません。",
-    "DEMO MODE: sample data only. Nothing here reaches a game server, Discord or live records.": "デモモード：サンプルデータのみ。ゲームサーバー、Discord、実データには一切届きません。"
+    "DEMO MODE: sample data only. Nothing here reaches a game server, Discord or live records.": "デモモード：サンプルデータのみ。ゲームサーバー、Discord、実データには一切届きません。",
+    "minutes between new fields this cycle": "このサイクルで新しいフィールドが現れる間隔（分）",
+    "Last new field": "最後の新しいフィールド",
+    "Based on past spawns; the game publishes no next spawn time.": "過去の出現に基づく値です。次の出現時刻はゲームから公開されません。"
   }
 }

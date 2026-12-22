@@ -5556,6 +5556,9 @@
     "This needs the game database, which is not available right now.": "Bunun için oyun veritabanı gerekiyor, şu anda kullanılamıyor.",
     "No player kills recorded yet.": "Henüz oyuncu öldürmesi kaydedilmedi.",
     "No discoveries recorded yet.": "Henüz keşif kaydedilmedi.",
-    "DEMO MODE: sample data only. Nothing here reaches a game server, Discord or live records.": "DEMO MODU: yalnızca örnek veriler. Buradaki hiçbir şey oyun sunucusuna, Discord'a veya gerçek kayıtlara ulaşmaz."
+    "DEMO MODE: sample data only. Nothing here reaches a game server, Discord or live records.": "DEMO MODU: yalnızca örnek veriler. Buradaki hiçbir şey oyun sunucusuna, Discord'a veya gerçek kayıtlara ulaşmaz.",
+    "minutes between new fields this cycle": "bu döngüde yeni alanlar arasındaki dakika",
+    "Last new field": "Son yeni alan",
+    "Based on past spawns; the game publishes no next spawn time.": "Geçmiş çıkışlara göre; oyun bir sonraki zamanı bildirmez."
   }
 }

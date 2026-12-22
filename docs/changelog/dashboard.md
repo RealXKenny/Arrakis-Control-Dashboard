@@ -22,6 +22,7 @@ All notable changes to Arrakis Control Dashboard are documented here.
 - **Players in town**: the Service status page shows how many players are in Arrakeen and Harko Village.
 - **Journey progress**: the Journey tab shows how much of the story, contracts, codex and tutorials you have done.
 - **PvP hot spots and explorers**: see where players fight most and who has discovered the most, when a read-only game database login is set.
+- **Spice spawn estimate**: the spice panel shows about how often new Deep Desert fields have appeared, marked as an estimate.
 - **Demo Mode**: `npm run demo` opens the dashboard with sample data, cut off from every real service.
 - **Suggested goals**: the Achievements page shows the milestones you are closest to.
 - **Your race records**: the Achievements page shows your best score, best place and weeks placed.

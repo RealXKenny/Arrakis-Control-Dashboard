@@ -5556,6 +5556,9 @@
     "This needs the game database, which is not available right now.": "Isso precisa do banco de dados do jogo, que não está disponível agora.",
     "No player kills recorded yet.": "Nenhum abate de jogador registrado ainda.",
     "No discoveries recorded yet.": "Nenhuma descoberta registrada ainda.",
-    "DEMO MODE: sample data only. Nothing here reaches a game server, Discord or live records.": "MODO DEMO: apenas dados de exemplo. Nada aqui chega a um servidor de jogo, ao Discord ou a registros reais."
+    "DEMO MODE: sample data only. Nothing here reaches a game server, Discord or live records.": "MODO DEMO: apenas dados de exemplo. Nada aqui chega a um servidor de jogo, ao Discord ou a registros reais.",
+    "minutes between new fields this cycle": "minutos entre novos campos neste ciclo",
+    "Last new field": "Último campo novo",
+    "Based on past spawns; the game publishes no next spawn time.": "Com base em surgimentos anteriores; o jogo não informa o próximo."
   }
 }

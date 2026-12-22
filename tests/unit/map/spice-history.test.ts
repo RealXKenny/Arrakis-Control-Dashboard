@@ -6,6 +6,7 @@ import {
   parseSpiceCycleId,
   spiceCycleEnd,
   spiceCycleView,
+  spicePace,
 } from '../../../src/features/map/spice-history';
 import { nextRebootWipe } from '../../../src/features/map/utils/coriolis';
 
@@ -127,5 +128,21 @@ describe('spice history records without Redis (#123)', () => {
     });
     expect(await recordSpiceFromWorld(NOW)).toMatchObject({ supported: 1, recorded: 1 });
     expect(mocks.world).toHaveBeenCalledWith('DeepDesert');
+  });
+});
+
+describe('spice pace estimate', () => {
+  const at = (...minutes: number[]) => minutes.map((minute) => ({ firstSeen: 1_000_000 + minute * 60_000 }));
+
+  it('uses the middle gap and leaves out what was already there', () => {
+    expect(spicePace(at(0, 500, 530, 530, 570, 700))).toEqual({
+      lastNewAt: 1_000_000 + 700 * 60_000,
+      typicalMinutes: 40,
+    });
+  });
+
+  it('stays silent with too few spawns', () => {
+    expect(spicePace(at(0, 10, 20, 30))).toBeNull();
+    expect(spicePace([])).toBeNull();
   });
 });

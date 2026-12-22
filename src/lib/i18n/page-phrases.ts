@@ -9823,4 +9823,15 @@ export const PAGE_ROWS: ReadonlyArray<readonly [en: string, de: string, fr: stri
     'DEMO-MODUS: nur Beispieldaten. Nichts hier erreicht einen Spielserver, Discord oder echte Daten.',
     "MODE DÉMO : données fictives uniquement. Rien ici n'atteint un serveur de jeu, Discord ni des données réelles.",
   ],
+  [
+    'minutes between new fields this cycle',
+    'Minuten zwischen neuen Feldern in diesem Zyklus',
+    'minutes entre nouveaux champs pendant ce cycle',
+  ],
+  ['Last new field', 'Letztes neues Feld', 'Dernier nouveau champ'],
+  [
+    'Based on past spawns; the game publishes no next spawn time.',
+    'Basiert auf früheren Spawns; das Spiel nennt keinen nächsten Zeitpunkt.',
+    "D'après les apparitions passées ; le jeu n'annonce pas la prochaine.",
+  ],
 ];

@@ -5556,6 +5556,9 @@
     "This needs the game database, which is not available right now.": "게임 데이터베이스가 필요하지만 지금은 사용할 수 없습니다.",
     "No player kills recorded yet.": "아직 기록된 플레이어 처치가 없습니다.",
     "No discoveries recorded yet.": "아직 기록된 발견이 없습니다.",
-    "DEMO MODE: sample data only. Nothing here reaches a game server, Discord or live records.": "데모 모드: 샘플 데이터 전용. 게임 서버, Discord, 실제 기록에는 아무것도 전달되지 않습니다."
+    "DEMO MODE: sample data only. Nothing here reaches a game server, Discord or live records.": "데모 모드: 샘플 데이터 전용. 게임 서버, Discord, 실제 기록에는 아무것도 전달되지 않습니다.",
+    "minutes between new fields this cycle": "이번 주기의 새 지대 간격(분)",
+    "Last new field": "마지막 새 지대",
+    "Based on past spawns; the game publishes no next spawn time.": "과거 생성 기록 기준이며, 게임은 다음 생성 시간을 알려주지 않습니다."
   }
 }
