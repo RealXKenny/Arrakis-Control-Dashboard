@@ -1880,11 +1880,12 @@
       "project": "dashboard",
       "number": 220,
       "title": "Live players in Arrakeen/Harko",
-      "status": "planned",
+      "status": "testing",
       "target": "2027-07",
       "summary": "Show how many players are in Arrakeen and Harko Village right now.",
       "area": "integrations",
-      "kind": "feature"
+      "kind": "feature",
+      "version": "3.0.2"
     },
     {
       "id": "447fd526",

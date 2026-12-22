@@ -2,6 +2,7 @@ import { Phrase } from '../../../lib/i18n/context';
 import type { Metadata } from 'next';
 import { requireSession } from '../../../features/auth/server/session';
 import { PageHeader } from '../../../components/ui/page-header';
+import { HubPopulation } from '../../../features/map/components/hub-population';
 import { StatusBoard } from '../../../features/server-status/components/status-board';
 import { IncidentHistory, OpenIncidents } from '../../../features/server-status/components/status-incidents';
 import { atLeast } from '../../../features/staff/model';
@@ -28,6 +29,7 @@ export default async function ServiceStatusPage() {
       </PageHeader>
       <OpenIncidents canManage={atLeast(level, 'moderator')} canRemove={atLeast(level, 'admin')} />
       <StatusBoard />
+      <HubPopulation />
       <IncidentHistory />
       <RestartQueue />
       <RestartHistory />

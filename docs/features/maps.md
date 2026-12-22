@@ -271,3 +271,7 @@ Statuses: `ok`, `offline`, `unlinked`, `unavailable` (link check or Console read
 ## Coriolis storm overlay (#201)
 
 While the storm is building or at its peak (the same timing as the bot's storm panel), the Deep Desert live map is tinted and shows the stage and a countdown to the wipe. The game reports no storm outline, so the whole map is covered.
+
+## Players in town
+
+The Service status page shows how many players are in Arrakeen and Harko Village. Counts only, never names; the card is hidden when the console cannot say.

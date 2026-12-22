@@ -2,6 +2,7 @@ import '../../../lib/assert-server';
 import { getLinkedPlayer } from '../../player/server/linked-player';
 
 import { getDuneClient } from '../../../server/integrations/dune';
+import { countHubPlayers } from '../hub-count';
 import { logger } from '../../../lib/logger';
 import type { DashboardSession } from '../../auth/server/session-store';
 
@@ -311,5 +312,31 @@ export async function loadMapData(
         durationMs,
       },
     };
+  }
+}
+
+/**
+ * How many players are in Arrakeen and Harko Village (#220): counts only, never who. It shares the fifteen second
+ * roster reading the hub maps use. Null when either hub cannot be read.
+ */
+export async function readHubCounts(): Promise<{ Arrakeen: number; HarkoVillage: number } | null> {
+  try {
+    const [Arrakeen, HarkoVillage] = await Promise.all(
+      (['Arrakeen', 'HarkoVillage'] as const).map(async (map) => {
+        const reading = await readShared(
+          { ...sharedMapPolicy('hub-players'), freshMs: 15_000, retainMs: 120_000 },
+          [map],
+          () =>
+            getDuneClient().request('GET', `/api/map/players?map=${encodeURIComponent(map)}`, {
+              timeoutMs: 10000,
+              retryRead: false,
+            }),
+        );
+        return countHubPlayers(reading.data, map);
+      }),
+    );
+    return Arrakeen == null || HarkoVillage == null ? null : { Arrakeen, HarkoVillage };
+  } catch {
+    return null;
   }
 }
