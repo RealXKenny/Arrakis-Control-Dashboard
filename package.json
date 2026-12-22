@@ -24,6 +24,7 @@
     "chat:survey": "tsx scripts/maintenance/chat-intercept-survey.ts",
     "push:keys": "node scripts/maintenance/web-push-keys.mjs",
     "translations:apply": "node scripts/maintenance/apply-translation-suggestions.mjs",
+    "translations:coverage": "node scripts/maintenance/translation-coverage.mjs",
     "seasons:import": "tsx scripts/maintenance/import-season.ts",
     "docs:check": "node scripts/maintenance/check-docs.mjs",
     "docs:format:check": "node scripts/maintenance/check-changed-markdown.mjs",

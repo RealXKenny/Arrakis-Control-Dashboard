@@ -2458,11 +2458,12 @@
       "project": "dashboard",
       "number": 286,
       "title": "Translation coverage",
-      "status": "planned",
+      "status": "testing",
       "target": "2027-09",
       "summary": "Show which page texts are still missing a translation.",
       "area": "localization",
-      "kind": "improvement"
+      "kind": "improvement",
+      "version": "3.0.2"
     },
     {
       "id": "f145dc9f",

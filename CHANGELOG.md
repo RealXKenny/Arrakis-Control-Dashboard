@@ -11,6 +11,7 @@
 - **Santa takes new routes**: the sleigh now appears on phones too, comes in from different places on different paths, flies above everything without blocking clicks, and sometimes has an elf peeking out.
 - **Lights that flicker one by one**: every light on the corner pines now flickers on its own.
 - **Season ranking on the races**: each month's weekly top tens add up to a season table.
+- **Translation coverage**: `npm run translations:coverage` lists page text that no language can translate yet.
 - **Suggested goals**: the Achievements page shows the milestones you are closest to.
 - **Your race records**: the Achievements page shows your best score, best place and weeks placed.
 - **Casino statistics**: rounds, wins, amount staked and biggest win, per game, on the casino history page.
