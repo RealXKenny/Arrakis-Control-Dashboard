@@ -1,5 +1,4 @@
 import { describe, expect, it } from 'vitest';
-// @ts-expect-error: a plain maintenance script without types
 import { untranslated } from '../../../scripts/maintenance/translation-coverage.mjs';
 
 describe('translation coverage report (#286)', () => {
