@@ -1003,11 +1003,12 @@
       "project": "bot",
       "number": 216,
       "title": "Sound presets",
-      "status": "planned",
+      "status": "testing",
       "target": "2027-10",
       "summary": "Ready-made sound settings for the music player that members can pick from.",
       "area": "music",
-      "kind": "feature"
+      "kind": "feature",
+      "version": "3.0.2"
     },
     {
       "id": "58bfa38d",
