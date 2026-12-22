@@ -40,6 +40,10 @@ describe('bot changelog snapshot check', () => {
 
   it('fails on unpublished notes, empty snapshots and odd tags', () => {
     expect(checkBotChangelog({ snapshot: snapshot('2.0.26'), tag: 'v2.0.25' }).ok).toBe(false);
+    // A release branch may carry only the bot notes that share its own version.
+    const ahead = { snapshot: snapshot('2.0.26'), tag: 'v2.0.25' };
+    expect(checkBotChangelog({ ...ahead, paired: '2.0.26' }).ok).toBe(true);
+    expect(checkBotChangelog({ ...ahead, paired: '2.0.27' }).ok).toBe(false);
     expect(checkBotChangelog({ snapshot: '# Empty\n', tag: 'v2.0.25' }).ok).toBe(false);
     expect(checkBotChangelog({ snapshot: snapshot('2.0.25'), tag: 'v2.0.26-beta.1' }).ok).toBe(false);
   });
