@@ -10,6 +10,7 @@
 - **Twoje nagrody na Discordzie**: `/bounty mine` pokazuje wystawione przez ciebie nagrody i jak skończyła się każda z nich. Wymaga bota 3.0.1.
 - **Pojedynki na Discordzie**: `/duel` rozstrzyga rzut monetą lub kośćmi między dwoma członkami o równe stawki z ich banków graczy, bez prowizji. Wymaga bota 3.0.1, banku i gry za Solari.
 - **Dzienny raport z rynku**: bot może raz dziennie publikować największe wzrosty i spadki cen. Wymaga bota 3.0.1.
+- **Więcej świąt na stronie**: rozświetlone choinki w rogu, od czasu do czasu sanie Świętego Mikołaja, czapka przy nazwie na pasku bocznym i odliczanie w Portalu.
 
 ### Poprawki
 

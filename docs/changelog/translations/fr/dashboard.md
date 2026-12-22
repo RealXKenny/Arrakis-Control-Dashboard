@@ -10,6 +10,7 @@
 - **Vos primes sur Discord** : `/bounty mine` montre les primes que vous avez lancées et l’issue de chacune. Nécessite le bot 3.0.1.
 - **Duels sur Discord** : `/duel` départage deux membres à pile ou face ou aux dés, à mises égales prises dans leur banque de joueur, sans commission. Nécessite le bot 3.0.1, la banque et le jeu en Solaris.
 - **Rapport quotidien du marché** : le bot peut publier une fois par jour les plus fortes hausses et baisses de prix. Nécessite le bot 3.0.1.
+- **Plus de Noël sur le site** : des sapins illuminés dans le coin, le traîneau du père Noël de temps en temps, un bonnet sur le nom de la barre latérale et un compte à rebours sur le Portail.
 
 ### Corrections
 

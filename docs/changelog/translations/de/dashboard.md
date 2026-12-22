@@ -10,6 +10,7 @@
 - **Deine Kopfgelder in Discord**: `/bounty mine` zeigt deine ausgesetzten Kopfgelder und wie jedes beendete ausging. Benötigt Bot 3.0.1.
 - **Duelle in Discord**: `/duel` entscheidet einen Münzwurf oder Würfelwurf zwischen zwei Mitgliedern um gleiche Einsätze aus ihrer Spielerbank, ohne Abzug. Benötigt Bot 3.0.1, die Bank und Solaris-Spiele.
 - **Täglicher Marktbericht**: Der Bot kann einmal am Tag die größten Preisanstiege und -rückgänge des Marktes posten. Benötigt Bot 3.0.1.
+- **Mehr Weihnachten auf der Seite**: beleuchtete Tannen in der Ecke, ab und zu der Schlitten des Weihnachtsmanns, eine Mütze am Seitenleistennamen und ein Countdown im Portal.
 
 ### Fehlerbehebungen
 

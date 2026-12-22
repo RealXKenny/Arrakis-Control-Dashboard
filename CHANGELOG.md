@@ -8,6 +8,7 @@
 - **Your bounties in Discord**: `/bounty mine` shows the bounties you posted and how each finished one ended. Needs bot 3.0.1.
 - **Duels in Discord**: `/duel` settles a coin flip or a dice throw between two members for equal stakes from their player banks, with no house cut. Needs bot 3.0.1, the bank and Solaris play.
 - **Daily market report**: the bot can post the market's biggest price rises and falls once a day. Needs bot 3.0.1.
+- **More Christmas on the site**: lit pines in the corner, Santa's sleigh now and then, a hat on the sidebar name and a countdown on the Portal.
 
 ### Fixes
 

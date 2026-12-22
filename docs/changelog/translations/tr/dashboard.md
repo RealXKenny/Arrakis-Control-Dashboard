@@ -10,6 +10,7 @@
 - **Discord’da ödüllerin**: `/bounty mine` koyduğun ödülleri ve biten her birinin nasıl sonuçlandığını gösterir. Bot 3.0.1 gerekir.
 - **Discord'da düellolar**: `/duel`, iki üye arasında oyuncu bankalarından eşit bahisle yazı tura veya zar atışı oynatır; kesinti yoktur. Bot 3.0.1, banka ve Solari oyunu gerekir.
 - **Günlük pazar raporu**: bot günde bir kez pazardaki en büyük fiyat artış ve düşüşlerini paylaşabilir. Bot 3.0.1 gerekir.
+- **Sitede daha fazla Noel**: köşede ışıklı çamlar, ara sıra Noel Baba’nın kızağı, kenar çubuğundaki adda bir bere ve Portalda geri sayım.
 
 ### Düzeltmeler
 

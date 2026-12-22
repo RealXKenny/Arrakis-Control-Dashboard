@@ -10,6 +10,7 @@
 - **Le tue taglie su Discord**: `/bounty mine` mostra le taglie che hai messo e come è finita ciascuna. Richiede il bot 3.0.1.
 - **Duelli su Discord**: `/duel` decide un testa o croce o un lancio di dadi tra due membri con puntate uguali dalla banca del giocatore, senza commissioni. Richiede il bot 3.0.1, la banca e il gioco in Solaris.
 - **Rapporto giornaliero del mercato**: il bot può pubblicare una volta al giorno i maggiori rialzi e ribassi di prezzo. Richiede il bot 3.0.1.
+- **Più Natale sul sito**: abeti illuminati nell’angolo, ogni tanto la slitta di Babbo Natale, un cappello sul nome della barra laterale e un conto alla rovescia nel Portale.
 
 ### Correzioni
 

@@ -10,6 +10,7 @@
 - **Suas recompensas no Discord**: `/bounty mine` mostra as recompensas que você publicou e como cada uma terminou. Requer o bot 3.0.1.
 - **Duelos no Discord**: `/duel` decide um cara ou coroa ou um lance de dados entre dois membros com apostas iguais do banco de jogador, sem taxa. Requer o bot 3.0.1, o banco e o jogo com Solaris.
 - **Relatório diário do mercado**: o bot pode publicar uma vez por dia as maiores altas e quedas de preço. Requer o bot 3.0.1.
+- **Mais Natal no site**: pinheiros iluminados no canto, o trenó do Papai Noel de vez em quando, um gorro no nome da barra lateral e uma contagem regressiva no Portal.
 
 ### Correções
 

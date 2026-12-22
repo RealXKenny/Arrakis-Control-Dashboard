@@ -173,6 +173,12 @@ export function holidayTheme(setting: HolidayThemeSetting, now = Date.now()): Ho
   return setting === 'on' ? (seasonal ?? 'christmas') : seasonal;
 }
 
+/** Whole Eastern Time days left before December 25; 0 on the day, null outside December 1 to 25. */
+export function daysUntilChristmas(now = Date.now()): number | null {
+  const { month, day } = easternParts(now);
+  return month === 12 && day <= 25 ? 25 - day : null;
+}
+
 /** Whether any holiday look is showing (kept for callers that only need yes or no). */
 export function holidayThemeActive(setting: HolidayThemeSetting, now = Date.now()): boolean {
   return holidayTheme(setting, now) !== null;

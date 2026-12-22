@@ -5524,6 +5524,9 @@ export const PAGE_ROWS: ReadonlyArray<readonly [en: string, de: string, fr: stri
   ],
   ['orders ·', 'Aufträge ·', 'ordres ·'],
   ['partial coverage', 'teilweise Abdeckung', 'couverture partielle'],
+  ['Merry Christmas', 'Frohe Weihnachten', 'Joyeux Noël'],
+  ['Christmas is tomorrow', 'Morgen ist Weihnachten', 'Noël, c’est demain'],
+  ['{0} days until Christmas', 'Noch {0} Tage bis Weihnachten', 'Plus que {0} jours avant Noël'],
   ['participant', 'Teilnehmer', 'participant'],
   ['participants', 'Teilnehmer', 'participants'],
   [
