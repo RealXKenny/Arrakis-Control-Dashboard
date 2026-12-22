@@ -1,3 +1,4 @@
+import { LocalTime } from '../../../components/ui/local-time';
 import { Phrase } from '../../../lib/i18n/context';
 import { Card } from '../../../components/ui/card';
 import { StatePanel } from '../../../components/ui/state-panel';
@@ -184,7 +185,7 @@ export function GuildWarsBoard({
       )}
       {week.updatedAt && (
         <p className="mt-3 text-xs text-sand-400">
-          <Phrase>{'Last recorded'}</Phrase> {new Date(week.updatedAt).toUTCString()}.
+          <Phrase>{'Last recorded'}</Phrase> <LocalTime value={week.updatedAt} />.
         </p>
       )}
     </div>

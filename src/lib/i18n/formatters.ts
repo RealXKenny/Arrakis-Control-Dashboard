@@ -1,3 +1,4 @@
+import { EASTERN_TIME_ZONE } from '../time/eastern';
 import { formatStableUtc, formatTimestamp, type TimeVariant } from '../time';
 import {
   formatDecimalIn,
@@ -32,7 +33,7 @@ export type Formatters = {
  */
 export function formatters(
   locale: Locale,
-  timeZone: string | undefined = 'UTC',
+  timeZone: string | undefined = EASTERN_TIME_ZONE,
   options: {
     /**
      * Print absolute times in the fixed `formatStableUtc` form instead of the language's pattern. `useFormat()` sets it

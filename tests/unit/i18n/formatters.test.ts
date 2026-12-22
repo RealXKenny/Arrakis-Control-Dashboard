@@ -39,13 +39,13 @@ describe('shared formatters in the reader language (#178)', () => {
     expect(formatSolaris('1000')).toBe('1,000');
   });
 
-  it('builds the same formatter set the client hook returns, with labelled UTC times on the server', () => {
+  it('builds the same formatter set the client hook returns, with labelled New York times on the server', () => {
     const de = formatters('de');
     expect(de.locale).toBe('de');
     expect(de.integer(1234567)).toBe('1.234.567');
     expect(de.number(3.14159, 2)).toBe('3,14');
     expect(de.date(Date.parse('2027-04-10T12:00:00Z'))).toBe('10. Apr. 2027');
-    expect(de.dateTime(Date.parse('2027-04-10T12:00:00Z'))).toContain('UTC');
+    expect(de.dateTime(Date.parse('2027-04-10T12:00:00Z'))).toMatch(/EDT|GMT-4/);
     expect(formatters('en').date(Date.parse('2027-04-10T12:00:00Z'))).toBe('Apr 10, 2027');
     expect(formatters('en').dateTime(null)).toBe('—');
   });
@@ -68,6 +68,6 @@ describe('hydration-safe times (#178)', () => {
       expect(fmt.dateTime('2026-12-17T08:05:09Z')).toBe('2026-12-17 08:05 UTC');
     }
     expect(formatters('de', 'UTC', { stableTimes: true }).integer(1234567)).toBe('1.234.567');
-    expect(formatters('de').dateTime('2026-12-17T08:05:09Z')).toBe('17. Dez. 2026, 08:05 UTC');
+    expect(formatters('de').dateTime('2026-12-17T08:05:09Z')).toBe('17. Dez. 2026, 03:05 GMT-5');
   });
 });

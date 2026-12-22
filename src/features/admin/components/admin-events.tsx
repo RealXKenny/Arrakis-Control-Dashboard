@@ -1,5 +1,6 @@
 'use client';
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { formatDateTimeIn } from '../../../lib/i18n/format';
 import { Button } from '../../../components/ui/button';
 import { Card } from '../../../components/ui/card';
 import { Phrase, usePhrase } from '../../../lib/i18n/context';
@@ -281,7 +282,7 @@ export function AdminEvents({ initialEvent }: { initialEvent?: string | null }) 
                         )}
                         {event.series.until &&
                           !event.series.detached &&
-                          ` (${tr('Last day')} ${fmt.date(event.series.until)})`}
+                          ` (${tr('Last day')} ${formatDateTimeIn(fmt.locale, event.series.until, { dateStyle: 'medium', timeZone: 'UTC' })})`}
                       </>
                     )}
                   </p>

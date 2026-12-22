@@ -62,7 +62,7 @@ describe('base-care inbox', () => {
   it('labels generator projections as estimates and never invents a missing runtime', () => {
     const items = buildCareInbox([base({ generatorSeconds: 3 * 3600 })], emptyUpkeep(), NOW, '2026-11-26T12:00:00Z');
     expect(items[0]).toMatchObject({ kind: 'generator', estimate: true });
-    expect(items[0].detail).toContain('2026-11-26 15:00 UTC');
+    expect(items[0].detail).toContain('Nov 26, 2026, 10:00 AM EST');
     expect(
       buildCareInbox([base({ generatorSeconds: 3 * 3600 })], withPlans([plan({ generatorAlertHours: 2 })]), NOW, null),
     ).toEqual([]);

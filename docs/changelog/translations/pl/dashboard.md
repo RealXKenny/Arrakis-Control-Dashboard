@@ -18,6 +18,7 @@
 - **Odbieranie nagrody wyjaśnia brak odpowiedzi serwera gry**: zamiast „Internal server error” czeka dłużej i informuje, że nic nie wysłano.
 - **Dokładniejsza strona sezonu**: licznik zgadza się z nagrodami do odebrania, tekst jest poprawny, daty są czytelne, a historia pomija nierozpoczęte sezony.
 - **Resety według czasu nowojorskiego**: limity dzienne i tygodniowe, wyścigi, serie i terminy zmieniają się o północy w Nowym Jorku zamiast o 00:00 UTC.
+- **Godziny w twojej strefie**: strony pokazujące UTC używają teraz czasu lokalnego albo nowojorskiego tam, gdzie zapisuje go serwer.
 
 ## [3.0.0] - 2026-12-21
 

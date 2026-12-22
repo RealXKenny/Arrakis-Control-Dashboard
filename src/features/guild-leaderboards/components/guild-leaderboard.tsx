@@ -1,3 +1,4 @@
+import { LocalTime } from '../../../components/ui/local-time';
 import { Phrase } from '../../../lib/i18n/context';
 import { AppLink as Link } from '../../../components/ui/app-link';
 import { Card } from '../../../components/ui/card';
@@ -92,7 +93,7 @@ export function GuildLeaderboard({
       )}
       {view.updatedAt && (
         <p className="mt-3 text-xs text-sand-400">
-          <Phrase>{'Last updated'}</Phrase> {new Date(view.updatedAt).toUTCString()}.
+          <Phrase>{'Last updated'}</Phrase> <LocalTime value={view.updatedAt} />.
         </p>
       )}
     </div>

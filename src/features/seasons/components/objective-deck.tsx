@@ -98,7 +98,7 @@ export function ObjectiveDeck({
               </svg>
             </span>
             <span className="season-kicker">
-              {String(stat.percent).padStart(2, '0')}
+              {stat.percent}
               <Phrase>{'% complete'}</Phrase>
             </span>
             <strong>{categoryLabels[stat.category]}</strong>

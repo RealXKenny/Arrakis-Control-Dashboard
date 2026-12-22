@@ -18,6 +18,7 @@
 - **Ödül alma, yanıt vermeyen oyun sunucusunu açıklar**: "Internal server error" yerine daha uzun bekler ve hiçbir şey gönderilmediğini söyler.
 - **Doğru sezon sayfası**: alınan ödül sayısı alınabilecek olanlarla uyuşur, metin doğrudur, tarihler okunur ve geçmiş başlamamış sezonları göstermez.
 - **Sıfırlamalar New York saatine göre**: günlük ve haftalık sınırlar, yarışlar, seriler ve son tarihler artık 00:00 UTC yerine New York saatiyle gece yarısı değişir.
+- **Saatler kendi diliminde**: UTC gösteren sayfalar artık yerel saatini, sunucunun yazdığı yerlerde ise New York saatini kullanıyor.
 
 ## [3.0.0] - 2026-12-21
 

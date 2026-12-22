@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { useLocale } from '../../../lib/i18n/context';
+import { Phrase, useLocale } from '../../../lib/i18n/context';
 import { INTL_TAGS } from '../../../lib/i18n/locales';
 import { formatRelative } from '../../../lib/time';
 import type { ChatConnection } from '../hooks/use-live-chat';
@@ -44,6 +44,7 @@ export function ConnectionPill({
       {live && lastMessageAt && (
         <span className="text-sand-500" suppressHydrationWarning>
           {' · '}
+          <Phrase>{'last message'}</Phrase>{' '}
           {formatRelative(lastMessageAt, Math.max(now, Date.parse(lastMessageAt)), INTL_TAGS[locale])}
         </span>
       )}

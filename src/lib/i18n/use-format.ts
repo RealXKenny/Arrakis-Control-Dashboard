@@ -23,7 +23,7 @@ export function useFormat(): Formatters {
   // Before hydration (zone '') times use the fixed UTC form, which every engine prints identically; the reader's own
   // language and zone take over straight after.
   return useMemo(
-    () => (zone ? formatters(locale, undefined) : formatters(locale, 'UTC', { stableTimes: true })),
+    () => (zone ? formatters(locale, zone) : formatters(locale, 'UTC', { stableTimes: true })),
     [locale, zone],
   );
 }

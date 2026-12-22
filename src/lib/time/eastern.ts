@@ -65,3 +65,10 @@ export function easternWeekStart(at: number): number {
 
 /** The end of the week that began at `start`: the next Monday midnight, 167 or 169 hours later around clock changes. */
 export const easternWeekEnd = (start: number) => easternWeekStart(start + 7 * DAY_MS + DAY_MS / 2);
+
+/** A language-free New York stamp, `2026-11-25 21:09:10 ET`, printed identically by server and browser. */
+export function easternStamp(at: number): string {
+  const { hour, minute, second } = easternParts(at);
+  const two = (value: number) => String(value).padStart(2, '0');
+  return `${easternDay(at)} ${two(hour)}:${two(minute)}:${two(second)} ET`;
+}

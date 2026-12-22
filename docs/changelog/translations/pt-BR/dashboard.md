@@ -18,6 +18,7 @@
 - **Resgatar recompensa explica um servidor do jogo sem resposta**: em vez de "Internal server error", espera mais e diz que nada foi enviado.
 - **Página da temporada precisa**: o contador bate com o que há para resgatar, o texto está certo, as datas são legíveis e o histórico omite temporadas não iniciadas.
 - **Reinícios no horário de Nova York**: limites diários e semanais, corridas, sequências e prazos agora viram à meia-noite de Nova York em vez de 00:00 UTC.
+- **Horários no seu fuso**: as páginas que mostravam UTC agora usam seu horário local, ou o de Nova York quando o servidor escreve.
 
 ## [3.0.0] - 2026-12-21
 

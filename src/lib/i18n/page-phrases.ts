@@ -9588,4 +9588,5 @@ export const PAGE_ROWS: ReadonlyArray<readonly [en: string, de: string, fr: stri
   ['Level roles', 'Levelrollen', 'Rôles de niveau'],
   ['Role', 'Rolle', 'Rôle'],
   ['Add level role', 'Levelrolle hinzufügen', 'Ajouter un rôle de niveau'],
+  ['last message', 'letzte Nachricht', 'dernier message'],
 ];
