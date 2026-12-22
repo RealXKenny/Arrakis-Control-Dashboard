@@ -883,11 +883,12 @@
       "project": "bot",
       "number": 205,
       "title": "Setup guide for new communities",
-      "status": "planned",
+      "status": "testing",
       "target": "2027-09",
       "summary": "A step-by-step guide for a new community setting up Arrakis Control from nothing, covering the bot, the dashboard and their connection.",
       "area": "community",
-      "kind": "improvement"
+      "kind": "improvement",
+      "version": "3.0.2"
     },
     {
       "id": "7004594b",
@@ -2429,11 +2430,12 @@
       "project": "dashboard",
       "number": 284,
       "title": "Owner guide",
-      "status": "planned",
+      "status": "testing",
       "target": "2027-09",
       "summary": "A guide for community owners covering day-to-day running.",
       "area": "documentation",
-      "kind": "improvement"
+      "kind": "improvement",
+      "version": "3.0.2"
     },
     {
       "id": "d1921ce2",

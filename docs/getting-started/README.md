@@ -6,6 +6,7 @@
 | [Requirements](requirements.md)                                       | Software, accounts and network access you need                                    |
 | [Quick start](quick-start.md)                                         | Run the dashboard on your own computer in a few minutes                           |
 | [First run](first-run.md)                                             | What a healthy start looks like and how to check it                               |
+| [Setting up a new community](new-community.md)                        | The whole order: game server, dashboard, bot, their connection                    |
 | [End-to-end RedBlink + dashboard setup](end-to-end-redblink-setup.md) | From an empty Linux host to a dashboard talking to a RedBlink Dune Docker Console |
 
 Suggested order for a production server owner: Introduction, Requirements, End-to-end setup, then

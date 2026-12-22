@@ -13,3 +13,5 @@ Day-two operations for a running dashboard.
 | [Maintenance](maintenance.md)               | Routine tasks, updates, key and secret rotation                                        |
 | [Monitoring](monitoring.md)                 | What to watch and alert on                                                             |
 | [Disaster recovery](disaster-recovery.md)   | Rebuilding after loss of Redis, the host or secrets                                    |
+
+Owners: start with the [owner guide](owner-guide.md).
