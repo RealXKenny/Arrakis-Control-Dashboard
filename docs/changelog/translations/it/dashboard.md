@@ -19,6 +19,7 @@
 - **Pagina stagione precisa**: il conteggio corrisponde alle ricompense da riscattare, il testo è corretto, le date si leggono e lo storico omette le stagioni non iniziate.
 - **I reset seguono l’ora di New York**: limiti giornalieri e settimanali, gare, serie e scadenze cambiano a mezzanotte di New York invece che alle 00:00 UTC.
 - **Orari nel tuo fuso**: le pagine che mostravano UTC ora usano la tua ora locale, o quella di New York quando li scrive il server.
+- **Pulsante «Sostieni il progetto»**: un pulsante viola nella barra in alto apre la pagina Ko-fi.
 
 ## [3.0.0] - 2026-12-21
 

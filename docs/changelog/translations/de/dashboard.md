@@ -19,6 +19,7 @@
 - **Genauere Saisonseite**: Der Abholzähler passt jetzt zu den abholbereiten Belohnungen, der Hinweistext stimmt, Daten sind lesbar und der Verlauf zeigt keine noch nicht gestarteten Saisons.
 - **Zurücksetzungen nach New Yorker Zeit**: Tages- und Wochenlimits, Rennen, Serien und Fristen wechseln jetzt um 0:00 Uhr New Yorker Zeit statt um 00:00 UTC.
 - **Zeiten in deiner Zeitzone**: Seiten, die UTC zeigten, verwenden jetzt deine Ortszeit oder die New Yorker Zeit, wo der Server sie schreibt.
+- **Schaltfläche „Projekt unterstützen“**: eine violette Schaltfläche in der oberen Leiste öffnet die Ko-fi-Seite.
 
 ## [3.0.0] - 2026-12-21
 

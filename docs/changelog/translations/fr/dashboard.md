@@ -19,6 +19,7 @@
 - **Page de saison plus juste** : le compteur correspond aux récompenses à réclamer, le texte est exact, les dates sont lisibles et l’historique omet les saisons non commencées.
 - **Les remises à zéro suivent l’heure de New York** : limites quotidiennes et hebdomadaires, courses, séries et échéances basculent à minuit, heure de New York, au lieu de 00:00 UTC.
 - **Heures dans ton fuseau** : les pages qui affichaient UTC utilisent maintenant ton heure locale, ou celle de New York quand le serveur l’écrit.
+- **Bouton « Soutenir le projet »** : un bouton violet dans la barre du haut ouvre la page Ko-fi.
 
 ## [3.0.0] - 2026-12-21
 

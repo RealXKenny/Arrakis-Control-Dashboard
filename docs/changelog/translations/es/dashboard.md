@@ -19,6 +19,7 @@
 - **Página de temporada precisa**: el contador de reclamadas coincide con lo pendiente, el texto es correcto, las fechas se leen bien y el historial omite temporadas sin empezar.
 - **Los reinicios siguen la hora de Nueva York**: límites diarios y semanales, carreras, rachas y plazos cambian ahora a las 0:00 de Nueva York en lugar de las 00:00 UTC.
 - **Horas en tu zona**: las páginas que mostraban UTC ahora usan tu hora local, o la de Nueva York cuando la escribe el servidor.
+- **Botón «Apoyar el proyecto»**: un botón morado en la barra superior abre la página de Ko-fi.
 
 ## [3.0.0] - 2026-12-21
 

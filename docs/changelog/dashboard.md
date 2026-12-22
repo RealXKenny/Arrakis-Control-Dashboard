@@ -19,6 +19,7 @@ All notable changes to Arrakis Control Dashboard are documented here.
 - **Season page accuracy**: the claimed count now matches what is ready to claim, the claiming text is right, dates are readable, and History leaves out unstarted seasons.
 - **Resets follow New York time**: daily and weekly limits, races, streaks and deadlines now turn over at 12:00 AM New York time instead of 00:00 UTC.
 - **Times show in your own zone**: pages that showed UTC now use your local time, or New York time where the server writes it.
+- **Support Project button**: a purple button in the top bar opens the Ko-fi page.
 
 ## [3.0.0] - 2026-12-21
 

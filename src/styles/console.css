@@ -2068,3 +2068,35 @@ button.roadmap-vote:hover,
   content: attr(data-version);
   content: attr(data-version) / '';
 }
+
+/* Support Project: the top bar's purple Ko-fi link. Icon only until there is room for the words. */
+.support-project {
+  display: inline-flex;
+  min-width: 2.75rem;
+  height: 2.75rem;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border: 1px solid #e879f9;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #a21caf, #86198f);
+  color: #fff;
+  font-size: 0.875rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.support-project:hover {
+  filter: brightness(1.12);
+}
+.support-project-label {
+  display: none;
+}
+@media (min-width: 1536px) {
+  .support-project {
+    padding: 0 0.9rem;
+  }
+  .support-project-label {
+    display: inline;
+  }
+}

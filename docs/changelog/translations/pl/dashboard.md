@@ -19,6 +19,7 @@
 - **Dokładniejsza strona sezonu**: licznik zgadza się z nagrodami do odebrania, tekst jest poprawny, daty są czytelne, a historia pomija nierozpoczęte sezony.
 - **Resety według czasu nowojorskiego**: limity dzienne i tygodniowe, wyścigi, serie i terminy zmieniają się o północy w Nowym Jorku zamiast o 00:00 UTC.
 - **Godziny w twojej strefie**: strony pokazujące UTC używają teraz czasu lokalnego albo nowojorskiego tam, gdzie zapisuje go serwer.
+- **Przycisk „Wesprzyj projekt”**: fioletowy przycisk na górnym pasku otwiera stronę Ko-fi.
 
 ## [3.0.0] - 2026-12-21
 
