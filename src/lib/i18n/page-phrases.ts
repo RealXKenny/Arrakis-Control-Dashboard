@@ -9757,4 +9757,5 @@ export const PAGE_ROWS: ReadonlyArray<readonly [en: string, de: string, fr: stri
     'Abgeschlossene Runden unter deinen letzten 100.',
     'Manches terminées parmi vos 100 dernières.',
   ],
+  ['Achievement badges', 'Erfolgsabzeichen', 'Badges de succès'],
 ];

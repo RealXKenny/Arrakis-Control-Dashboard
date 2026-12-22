@@ -25,6 +25,8 @@ export default function manifest(): MetadataRoute.Manifest {
     shortcuts: [
       { name: 'Live map', url: '/map' },
       { name: 'Inbox', url: '/inbox' },
+      { name: 'Market', url: '/market' },
+      { name: 'Bank', url: '/bank' },
       { name: "What's new", url: '/changelog' },
     ],
   };

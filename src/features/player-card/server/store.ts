@@ -9,7 +9,7 @@ export type CardRecord = {
   owner: string;
   slug: string;
   sections: CardSections;
-  character: { name: string; pawnId: string };
+  character: { name: string; pawnId: string; controllerId?: string };
   createdAt: number;
   updatedAt: number;
 };
@@ -51,7 +51,12 @@ function cleanRecord(value: unknown): CardRecord | null {
     owner: raw.owner,
     slug: raw.slug,
     sections: cleanSections(raw.sections),
-    character: { name: character.name.slice(0, 200), pawnId: character.pawnId.slice(0, 40) },
+    character: {
+      name: character.name.slice(0, 200),
+      pawnId: character.pawnId.slice(0, 40),
+      // Game badges are recorded under either character id (#194).
+      ...(typeof character.controllerId === 'string' ? { controllerId: character.controllerId.slice(0, 40) } : {}),
+    },
     createdAt: typeof raw.createdAt === 'number' ? raw.createdAt : 0,
     updatedAt: typeof raw.updatedAt === 'number' ? raw.updatedAt : 0,
   };

@@ -6,7 +6,16 @@
  * Everything on it already shows on the signed-in leaderboards; the card adds no private data (no Discord identity,
  * bases, positions or inventory).
  */
-export const CARD_SECTIONS = ['solaris', 'pvp', 'playtime', 'ice', 'builders', 'hallOfFame', 'supporter'] as const;
+export const CARD_SECTIONS = [
+  'solaris',
+  'pvp',
+  'playtime',
+  'ice',
+  'builders',
+  'hallOfFame',
+  'badges',
+  'supporter',
+] as const;
 export type CardSection = (typeof CARD_SECTIONS)[number];
 export type CardSections = Record<CardSection, boolean>;
 
@@ -17,6 +26,7 @@ export const CARD_SECTION_LABELS: Record<CardSection, string> = {
   ice: 'Processed Ice',
   builders: 'Base building',
   hallOfFame: 'Hall of fame wins',
+  badges: 'Achievement badges',
   supporter: 'Ko-fi supporter badge',
 };
 
@@ -27,6 +37,8 @@ export const DEFAULT_SECTIONS: CardSections = {
   ice: false,
   builders: false,
   hallOfFame: true,
+  // New in 3.0.2 (#194): an existing card shows nothing new until its owner ticks it.
+  badges: false,
   // The member's choice (#254): off until they tick it.
   supporter: false,
 };
@@ -47,6 +59,8 @@ export type PlayerCardView = {
    * their Discord account. Only the badge is shown: never an amount, a count or a date.
    */
   supporter: boolean;
+  /** Names of the achievements earned (#194); empty unless the owner ticked badges. */
+  badges: string[];
   /** When the leaderboards behind the card were read (ms), oldest first; null when none could be read. */
   readAt: number | null;
 };

@@ -1671,11 +1671,12 @@
       "project": "dashboard",
       "number": 194,
       "title": "Badges on player cards",
-      "status": "planned",
+      "status": "testing",
       "target": "2027-05",
       "summary": "Show earned badges on player cards.",
       "area": "dashboard",
-      "kind": "feature"
+      "kind": "feature",
+      "version": "3.0.2"
     },
     {
       "id": "a7ca5173",
@@ -1693,11 +1694,12 @@
       "project": "dashboard",
       "number": 196,
       "title": "App shortcuts",
-      "status": "planned",
+      "status": "testing",
       "target": "2027-05",
       "summary": "Shortcuts from the installed app's icon. The app manifest already offers Live map, Inbox and What's new; further shortcuts need to be decided.",
       "area": "dashboard",
-      "kind": "improvement"
+      "kind": "improvement",
+      "version": "3.0.2"
     },
     {
       "id": "ac15fd36",

@@ -40,7 +40,12 @@ async function linkedCharacter(session: DashboardSession): Promise<CardRecord['c
   ).catch(() => null);
   const pawnId = linked?.pawnId == null ? '' : String(linked.pawnId);
   if (!linked?.linked || !linked.characterName || !/^\d{1,20}$/.test(pawnId)) return null;
-  return { name: linked.characterName.slice(0, 200), pawnId };
+  const controllerId = linked.controllerId == null ? '' : String(linked.controllerId);
+  return {
+    name: linked.characterName.slice(0, 200),
+    pawnId,
+    ...(/^\d{1,20}$/.test(controllerId) ? { controllerId } : {}),
+  };
 }
 
 function settings(record: CardRecord | null): CardSettings {
@@ -62,7 +67,12 @@ export async function getPlayerCard() {
   // A renamed or relinked character shows on the card the next time its owner opens the setting.
   if (record && Date.now() - record.updatedAt > CHARACTER_RECHECK_MS) {
     const character = await linkedCharacter(session);
-    if (character && (character.name !== record.character.name || character.pawnId !== record.character.pawnId)) {
+    if (
+      character &&
+      (character.name !== record.character.name ||
+        character.pawnId !== record.character.pawnId ||
+        character.controllerId !== record.character.controllerId)
+    ) {
       record = { ...record, character, updatedAt: Date.now() };
       await saveCard(record);
     }
