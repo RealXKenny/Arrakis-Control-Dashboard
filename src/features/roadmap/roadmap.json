@@ -84,11 +84,12 @@
       "project": "bot",
       "number": 97,
       "title": "Staff handbook",
-      "status": "planned",
+      "status": "testing",
       "target": "2027-03",
       "summary": "A handbook for staff that explains the moderation, ticket, duty and saved-answer tools in one place, so new staff can learn the job without asking around. It belongs with the documentation site.",
       "area": "community",
-      "kind": "improvement"
+      "kind": "improvement",
+      "version": "3.0.2"
     },
     {
       "id": "d0e7c422",
