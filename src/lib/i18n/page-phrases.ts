@@ -9792,4 +9792,5 @@ export const PAGE_ROWS: ReadonlyArray<readonly [en: string, de: string, fr: stri
     'Bank- und Casino-Aufzeichnungen herunterladen',
     'Télécharger vos relevés de banque et de casino',
   ],
+  ['Countdown to {0}', 'Countdown bis {0}', 'Compte à rebours avant {0}'],
 ];

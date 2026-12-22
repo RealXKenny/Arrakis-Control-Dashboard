@@ -2907,12 +2907,13 @@
       "project": "dashboard",
       "number": 326,
       "title": "Countdown",
-      "status": "planned",
+      "status": "testing",
       "target": "2027-12",
       "summary": "A countdown to special dates. Release 3.0.2 adds the Christmas countdown and a Christmas Day surprise; countdowns for other events remain.",
       "area": "community",
       "kind": "feature",
-      "related": ["41835d98"]
+      "related": ["41835d98"],
+      "version": "3.0.2"
     },
     {
       "id": "83430bd9",

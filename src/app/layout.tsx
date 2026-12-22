@@ -28,6 +28,7 @@ import { displayAttributes } from '../features/appearance/display';
 import { holidayTheme } from '../features/advent/calendar';
 import { holidayNow } from '../features/holiday/event';
 import { ChristmasBanner } from '../features/holiday/components/christmas-banner';
+import { NewYearCountdown } from '../features/holiday/components/new-year-countdown';
 import { HolidayPines } from '../features/holiday/components/holiday-pines';
 import { SantaFlyover } from '../features/holiday/components/santa-flyover';
 import { kofiPage } from '../features/support/kofi';
@@ -191,6 +192,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
                       calendar={Boolean(session) && getServerEnv().ADVENT_CALENDAR}
                     />
                   )}
+                  {activity ? null : <NewYearCountdown serverNow={holidayClock} />}
                   {/* The installed app's offline copies (#115): switches them on or clears them, and on a saved copy shows
                     the "offline, last updated" banner. */}
                   {activity ? null : <OfflineCopy owner={session?.user.id ?? null} />}

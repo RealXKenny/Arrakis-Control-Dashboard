@@ -21,6 +21,16 @@ export function christmasState(now: number): ChristmasState | null {
   return { phase: now < startsAt ? 'countdown' : 'day', year, startsAt, endsAt };
 }
 
+/**
+ * The New Year countdown (#326): December 26 to 31, New York time. Null on every other day, so it follows Christmas
+ * without overlapping it.
+ */
+export function newYearState(now: number): { year: number; startsAt: number } | null {
+  const { year } = easternParts(now);
+  const startsAt = easternMidnight(year + 1, 1, 1);
+  return now >= easternMidnight(year, 12, 26) && now < startsAt ? { year: year + 1, startsAt } : null;
+}
+
 export type Remaining = { days: number; hours: number; minutes: number; seconds: number };
 
 /** Time left until `target`, never negative. Always computed from the clock, so ticks cannot drift. */
