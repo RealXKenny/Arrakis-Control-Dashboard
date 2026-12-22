@@ -174,6 +174,19 @@ export async function changeDailyLimit(session: DashboardSession, dailyLimit: st
   return setDailyLimit(owner, CASINO_SCOPE, dailyLimit);
 }
 
+/** A duel (#122) is casino play: a member on a break, or past today's limit, cannot take part. Read failures refuse. */
+export async function assertMayDuel(userId: string): Promise<void> {
+  let paused: number;
+  let reached: boolean;
+  try {
+    [paused, reached] = await Promise.all([pausedUntil(userId), dailyLimitReached(userId, CASINO_SCOPE)]);
+  } catch {
+    throw new AppError('Casino limits could not be checked. Try again shortly.', 503, 'LIMITS_UNAVAILABLE', true);
+  }
+  if (paused) throw new AppError('One of the players is taking a break from the casino.', 403, 'PLAY_PAUSED', true);
+  if (reached) throw new AppError('One of the players has reached their daily casino limit.', 403, 'DAILY_LIMIT', true);
+}
+
 /**
  * Whether a Discord member may sit down at the poker Activity table (#125). Poker chips are not Solaris, but the
  * casino's healthy-play tools cover it: a member on a break, or who has used up today's limit, cannot join. The

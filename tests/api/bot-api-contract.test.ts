@@ -14,6 +14,8 @@ import { payFromBank } from '../../src/features/bank/server/payment-service';
 import communityXpRoute from '../../src/pages/api/v1/bot/community-xp';
 import { readCommunityXp } from '../../src/features/bot/server/community-xp-store';
 import bankRoute from '../../src/pages/api/v1/bot/bank';
+import duelRoute from '../../src/pages/api/v1/bot/duel';
+import { duelFor } from '../../src/features/bank/server/duel-service';
 import bountiesRoute from '../../src/pages/api/v1/bot/bounties';
 import achievementsRoute from '../../src/pages/api/v1/bot/achievements';
 import { reportDiscordAchievements } from '../../src/features/achievements/server/service';
@@ -207,6 +209,7 @@ vi.mock('../../src/features/bank/server/service', () => ({
 }));
 vi.mock('../../src/features/bot/server/community-xp-store', () => ({ readCommunityXp: vi.fn() }));
 vi.mock('../../src/features/bank/server/payment-service', () => ({ payFromBank: vi.fn() }));
+vi.mock('../../src/features/bank/server/duel-service', () => ({ duelFor: vi.fn() }));
 vi.mock('../../src/features/bank/server/trade-service', () => ({
   listTradesAs: vi.fn(),
   previewTradeAs: vi.fn(),
@@ -997,6 +1000,43 @@ describe('POST /api/v1/bot/community-xp', () => {
     const { response } = botApiExample('community-xp.json', 'set');
     vi.mocked(readCommunityXp).mockResolvedValue(response as never);
     await expectExample(communityXpRoute, 'community-xp.json', 'set');
+  });
+});
+
+describe('POST /api/v1/bot/duel', () => {
+  const record = (name: string, extra: Record<string, unknown>) => {
+    const { duel } = botApiExample('duel.json', name).response as { duel: Record<string, unknown> };
+    return { ...duel, ...extra } as never;
+  };
+
+  it('answers the winner and the throws of a played duel', async () => {
+    vi.mocked(duelFor).mockResolvedValue(
+      record('won', {
+        winner: '100000000000000002',
+        rolls: [
+          [3, 3],
+          [2, 5],
+        ],
+        failureCode: undefined,
+      }),
+    );
+    await expectExample(duelRoute, 'duel.json', 'won');
+  });
+
+  it('names who could not cover the stake and keeps the drawn result to itself', async () => {
+    vi.mocked(duelFor).mockResolvedValue(
+      record('short', { winner: '100000000000000001', failedUser: '100000000000000002' }),
+    );
+    await expectExample(duelRoute, 'duel.json', 'short');
+  });
+
+  it('refuses another server and a malformed request', async () => {
+    const example = botApiExample('duel.json', 'won');
+    const request = example.request as object;
+    const elsewhere = { ...example, request: { ...request, guildId: '200000000000000002' } };
+    expect((await send(duelRoute, 'duel.json', elsewhere)).status).toBe(403);
+    const bad = { ...example, request: { ...request, amount: '0' } };
+    expect((await send(duelRoute, 'duel.json', bad)).status).toBe(400);
   });
 });
 

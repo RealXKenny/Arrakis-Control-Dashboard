@@ -92,7 +92,7 @@ Everything moderators have, plus:
   phone tab bar, command palette) and its tabs (`/pvp?tab=bounties`, `/guild?tab=bank`); its pages show "This feature
   is turned off by the administrators right now" (the poker Activity answers not found); and every API call under its
   paths answers 503 `FEATURE_OFF`, including the bot's `/api/v1/bot/bank`, `/api/v1/bot/bank-trades` and
-  `/api/v1/bot/bounties`, so `/bank`, `/trade` and the bounty commands in Discord are refused too. The bank switch
+  `/api/v1/bot/bounties` (and `/api/v1/bot/duel` when the casino or the bank is off), so `/bank`, `/trade` and the bounty commands in Discord are refused too. The bank switch
   covers the player bank, trades, auctions, recurring transfers and guild banks. Background workers keep running, so
   transfers, auctions, recurring payments, bounty refunds and casino rounds already under way still settle, and staff
   tools such as `/admin/transfers` stay open. Rewards other features pay into the bank (streaks, races, events) still

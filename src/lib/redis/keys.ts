@@ -254,6 +254,12 @@ export const bankPayKeys = {
   open: 'arrakis:{bank-pay}:open',
 };
 
+/** Coin flip and dice duels between members (#122). */
+export const duelKeys = {
+  duel: (id: string) => `arrakis:{bank-duel}:duel:${id}`,
+  open: 'arrakis:{bank-duel}:open',
+};
+
 /** Weekly bank and bounty totals for the bot's weekly recap (#154): one hash per week (`YYYY-MM-DD`, Monday UTC). */
 export const bankWeeklyKeys = {
   week: (weekId: string) => `arrakis:{bank-weekly}:${weekId}`,

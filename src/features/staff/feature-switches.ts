@@ -36,7 +36,7 @@ export function isFeatureSwitchId(value: unknown): value is FeatureSwitchId {
 
 /** API paths each switch closes. `/api/v1/bot/bounty-claims` (past claims for the bot's posts) stays open. */
 const API_PATHS: Record<FeatureSwitchId, readonly string[]> = {
-  casino: ['/api/v2/casino'],
+  casino: ['/api/v2/casino', '/api/v1/bot/duel'],
   bank: ['/api/v2/bank', '/api/v1/bot/bank', '/api/v1/bot/bank-trades'],
   bounties: ['/api/v2/bounties', '/api/v1/bot/bounties'],
   poker: ['/api/v2/poker'],

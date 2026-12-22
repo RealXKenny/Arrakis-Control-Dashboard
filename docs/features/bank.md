@@ -291,6 +291,12 @@ so a member has one bank in both places.
 
 `/bank pay` sends the `pay` action of `POST /api/v1/bot/bank`: Solaris moves from the payer's bank to the bank of a member with a linked character. From the large-trade amount (#168), or 100,000 Solaris when none is set, the first call answers `confirm` and nothing moves until the bot repeats it with `confirmed`. Each payment is recorded before anything moves and keyed by the Discord interaction, so repeating it never pays twice; the `bank-recurring` worker finishes interrupted ones. Records are kept 90 days.
 
+## Duels (#122, 3.0.1)
+
+The bot's `/duel` lets two members play a coin flip or a dice throw for equal stakes. The bot posts the challenge and, once the opponent accepts, sends `POST /api/v1/bot/duel` (Bearer `BOT_API_TOKEN`) with both members, the game, the stake and a key for the challenge. The dashboard draws the result, holds both stakes in the players' banks, pays the winner the loser's stake and returns their own. There is no house cut. Tied dice are thrown again.
+
+Duels are casino play with bank money. They need `BANK_ENABLED`, `CASINO_SOLARIS_ENABLED` and both feature switches on, the stake is capped by `CASINO_MAX_WAGER`, it counts against both players' daily casino limit, and a player on a casino break or restricted from the dashboard cannot take part. Both need a linked character; neither has to log out, because only bank balances move. A duel is recorded with its result before anything moves and keyed by the challenge, so repeating the request never pays twice, and the `bank-recurring` worker finishes interrupted ones. Records are kept 90 days.
+
 ## Event attendance rewards
 
 Community events can pay a fixed Solaris reward to each attendee staff confirm, straight into the attendee's bank (vault step `event:<event id>`, never through the Console, so the character can be online). See [community events](community-events.md#attendance-rewards).

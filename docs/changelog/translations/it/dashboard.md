@@ -8,6 +8,7 @@
 
 - **Cronologia della banca su Discord**: `/bank history` elenca i tuoi depositi e prelievi passati, dieci per pagina. Richiede il bot 3.0.1.
 - **Le tue taglie su Discord**: `/bounty mine` mostra le taglie che hai messo e come è finita ciascuna. Richiede il bot 3.0.1.
+- **Duelli su Discord**: `/duel` decide un testa o croce o un lancio di dadi tra due membri con puntate uguali dalla banca del giocatore, senza commissioni. Richiede il bot 3.0.1, la banca e il gioco in Solaris.
 
 ### Correzioni
 
