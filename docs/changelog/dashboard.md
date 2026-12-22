@@ -14,6 +14,7 @@ All notable changes to Arrakis Control Dashboard are documented here.
 - **Lights that flicker one by one**: every light on the corner pines now flickers on its own.
 - **Season ranking on the races**: each month's weekly top tens add up to a season table.
 - **Your money records**: Personal data can now download your bank and casino records.
+- **Translation coverage**: `npm run translations:coverage` lists page text that no language can translate yet.
 - **Suggested goals**: the Achievements page shows the milestones you are closest to.
 - **Your race records**: the Achievements page shows your best score, best place and weeks placed.
 - **Casino statistics**: rounds, wins, amount staked and biggest win, per game, on the casino history page.
