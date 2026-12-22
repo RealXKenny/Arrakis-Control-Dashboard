@@ -5534,6 +5534,9 @@
     "Your race records": "Yarış rekorların",
     "From the weeks your character reached the top ten.": "Karakterinin ilk ona girdiği haftalardan.",
     "Best rank": "En iyi sıra",
-    "weeks placed": "hafta sıralamada"
+    "weeks placed": "hafta sıralamada",
+    "That file holds no bot settings.": "Bu dosyada bot ayarı yok.",
+    "Export settings": "Ayarları dışa aktar",
+    "Import settings": "Ayarları içe aktar"
   }
 }

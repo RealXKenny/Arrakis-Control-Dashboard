@@ -5534,6 +5534,9 @@
     "Your race records": "你的竞赛纪录",
     "From the weeks your character reached the top ten.": "来自你的角色进入前十的周。",
     "Best rank": "最佳名次",
-    "weeks placed": "周上榜"
+    "weeks placed": "周上榜",
+    "That file holds no bot settings.": "该文件不包含机器人设置。",
+    "Export settings": "导出设置",
+    "Import settings": "导入设置"
   }
 }

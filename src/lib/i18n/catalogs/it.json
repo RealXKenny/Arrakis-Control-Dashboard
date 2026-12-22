@@ -5534,6 +5534,9 @@
     "Your race records": "I tuoi record nelle gare",
     "From the weeks your character reached the top ten.": "Dalle settimane in cui il tuo personaggio è entrato nei primi dieci.",
     "Best rank": "Miglior posizione",
-    "weeks placed": "settimane in classifica"
+    "weeks placed": "settimane in classifica",
+    "That file holds no bot settings.": "Il file non contiene impostazioni del bot.",
+    "Export settings": "Esporta impostazioni",
+    "Import settings": "Importa impostazioni"
   }
 }

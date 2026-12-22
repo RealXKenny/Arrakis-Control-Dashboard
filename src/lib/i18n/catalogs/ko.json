@@ -5534,6 +5534,9 @@
     "Your race records": "내 레이스 기록",
     "From the weeks your character reached the top ten.": "캐릭터가 상위 10위에 든 주의 기록입니다.",
     "Best rank": "최고 순위",
-    "weeks placed": "주 순위권"
+    "weeks placed": "주 순위권",
+    "That file holds no bot settings.": "이 파일에는 봇 설정이 없습니다.",
+    "Export settings": "설정 내보내기",
+    "Import settings": "설정 가져오기"
   }
 }

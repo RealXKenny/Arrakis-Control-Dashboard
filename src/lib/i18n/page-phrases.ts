@@ -9773,4 +9773,11 @@ export const PAGE_ROWS: ReadonlyArray<readonly [en: string, de: string, fr: stri
   ],
   ['Best rank', 'Bester Rang', 'Meilleur rang'],
   ['weeks placed', 'Wochen platziert', 'semaines classées'],
+  [
+    'That file holds no bot settings.',
+    'Diese Datei enthält keine Bot-Einstellungen.',
+    'Ce fichier ne contient aucun réglage du bot.',
+  ],
+  ['Export settings', 'Einstellungen exportieren', 'Exporter les réglages'],
+  ['Import settings', 'Einstellungen importieren', 'Importer les réglages'],
 ];

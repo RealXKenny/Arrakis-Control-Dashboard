@@ -522,11 +522,12 @@
       "project": "bot",
       "number": 172,
       "title": "Export/import settings",
-      "status": "planned",
+      "status": "testing",
       "target": "2027-07",
       "summary": "Export the bot's settings to a file and import them again, to move to a new host or recover a configuration.",
       "area": "community",
-      "kind": "feature"
+      "kind": "feature",
+      "version": "3.0.2"
     },
     {
       "id": "bf9aecde",

@@ -5534,6 +5534,9 @@
     "Your race records": "あなたのレース記録",
     "From the weeks your character reached the top ten.": "キャラクターがトップ10に入った週の記録です。",
     "Best rank": "最高順位",
-    "weeks placed": "週ランクイン"
+    "weeks placed": "週ランクイン",
+    "That file holds no bot settings.": "このファイルにはボットの設定がありません。",
+    "Export settings": "設定をエクスポート",
+    "Import settings": "設定をインポート"
   }
 }

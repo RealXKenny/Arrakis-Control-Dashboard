@@ -5534,6 +5534,9 @@
     "Your race records": "Ваши рекорды в гонках",
     "From the weeks your character reached the top ten.": "По неделям, когда ваш персонаж попадал в первую десятку.",
     "Best rank": "Лучшее место",
-    "weeks placed": "недель в рейтинге"
+    "weeks placed": "недель в рейтинге",
+    "That file holds no bot settings.": "В этом файле нет настроек бота.",
+    "Export settings": "Экспорт настроек",
+    "Import settings": "Импорт настроек"
   }
 }
