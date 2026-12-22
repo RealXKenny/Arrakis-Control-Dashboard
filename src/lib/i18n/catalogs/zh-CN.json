@@ -5521,6 +5521,11 @@
     "Documentation": "文档",
     "Season ranking": "赛季排名",
     "Each week gives 10 points for first place down to 1 for tenth.": "每周第一名得10分，第十名得1分。",
-    "Points": "积分"
+    "Points": "积分",
+    "Rounds played": "已玩局数",
+    "Rounds won": "获胜局数",
+    "Biggest win": "最大赢额",
+    "Your statistics": "你的统计",
+    "Finished rounds among your last 100.": "最近100局中已结束的局。"
   }
 }

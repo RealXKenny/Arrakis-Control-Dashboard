@@ -5521,6 +5521,11 @@
     "Documentation": "Dokumentacja",
     "Season ranking": "Ranking sezonu",
     "Each week gives 10 points for first place down to 1 for tenth.": "Co tydzień pierwsze miejsce daje 10 punktów, a dziesiąte 1.",
-    "Points": "Punkty"
+    "Points": "Punkty",
+    "Rounds played": "Rozegrane rundy",
+    "Rounds won": "Wygrane rundy",
+    "Biggest win": "Największa wygrana",
+    "Your statistics": "Twoje statystyki",
+    "Finished rounds among your last 100.": "Zakończone rundy spośród ostatnich 100."
   }
 }

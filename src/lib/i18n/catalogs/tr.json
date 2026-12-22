@@ -5521,6 +5521,11 @@
     "Documentation": "Belgeler",
     "Season ranking": "Sezon sıralaması",
     "Each week gives 10 points for first place down to 1 for tenth.": "Her hafta birinciye 10, onuncuya 1 puan verilir.",
-    "Points": "Puan"
+    "Points": "Puan",
+    "Rounds played": "Oynanan tur",
+    "Rounds won": "Kazanılan tur",
+    "Biggest win": "En büyük kazanç",
+    "Your statistics": "İstatistiklerin",
+    "Finished rounds among your last 100.": "Son 100 turundan bitenler."
   }
 }

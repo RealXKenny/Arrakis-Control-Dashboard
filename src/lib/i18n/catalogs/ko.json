@@ -5521,6 +5521,11 @@
     "Documentation": "문서",
     "Season ranking": "시즌 순위",
     "Each week gives 10 points for first place down to 1 for tenth.": "매주 1위는 10점, 10위는 1점을 받습니다.",
-    "Points": "점수"
+    "Points": "점수",
+    "Rounds played": "플레이한 라운드",
+    "Rounds won": "이긴 라운드",
+    "Biggest win": "최고 당첨",
+    "Your statistics": "내 통계",
+    "Finished rounds among your last 100.": "최근 100판 중 끝난 라운드."
   }
 }

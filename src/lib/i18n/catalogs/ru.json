@@ -5521,6 +5521,11 @@
     "Documentation": "Документация",
     "Season ranking": "Рейтинг сезона",
     "Each week gives 10 points for first place down to 1 for tenth.": "Каждую неделю первое место получает 10 очков, десятое — 1.",
-    "Points": "Очки"
+    "Points": "Очки",
+    "Rounds played": "Сыграно раундов",
+    "Rounds won": "Выиграно раундов",
+    "Biggest win": "Крупнейший выигрыш",
+    "Your statistics": "Ваша статистика",
+    "Finished rounds among your last 100.": "Завершённые раунды из последних 100."
   }
 }

@@ -9748,4 +9748,13 @@ export const PAGE_ROWS: ReadonlyArray<readonly [en: string, de: string, fr: stri
     "Chaque semaine rapporte 10 points à la première place, jusqu'à 1 point à la dixième.",
   ],
   ['Points', 'Punkte', 'Points'],
+  ['Rounds played', 'Gespielte Runden', 'Manches jouées'],
+  ['Rounds won', 'Gewonnene Runden', 'Manches gagnées'],
+  ['Biggest win', 'Größter Gewinn', 'Plus gros gain'],
+  ['Your statistics', 'Deine Statistik', 'Vos statistiques'],
+  [
+    'Finished rounds among your last 100.',
+    'Abgeschlossene Runden unter deinen letzten 100.',
+    'Manches terminées parmi vos 100 dernières.',
+  ],
 ];

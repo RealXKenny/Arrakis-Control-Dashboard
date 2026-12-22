@@ -5521,6 +5521,11 @@
     "Documentation": "ドキュメント",
     "Season ranking": "シーズンランキング",
     "Each week gives 10 points for first place down to 1 for tenth.": "各週の1位に10ポイント、10位に1ポイントが与えられます。",
-    "Points": "ポイント"
+    "Points": "ポイント",
+    "Rounds played": "プレイ回数",
+    "Rounds won": "勝利回数",
+    "Biggest win": "最高獲得額",
+    "Your statistics": "あなたの統計",
+    "Finished rounds among your last 100.": "直近100回のうち終了した回。"
   }
 }

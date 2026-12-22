@@ -5521,6 +5521,11 @@
     "Documentation": "Documentazione",
     "Season ranking": "Classifica stagionale",
     "Each week gives 10 points for first place down to 1 for tenth.": "Ogni settimana assegna 10 punti al primo posto fino a 1 al decimo.",
-    "Points": "Punti"
+    "Points": "Punti",
+    "Rounds played": "Turni giocati",
+    "Rounds won": "Turni vinti",
+    "Biggest win": "Vincita più alta",
+    "Your statistics": "Le tue statistiche",
+    "Finished rounds among your last 100.": "Turni conclusi tra gli ultimi 100."
   }
 }
