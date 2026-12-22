@@ -212,10 +212,10 @@ describe('roadmap page view', () => {
       query: 'map',
       group: '2027-Q2',
       status: 'planned' as const,
-      layout: 'cards' as const,
+      layout: 'list' as const,
     };
     const query = viewToQuery(view);
-    expect(query).toBe('?q=map&quarter=2027-Q2&status=planned&view=cards');
+    expect(query).toBe('?q=map&quarter=2027-Q2&status=planned&view=list');
     expect(viewFromParams(new URLSearchParams(query))).toEqual(view);
     expect(viewToQuery(DEFAULT_VIEW)).toBe('');
     expect(

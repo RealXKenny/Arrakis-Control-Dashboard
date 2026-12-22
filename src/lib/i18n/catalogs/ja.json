@@ -5516,6 +5516,8 @@
     "Depends on": "前提となる項目",
     "Related items": "関連項目",
     "Item ID": "項目ID",
-    "External reference": "外部の参照先"
+    "External reference": "外部の参照先",
+    "Economy": "経済",
+    "Documentation": "ドキュメント"
   }
 }

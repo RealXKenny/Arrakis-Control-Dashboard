@@ -5516,6 +5516,8 @@
     "Depends on": "Зависит от",
     "Related items": "Связанные пункты",
     "Item ID": "ID пункта",
-    "External reference": "Внешняя ссылка"
+    "External reference": "Внешняя ссылка",
+    "Economy": "Экономика",
+    "Documentation": "Документация"
   }
 }

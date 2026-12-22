@@ -9739,4 +9739,6 @@ export const PAGE_ROWS: ReadonlyArray<readonly [en: string, de: string, fr: stri
   ['Related items', 'Verwandte Einträge', 'Éléments liés'],
   ['Item ID', 'Eintrags-ID', 'ID de l’élément'],
   ['External reference', 'Externer Verweis', 'Référence externe'],
+  ['Economy', 'Wirtschaft', 'Économie'],
+  ['Documentation', 'Dokumentation', 'Documentation'],
 ];

@@ -11,9 +11,10 @@ describe('the roadmap data file', () => {
   });
 
   it('turns a row into a roadmap entry and refuses unknown fields', () => {
-    const row = { project: 'bot', number: 5, title: 'Thing', status: 'planned', target: '2027-03' };
+    const row = { id: 'a1b2c3d4', project: 'bot', number: 5, title: 'Thing', status: 'planned', target: '2027-03' };
     expect(parseRoadmapFile({ updatedAt: '2026-12-22', entries: [row] })[0]).toMatchObject({
-      id: 'RealXKenny/Arrakis-Control-Bot#5',
+      id: 'a1b2c3d4',
+      legacyId: 'RealXKenny/Arrakis-Control-Bot#5',
       category: 'bot',
       target: { year: 2027, month: 3 },
     });

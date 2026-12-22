@@ -37,6 +37,10 @@ export const AREA_LABELS: Record<string, string> = {
   localization: 'Localization',
   discord: 'Discord',
   database: 'Database',
+  accessibility: 'Accessibility',
+  economy: 'Economy',
+  security: 'Security',
+  documentation: 'Documentation',
 };
 
 /** "Jan 2027" in the reader's language. */
