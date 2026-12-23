@@ -932,23 +932,25 @@
       "project": "bot",
       "number": 208,
       "title": "Weekly goals DM",
-      "status": "planned",
+      "status": "released",
       "target": "2027-10",
       "summary": "A weekly direct message showing progress towards your goals, for members who opt in.",
       "area": "community",
-      "kind": "feature"
+      "kind": "feature",
+      "version": "3.0.2"
     },
     {
       "id": "5ad69169",
       "project": "bot",
       "number": 209,
       "title": "/remind with dashboard tasks",
-      "status": "planned",
+      "status": "released",
       "target": "2027-10",
       "summary": "Connect /remind with the tasks on the dashboard, so a task can remind you in Discord. Pairs with the dashboard's tasks with bot reminders.",
       "area": "community",
       "kind": "improvement",
-      "related": ["602e2bc4"]
+      "related": ["602e2bc4"],
+      "version": "3.0.2"
     },
     {
       "id": "ccde793b",
@@ -1257,11 +1259,12 @@
       "project": "bot",
       "number": 236,
       "title": "One game news feed",
-      "status": "planned",
+      "status": "released",
       "target": "2027-11",
       "summary": "One Discord feed of official game news, replacing the need to follow several sources.",
       "area": "integrations",
-      "kind": "feature"
+      "kind": "feature",
+      "version": "3.0.2"
     },
     {
       "id": "41e571d1",
@@ -2579,12 +2582,13 @@
       "project": "dashboard",
       "number": 293,
       "title": "Tasks with bot reminders",
-      "status": "planned",
+      "status": "released",
       "target": "2027-10",
       "summary": "Tasks on the dashboard can remind you through the bot.",
       "area": "dashboard",
       "kind": "feature",
-      "related": ["5ad69169"]
+      "related": ["5ad69169"],
+      "version": "3.0.2"
     },
     {
       "id": "7d490010",

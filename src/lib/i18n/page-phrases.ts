@@ -9963,4 +9963,14 @@ export const PAGE_ROWS: ReadonlyArray<readonly [en: string, de: string, fr: stri
     'Merci pour une année de plus sur Arrakis. Revivez-la dans Unwrapped.',
   ],
   ['Unwrapped', 'Unwrapped', 'Unwrapped'],
+  [
+    'Send me Discord DMs for due tasks each morning and my goals each Monday',
+    'Schick mir Discord-DMs: morgens fällige Aufgaben, montags meine Ziele',
+    'M’envoyer en MP Discord les tâches à échéance chaque matin et mes objectifs chaque lundi',
+  ],
+  [
+    'Task reminders are unavailable right now.',
+    'Aufgabenerinnerungen sind gerade nicht verfügbar.',
+    'Les rappels de tâches sont indisponibles.',
+  ],
 ];
