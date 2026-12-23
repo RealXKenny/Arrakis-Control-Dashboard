@@ -235,6 +235,41 @@ export function withoutRestart(counts: DayCounts | undefined, allowance = RESTAR
   };
 }
 
+/** An outage this short is often one slow check, so it is not counted until it lasts longer. */
+export const UNCONFIRMED_MINUTES = 5;
+
+/**
+ * A day's counts without unconfirmed blips: a day with five minutes or fewer of downtime (or of degraded time) counts
+ * them as up. Only daily totals are stored, so several short blips that add up to more do count.
+ */
+export function withoutBlips(counts: DayCounts | undefined): DayCounts {
+  const down = counts?.down ?? 0;
+  const degraded = counts?.degraded ?? 0;
+  const forgivenDown = down <= UNCONFIRMED_MINUTES ? down : 0;
+  const forgivenDegraded = degraded <= UNCONFIRMED_MINUTES ? degraded : 0;
+  return {
+    ...counts,
+    operational: (counts?.operational ?? 0) + forgivenDown + forgivenDegraded,
+    down: down - forgivenDown,
+    degraded: degraded - forgivenDegraded,
+  };
+}
+
+/** The change list without blips: a fault that cleared within five minutes is left out, both ways. Newest first. */
+export function confirmedEvents(events: StatusEvent[]): StatusEvent[] {
+  const dropped = new Set<StatusEvent>();
+  const recovery = new Map<string, StatusEvent>();
+  for (const event of events) {
+    if (event.to === 'operational') recovery.set(event.id, event);
+    else if (event.from === 'operational') {
+      const ended = recovery.get(event.id);
+      if (ended && ended.at - event.at <= UNCONFIRMED_MINUTES * 60_000) dropped.add(event).add(ended);
+      recovery.delete(event.id);
+    }
+  }
+  return events.filter((event) => !dropped.has(event));
+}
+
 /**
  * One day of one-minute checks as a bar. Degraded minutes count as up (the service answered); "off" and "unknown"
  * minutes count as no data. A day turns red after five minutes down, amber after any down minute or five degraded.
