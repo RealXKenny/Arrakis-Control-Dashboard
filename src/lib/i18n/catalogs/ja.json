@@ -5598,6 +5598,7 @@
     "Closing saves the transcript and deletes the Discord channel.": "終了すると記録が保存され、Discord のチャンネルは削除されます。",
     "All tickets": "すべてのチケット",
     "Support tickets from Discord. Replies, claims and closing go through the bot.": "Discord のサポートチケットです。返信、担当、終了はボットを通じて行います。",
-    "Support tickets": "サポートチケット"
+    "Support tickets": "サポートチケット",
+    "More requests than usual are failing.": "通常より多くのリクエストが失敗しています。"
   }
 }

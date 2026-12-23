@@ -95,3 +95,7 @@ get warned before that happens.
   (35 days) and `:report` (14 days). Only the two leased workers write them.
 - Limits: `MEMORY USAGE` samples large collections (Redis' default of five elements), so sizes are estimates. A key
   that expires between `SCAN` and `MEMORY USAGE` counts as 0 bytes.
+
+## Failing requests
+
+The status check watches the share of requests that end in a server error. At 10% or more over five minutes (with at least 50 requests), the Dashboard card shows as degraded, a warning is logged, and each user in `OWNER_DISCORD_USER_IDS` gets a direct message. It clears below 5%, with a second message. The messages need `DISCORD_BOT_TOKEN`. The count covers the instance that runs the check, and starts again when it restarts.

@@ -5598,6 +5598,7 @@
     "Closing saves the transcript and deletes the Discord channel.": "При закрытии расшифровка сохраняется, а канал Discord удаляется.",
     "All tickets": "Все тикеты",
     "Support tickets from Discord. Replies, claims and closing go through the bot.": "Тикеты поддержки из Discord. Ответы, назначение и закрытие идут через бота.",
-    "Support tickets": "Тикеты поддержки"
+    "Support tickets": "Тикеты поддержки",
+    "More requests than usual are failing.": "Запросов с ошибками больше обычного."
   }
 }

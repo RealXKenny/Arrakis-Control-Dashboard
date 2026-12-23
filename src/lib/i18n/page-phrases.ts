@@ -9893,4 +9893,9 @@ export const PAGE_ROWS: ReadonlyArray<readonly [en: string, de: string, fr: stri
     'Les tickets d’assistance de Discord. Réponses, prises en charge et fermetures passent par le bot.',
   ],
   ['Support tickets', 'Support-Tickets', 'Tickets d’assistance'],
+  [
+    'More requests than usual are failing.',
+    'Mehr Anfragen als üblich schlagen fehl.',
+    'Plus de requêtes que d’habitude échouent.',
+  ],
 ];

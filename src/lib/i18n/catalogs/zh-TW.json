@@ -5598,6 +5598,7 @@
     "Closing saves the transcript and deletes the Discord channel.": "關閉後會儲存紀錄並刪除 Discord 頻道。",
     "All tickets": "所有工單",
     "Support tickets from Discord. Replies, claims and closing go through the bot.": "來自 Discord 的支援工單。回覆、認領和關閉皆透過機器人完成。",
-    "Support tickets": "支援工單"
+    "Support tickets": "支援工單",
+    "More requests than usual are failing.": "失敗的請求比平常多。"
   }
 }

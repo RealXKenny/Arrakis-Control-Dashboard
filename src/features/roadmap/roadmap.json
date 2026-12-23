@@ -124,9 +124,7 @@
       "summary": "Connect /suggestions with the roadmap, so members can see when their suggestion became a planned item and follow its progress.",
       "area": "community",
       "kind": "feature",
-      "related": [
-        "ee7f2f14"
-      ]
+      "related": ["ee7f2f14"]
     },
     {
       "id": "7f58c69c",
@@ -302,9 +300,7 @@
       "summary": "Ask members to rate how a ticket was handled once it closes, so staff can see where support falls short. Ticket review ratings already exist in the bot, so the remaining scope needs to be confirmed before work starts.",
       "area": "community",
       "kind": "feature",
-      "related": [
-        "5ac54d73"
-      ],
+      "related": ["5ac54d73"],
       "version": "3.0.1"
     },
     {
@@ -364,9 +360,7 @@
       "summary": "Link a Discord account by typing a code in game chat. Today the game sends you a code to enter in Discord; this would offer the other direction through the existing chat bridge.",
       "area": "player linking",
       "kind": "feature",
-      "related": [
-        "227b49ec"
-      ]
+      "related": ["227b49ec"]
     },
     {
       "id": "25777546",
@@ -401,9 +395,7 @@
       "summary": "Support more than one game server from one bot: status, chat, commands and leaderboards would need to say which server they mean. A large change shared with the dashboard's multiple-server item.",
       "area": "integrations",
       "kind": "feature",
-      "related": [
-        "a563b6a5"
-      ]
+      "related": ["a563b6a5"]
     },
     {
       "id": "c2fbd8fe",
@@ -416,9 +408,7 @@
       "summary": "A board where members post jobs, such as gathering or escort, and others take them on. Shares its data with the dashboard's contracts board.",
       "area": "community",
       "kind": "feature",
-      "related": [
-        "0560899b"
-      ]
+      "related": ["0560899b"]
     },
     {
       "id": "fd6e7f34",
@@ -430,9 +420,7 @@
       "summary": "Order an item from a crafter: members post what they need and crafters accept. Pairs with the dashboard's crafting orders.",
       "area": "community",
       "kind": "feature",
-      "related": [
-        "6b81bb77"
-      ]
+      "related": ["6b81bb77"]
     },
     {
       "id": "ca30374e",
@@ -444,10 +432,7 @@
       "summary": "Private Discord channels shared by the guilds of an alliance, so allied guilds can coordinate. Extends the existing guild channels and depends on alliances being recorded.",
       "area": "community",
       "kind": "feature",
-      "related": [
-        "ec342d92",
-        "b51d34d6"
-      ]
+      "related": ["ec342d92", "b51d34d6"]
     },
     {
       "id": "8d157026",
@@ -459,9 +444,7 @@
       "summary": "Threads where an experienced player helps a newcomer, giving new members a clear place to ask questions. Pairs with mentor matching on the dashboard.",
       "area": "community",
       "kind": "feature",
-      "related": [
-        "b44a03d6"
-      ]
+      "related": ["b44a03d6"]
     },
     {
       "id": "6684cc04",
@@ -474,9 +457,7 @@
       "summary": "/duty on and /duty off give staff the duty role set in DUTY_ROLE_ID, so members can see who is available and staff are only pinged while on duty.",
       "area": "moderation",
       "kind": "feature",
-      "related": [
-        "2634ce46"
-      ]
+      "related": ["2634ce46"]
     },
     {
       "id": "b787f77d",
@@ -489,9 +470,7 @@
       "summary": "/moderation evidence attaches a note or link to a moderation case, so the reason behind an action stays with it.",
       "area": "moderation",
       "kind": "feature",
-      "related": [
-        "62c17844"
-      ]
+      "related": ["62c17844"]
     },
     {
       "id": "d73fa53b",
@@ -620,9 +599,7 @@
       "summary": "/build shares a saved build, such as a skill or gear setup, in Discord. Depends on the dashboard's build planner items.",
       "area": "community",
       "kind": "feature",
-      "related": [
-        "fa3a1352"
-      ]
+      "related": ["fa3a1352"]
     },
     {
       "id": "f8a55bde",
@@ -634,9 +611,7 @@
       "summary": "/loan lends Solaris between members and records what is owed. Pairs with member loans on the dashboard and needs clear rules for unpaid loans.",
       "area": "community",
       "kind": "feature",
-      "related": [
-        "88513131"
-      ]
+      "related": ["88513131"]
     },
     {
       "id": "367d6aa6",
@@ -660,9 +635,7 @@
       "summary": "A weekly hall of fame post in Discord. Set HALL_OF_FAME_CHANNEL_ID to turn it on.",
       "area": "community",
       "kind": "feature",
-      "related": [
-        "8cdca010"
-      ]
+      "related": ["8cdca010"]
     },
     {
       "id": "788e7f15",
@@ -685,9 +658,7 @@
       "summary": "Move a game character link to a member's new Discord account, so changing accounts does not lose their link and history.",
       "area": "player linking",
       "kind": "feature",
-      "related": [
-        "f2c71ec9"
-      ]
+      "related": ["f2c71ec9"]
     },
     {
       "id": "b51d34d6",
@@ -699,12 +670,8 @@
       "summary": "A chat channel relayed between the guilds of an alliance, in the game and Discord. Depends on alliances and the existing chat bridge.",
       "area": "chat bridge",
       "kind": "feature",
-      "related": [
-        "ca30374e"
-      ],
-      "dependsOn": [
-        "ca30374e"
-      ]
+      "related": ["ca30374e"],
+      "dependsOn": ["ca30374e"]
     },
     {
       "id": "2a2587c2",
@@ -775,9 +742,7 @@
       "summary": "Run tournaments with signups and brackets from Discord. Shares results with the dashboard's tournament item.",
       "area": "community",
       "kind": "feature",
-      "related": [
-        "2834d5aa"
-      ]
+      "related": ["2834d5aa"]
     },
     {
       "id": "5b97e10d",
@@ -790,9 +755,7 @@
       "summary": "/spotlight highlights a community member, to recognise people who contribute.",
       "area": "community",
       "kind": "feature",
-      "related": [
-        "87ca5462"
-      ]
+      "related": ["87ca5462"]
     },
     {
       "id": "fefddad0",
@@ -827,9 +790,7 @@
       "summary": "A limited-time autumn event run through the bot. Activities and rewards are not decided yet.",
       "area": "community",
       "kind": "feature",
-      "related": [
-        "541ba0b5"
-      ]
+      "related": ["541ba0b5"]
     },
     {
       "id": "54a2e6e9",
@@ -878,9 +839,7 @@
       "summary": "/tickets queue lists open tickets for staff, so nothing waits unnoticed.",
       "area": "community",
       "kind": "feature",
-      "related": [
-        "2cf3b257"
-      ]
+      "related": ["2cf3b257"]
     },
     {
       "id": "5e89b3d2",
@@ -949,9 +908,7 @@
       "summary": "A limited-time Halloween event run through the bot. Activities and rewards are not decided yet.",
       "area": "community",
       "kind": "feature",
-      "related": [
-        "f145dc9f"
-      ]
+      "related": ["f145dc9f"]
     },
     {
       "id": "82417b21",
@@ -986,9 +943,7 @@
       "summary": "Connect /remind with the tasks on the dashboard, so a task can remind you in Discord. Pairs with the dashboard's tasks with bot reminders.",
       "area": "community",
       "kind": "improvement",
-      "related": [
-        "602e2bc4"
-      ]
+      "related": ["602e2bc4"]
     },
     {
       "id": "ccde793b",
@@ -1000,9 +955,7 @@
       "summary": "A permanent ban needs a second staff member to approve it, reducing mistakes and misuse. Pairs with the dashboard's two-staff permabans.",
       "area": "moderation",
       "kind": "feature",
-      "related": [
-        "eaf67415"
-      ],
+      "related": ["eaf67415"],
       "version": "3.0.2"
     },
     {
@@ -1099,9 +1052,7 @@
       "summary": "Use the right singular and plural forms in every language wherever the bot shows a count.",
       "area": "localization",
       "kind": "bug",
-      "related": [
-        "1143eb49"
-      ]
+      "related": ["1143eb49"]
     },
     {
       "id": "94678ffc",
@@ -1113,9 +1064,7 @@
       "summary": "Practise outages on purpose, such as the database or game server being unreachable, and fix whatever does not recover cleanly.",
       "area": "infrastructure",
       "kind": "improvement",
-      "related": [
-        "02790c75"
-      ]
+      "related": ["02790c75"]
     },
     {
       "id": "22fe3437",
@@ -1127,9 +1076,7 @@
       "summary": "Test data that looks like a real community, so layouts and performance are checked with realistic names and volumes.",
       "area": "infrastructure",
       "kind": "improvement",
-      "related": [
-        "63c8cefe"
-      ]
+      "related": ["63c8cefe"]
     },
     {
       "id": "f4be019e",
@@ -1141,9 +1088,7 @@
       "summary": "Mark one year of Arrakis Control with a celebration in Discord that looks back at the community's year.",
       "area": "community",
       "kind": "feature",
-      "related": [
-        "34632f59"
-      ]
+      "related": ["34632f59"]
     },
     {
       "id": "038b0115",
@@ -1156,9 +1101,7 @@
       "summary": "/unwrapped gives each member a summary of their year in Discord. The dashboard already has Unwrapped; this brings it to the bot.",
       "area": "community",
       "kind": "feature",
-      "related": [
-        "7ca4ec2b"
-      ]
+      "related": ["7ca4ec2b"]
     },
     {
       "id": "75d59050",
@@ -1170,9 +1113,7 @@
       "summary": "A year-in-review post for each guild, covering what it did over the year.",
       "area": "community",
       "kind": "feature",
-      "related": [
-        "669a6623"
-      ]
+      "related": ["669a6623"]
     },
     {
       "id": "5050b391",
@@ -1184,9 +1125,7 @@
       "summary": "A post of community records, such as the best results on the leaderboards, so achievements are celebrated.",
       "area": "community",
       "kind": "feature",
-      "related": [
-        "f50fde14"
-      ]
+      "related": ["f50fde14"]
     },
     {
       "id": "6833affa",
@@ -1198,9 +1137,7 @@
       "summary": "/leaderboard friends ranks you against only the players you follow.",
       "area": "community",
       "kind": "feature",
-      "related": [
-        "3027c705"
-      ],
+      "related": ["3027c705"],
       "version": "3.0.2"
     },
     {
@@ -1283,9 +1220,7 @@
       "summary": "Move to a newer PostgreSQL major version with a tested upgrade path and instructions for installations.",
       "area": "database",
       "kind": "improvement",
-      "related": [
-        "609a3f6a"
-      ]
+      "related": ["609a3f6a"]
     },
     {
       "id": "cc756db9",
@@ -1330,9 +1265,7 @@
       "summary": "The advent calendar in Discord. The bot already has /advent, which shows today's door; the remaining scope for this item needs to be confirmed.",
       "area": "community",
       "kind": "feature",
-      "related": [
-        "5cf3e0f3"
-      ],
+      "related": ["5cf3e0f3"],
       "version": "3.0.1"
     },
     {
@@ -1368,9 +1301,7 @@
       "summary": "A countdown to the New Year posted in Discord, using the same New York time as other deadlines.",
       "area": "community",
       "kind": "feature",
-      "related": [
-        "eaaf42e1"
-      ],
+      "related": ["eaaf42e1"],
       "version": "3.0.2"
     },
     {
@@ -1406,9 +1337,7 @@
       "summary": "/moderation report counts a year's moderation cases by kind, for staff review.",
       "area": "moderation",
       "kind": "feature",
-      "related": [
-        "9edcb336"
-      ]
+      "related": ["9edcb336"]
     },
     {
       "id": "9d726763",
@@ -1443,9 +1372,7 @@
       "summary": "Practise restoring from backups after a disaster and write down how long it takes and what was missing.",
       "area": "database",
       "kind": "improvement",
-      "related": [
-        "daec8537"
-      ]
+      "related": ["daec8537"]
     },
     {
       "id": "609a3f6a",
@@ -1457,10 +1384,7 @@
       "summary": "Move to the Node.js, library and database versions that are supported through 2028.",
       "area": "infrastructure",
       "kind": "improvement",
-      "related": [
-        "9b322f9b",
-        "82e09c71"
-      ]
+      "related": ["9b322f9b", "82e09c71"]
     },
     {
       "id": "ec9be302",
@@ -1472,9 +1396,7 @@
       "summary": "Keep the full automated test run under twenty minutes so changes are checked quickly.",
       "area": "infrastructure",
       "kind": "improvement",
-      "related": [
-        "26cce425"
-      ]
+      "related": ["26cce425"]
     },
     {
       "id": "f476e790",
@@ -1508,9 +1430,7 @@
       "summary": "Collect suggestions for 2028 from the community and staff to plan the next roadmap.",
       "area": "community",
       "kind": "improvement",
-      "related": [
-        "773921ae"
-      ]
+      "related": ["773921ae"]
     },
     {
       "id": "590424ea",
@@ -1848,11 +1768,12 @@
       "project": "dashboard",
       "number": 200,
       "title": "Error rate alerts",
-      "status": "planned",
+      "status": "released",
       "target": "2027-05",
       "summary": "Alert the owner when the share of failing requests rises.",
       "area": "infrastructure",
-      "kind": "feature"
+      "kind": "feature",
+      "version": "3.0.2"
     },
     {
       "id": "406e56c3",
@@ -1967,9 +1888,7 @@
       "summary": "Show more than one game server in one dashboard, with every page saying which server it means. A large change shared with the bot.",
       "area": "integrations",
       "kind": "feature",
-      "related": [
-        "50f08202"
-      ]
+      "related": ["50f08202"]
     },
     {
       "id": "ecef301b",
@@ -2005,9 +1924,7 @@
       "summary": "A board for jobs members offer and take on, shared with the bot.",
       "area": "community",
       "kind": "feature",
-      "related": [
-        "c2fbd8fe"
-      ]
+      "related": ["c2fbd8fe"]
     },
     {
       "id": "6b81bb77",
@@ -2019,9 +1936,7 @@
       "summary": "Order items from crafters and track the order, shared with the bot.",
       "area": "economy",
       "kind": "feature",
-      "related": [
-        "fd6e7f34"
-      ]
+      "related": ["fd6e7f34"]
     },
     {
       "id": "ec342d92",
@@ -2033,9 +1948,7 @@
       "summary": "Record alliances between guilds and give allied guilds shared views.",
       "area": "community",
       "kind": "feature",
-      "related": [
-        "ca30374e"
-      ]
+      "related": ["ca30374e"]
     },
     {
       "id": "26fea168",
@@ -2058,9 +1971,7 @@
       "summary": "Match newcomers with experienced players who offer help, shared with the bot's mentor threads.",
       "area": "community",
       "kind": "feature",
-      "related": [
-        "8d157026"
-      ]
+      "related": ["8d157026"]
     },
     {
       "id": "2634ce46",
@@ -2072,9 +1983,7 @@
       "summary": "A roster showing which staff are on duty and when, shared with /duty.",
       "area": "moderation",
       "kind": "feature",
-      "related": [
-        "6684cc04"
-      ]
+      "related": ["6684cc04"]
     },
     {
       "id": "62c17844",
@@ -2086,9 +1995,7 @@
       "summary": "Show and add evidence on moderation cases in the dashboard, matching /moderation evidence.",
       "area": "moderation",
       "kind": "feature",
-      "related": [
-        "b787f77d"
-      ]
+      "related": ["b787f77d"]
     },
     {
       "id": "3b7b3527",
@@ -2112,9 +2019,7 @@
       "summary": "Copy settings from one game server to another. Depends on support for multiple servers.",
       "area": "dashboard",
       "kind": "feature",
-      "dependsOn": [
-        "a563b6a5"
-      ]
+      "dependsOn": ["a563b6a5"]
     },
     {
       "id": "63851d8e",
@@ -2260,9 +2165,7 @@
       "summary": "Plan and share skill builds.",
       "area": "dashboard",
       "kind": "feature",
-      "related": [
-        "e8c533a1"
-      ]
+      "related": ["e8c533a1"]
     },
     {
       "id": "88513131",
@@ -2274,9 +2177,7 @@
       "summary": "Loans between members, with the amount and repayment recorded. Needs clear rules for unpaid loans.",
       "area": "economy",
       "kind": "feature",
-      "related": [
-        "f8a55bde"
-      ]
+      "related": ["f8a55bde"]
     },
     {
       "id": "019e51af",
@@ -2321,9 +2222,7 @@
       "summary": "A hall of fame of past winners. The dashboard already has a Hall of fame page; the remaining scope needs to be confirmed.",
       "area": "community",
       "kind": "feature",
-      "related": [
-        "0874e19a"
-      ],
+      "related": ["0874e19a"],
       "version": "3.0.1"
     },
     {
@@ -2416,9 +2315,7 @@
       "summary": "Run tournaments with signups and brackets on the dashboard, shared with the bot.",
       "area": "community",
       "kind": "feature",
-      "related": [
-        "0c92dc34"
-      ]
+      "related": ["0c92dc34"]
     },
     {
       "id": "ff651823",
@@ -2441,9 +2338,7 @@
       "summary": "A limited-time autumn season with its own goals and rewards.",
       "area": "community",
       "kind": "feature",
-      "related": [
-        "540a74d7"
-      ]
+      "related": ["540a74d7"]
     },
     {
       "id": "87ca5462",
@@ -2455,9 +2350,7 @@
       "summary": "Highlight community members, matching the bot's /spotlight.",
       "area": "community",
       "kind": "feature",
-      "related": [
-        "5b97e10d"
-      ]
+      "related": ["5b97e10d"]
     },
     {
       "id": "344f814c",
@@ -2605,9 +2498,7 @@
       "summary": "A limited-time Halloween season on the dashboard.",
       "area": "community",
       "kind": "feature",
-      "related": [
-        "7004594b"
-      ]
+      "related": ["7004594b"]
     },
     {
       "id": "4440e539",
@@ -2675,9 +2566,7 @@
       "summary": "Tasks on the dashboard can remind you through the bot.",
       "area": "dashboard",
       "kind": "feature",
-      "related": [
-        "5ad69169"
-      ]
+      "related": ["5ad69169"]
     },
     {
       "id": "7d490010",
@@ -2735,9 +2624,7 @@
       "summary": "A permanent ban needs a second staff member to approve it, shared with the bot.",
       "area": "moderation",
       "kind": "feature",
-      "related": [
-        "ccde793b"
-      ]
+      "related": ["ccde793b"]
     },
     {
       "id": "36d51411",
@@ -2784,9 +2671,7 @@
       "summary": "Practise outages of Redis, the game server and Discord, and fix what does not recover.",
       "area": "infrastructure",
       "kind": "improvement",
-      "related": [
-        "94678ffc"
-      ]
+      "related": ["94678ffc"]
     },
     {
       "id": "63c8cefe",
@@ -2798,9 +2683,7 @@
       "summary": "Realistic test data for checking layouts and performance.",
       "area": "infrastructure",
       "kind": "improvement",
-      "related": [
-        "22fe3437"
-      ],
+      "related": ["22fe3437"],
       "version": "3.0.2"
     },
     {
@@ -2813,9 +2696,7 @@
       "summary": "Use correct singular and plural forms in every language.",
       "area": "localization",
       "kind": "bug",
-      "related": [
-        "a86d4d87"
-      ]
+      "related": ["a86d4d87"]
     },
     {
       "id": "5a611674",
@@ -2838,9 +2719,7 @@
       "summary": "Mark one year of Arrakis Control on the dashboard.",
       "area": "community",
       "kind": "feature",
-      "related": [
-        "f4be019e"
-      ]
+      "related": ["f4be019e"]
     },
     {
       "id": "7ca4ec2b",
@@ -2853,9 +2732,7 @@
       "summary": "A look back at your year. The dashboard already has Unwrapped, including a video; the remaining scope needs to be confirmed.",
       "area": "community",
       "kind": "feature",
-      "related": [
-        "038b0115"
-      ],
+      "related": ["038b0115"],
       "version": "3.0.1"
     },
     {
@@ -2868,9 +2745,7 @@
       "summary": "A year-in-review page for each guild.",
       "area": "community",
       "kind": "feature",
-      "related": [
-        "75d59050"
-      ]
+      "related": ["75d59050"]
     },
     {
       "id": "1578d944",
@@ -2893,9 +2768,7 @@
       "summary": "Community records on one page.",
       "area": "community",
       "kind": "feature",
-      "related": [
-        "5050b391"
-      ]
+      "related": ["5050b391"]
     },
     {
       "id": "3027c705",
@@ -2907,9 +2780,7 @@
       "summary": "Leaderboards limited to the players you follow.",
       "area": "community",
       "kind": "feature",
-      "related": [
-        "6833affa"
-      ]
+      "related": ["6833affa"]
     },
     {
       "id": "180e6128",
@@ -3044,9 +2915,7 @@
       "summary": "The advent calendar. The dashboard already has one with a gift behind each door from December 1 to 25; the remaining scope needs to be confirmed.",
       "area": "community",
       "kind": "feature",
-      "related": [
-        "41e571d1"
-      ],
+      "related": ["41e571d1"],
       "version": "3.0.1"
     },
     {
@@ -3071,9 +2940,7 @@
       "summary": "A countdown to special dates. Release 3.0.2 adds the Christmas countdown and a Christmas Day surprise; countdowns for other events remain.",
       "area": "community",
       "kind": "feature",
-      "related": [
-        "41835d98"
-      ],
+      "related": ["41835d98"],
       "version": "3.0.2"
     },
     {
@@ -3143,9 +3010,7 @@
       "summary": "A summary of moderation activity for staff.",
       "area": "moderation",
       "kind": "feature",
-      "related": [
-        "dafa0f6e"
-      ],
+      "related": ["dafa0f6e"],
       "version": "3.0.2"
     },
     {
@@ -3192,9 +3057,7 @@
       "summary": "Practise restoring the dashboard after a disaster and record the steps.",
       "area": "database",
       "kind": "improvement",
-      "related": [
-        "1827f78a"
-      ]
+      "related": ["1827f78a"]
     },
     {
       "id": "82e09c71",
@@ -3206,9 +3069,7 @@
       "summary": "Move to the runtime and library versions supported through 2028.",
       "area": "infrastructure",
       "kind": "improvement",
-      "related": [
-        "609a3f6a"
-      ]
+      "related": ["609a3f6a"]
     },
     {
       "id": "26cce425",
@@ -3220,9 +3081,7 @@
       "summary": "Keep the full test run under thirty minutes.",
       "area": "infrastructure",
       "kind": "improvement",
-      "related": [
-        "ec9be302"
-      ]
+      "related": ["ec9be302"]
     },
     {
       "id": "e2b5c932",

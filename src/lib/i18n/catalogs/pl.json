@@ -5598,6 +5598,7 @@
     "Closing saves the transcript and deletes the Discord channel.": "Zamknięcie zapisuje transkrypcję i usuwa kanał Discord.",
     "All tickets": "Wszystkie zgłoszenia",
     "Support tickets from Discord. Replies, claims and closing go through the bot.": "Zgłoszenia pomocy z Discorda. Odpowiedzi, przejęcia i zamykanie obsługuje bot.",
-    "Support tickets": "Zgłoszenia pomocy"
+    "Support tickets": "Zgłoszenia pomocy",
+    "More requests than usual are failing.": "Więcej żądań niż zwykle kończy się błędem."
   }
 }

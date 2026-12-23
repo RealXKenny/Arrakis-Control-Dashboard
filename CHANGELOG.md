@@ -12,6 +12,7 @@
 - **Lights that flicker one by one**: every light on the corner pines now flickers on its own.
 - **Guild checklists**: the guild leader makes shared lists, and any member can tick items off.
 - **Tickets on the dashboard**: staff read and answer support tickets under Moderation → Tickets, claim, release, close and reopen them, and see new messages without refreshing. Closed transcripts now look like a Discord conversation.
+- **Failing-request alerts**: the owner gets a direct message and the status board shows a warning when the share of failing requests rises.
 - **Season ranking on the races**: each month's weekly top tens add up to a season table.
 - **Translation coverage**: `npm run translations:coverage` lists page text that no language can translate yet.
 - **Your money records**: Personal data can now download your bank and casino records.

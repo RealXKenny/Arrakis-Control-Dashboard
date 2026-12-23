@@ -5598,6 +5598,7 @@
     "Closing saves the transcript and deletes the Discord channel.": "Kapatınca döküm kaydedilir ve Discord kanalı silinir.",
     "All tickets": "Tüm talepler",
     "Support tickets from Discord. Replies, claims and closing go through the bot.": "Discord destek talepleri. Yanıtlama, üstlenme ve kapatma bot üzerinden yapılır.",
-    "Support tickets": "Destek talepleri"
+    "Support tickets": "Destek talepleri",
+    "More requests than usual are failing.": "Normalden fazla istek başarısız oluyor."
   }
 }
