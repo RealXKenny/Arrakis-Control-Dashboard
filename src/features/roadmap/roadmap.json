@@ -598,24 +598,26 @@
       "project": "bot",
       "number": 178,
       "title": "/build",
-      "status": "planned",
+      "status": "released",
       "target": "2027-08",
       "summary": "/build shares a saved build, such as a skill or gear setup, in Discord. Depends on the dashboard's build planner items.",
       "area": "community",
       "kind": "feature",
-      "related": ["fa3a1352"]
+      "related": ["fa3a1352"],
+      "version": "3.0.2"
     },
     {
       "id": "f8a55bde",
       "project": "bot",
       "number": 179,
       "title": "/loan",
-      "status": "planned",
+      "status": "released",
       "target": "2027-08",
       "summary": "/loan lends Solaris between members and records what is owed. Pairs with member loans on the dashboard and needs clear rules for unpaid loans.",
       "area": "community",
       "kind": "feature",
-      "related": ["88513131"]
+      "related": ["88513131"],
+      "version": "3.0.2"
     },
     {
       "id": "367d6aa6",
@@ -740,13 +742,14 @@
       "project": "bot",
       "number": 191,
       "title": "Tournament brackets",
-      "status": "planned",
+      "status": "released",
       "target": "2027-09",
       "priority": "high",
       "summary": "Run tournaments with signups and brackets from Discord. Shares results with the dashboard's tournament item.",
       "area": "community",
       "kind": "feature",
-      "related": ["2834d5aa"]
+      "related": ["2834d5aa"],
+      "version": "3.0.2"
     },
     {
       "id": "5b97e10d",
@@ -778,11 +781,12 @@
       "project": "bot",
       "number": 194,
       "title": "Top clips",
-      "status": "planned",
+      "status": "released",
       "target": "2027-09",
       "summary": "Collect and show the community's favourite gameplay clips.",
       "area": "community",
-      "kind": "feature"
+      "kind": "feature",
+      "version": "3.0.2"
     },
     {
       "id": "540a74d7",
@@ -2154,57 +2158,62 @@
       "project": "dashboard",
       "number": 240,
       "title": "Build history",
-      "status": "planned",
+      "status": "released",
       "target": "2027-08",
       "summary": "Keep the history of a build or base over time.",
       "area": "dashboard",
-      "kind": "feature"
+      "kind": "feature",
+      "version": "3.0.2"
     },
     {
       "id": "f981d55c",
       "project": "dashboard",
       "number": 241,
       "title": "Vehicle loadouts",
-      "status": "planned",
+      "status": "released",
       "target": "2027-08",
       "summary": "Save and compare equipment setups for vehicles.",
       "area": "dashboard",
-      "kind": "feature"
+      "kind": "feature",
+      "version": "3.0.2"
     },
     {
       "id": "fde13c5c",
       "project": "dashboard",
       "number": 242,
       "title": "Gear planner",
-      "status": "planned",
+      "status": "released",
       "target": "2027-08",
       "summary": "Plan a gear setup before crafting it.",
       "area": "dashboard",
-      "kind": "feature"
+      "kind": "feature",
+      "version": "3.0.2"
     },
     {
       "id": "fa3a1352",
       "project": "dashboard",
       "number": 243,
       "title": "Skill builds",
-      "status": "planned",
+      "status": "released",
       "target": "2027-08",
       "summary": "Plan and share skill builds.",
       "area": "dashboard",
       "kind": "feature",
-      "related": ["e8c533a1"]
+      "related": ["e8c533a1"],
+      "version": "3.0.2"
     },
     {
       "id": "88513131",
       "project": "dashboard",
       "number": 244,
       "title": "Member loans",
-      "status": "planned",
+      "status": "released",
       "target": "2027-08",
       "summary": "Loans between members, with the amount and repayment recorded. Needs clear rules for unpaid loans.",
       "area": "economy",
       "kind": "feature",
-      "related": ["f8a55bde"]
+      "related": ["f8a55bde"],
+      "version": "3.0.2"
     },
     {
       "id": "019e51af",
@@ -2339,13 +2348,14 @@
       "project": "dashboard",
       "number": 267,
       "title": "Tournaments",
-      "status": "planned",
+      "status": "released",
       "target": "2027-09",
       "priority": "high",
       "summary": "Run tournaments with signups and brackets on the dashboard, shared with the bot.",
       "area": "community",
       "kind": "feature",
-      "related": ["0c92dc34"]
+      "related": ["0c92dc34"],
+      "version": "3.0.2"
     },
     {
       "id": "ff651823",
@@ -2388,11 +2398,12 @@
       "project": "dashboard",
       "number": 273,
       "title": "Clips",
-      "status": "planned",
+      "status": "released",
       "target": "2027-09",
       "summary": "Share and watch gameplay clips.",
       "area": "community",
-      "kind": "feature"
+      "kind": "feature",
+      "version": "3.0.2"
     },
     {
       "id": "468577d3",

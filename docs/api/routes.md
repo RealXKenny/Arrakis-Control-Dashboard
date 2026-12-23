@@ -49,6 +49,7 @@ edit this page by hand. What each route takes and returns is in the other pages 
 | `/api/v1/bot/bases`                                                            | GET               | `src/pages/api/v1/bot/bases.ts`                                                                |
 | `/api/v1/bot/bounties`                                                         | POST              | `src/pages/api/v1/bot/bounties.ts`                                                             |
 | `/api/v1/bot/bounty-claims`                                                    | GET               | `src/pages/api/v1/bot/bounty-claims.ts`                                                        |
+| `/api/v1/bot/clubs`                                                            | POST              | `src/pages/api/v1/bot/clubs.ts`                                                                |
 | `/api/v1/bot/community-xp`                                                     | POST              | `src/pages/api/v1/bot/community-xp.ts`                                                         |
 | `/api/v1/bot/control`                                                          | POST              | `src/pages/api/v1/bot/control.ts`                                                              |
 | `/api/v1/bot/database`                                                         | POST              | `src/pages/api/v1/bot/database.ts`                                                             |
@@ -152,6 +153,7 @@ edit this page by hand. What each route takes and returns is in the other pages 
 | `/api/v2/chat/mutes`                                                           | GET, POST         | `src/app/api/v2/chat/mutes/route.ts`                                                           |
 | `/api/v2/chat/search`                                                          | GET               | `src/app/api/v2/chat/search/route.ts`                                                          |
 | `/api/v2/chat/stream`                                                          | GET               | `src/app/api/v2/chat/stream/route.ts`                                                          |
+| `/api/v2/clubs/[tool]`                                                         | GET, POST         | `src/app/api/v2/clubs/[tool]/route.ts`                                                         |
 | `/api/v2/commands/assets`                                                      | GET               | `src/app/api/v2/commands/assets/route.ts`                                                      |
 | `/api/v2/community`                                                            | GET, POST         | `src/app/api/v2/community/route.ts`                                                            |
 | `/api/v2/dungeons`                                                             | GET, POST         | `src/app/api/v2/dungeons/route.ts`                                                             |

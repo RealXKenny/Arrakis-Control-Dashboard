@@ -428,6 +428,22 @@
     "awards": {
       "label": "Topluluk ödülleri",
       "description": "Topluluk ödüllerine oy ver ve kazananları gör."
+    },
+    "builds": {
+      "label": "Yapılar",
+      "description": "Ekipman, yetenek ve araç yapılarını planla ve paylaş."
+    },
+    "loans": {
+      "label": "Üye borçları",
+      "description": "Üyeler arası borçları kaydet."
+    },
+    "tournaments": {
+      "label": "Turnuvalar",
+      "description": "Kaydol ve eşleşmeleri takip et."
+    },
+    "clips": {
+      "label": "Klipler",
+      "description": "Oyun kliplerini paylaş ve oy ver."
     }
   },
   "phrases": {
@@ -5706,6 +5722,67 @@
     "Sign-ups for the operations currently listed.": "Şu an listelenen operasyonlara kayıtlar.",
     "Show activity": "Etkinliği göster",
     "Unable to load guild activity.": "Etkinlik yüklenemedi.",
-    "Operations listed:": "Listelenen operasyon:"
+    "Operations listed:": "Listelenen operasyon:",
+    "Builds": "Yapılar",
+    "Plan and share gear, skill and vehicle builds.": "Ekipman, yetenek ve araç yapılarını planla ve paylaş.",
+    "Member loans": "Üye borçları",
+    "Record loans between members.": "Üyeler arası borçları kaydet.",
+    "Record loans between members. No Solari is moved here.": "Yalnızca kayıt. Burada Solari aktarılmaz.",
+    "Tournaments": "Turnuvalar",
+    "Sign up and follow the brackets.": "Kaydol ve eşleşmeleri takip et.",
+    "Sign up for tournaments and follow the brackets.": "Turnuvalara kaydol ve eşleşmeleri takip et.",
+    "Clips": "Klipler",
+    "Share gameplay clips and vote.": "Oyun kliplerini paylaş ve oy ver.",
+    "Share gameplay clips and vote for your favourites.": "Kliplerini paylaş ve favorilerine oy ver.",
+    "Unable to load this list.": "Liste yüklenemedi.",
+    "This list is unavailable.": "Bu liste kullanılamıyor.",
+    "This list is busy. Try again.": "Liste meşgul. Tekrar dene.",
+    "Save a build": "Yapı kaydet",
+    "Build type": "Yapı türü",
+    "Build name": "Yapı adı",
+    "Gear": "Ekipman",
+    "Skills": "Yetenekler",
+    "Vehicle loadout": "Araç donanımı",
+    "One item or skill per line": "Her satıra bir eşya veya yetenek",
+    "Share with other members": "Diğer üyelerle paylaş",
+    "Comparison": "Karşılaştırma",
+    "Loading builds": "Yapılar yükleniyor",
+    "No builds yet.": "Henüz yapı yok.",
+    "Earlier versions": "Önceki sürümler",
+    "Offer a loan": "Borç teklif et",
+    "Borrower’s Discord user ID": "Borçlunun Discord kimliği",
+    "Borrower’s name": "Borçlunun adı",
+    "Due date": "Son tarih",
+    "Offer loan": "Teklif et",
+    "Loading loans": "Borçlar yükleniyor",
+    "No loans yet.": "Henüz borç yok.",
+    "Offered": "Teklif edildi",
+    "Active": "Sürüyor",
+    "Repaid": "Ödendi",
+    "Declined": "Reddedildi",
+    "Overdue": "Gecikmiş",
+    "Amount repaid": "Ödenen tutar",
+    "Record repayment": "Ödemeyi kaydet",
+    "Forgive the rest": "Kalanı bağışla",
+    "New tournament": "Yeni turnuva",
+    "Tournament name": "Turnuva adı",
+    "Open signups": "Kayıtları aç",
+    "Loading tournaments": "Turnuvalar yükleniyor",
+    "No tournaments yet.": "Henüz turnuva yok.",
+    "Signups open": "Kayıtlar açık",
+    "Finished": "Bitti",
+    "Leave": "Ayrıl",
+    "Start": "Başlat",
+    "Winner:": "Kazanan:",
+    "Share a clip": "Klip paylaş",
+    "Video link": "Video bağlantısı",
+    "Loading clips": "Klipler yükleniyor",
+    "No clips yet.": "Henüz klip yok.",
+    "Saved builds": "Kayıtlı yapılar",
+    "Community clips": "Topluluk klipleri",
+    "Dues amount": "Aidat tutarı",
+    "Save dues amount": "Aidatı kaydet",
+    "Name on the dues list": "Aidat listesindeki ad",
+    "Add to dues list": "Aidat listesine ekle"
   }
 }

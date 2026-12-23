@@ -90,6 +90,10 @@ export const NAVIGATION_DE: NavigationText = {
     label: 'Community-Auszeichnungen',
     description: 'Stimme für Community-Auszeichnungen ab und sieh die Gewinner.',
   },
+  builds: { label: 'Builds', description: 'Ausrüstungs-, Skill- und Fahrzeug-Builds planen und teilen.' },
+  loans: { label: 'Darlehen', description: 'Darlehen zwischen Mitgliedern festhalten.' },
+  tournaments: { label: 'Turniere', description: 'Anmelden und den Turnierbaum verfolgen.' },
+  clips: { label: 'Clips', description: 'Spielclips teilen und abstimmen.' },
   jobs: { label: 'Auftragsbörse', description: 'Aufträge und Bestellungen einstellen oder annehmen.' },
   'community-assistance': {
     label: 'Spielerhilfe',
@@ -351,6 +355,10 @@ export const NAVIGATION_FR: NavigationText = {
     label: 'Récompenses de la communauté',
     description: 'Votez pour les récompenses et découvrez les gagnants.',
   },
+  builds: { label: 'Builds', description: 'Planifiez et partagez équipements, compétences et véhicules.' },
+  loans: { label: 'Prêts entre membres', description: 'Noter les prêts entre membres.' },
+  tournaments: { label: 'Tournois', description: 'Inscrivez-vous et suivez les tableaux.' },
+  clips: { label: 'Clips', description: 'Partagez des clips et votez.' },
   jobs: { label: 'Tableau des tâches', description: 'Publiez des contrats et des commandes, ou prenez-en un.' },
   'community-assistance': {
     label: 'Aide aux joueurs',

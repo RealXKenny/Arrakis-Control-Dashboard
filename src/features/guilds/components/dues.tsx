@@ -64,11 +64,11 @@ export function GuildDues({ guildId }: { guildId: string }) {
                 void send({ action: 'amount', revision: view.dues.revision, amount });
               }}
             >
-              <Field label={tr('Amount')}>
+              <Field label={tr('Dues amount')}>
                 <input name="amount" className={inputClass} maxLength={60} defaultValue={view.dues.amount} />
               </Field>
               <Button type="submit" className="btn btn-secondary min-h-11" disabled={busy}>
-                <Phrase>{'Save amount'}</Phrase>
+                <Phrase>{'Save dues amount'}</Phrase>
               </Button>
             </form>
           )}
@@ -104,7 +104,7 @@ export function GuildDues({ guildId }: { guildId: string }) {
           </ul>
           {view.canEdit && (
             <form className="flex flex-wrap items-end gap-2" onSubmit={(event) => void add(event)}>
-              <Field label={tr('Member name')}>
+              <Field label={tr('Name on the dues list')}>
                 <input
                   className={inputClass}
                   required
@@ -114,7 +114,7 @@ export function GuildDues({ guildId }: { guildId: string }) {
                 />
               </Field>
               <Button type="submit" className="btn btn-secondary min-h-11" disabled={busy}>
-                <Phrase>{'Add member'}</Phrase>
+                <Phrase>{'Add to dues list'}</Phrase>
               </Button>
             </form>
           )}

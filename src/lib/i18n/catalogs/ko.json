@@ -428,6 +428,22 @@
     "awards": {
       "label": "커뮤니티 어워드",
       "description": "커뮤니티 어워드에 투표하고 수상자를 확인합니다."
+    },
+    "builds": {
+      "label": "빌드",
+      "description": "장비, 기술, 차량 구성을 만들고 공유합니다."
+    },
+    "loans": {
+      "label": "멤버 대출",
+      "description": "멤버 간 대출을 기록합니다."
+    },
+    "tournaments": {
+      "label": "토너먼트",
+      "description": "참가 신청하고 대진표를 봅니다."
+    },
+    "clips": {
+      "label": "클립",
+      "description": "플레이 영상을 공유하고 투표합니다."
     }
   },
   "phrases": {
@@ -5706,6 +5722,67 @@
     "Sign-ups for the operations currently listed.": "현재 목록의 작전 참가 신청 수입니다.",
     "Show activity": "활동 보기",
     "Unable to load guild activity.": "길드 활동을 불러올 수 없습니다.",
-    "Operations listed:": "목록의 작전:"
+    "Operations listed:": "목록의 작전:",
+    "Builds": "빌드",
+    "Plan and share gear, skill and vehicle builds.": "장비, 기술, 차량 구성을 만들고 공유합니다.",
+    "Member loans": "멤버 대출",
+    "Record loans between members.": "멤버 간 대출을 기록합니다.",
+    "Record loans between members. No Solari is moved here.": "대출만 기록합니다. 솔라리는 이동하지 않습니다.",
+    "Tournaments": "토너먼트",
+    "Sign up and follow the brackets.": "참가 신청하고 대진표를 봅니다.",
+    "Sign up for tournaments and follow the brackets.": "토너먼트에 참가하고 대진표를 확인합니다.",
+    "Clips": "클립",
+    "Share gameplay clips and vote.": "플레이 영상을 공유하고 투표합니다.",
+    "Share gameplay clips and vote for your favourites.": "플레이 영상을 공유하고 마음에 드는 것에 투표하세요.",
+    "Unable to load this list.": "목록을 불러올 수 없습니다.",
+    "This list is unavailable.": "이 목록을 사용할 수 없습니다.",
+    "This list is busy. Try again.": "목록이 사용 중입니다. 다시 시도하세요.",
+    "Save a build": "빌드 저장",
+    "Build type": "빌드 종류",
+    "Build name": "빌드 이름",
+    "Gear": "장비",
+    "Skills": "기술",
+    "Vehicle loadout": "차량 구성",
+    "One item or skill per line": "한 줄에 아이템 또는 기술 하나",
+    "Share with other members": "다른 멤버와 공유",
+    "Comparison": "비교",
+    "Loading builds": "빌드 불러오는 중",
+    "No builds yet.": "아직 빌드가 없습니다.",
+    "Earlier versions": "이전 버전",
+    "Offer a loan": "대출 제안",
+    "Borrower’s Discord user ID": "빌리는 사람의 Discord ID",
+    "Borrower’s name": "빌리는 사람 이름",
+    "Due date": "상환 기한",
+    "Offer loan": "제안",
+    "Loading loans": "대출 불러오는 중",
+    "No loans yet.": "아직 대출이 없습니다.",
+    "Offered": "제안됨",
+    "Active": "진행 중",
+    "Repaid": "상환 완료",
+    "Declined": "거절됨",
+    "Overdue": "기한 초과",
+    "Amount repaid": "상환 금액",
+    "Record repayment": "상환 기록",
+    "Forgive the rest": "남은 금액 탕감",
+    "New tournament": "새 토너먼트",
+    "Tournament name": "대회 이름",
+    "Open signups": "참가 접수 시작",
+    "Loading tournaments": "토너먼트 불러오는 중",
+    "No tournaments yet.": "아직 토너먼트가 없습니다.",
+    "Signups open": "참가 접수 중",
+    "Finished": "종료",
+    "Leave": "탈퇴",
+    "Start": "시작",
+    "Winner:": "승자:",
+    "Share a clip": "클립 공유",
+    "Video link": "영상 링크",
+    "Loading clips": "클립 불러오는 중",
+    "No clips yet.": "아직 클립이 없습니다.",
+    "Saved builds": "저장한 빌드",
+    "Community clips": "커뮤니티 클립",
+    "Dues amount": "회비 금액",
+    "Save dues amount": "회비 저장",
+    "Name on the dues list": "회비 명단 이름",
+    "Add to dues list": "회비 명단에 추가"
   }
 }

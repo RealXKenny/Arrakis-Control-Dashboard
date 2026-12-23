@@ -149,11 +149,11 @@ describe('module boundaries', () => {
     const routes = files.filter(
       (p) => normalize(p).startsWith('pages/api/') && normalize(p) !== 'pages/api/assets/[...path].ts',
     );
-    expect(routes).toHaveLength(80);
+    expect(routes).toHaveLength(81);
     for (const route of routes) {
       const method = /\/guilds\/\[guildId\]\/(index|members\/\[playerId\])\.ts$/.test(normalize(route))
         ? 'DELETE'
-        : /\/auth\/logout\/|\/blueprints\/(publish|remove)\.ts$|\/bases\/import\.ts$|\/bases\/\[[^\]]+\]\/marketplace\.ts$|\/admin\/(execute|upload)\.ts$|\/bot\/(?:heartbeat|control|database|guild|stats|moderation-events|player-reports|bank|bank-trades|duel|streaks|jobs|awards|guild-overview|market-watch|bounties|achievements|upkeep-alerts|dm-settings|base-backups|ticket-transcripts|tickets|language|polls|season|community-xp|events\/(?:rsvp|attendance|check-in))\.ts$|\/(?:messages|support)\/(send|read)\.ts$|\/members\/\[playerId\]\/(promote|demote)\.ts$/.test(
+        : /\/auth\/logout\/|\/blueprints\/(publish|remove)\.ts$|\/bases\/import\.ts$|\/bases\/\[[^\]]+\]\/marketplace\.ts$|\/admin\/(execute|upload)\.ts$|\/bot\/(?:heartbeat|control|database|guild|stats|moderation-events|player-reports|bank|bank-trades|duel|streaks|jobs|awards|clubs|guild-overview|market-watch|bounties|achievements|upkeep-alerts|dm-settings|base-backups|ticket-transcripts|tickets|language|polls|season|community-xp|events\/(?:rsvp|attendance|check-in))\.ts$|\/(?:messages|support)\/(send|read)\.ts$|\/members\/\[playerId\]\/(promote|demote)\.ts$/.test(
               normalize(route),
             )
           ? 'POST'

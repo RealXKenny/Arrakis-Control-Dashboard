@@ -428,6 +428,22 @@
     "awards": {
       "label": "コミュニティ賞",
       "description": "コミュニティ賞に投票して受賞者を確認します。"
+    },
+    "builds": {
+      "label": "ビルド",
+      "description": "装備・スキル・車両の構成を作成して共有します。"
+    },
+    "loans": {
+      "label": "メンバー間ローン",
+      "description": "メンバー間の貸し借りを記録します。"
+    },
+    "tournaments": {
+      "label": "トーナメント",
+      "description": "参加登録して対戦表を確認します。"
+    },
+    "clips": {
+      "label": "クリップ",
+      "description": "プレイ動画を共有して投票します。"
     }
   },
   "phrases": {
@@ -5706,6 +5722,67 @@
     "Sign-ups for the operations currently listed.": "現在掲載中の作戦への参加登録数です。",
     "Show activity": "活動を表示",
     "Unable to load guild activity.": "活動を読み込めませんでした。",
-    "Operations listed:": "掲載中の作戦："
+    "Operations listed:": "掲載中の作戦：",
+    "Builds": "ビルド",
+    "Plan and share gear, skill and vehicle builds.": "装備・スキル・車両の構成を作成して共有します。",
+    "Member loans": "メンバー間ローン",
+    "Record loans between members.": "メンバー間の貸し借りを記録します。",
+    "Record loans between members. No Solari is moved here.": "貸し借りの記録のみです。Solariは移動しません。",
+    "Tournaments": "トーナメント",
+    "Sign up and follow the brackets.": "参加登録して対戦表を確認します。",
+    "Sign up for tournaments and follow the brackets.": "トーナメントに参加登録して対戦表を確認します。",
+    "Clips": "クリップ",
+    "Share gameplay clips and vote.": "プレイ動画を共有して投票します。",
+    "Share gameplay clips and vote for your favourites.": "プレイ動画を共有し、お気に入りに投票しましょう。",
+    "Unable to load this list.": "一覧を読み込めませんでした。",
+    "This list is unavailable.": "この一覧は利用できません。",
+    "This list is busy. Try again.": "混み合っています。もう一度お試しください。",
+    "Save a build": "ビルドを保存",
+    "Build type": "ビルドの種類",
+    "Build name": "ビルド名",
+    "Gear": "装備",
+    "Skills": "スキル",
+    "Vehicle loadout": "車両の装備",
+    "One item or skill per line": "1行に1つのアイテムまたはスキル",
+    "Share with other members": "他のメンバーと共有",
+    "Comparison": "比較",
+    "Loading builds": "ビルドを読み込み中",
+    "No builds yet.": "ビルドはまだありません。",
+    "Earlier versions": "以前の版",
+    "Offer a loan": "ローンを提案",
+    "Borrower’s Discord user ID": "借り手のDiscordユーザーID",
+    "Borrower’s name": "借り手の名前",
+    "Due date": "返済期限",
+    "Offer loan": "提案する",
+    "Loading loans": "ローンを読み込み中",
+    "No loans yet.": "ローンはまだありません。",
+    "Offered": "提案中",
+    "Active": "返済中",
+    "Repaid": "返済済み",
+    "Declined": "辞退",
+    "Overdue": "期限超過",
+    "Amount repaid": "返済額",
+    "Record repayment": "返済を記録",
+    "Forgive the rest": "残りを免除",
+    "New tournament": "新しいトーナメント",
+    "Tournament name": "大会名",
+    "Open signups": "参加受付を開始",
+    "Loading tournaments": "トーナメントを読み込み中",
+    "No tournaments yet.": "トーナメントはまだありません。",
+    "Signups open": "参加受付中",
+    "Finished": "終了",
+    "Leave": "辞退する",
+    "Start": "開始",
+    "Winner:": "勝者：",
+    "Share a clip": "クリップを共有",
+    "Video link": "動画のリンク",
+    "Loading clips": "クリップを読み込み中",
+    "No clips yet.": "クリップはまだありません。",
+    "Saved builds": "保存したビルド",
+    "Community clips": "コミュニティのクリップ",
+    "Dues amount": "会費の金額",
+    "Save dues amount": "会費を保存",
+    "Name on the dues list": "会費リストの名前",
+    "Add to dues list": "会費リストに追加"
   }
 }

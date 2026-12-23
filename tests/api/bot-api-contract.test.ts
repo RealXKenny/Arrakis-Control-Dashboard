@@ -73,6 +73,8 @@ import staffRolesRoute from '../../src/pages/api/v1/bot/staff-roles';
 import statsRoute from '../../src/pages/api/v1/bot/stats';
 import weeklyRoute from '../../src/pages/api/v1/bot/weekly-leaderboards';
 import jobsRoute from '../../src/pages/api/v1/bot/jobs';
+import clubsRoute from '../../src/pages/api/v1/bot/clubs';
+import { runTool } from '../../src/features/clubs/server/store';
 import awardsRoute from '../../src/pages/api/v1/bot/awards';
 import { changeBoard, readBoard } from '../../src/features/community/server/store';
 import { changeJobs, readJobs } from '../../src/features/jobs/server/store';
@@ -161,6 +163,10 @@ const TOKEN = 'independent-bot-credential-32-characters';
 const NOW = Date.parse('2026-12-08T20:00:00.000Z');
 
 vi.mock('../../src/features/jobs/server/store', () => ({ readJobs: vi.fn(), changeJobs: vi.fn() }));
+vi.mock('../../src/features/clubs/server/store', () => ({
+  isToolName: (value: string) => ['builds', 'clips', 'loans', 'tournaments'].includes(value),
+  runTool: vi.fn(),
+}));
 vi.mock('../../src/features/community/server/store', () => ({ readBoard: vi.fn(), changeBoard: vi.fn() }));
 vi.mock('../../src/config/env', () => ({
   getServerEnv: () => ({
@@ -1555,6 +1561,16 @@ describe('POST /api/v1/bot/awards', () => {
       new AppError('Voting has already closed for this award.', 409, 'BOARD_REFUSED', true),
     );
     await expectExample(awardsRoute, 'awards.json', 'refused');
+  });
+});
+
+describe('POST /api/v1/bot/clubs', () => {
+  it('answers with lines and passes on a refusal', async () => {
+    const tool = { lines: () => ({ title: 'Top clips', lines: [] }) };
+    vi.mocked(runTool).mockResolvedValue({ tool, input: {}, data: {} } as never);
+    await expectExample(clubsRoute, 'clubs.json', 'list');
+    vi.mocked(runTool).mockRejectedValue(new AppError('Only staff can run tournaments.', 409, 'CLUBS_REFUSED', true));
+    await expectExample(clubsRoute, 'clubs.json', 'refused');
   });
 });
 

@@ -428,6 +428,22 @@
     "awards": {
       "label": "社区评选",
       "description": "为社区评选投票并查看获奖者。"
+    },
+    "builds": {
+      "label": "配装",
+      "description": "规划并分享装备、技能和载具配置。"
+    },
+    "loans": {
+      "label": "成员借贷",
+      "description": "记录成员之间的借贷。"
+    },
+    "tournaments": {
+      "label": "锦标赛",
+      "description": "报名并查看对阵表。"
+    },
+    "clips": {
+      "label": "精彩片段",
+      "description": "分享游戏片段并投票。"
     }
   },
   "phrases": {
@@ -5706,6 +5722,67 @@
     "Sign-ups for the operations currently listed.": "当前列出的行动的报名情况。",
     "Show activity": "查看活跃度",
     "Unable to load guild activity.": "无法加载活跃度。",
-    "Operations listed:": "列出的行动："
+    "Operations listed:": "列出的行动：",
+    "Builds": "配装",
+    "Plan and share gear, skill and vehicle builds.": "规划并分享装备、技能和载具配置。",
+    "Member loans": "成员借贷",
+    "Record loans between members.": "记录成员之间的借贷。",
+    "Record loans between members. No Solari is moved here.": "仅记录借贷，不会转移任何索拉里。",
+    "Tournaments": "锦标赛",
+    "Sign up and follow the brackets.": "报名并查看对阵表。",
+    "Sign up for tournaments and follow the brackets.": "报名锦标赛并查看对阵表。",
+    "Clips": "精彩片段",
+    "Share gameplay clips and vote.": "分享游戏片段并投票。",
+    "Share gameplay clips and vote for your favourites.": "分享游戏片段，为喜欢的投票。",
+    "Unable to load this list.": "无法加载列表。",
+    "This list is unavailable.": "此列表不可用。",
+    "This list is busy. Try again.": "列表繁忙，请重试。",
+    "Save a build": "保存配装",
+    "Build type": "配装类型",
+    "Build name": "配装名称",
+    "Gear": "装备",
+    "Skills": "技能",
+    "Vehicle loadout": "载具配置",
+    "One item or skill per line": "每行一个物品或技能",
+    "Share with other members": "与其他成员分享",
+    "Comparison": "对比",
+    "Loading builds": "正在加载配装",
+    "No builds yet.": "暂无配装。",
+    "Earlier versions": "历史版本",
+    "Offer a loan": "发起借贷",
+    "Borrower’s Discord user ID": "借款人的 Discord 用户 ID",
+    "Borrower’s name": "借款人名称",
+    "Due date": "到期日",
+    "Offer loan": "发起",
+    "Loading loans": "正在加载借贷",
+    "No loans yet.": "暂无借贷。",
+    "Offered": "待接受",
+    "Active": "进行中",
+    "Repaid": "已还清",
+    "Declined": "已拒绝",
+    "Overdue": "已逾期",
+    "Amount repaid": "还款金额",
+    "Record repayment": "记录还款",
+    "Forgive the rest": "免除余款",
+    "New tournament": "新锦标赛",
+    "Tournament name": "赛事名称",
+    "Open signups": "开放报名",
+    "Loading tournaments": "正在加载锦标赛",
+    "No tournaments yet.": "暂无锦标赛。",
+    "Signups open": "报名中",
+    "Finished": "已结束",
+    "Leave": "退出",
+    "Start": "开始",
+    "Winner:": "胜者：",
+    "Share a clip": "分享片段",
+    "Video link": "视频链接",
+    "Loading clips": "正在加载片段",
+    "No clips yet.": "暂无片段。",
+    "Saved builds": "已保存的配装",
+    "Community clips": "社区片段",
+    "Dues amount": "会费金额",
+    "Save dues amount": "保存会费",
+    "Name on the dues list": "会费名单上的名称",
+    "Add to dues list": "添加到会费名单"
   }
 }

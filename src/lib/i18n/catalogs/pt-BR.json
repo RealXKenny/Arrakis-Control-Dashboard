@@ -428,6 +428,22 @@
     "awards": {
       "label": "Prêmios da comunidade",
       "description": "Vote nos prêmios da comunidade e veja os vencedores."
+    },
+    "builds": {
+      "label": "Builds",
+      "description": "Planeje e compartilhe equipamentos, habilidades e veículos."
+    },
+    "loans": {
+      "label": "Empréstimos",
+      "description": "Registre empréstimos entre membros."
+    },
+    "tournaments": {
+      "label": "Torneios",
+      "description": "Inscreva-se e acompanhe as chaves."
+    },
+    "clips": {
+      "label": "Clipes",
+      "description": "Compartilhe clipes e vote."
     }
   },
   "phrases": {
@@ -5706,6 +5722,67 @@
     "Sign-ups for the operations currently listed.": "Inscrições nas operações listadas agora.",
     "Show activity": "Mostrar atividade",
     "Unable to load guild activity.": "Não foi possível carregar a atividade.",
-    "Operations listed:": "Operações listadas:"
+    "Operations listed:": "Operações listadas:",
+    "Builds": "Builds",
+    "Plan and share gear, skill and vehicle builds.": "Planeje e compartilhe equipamentos, habilidades e veículos.",
+    "Member loans": "Empréstimos",
+    "Record loans between members.": "Registre empréstimos entre membros.",
+    "Record loans between members. No Solari is moved here.": "Apenas registro. Nenhum Solari é movido.",
+    "Tournaments": "Torneios",
+    "Sign up and follow the brackets.": "Inscreva-se e acompanhe as chaves.",
+    "Sign up for tournaments and follow the brackets.": "Inscreva-se em torneios e acompanhe as chaves.",
+    "Clips": "Clipes",
+    "Share gameplay clips and vote.": "Compartilhe clipes e vote.",
+    "Share gameplay clips and vote for your favourites.": "Compartilhe clipes e vote nos favoritos.",
+    "Unable to load this list.": "Não foi possível carregar a lista.",
+    "This list is unavailable.": "Esta lista está indisponível.",
+    "This list is busy. Try again.": "A lista está ocupada. Tente novamente.",
+    "Save a build": "Salvar um build",
+    "Build type": "Tipo de build",
+    "Build name": "Nome do build",
+    "Gear": "Equipamento",
+    "Skills": "Habilidades",
+    "Vehicle loadout": "Configuração de veículo",
+    "One item or skill per line": "Um item ou habilidade por linha",
+    "Share with other members": "Compartilhar com outros membros",
+    "Comparison": "Comparação",
+    "Loading builds": "Carregando builds",
+    "No builds yet.": "Ainda não há builds.",
+    "Earlier versions": "Versões anteriores",
+    "Offer a loan": "Oferecer empréstimo",
+    "Borrower’s Discord user ID": "ID do Discord de quem recebe",
+    "Borrower’s name": "Nome de quem recebe",
+    "Due date": "Vencimento",
+    "Offer loan": "Oferecer",
+    "Loading loans": "Carregando empréstimos",
+    "No loans yet.": "Ainda não há empréstimos.",
+    "Offered": "Oferecido",
+    "Active": "Ativo",
+    "Repaid": "Quitado",
+    "Declined": "Recusado",
+    "Overdue": "Atrasado",
+    "Amount repaid": "Valor pago",
+    "Record repayment": "Registrar pagamento",
+    "Forgive the rest": "Perdoar o restante",
+    "New tournament": "Novo torneio",
+    "Tournament name": "Nome do torneio",
+    "Open signups": "Abrir inscrições",
+    "Loading tournaments": "Carregando torneios",
+    "No tournaments yet.": "Ainda não há torneios.",
+    "Signups open": "Inscrições abertas",
+    "Finished": "Encerrado",
+    "Leave": "Sair",
+    "Start": "Iniciar",
+    "Winner:": "Vencedor:",
+    "Share a clip": "Compartilhar clipe",
+    "Video link": "Link do vídeo",
+    "Loading clips": "Carregando clipes",
+    "No clips yet.": "Ainda não há clipes.",
+    "Saved builds": "Builds salvos",
+    "Community clips": "Clipes da comunidade",
+    "Dues amount": "Valor da contribuição",
+    "Save dues amount": "Salvar contribuição",
+    "Name on the dues list": "Nome na lista de contribuições",
+    "Add to dues list": "Adicionar à lista"
   }
 }

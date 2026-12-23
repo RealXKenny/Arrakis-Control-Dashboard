@@ -428,6 +428,22 @@
     "awards": {
       "label": "社群評選",
       "description": "為社群評選投票並查看得獎者。"
+    },
+    "builds": {
+      "label": "配裝",
+      "description": "規劃並分享裝備、技能和載具配置。"
+    },
+    "loans": {
+      "label": "成員借貸",
+      "description": "記錄成員之間的借貸。"
+    },
+    "tournaments": {
+      "label": "錦標賽",
+      "description": "報名並查看對戰表。"
+    },
+    "clips": {
+      "label": "精彩片段",
+      "description": "分享遊戲片段並投票。"
     }
   },
   "phrases": {
@@ -5706,6 +5722,67 @@
     "Sign-ups for the operations currently listed.": "目前列出的行動的報名情況。",
     "Show activity": "查看活躍度",
     "Unable to load guild activity.": "無法載入活躍度。",
-    "Operations listed:": "列出的行動："
+    "Operations listed:": "列出的行動：",
+    "Builds": "配裝",
+    "Plan and share gear, skill and vehicle builds.": "規劃並分享裝備、技能和載具配置。",
+    "Member loans": "成員借貸",
+    "Record loans between members.": "記錄成員之間的借貸。",
+    "Record loans between members. No Solari is moved here.": "僅記錄借貸，不會轉移任何索拉里。",
+    "Tournaments": "錦標賽",
+    "Sign up and follow the brackets.": "報名並查看對戰表。",
+    "Sign up for tournaments and follow the brackets.": "報名錦標賽並查看對戰表。",
+    "Clips": "精彩片段",
+    "Share gameplay clips and vote.": "分享遊戲片段並投票。",
+    "Share gameplay clips and vote for your favourites.": "分享遊戲片段，為喜歡的投票。",
+    "Unable to load this list.": "無法載入清單。",
+    "This list is unavailable.": "此清單無法使用。",
+    "This list is busy. Try again.": "清單忙碌中，請再試一次。",
+    "Save a build": "儲存配裝",
+    "Build type": "配裝類型",
+    "Build name": "配裝名稱",
+    "Gear": "裝備",
+    "Skills": "技能",
+    "Vehicle loadout": "載具配置",
+    "One item or skill per line": "每行一個物品或技能",
+    "Share with other members": "與其他成員分享",
+    "Comparison": "比較",
+    "Loading builds": "正在載入配裝",
+    "No builds yet.": "暫無配裝。",
+    "Earlier versions": "歷史版本",
+    "Offer a loan": "發起借貸",
+    "Borrower’s Discord user ID": "借款人的 Discord 使用者 ID",
+    "Borrower’s name": "借款人名稱",
+    "Due date": "到期日",
+    "Offer loan": "發起",
+    "Loading loans": "正在載入借貸",
+    "No loans yet.": "暫無借貸。",
+    "Offered": "待接受",
+    "Active": "進行中",
+    "Repaid": "已還清",
+    "Declined": "已拒絕",
+    "Overdue": "已逾期",
+    "Amount repaid": "還款金額",
+    "Record repayment": "記錄還款",
+    "Forgive the rest": "免除餘款",
+    "New tournament": "新錦標賽",
+    "Tournament name": "賽事名稱",
+    "Open signups": "開放報名",
+    "Loading tournaments": "正在載入錦標賽",
+    "No tournaments yet.": "暫無錦標賽。",
+    "Signups open": "報名中",
+    "Finished": "已結束",
+    "Leave": "退出",
+    "Start": "開始",
+    "Winner:": "勝者：",
+    "Share a clip": "分享片段",
+    "Video link": "影片連結",
+    "Loading clips": "正在載入片段",
+    "No clips yet.": "暫無片段。",
+    "Saved builds": "已儲存的配裝",
+    "Community clips": "社群片段",
+    "Dues amount": "會費金額",
+    "Save dues amount": "儲存會費",
+    "Name on the dues list": "會費名單上的名稱",
+    "Add to dues list": "加入會費名單"
   }
 }

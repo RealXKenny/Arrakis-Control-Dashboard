@@ -428,6 +428,22 @@
     "awards": {
       "label": "Награды сообщества",
       "description": "Голосуйте за награды сообщества и смотрите победителей."
+    },
+    "builds": {
+      "label": "Сборки",
+      "description": "Планируйте и делитесь сборками снаряжения, навыков и техники."
+    },
+    "loans": {
+      "label": "Займы участников",
+      "description": "Учёт займов между участниками."
+    },
+    "tournaments": {
+      "label": "Турниры",
+      "description": "Записывайтесь и следите за сеткой."
+    },
+    "clips": {
+      "label": "Клипы",
+      "description": "Делитесь клипами и голосуйте."
     }
   },
   "phrases": {
@@ -5706,6 +5722,67 @@
     "Sign-ups for the operations currently listed.": "Записи на операции из текущего списка.",
     "Show activity": "Показать активность",
     "Unable to load guild activity.": "Не удалось загрузить активность.",
-    "Operations listed:": "Операций в списке:"
+    "Operations listed:": "Операций в списке:",
+    "Builds": "Сборки",
+    "Plan and share gear, skill and vehicle builds.": "Планируйте и делитесь сборками снаряжения, навыков и техники.",
+    "Member loans": "Займы участников",
+    "Record loans between members.": "Учёт займов между участниками.",
+    "Record loans between members. No Solari is moved here.": "Только учёт. Солари здесь не переводятся.",
+    "Tournaments": "Турниры",
+    "Sign up and follow the brackets.": "Записывайтесь и следите за сеткой.",
+    "Sign up for tournaments and follow the brackets.": "Записывайтесь на турниры и следите за сеткой.",
+    "Clips": "Клипы",
+    "Share gameplay clips and vote.": "Делитесь клипами и голосуйте.",
+    "Share gameplay clips and vote for your favourites.": "Делитесь клипами и голосуйте за любимые.",
+    "Unable to load this list.": "Не удалось загрузить список.",
+    "This list is unavailable.": "Этот список недоступен.",
+    "This list is busy. Try again.": "Список занят. Повторите попытку.",
+    "Save a build": "Сохранить сборку",
+    "Build type": "Тип сборки",
+    "Build name": "Название сборки",
+    "Gear": "Снаряжение",
+    "Skills": "Навыки",
+    "Vehicle loadout": "Оснащение техники",
+    "One item or skill per line": "По одному предмету или навыку в строке",
+    "Share with other members": "Поделиться с участниками",
+    "Comparison": "Сравнение",
+    "Loading builds": "Загрузка сборок",
+    "No builds yet.": "Сборок пока нет.",
+    "Earlier versions": "Прошлые версии",
+    "Offer a loan": "Предложить заём",
+    "Borrower’s Discord user ID": "Discord ID заёмщика",
+    "Borrower’s name": "Имя заёмщика",
+    "Due date": "Срок",
+    "Offer loan": "Предложить",
+    "Loading loans": "Загрузка займов",
+    "No loans yet.": "Займов пока нет.",
+    "Offered": "Предложен",
+    "Active": "Действует",
+    "Repaid": "Погашен",
+    "Declined": "Отклонён",
+    "Overdue": "Просрочен",
+    "Amount repaid": "Возвращённая сумма",
+    "Record repayment": "Записать возврат",
+    "Forgive the rest": "Простить остаток",
+    "New tournament": "Новый турнир",
+    "Tournament name": "Название турнира",
+    "Open signups": "Открыть запись",
+    "Loading tournaments": "Загрузка турниров",
+    "No tournaments yet.": "Турниров пока нет.",
+    "Signups open": "Идёт запись",
+    "Finished": "Завершён",
+    "Leave": "Выйти",
+    "Start": "Начать",
+    "Winner:": "Победитель:",
+    "Share a clip": "Поделиться клипом",
+    "Video link": "Ссылка на видео",
+    "Loading clips": "Загрузка клипов",
+    "No clips yet.": "Клипов пока нет.",
+    "Saved builds": "Сохранённые сборки",
+    "Community clips": "Клипы сообщества",
+    "Dues amount": "Размер взноса",
+    "Save dues amount": "Сохранить взнос",
+    "Name on the dues list": "Имя в списке взносов",
+    "Add to dues list": "Добавить в список взносов"
   }
 }
