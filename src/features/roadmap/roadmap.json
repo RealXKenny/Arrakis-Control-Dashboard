@@ -2059,11 +2059,12 @@
       "project": "dashboard",
       "number": 232,
       "title": "Keyboard drag alternatives",
-      "status": "planned",
+      "status": "released",
       "target": "2027-07",
       "summary": "Every action that uses dragging also works with the keyboard.",
       "area": "accessibility",
-      "kind": "improvement"
+      "kind": "improvement",
+      "version": "3.0.2"
     },
     {
       "id": "2f402bcb",
@@ -2425,11 +2426,12 @@
       "project": "dashboard",
       "number": 277,
       "title": "Guild events in Discord",
-      "status": "planned",
+      "status": "released",
       "target": "2027-09",
       "summary": "Show guild events in Discord.",
       "area": "community",
-      "kind": "feature"
+      "kind": "feature",
+      "version": "3.0.2"
     },
     {
       "id": "5f962a1c",
