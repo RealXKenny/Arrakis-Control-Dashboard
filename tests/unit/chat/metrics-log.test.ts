@@ -34,6 +34,15 @@ describe('Chat Bridge status summaries', () => {
     expect(log.info).toHaveBeenCalledExactlyOnceWith('Live · 12 received · 10 saved · 2 duplicates ignored');
   });
 
+  it('stays quiet while only ordinary traffic grows', () => {
+    const log = logger();
+    const report = createBridgeMetricsReporter(log);
+    report(idle);
+    report({ ...idle, received: 5, persisted: 5, echoes: 1, lastMessageAt: 1 });
+    report({ ...idle, received: 9, persisted: 9, echoes: 2, lastMessageAt: 2 });
+    expect(log.info).toHaveBeenCalledTimes(1);
+  });
+
   it('reports outages and backpressure as warnings and reports recovery', () => {
     const log = logger();
     const report = createBridgeMetricsReporter(log);

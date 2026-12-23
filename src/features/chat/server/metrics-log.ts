@@ -15,12 +15,14 @@ type BridgeMetrics = {
   ready: boolean;
 };
 
-/** Report changes once; retain the full diagnostic snapshot at DEBUG. */
+/** Report changes of state once; ordinary traffic counts stay in the DEBUG snapshot. */
 export function createBridgeMetricsReporter(log: Pick<Logger, 'info' | 'warn' | 'debug'>) {
   let previous = '';
   return (metrics: BridgeMetrics): void => {
     log.debug('Chat diagnostics', metrics);
-    const fingerprint = JSON.stringify(metrics);
+    // Traffic alone is not news: a busy chat would otherwise add a line every minute.
+    const { ready, blocked, reconnects, rejected, unverifiedRelays } = metrics;
+    const fingerprint = JSON.stringify([ready, blocked, reconnects, rejected, unverifiedRelays]);
     if (fingerprint === previous) return;
     previous = fingerprint;
 
