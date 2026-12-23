@@ -71,7 +71,7 @@ export function StaffAudit({ canExportJson, initial }: { canExportJson: boolean;
     form.from && form.to && form.from > form.to ? 'The start date must be on or before the end date.' : '';
 
   return (
-    <div className="grid gap-4">
+    <div className="grid grid-cols-1 gap-4">
       <form
         className="flex flex-wrap items-end gap-2"
         aria-label={trPhrase('Audit filters')}

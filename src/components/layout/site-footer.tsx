@@ -8,9 +8,9 @@ import { Logo } from '../brand/logo';
 export function SiteFooter({ locale = 'en' }: { locale?: Locale }) {
   return (
     <footer className="site-footer border-t border-[var(--theme-border)] bg-[var(--theme-header)]">
-      <div className="flex w-full flex-col items-center justify-center gap-4 px-4 py-6 text-center sm:px-6 xl:px-8 lg:min-h-[4.5rem] lg:flex-row lg:justify-between lg:py-0 lg:text-left">
+      <div className="flex w-full flex-col items-center justify-center gap-4 px-4 py-6 text-center sm:px-6 xl:px-8 lg:min-h-[4.5rem] lg:flex-row lg:justify-between lg:py-4 lg:text-left">
         <Logo />
-        <div className="flex flex-col items-center gap-3 md:flex-row md:flex-wrap md:justify-center md:gap-6">
+        <div className="flex flex-col items-center gap-3 md:flex-row md:flex-wrap md:justify-center md:gap-6 lg:flex-1 lg:justify-end">
           <p className="text-balance text-sm leading-5 text-[color:var(--theme-muted)] lg:whitespace-nowrap">
             {translate(locale, 'shell.footer')}
           </p>
