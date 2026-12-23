@@ -2,10 +2,10 @@ import '../../../lib/assert-server';
 import { z } from 'zod';
 import { getServerEnv } from '../../../config/env';
 import { AppError } from '../../../lib/errors';
-import { NextResponse } from '../../../server/pages-api';
 import { duelFor } from '../../bank/server/duel-service';
 import { readRestriction } from '../../staff/server/store';
 import { refuseBotRequest } from './auth';
+import { botAnswer as answer } from './answer';
 
 /**
  * Coin flip and dice duels from Discord (`POST /api/v1/bot/duel`, #122). The bot calls this once the opponent has
@@ -24,10 +24,6 @@ const schema = z
     idempotencyKey: z.string().regex(/^[A-Za-z0-9_.-]{8,64}$/),
   })
   .strict();
-
-function answer(body: Record<string, unknown>, status = 200) {
-  return NextResponse.json({ ok: status === 200, apiVersion: '1', ...body }, { status });
-}
 
 export async function POST(req) {
   const refused = await refuseBotRequest(req, { key: 'bot:v1:duel', limit: 120 });

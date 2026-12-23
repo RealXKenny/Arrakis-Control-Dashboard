@@ -8,6 +8,9 @@ import {
   lastDays,
   overallState,
   uptimeOver,
+  withoutRestart,
+  withoutBlips,
+  confirmedEvents,
   type ComponentReading,
   type ComponentState,
   type DayCounts,
@@ -164,7 +167,12 @@ async function loadStatusPage(now: number): Promise<StatusPageData> {
     }
   });
   const components = (latest?.components ?? []).map((component) => {
-    const bars = days.map((day) => dayBar(day, counts.get(component.id)?.get(day)));
+    const bars = days.map((day) => {
+      const recorded = counts.get(component.id)?.get(day);
+      // Only the game restarts daily; the bot, Redis and the dashboard are counted minute for minute.
+      const counted = component.group === 'game' && recorded ? withoutRestart(recorded) : recorded;
+      return dayBar(day, counted && withoutBlips(counted));
+    });
     return { ...component, days: bars, uptime30: uptimeOver(bars, 30), uptime90: uptimeOver(bars, HISTORY_DAYS) };
   });
   const events = eventValues.flatMap((value) => {
@@ -177,7 +185,7 @@ async function loadStatusPage(now: number): Promise<StatusPageData> {
     stale: !latest || now - latest.checkedAt > STALE_AFTER_MS,
     overall: latest ? overallState(latest.components.map((component) => component.state)) : 'unknown',
     components,
-    events,
+    events: confirmedEvents(events),
     historyDays: HISTORY_DAYS,
     pausedModules,
     botMetrics,

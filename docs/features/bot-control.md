@@ -108,6 +108,12 @@ and runs a restart only after it reported the job. Job params are strings, so li
 `params.buttons`, one JSON array (`[{"label":…,"url":…}]`); a job without buttons has no such param. Bots before 2.0.32
 ignore it and post the announcement without buttons.
 
+Staff can attach up to 4 pictures, GIFs or videos (PNG, JPG, GIF, WebP, MP4, WebM or MOV, 50 MB each) to an
+announcement (bot 3.0.3). The page uploads each to `POST /api/v2/admin/bot/files`; it waits in
+`data/announcement-uploads` (or `ANNOUNCEMENT_UPLOAD_DIR`) until the bot fetches it with `POST /api/v1/bot/files`,
+and is deleted after 32 days. All waiting files together may take 1 GB. A server without Discord boosts refuses files
+over 10 MB, and the job then reports the refusal.
+
 Announcements get the bot's **Translate · Übersetzen · Traduire** button by default (bot 2.0.32): members who press it
 get a private copy in their Discord language from the bot's AI model. Unticking **Add a Translate button** sends
 `translate: false`, which reaches the bot as `params.translate` = `off`; when it is on no param is sent. The button's

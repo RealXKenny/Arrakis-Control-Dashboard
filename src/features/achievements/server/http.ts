@@ -1,25 +1,15 @@
 import '../../../lib/assert-server';
 import { getServerEnv } from '../../../config/env';
 import { AppError } from '../../../lib/errors';
-import { checkRateLimit } from '../../../lib/security/rate-limit';
 import { assertSameOrigin, json } from '../../../server/http';
 import { currentSession } from '../../auth/server/session';
 import { linkedIds } from '../../weekly-races/server/http';
 import { isDiscordAchievementId, type AchievementsResponse } from '../model';
 import { achievementsFor, claimAchievement } from './service';
+import { limited } from '../../../server/limited';
 
 const ID = /^[a-z0-9][a-z0-9-]{0,63}$/;
 const OWNER = /^[A-Za-z0-9_.-]{1,64}$/;
-
-async function limited(key: string, limit: number) {
-  const result = await checkRateLimit(key, { limit, windowMs: 60_000 });
-  if (result.allowed) return null;
-  return json(
-    { ok: false, error: 'Too many requests. Try again shortly.', code: 'RATE_LIMITED' },
-    result.storageUnavailable ? 503 : 429,
-    { 'Retry-After': String(Math.max(1, result.retryAfter)) },
-  );
-}
 
 const unavailable = () =>
   json({ ok: false, error: 'Achievements are temporarily unavailable.', code: 'UNAVAILABLE' }, 503);

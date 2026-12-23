@@ -3,6 +3,7 @@ import { getRedisClient } from '../../../lib/redis/client';
 import { getDuneClient, type DuneConsoleClient } from '../../../server/integrations/dune';
 import { WEEK_MS, weekId, weekStart, weekEnd } from '../../solaris/server/weekly';
 import type { GuildRivalry, GuildWarStanding, GuildWarsResponse } from '../model';
+import { asObject as object } from '../../../lib/guards';
 
 /**
  * Guild wars scoreboard: weekly guild-vs-guild PvP standings. Weeks are the Solaris weeks (Monday 00:00 to Monday
@@ -124,10 +125,6 @@ export function resetGuildWarsForTests() {
 // Readings.
 // ---------------------------------------------------------------------------------------------------------------
 type Caller = Pick<DuneConsoleClient, 'request'>;
-
-function object(value: unknown): Record<string, unknown> | null {
-  return value && typeof value === 'object' && !Array.isArray(value) ? (value as Record<string, unknown>) : null;
-}
 
 function cleanName(value: unknown): string | null {
   if (typeof value !== 'string') return null;

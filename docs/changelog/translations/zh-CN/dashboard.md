@@ -2,6 +2,34 @@
 
 <!-- docs/changelog/dashboard.md 的译文。须与原文的章节和条目数量一致，否则不会使用此译文。 -->
 
+## [3.0.3] - 2026-12-23
+
+### New Features
+
+- **Bounties on Discord**: the bot can keep a live board of active bounties, naming the target, the reward and who posted each one. The website still names posters only to themselves and staff.
+
+### Improvements
+
+- **Quieter logs**: successful calls from the Discord bot and routine chat message counts are no longer printed at the default log level. Warnings, errors and chat outages still are.
+- **Live map sidebar**: it scrolls now, so the layer toggles stay reachable.
+- **Status history**: the daily server restart no longer colours a day as degraded or down, including days already recorded.
+- **Graphs**: the staff dashboards and the bot's last 24 hours use the same smooth chart as the portal.
+- **Casino**: the tables use the same cards and rounded corners as the rest of the site.
+- **Spacing and figures**: the season showcase no longer touches the cards below it, and service uptime on the admin dashboard reads 100% instead of 1.00%.
+
+### Fixes
+
+- **Status page**: outages of five minutes or less are no longer counted against uptime or listed, since they are often one slow check. This covers days already recorded too.
+- **Layout**: space between the Plan and Compare buttons on the market, a footer that no longer presses against its edge on desktop, and an audit log that no longer scrolls sideways on phones.
+- **Pterodactyl egg**: updates now refresh the panel's egg when its description has no release number or an older one.
+- **Streaming now**: stream cards with a preview picture, title, channel description, viewers and time live, plus other Dune: Awakening streamers.
+- **Countdown**: the Christmas countdown is now a flip clock.
+- **Announcements**: attach up to 4 pictures, GIFs or videos (50 MB each), posted with the announcement. Needs bot 3.0.3.
+- **Announcements form**: the Channel and Ping a role boxes no longer overlap.
+- **Base backup converter**: what it learns from your bases is now kept. It was reading its saved library wrongly, so it stayed at the 61 placeables and 57 building pieces it shipped with. It relearns every base after the update.
+- The Discord invite link was replaced with the current one.
+- The translated release notes now include bot 3.0.2.
+
 ## [3.0.2] - 2026-12-22
 
 ### New Features
@@ -571,7 +599,7 @@
 - **实时聊天中的公会聊天**：关联了角色的成员现在可以在实时聊天选择器中看到自己公会的聊天，名为 **公会聊天 · <公会名称>**。你可以像地图聊天一样带着历史、搜索和静音查看公会在游戏中的发言，也可以回复：你的消息会发送给游戏中的全体公会成员。游戏中公会聊天和队伍聊天是同一个频道，所以两者都涵盖。只有公会成员才能看到其聊天：控制面板会在 Console 的公会名单中核对你的角色，聊天打开期间每分钟重新核对，无法核对时不显示任何内容。默认关闭：设置 `CHAT_GUILD_ENABLED=true`。代理用户需要 `chat.intercept` 的读取权限和 `chat.guild.*` 的写入权限（见实时聊天指南）。至此路线图第 #27 项完成。
 - **页眉中的版本号**：Arrakis Control 标志旁的小徽章现在显示你正在运行的控制面板版本，例如 **v2.0.15**，而不只是"V2"，让你一眼看出更新是否已到。将指针悬停其上可看到"控制面板版本"和版本号。
 - **面向 Discord 的已翻译版本说明**：更新日志 API 接受 `?lang=`（任意控制面板语言），并在英文说明旁返回每个版本的已翻译说明，让机器人在更新日志帖子上的 **翻译** 按钮能以成员自己的语言显示说明。译文位于 `docs/changelog/translations/<language>/bot.md` 和 `dashboard.md`，格式与英文说明相同。与英文说明不再逐条对应的译文会被略过，直到更新为止；不带 `?lang=` 时，API 的回应与以前完全相同。
-- **加入我们的 Discord**：首页和登录页现在附有社区 Discord 链接 [discord.gg/UaFvK5ebGU](https://discord.gg/UaFvK5ebGU)，当你因尚未加入服务器而被拒绝登录时，提示消息会直接链接到邀请。`DISCORD_INVITE_URL` 可更改链接（`discord.gg` 或 `discord.com/invite` 地址），设为 `off` 则隐藏。
+- **加入我们的 Discord**：首页和登录页现在附有社区 Discord 链接 [discord.gg/crimsonskies](https://discord.gg/crimsonskies)，当你因尚未加入服务器而被拒绝登录时，提示消息会直接链接到邀请。`DISCORD_INVITE_URL` 可更改链接（`discord.gg` 或 `discord.com/invite` 地址），设为 `off` 则隐藏。
 
 ## [2.0.14] - 2026-12-03
 

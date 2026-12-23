@@ -1,7 +1,6 @@
 import '../../../lib/assert-server';
 import { getServerEnv } from '../../../config/env';
 import { AppError } from '../../../lib/errors';
-import { checkRateLimit } from '../../../lib/security/rate-limit';
 import { assertSameOrigin, json } from '../../../server/http';
 import { currentSession } from '../../auth/server/session';
 import { getLinkedPlayer } from '../../player/server/linked-player';
@@ -16,22 +15,13 @@ import {
   streakDayEndsAt,
   streakStandings,
 } from './streaks';
+import { limited } from '../../../server/limited';
 
 const VIEWS = new Set(['board', 'personal']);
 const ID = /^[1-9]\d{0,19}$/;
 const OWNER = /^[A-Za-z0-9_.-]{1,64}$/;
 
 export type StreakMember = { userId: string; guildId: string; username: string; roleIds: readonly string[] };
-
-async function limited(key: string, limit: number) {
-  const result = await checkRateLimit(key, { limit, windowMs: 60_000 });
-  if (result.allowed) return null;
-  return json(
-    { ok: false, error: 'Too many requests. Try again shortly.', code: 'RATE_LIMITED' },
-    result.storageUnavailable ? 503 : 429,
-    { 'Retry-After': String(Math.max(1, result.retryAfter)) },
-  );
-}
 
 const unavailable = () =>
   json({ ok: false, error: 'Login streaks are temporarily unavailable.', code: 'UNAVAILABLE' }, 503);

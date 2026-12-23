@@ -4,9 +4,9 @@ import { getServerEnv } from '../../../config/env';
 import { LOCALES } from '../../../lib/i18n/locales';
 import { recordAudit } from '../../../lib/security/audit';
 import { checkRateLimit } from '../../../lib/security/rate-limit';
-import { NextResponse } from '../../../server/pages-api';
 import { listAccountLocales, loadAccountLocale, saveAccountLocale } from '../../language/server/locale';
 import { refuseBotRequest } from './auth';
+import { botAnswer as answer } from './answer';
 
 /**
  * The language a member picked, shared between the dashboard and the bot (bot #115, `/language`).
@@ -29,10 +29,6 @@ const requestSchema = z
   })
   .strict()
   .refine((value) => (value.action === 'set') === (value.locale !== undefined), 'locale goes with set only');
-
-function answer(body: Record<string, unknown>, status = 200) {
-  return NextResponse.json({ ok: status === 200, apiVersion: '1', ...body }, { status });
-}
 
 function languagePageUrl(): string {
   // The footer picker is on every page; the Portal is the page a member lands on.

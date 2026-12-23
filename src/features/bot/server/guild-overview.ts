@@ -2,10 +2,10 @@ import '../../../lib/assert-server';
 import { z } from 'zod';
 import { getServerEnv } from '../../../config/env';
 import { AppError } from '../../../lib/errors';
-import { NextResponse } from '../../../server/pages-api';
 import { guildOverviewFor } from '../../guilds/server/overview';
 import { readRestriction } from '../../staff/server/store';
 import { refuseBotRequest } from './auth';
+import { botAnswer as answer } from './answer';
 
 /**
  * A member's guild at a glance from Discord (`POST /api/v1/bot/guild-overview`, #69): the bot's `/guild`. The bot
@@ -21,10 +21,6 @@ const schema = z
     roles: z.array(z.string().regex(SNOWFLAKE)).max(50).default([]),
   })
   .strict();
-
-function answer(body: Record<string, unknown>, status = 200) {
-  return NextResponse.json({ ok: status === 200, apiVersion: '1', ...body }, { status });
-}
 
 function guildUrl(): string | null {
   const appUrl = getServerEnv().APP_URL;

@@ -5,6 +5,7 @@ import { playerId as directoryPlayerId } from '../../solaris/server/leaderboard'
 import { WEEK_MS, weekId, weekStart, weekEnd } from '../../solaris/server/weekly';
 import type { RaceBoard, RaceStanding } from '../model';
 import { weekPrizes } from '../../race-prizes/server/store';
+import { asObject as object } from '../../../lib/guards';
 
 /**
  * Weekly PvP and playtime races. Weeks are the Solaris weeks (Monday 00:00 to Monday 00:00 UTC). The Console only
@@ -97,10 +98,6 @@ export function resetWeeklyRacesForTests() {
 // Readings.
 // ---------------------------------------------------------------------------------------------------------------
 type Caller = Pick<DuneConsoleClient, 'request'>;
-
-function object(value: unknown): Record<string, unknown> | null {
-  return value && typeof value === 'object' && !Array.isArray(value) ? (value as Record<string, unknown>) : null;
-}
 
 function cleanName(value: unknown): string | null {
   if (typeof value !== 'string') return null;

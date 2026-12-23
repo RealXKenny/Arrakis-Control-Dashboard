@@ -521,7 +521,7 @@ function buildEgg() {
         'Discord Invite URL',
         'Invite shown on the landing and sign-in pages (discord.gg or discord.com/invite). Set off to hide it.',
         'DISCORD_INVITE_URL',
-        'https://discord.gg/UaFvK5ebGU',
+        'https://discord.gg/crimsonskies',
         {
           rules: 'required|string|max:120',
         },

@@ -2,6 +2,34 @@
 
 <!-- Übersetzung von docs/changelog/dashboard.md. Gleiche Abschnitte und gleich viele Punkte wie das Original, sonst wird die Übersetzung nicht genutzt. -->
 
+## [3.0.3] - 2026-12-23
+
+### New Features
+
+- **Bounties on Discord**: the bot can keep a live board of active bounties, naming the target, the reward and who posted each one. The website still names posters only to themselves and staff.
+
+### Improvements
+
+- **Quieter logs**: successful calls from the Discord bot and routine chat message counts are no longer printed at the default log level. Warnings, errors and chat outages still are.
+- **Live map sidebar**: it scrolls now, so the layer toggles stay reachable.
+- **Status history**: the daily server restart no longer colours a day as degraded or down, including days already recorded.
+- **Graphs**: the staff dashboards and the bot's last 24 hours use the same smooth chart as the portal.
+- **Casino**: the tables use the same cards and rounded corners as the rest of the site.
+- **Spacing and figures**: the season showcase no longer touches the cards below it, and service uptime on the admin dashboard reads 100% instead of 1.00%.
+
+### Fixes
+
+- **Status page**: outages of five minutes or less are no longer counted against uptime or listed, since they are often one slow check. This covers days already recorded too.
+- **Layout**: space between the Plan and Compare buttons on the market, a footer that no longer presses against its edge on desktop, and an audit log that no longer scrolls sideways on phones.
+- **Pterodactyl egg**: updates now refresh the panel's egg when its description has no release number or an older one.
+- **Streaming now**: stream cards with a preview picture, title, channel description, viewers and time live, plus other Dune: Awakening streamers.
+- **Countdown**: the Christmas countdown is now a flip clock.
+- **Announcements**: attach up to 4 pictures, GIFs or videos (50 MB each), posted with the announcement. Needs bot 3.0.3.
+- **Announcements form**: the Channel and Ping a role boxes no longer overlap.
+- **Base backup converter**: what it learns from your bases is now kept. It was reading its saved library wrongly, so it stayed at the 61 placeables and 57 building pieces it shipped with. It relearns every base after the update.
+- The Discord invite link was replaced with the current one.
+- The translated release notes now include bot 3.0.2.
+
 ## [3.0.2] - 2026-12-22
 
 ### New Features
@@ -571,7 +599,7 @@
 - **Gildenchat im Live-Chat**: Mitglieder mit verknüpftem Charakter bekommen jetzt den Chat ihrer Gilde in der Live-Chat-Auswahl, benannt **Gildenchat · <Gildenname>**. Du siehst, was deine Gilde im Spiel schreibt, mit Verlauf, Suche und Stummschalten wie im Karten-Chat, und kannst antworten: Deine Nachricht erreicht alle in der Gilde im Spiel. Gilden- und Gruppenchat sind im Spiel derselbe Kanal, das deckt also beide ab. Nur Mitglieder einer Gilde sehen jemals ihren Chat: Das Dashboard prüft deinen Charakter in der Mitgliederliste der Gilde in der Console, prüft erneut jede Minute, solange der Chat offen ist, und zeigt nichts, wenn es nicht prüfen kann. Standardmäßig aus: setze `CHAT_GUILD_ENABLED=true`. Der Broker-Benutzer braucht Leserechte auf `chat.intercept` und Schreibrechte auf `chat.guild.*` (siehe Live-Chat-Anleitung). Damit ist Roadmap-Punkt #27 fertig.
 - **Version in der Kopfzeile**: Das kleine Abzeichen neben dem Arrakis-Control-Logo zeigt jetzt die laufende Dashboard-Version, etwa **v2.0.15**, statt nur „V2“, damit du auf einen Blick siehst, ob ein Update angekommen ist. Zeige darauf, um „Dashboard-Version“ und die Nummer zu lesen.
 - **Übersetzte Versionshinweise für Discord**: Die Changelog-API nimmt `?lang=` (jede Dashboard-Sprache) und liefert die übersetzten Hinweise jedes Releases neben den englischen, damit der **Übersetzen**-Button des Bots an Changelog-Beiträgen Mitgliedern die Hinweise in ihrer Sprache zeigen kann. Übersetzungen liegen in `docs/changelog/translations/<language>/bot.md` und `dashboard.md`, im selben Format wie die englischen Hinweise. Eine Übersetzung, die nicht mehr Punkt für Punkt zu den englischen Hinweisen passt, wird bis zur Aktualisierung weggelassen, und ohne `?lang=` antwortet die API genau wie bisher.
-- **Tritt unserem Discord bei**: Die Startseite und die Anmeldeseite verlinken jetzt den Community-Discord, [discord.gg/UaFvK5ebGU](https://discord.gg/UaFvK5ebGU), und wenn die Anmeldung dich abweist, weil du noch nicht auf dem Server bist, verlinkt die Meldung direkt die Einladung. `DISCORD_INVITE_URL` ändert den Link (eine `discord.gg`- oder `discord.com/invite`-Adresse), und `off` blendet ihn aus.
+- **Tritt unserem Discord bei**: Die Startseite und die Anmeldeseite verlinken jetzt den Community-Discord, [discord.gg/crimsonskies](https://discord.gg/crimsonskies), und wenn die Anmeldung dich abweist, weil du noch nicht auf dem Server bist, verlinkt die Meldung direkt die Einladung. `DISCORD_INVITE_URL` ändert den Link (eine `discord.gg`- oder `discord.com/invite`-Adresse), und `off` blendet ihn aus.
 
 ## [2.0.14] - 2026-12-03
 

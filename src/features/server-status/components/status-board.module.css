@@ -126,16 +126,42 @@
 }
 
 /* Bot metrics (#95): one bar per hour, height scaled to the busiest hour; hours without check-ins are stubs. */
-.metricBar {
-  flex: 1 1 0;
-  min-width: 2px;
-  border-radius: 2px;
-  background: var(--ui-primary, var(--color-spice-400));
+.chart {
+  position: relative;
+  display: flex;
+  height: 5rem;
+  margin-top: 0.75rem;
+  color: var(--ui-primary, var(--color-spice-400));
 }
-.metricBar[data-metric='errors'] {
-  background: var(--theme-danger);
+.chart[data-metric-chart='errors'] {
+  color: var(--theme-danger);
+}
+.trend {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.trendGrid {
+  stroke: currentColor;
+  stroke-opacity: 0.1;
+  vector-effect: non-scaling-stroke;
+}
+.trendLine {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+}
+/* One invisible column per hour over the line, for the hover reading. */
+.metricBar {
+  position: relative;
+  flex: 1 1 0;
+  height: 100%;
+}
+.metricBar:hover {
+  background: color-mix(in srgb, currentColor 14%, transparent);
 }
 .metricBar[data-empty='true'] {
-  height: 35%;
-  background: color-mix(in srgb, var(--color-sand-200) 10%, transparent);
+  background: color-mix(in srgb, var(--color-sand-200) 6%, transparent);
 }

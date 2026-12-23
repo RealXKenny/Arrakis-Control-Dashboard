@@ -240,6 +240,24 @@ export async function loadBountyBoard(member: BankMember, staff: boolean): Promi
   };
 }
 
+/**
+ * Every running bounty for the public Discord board, largest first, with who posted it. Only the bot reads this: the
+ * website keeps its own rule of naming posters to themselves and staff.
+ */
+export async function loadActiveBountyList() {
+  const active = await guard(() => readActiveBounties());
+  return active
+    .filter((row) => ['open', 'won', 'paying'].includes(row.state))
+    .sort(byAmount)
+    .map((row) => ({
+      targetName: row.target.name,
+      amount: row.amount,
+      posterName: row.poster.name,
+      state: publicState(row),
+      expiresAt: row.expiresAt,
+    }));
+}
+
 /** Up to 10 target names containing the query, from the characters with recorded PvP history. */
 export async function searchBountyTargets(member: BankMember, query: string): Promise<string[]> {
   await limit(owner(member), 'search', 60);

@@ -3,7 +3,6 @@ import { z } from 'zod';
 import { getServerEnv } from '../../../config/env';
 import { AppError } from '../../../lib/errors';
 import { recordAudit } from '../../../lib/security/audit';
-import { NextResponse } from '../../../server/pages-api';
 import { MAX_TRADE_LINES } from '../../bank/trades/service';
 import type { Trade, TradeParty } from '../../bank/trades/types';
 import {
@@ -17,6 +16,7 @@ import {
 } from '../../bank/server/trade-service';
 import { readRestriction } from '../../staff/server/store';
 import { refuseBotRequest } from './auth';
+import { botAnswer as answer } from './answer';
 
 /**
  * Player trades from Discord (`POST /api/v1/bot/bank-trades`, #68): the bot's `/trade`. The same trades as the bank
@@ -61,10 +61,6 @@ const schema = z.union([
 
 /** Trades listed in Discord; the website lists 25. */
 const DISCORD_TRADES = 10;
-
-function answer(body: Record<string, unknown>, status = 200) {
-  return NextResponse.json({ ok: status === 200, apiVersion: '1', ...body }, { status });
-}
 
 function bankUrl(): string | null {
   const appUrl = getServerEnv().APP_URL;

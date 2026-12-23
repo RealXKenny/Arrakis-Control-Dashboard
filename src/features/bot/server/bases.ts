@@ -1,7 +1,6 @@
 import '../../../lib/assert-server';
 import { z } from 'zod';
 import { getServerEnv } from '../../../config/env';
-import { NextResponse } from '../../../server/pages-api';
 import { checkRateLimit } from '../../../lib/security/rate-limit';
 import { getLinkedPlayer } from '../../player/server/linked-player';
 import { loadPlayerBases } from '../../player/server/handler';
@@ -13,6 +12,7 @@ import { readUpkeep, type UpkeepOwner } from '../../upkeep/server/store';
 import { readUpkeepSnapshot, saveUpkeepSnapshot, snapshotIsCurrent } from '../../upkeep/server/watch';
 import { readWaterSamples, recordWaterSample } from '../../upkeep/server/water-samples';
 import { refuseBotRequest } from './auth';
+import { botAnswer as answer } from './answer';
 
 /**
  * The member's own bases for the bot's `/base`: water, generator runtime and estimated time left, from the same
@@ -62,10 +62,6 @@ export function generatorRunsOutAt(base: Pick<CareBase, 'generatorSeconds'>, obs
   const observed = Date.parse(observedAt);
   if (!Number.isFinite(observed)) return null;
   return new Date(observed + base.generatorSeconds * 1000).toISOString();
-}
-
-function answer(body: Record<string, unknown>, status = 200) {
-  return NextResponse.json({ ok: status === 200, apiVersion: '1', ...body }, { status });
 }
 
 export async function GET(req) {

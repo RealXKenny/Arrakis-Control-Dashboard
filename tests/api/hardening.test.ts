@@ -129,6 +129,16 @@ describe('shared production hardening', () => {
     expect(info).not.toHaveBeenCalled();
   });
 
+  it("keeps the bot's successful posts out of default logs", () => {
+    const info = vi.spyOn(console, 'info').mockImplementation(() => undefined);
+
+    for (const route of ['/api/v1/bot/heartbeat', '/api/v1/bot/control', '/api/v1/bot/stats']) {
+      logRequestAccess({ method: 'POST', route, status: 200, durationMs: 5 });
+    }
+
+    expect(info).not.toHaveBeenCalled();
+  });
+
   it('makes compact background polling diagnostics available at DEBUG', async () => {
     vi.resetModules();
     vi.stubEnv('LOG_LEVEL', 'DEBUG');

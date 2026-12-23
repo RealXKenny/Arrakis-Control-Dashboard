@@ -2,6 +2,34 @@
 
 <!-- docs/changelog/dashboard.md の翻訳です。原文と同じセクションと同じ項目数にしてください。違う場合、この翻訳は使われません。 -->
 
+## [3.0.3] - 2026-12-23
+
+### New Features
+
+- **Bounties on Discord**: the bot can keep a live board of active bounties, naming the target, the reward and who posted each one. The website still names posters only to themselves and staff.
+
+### Improvements
+
+- **Quieter logs**: successful calls from the Discord bot and routine chat message counts are no longer printed at the default log level. Warnings, errors and chat outages still are.
+- **Live map sidebar**: it scrolls now, so the layer toggles stay reachable.
+- **Status history**: the daily server restart no longer colours a day as degraded or down, including days already recorded.
+- **Graphs**: the staff dashboards and the bot's last 24 hours use the same smooth chart as the portal.
+- **Casino**: the tables use the same cards and rounded corners as the rest of the site.
+- **Spacing and figures**: the season showcase no longer touches the cards below it, and service uptime on the admin dashboard reads 100% instead of 1.00%.
+
+### Fixes
+
+- **Status page**: outages of five minutes or less are no longer counted against uptime or listed, since they are often one slow check. This covers days already recorded too.
+- **Layout**: space between the Plan and Compare buttons on the market, a footer that no longer presses against its edge on desktop, and an audit log that no longer scrolls sideways on phones.
+- **Pterodactyl egg**: updates now refresh the panel's egg when its description has no release number or an older one.
+- **Streaming now**: stream cards with a preview picture, title, channel description, viewers and time live, plus other Dune: Awakening streamers.
+- **Countdown**: the Christmas countdown is now a flip clock.
+- **Announcements**: attach up to 4 pictures, GIFs or videos (50 MB each), posted with the announcement. Needs bot 3.0.3.
+- **Announcements form**: the Channel and Ping a role boxes no longer overlap.
+- **Base backup converter**: what it learns from your bases is now kept. It was reading its saved library wrongly, so it stayed at the 61 placeables and 57 building pieces it shipped with. It relearns every base after the update.
+- The Discord invite link was replaced with the current one.
+- The translated release notes now include bot 3.0.2.
+
 ## [3.0.2] - 2026-12-22
 
 ### New Features
@@ -571,7 +599,7 @@
 - **ライブチャットにギルドチャット**: キャラクターを連携したメンバーは、ライブチャットの選択肢で自分のギルドのチャットを **ギルドチャット · <ギルド名>** として使えるようになりました。ギルドがゲーム内で話していることを、マップチャットと同じく履歴・検索・ミュート付きで見られ、返信もできます。あなたのメッセージはゲーム内のギルド全員に届きます。ゲーム内ではギルドチャットとパーティーチャットは同じチャンネルなので、両方に対応します。ギルドのチャットを見られるのはそのメンバーだけです。ダッシュボードは Console のギルド名簿であなたのキャラクターを確認し、チャットを開いている間は毎分再確認し、確認できないときは何も表示しません。既定ではオフです。`CHAT_GUILD_ENABLED=true` を設定してください。ブローカーのユーザーには `chat.intercept` の読み取りと `chat.guild.*` への書き込み権限が必要です（ライブチャットのガイドを参照）。これでロードマップ項目 #27 が完了します。
 - **ヘッダーにバージョン表示**: Arrakis Control のロゴ横の小さなバッジに、単なる「V2」ではなく、実行中のダッシュボードのバージョン（例: **v2.0.15**）が表示されるようになり、アップデートが届いたかひと目で分かります。カーソルを合わせると「ダッシュボードのバージョン」と番号が表示されます。
 - **Discord 向けの翻訳済みリリースノート**: 変更履歴 API が `?lang=`（ダッシュボードの任意の言語）を受け付け、各リリースの翻訳済みノートを英語のノートと並べて返すようになりました。これにより、変更履歴の投稿にあるボットの **翻訳** ボタンで、メンバーに自分の言語のノートを表示できます。翻訳は `docs/changelog/translations/<language>/bot.md` と `dashboard.md` に、英語のノートと同じ形式で置きます。英語のノートと項目ごとに一致しなくなった翻訳は更新されるまで使われず、`?lang=` がなければ API の応答はこれまでとまったく同じです。
-- **Discord に参加しよう**: ランディングページとサインインページにコミュニティ Discord へのリンク（[discord.gg/UaFvK5ebGU](https://discord.gg/UaFvK5ebGU)）を追加しました。まだサーバーに参加していないためにサインインが拒否されたときは、メッセージから直接招待に移動できます。`DISCORD_INVITE_URL` でリンク（`discord.gg` または `discord.com/invite` のアドレス）を変更でき、`off` で非表示にできます。
+- **Discord に参加しよう**: ランディングページとサインインページにコミュニティ Discord へのリンク（[discord.gg/crimsonskies](https://discord.gg/crimsonskies)）を追加しました。まだサーバーに参加していないためにサインインが拒否されたときは、メッセージから直接招待に移動できます。`DISCORD_INVITE_URL` でリンク（`discord.gg` または `discord.com/invite` のアドレス）を変更でき、`off` で非表示にできます。
 
 ## [2.0.14] - 2026-12-03
 

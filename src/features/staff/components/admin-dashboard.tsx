@@ -299,7 +299,7 @@ export function AdminDashboardView({
               state: component.state,
               title: component.name,
               sub: component.detail,
-              meta: component.uptime30 === null ? undefined : `${component.uptime30.toFixed(2)}%`,
+              meta: component.uptime30 === null ? undefined : `${(component.uptime30 * 100).toFixed(2)}%`,
             }))}
           />
         ) : (

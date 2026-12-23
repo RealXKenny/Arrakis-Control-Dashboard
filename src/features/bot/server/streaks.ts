@@ -2,12 +2,12 @@ import '../../../lib/assert-server';
 import { z } from 'zod';
 import { getServerEnv } from '../../../config/env';
 import { AppError } from '../../../lib/errors';
-import { NextResponse } from '../../../server/pages-api';
 import { streakCharacterIds, streakPersonalView } from '../../login-streaks/server/http';
 import { claimStreakRewards } from '../../login-streaks/server/rewards';
 import { configuredStreakRewards, streakDay, streakDayEndsAt } from '../../login-streaks/server/streaks';
 import { readRestriction } from '../../staff/server/store';
 import { refuseBotRequest } from './auth';
+import { botAnswer as answer } from './answer';
 
 /**
  * Daily login streaks from Discord (`POST /api/v1/bot/streaks`, #72): the bot's `/daily`. The streak is the website's
@@ -30,10 +30,6 @@ const schema = z.union([
   z.object({ ...member, action: z.literal('view') }).strict(),
   z.object({ ...member, action: z.literal('collect') }).strict(),
 ]);
-
-function answer(body: Record<string, unknown>, status = 200) {
-  return NextResponse.json({ ok: status === 200, apiVersion: '1', ...body }, { status });
-}
 
 function streaksUrl(): string | null {
   const appUrl = getServerEnv().APP_URL;

@@ -134,7 +134,7 @@ describe('base backup learning runs', () => {
     request.mockClear();
     const state = await readAutoLearnState();
     for (const key of Object.keys(state.learned)) state.learned[key] = start - 7 * HOUR;
-    store.set('arrakis:base-backups:auto-learn:v2', state);
+    store.set('arrakis:base-backups:auto-learn:v3', state);
     await run(start + 62 * 60_000);
     expect(exportedIds().sort()).toEqual(['1', '2']);
   });
@@ -172,6 +172,13 @@ describe('converting a base with pieces the converter had not loaded yet', () =>
     expect(response.status).toBe(200);
     expect(await response.json()).toMatchObject({ ok: true, stats: { pieces: 1 } });
     expect(request).not.toHaveBeenCalled();
+  });
+
+  it('keeps what was learned when Redis hands the stored library back already decoded', async () => {
+    const learned = seedLibrary();
+    learned.pieces.Mystery_Wall = learned.pieces.Harkonnen_Outpost_Window;
+    store.set('arrakis:base-backups:library:v1', learned); // the real client decodes JSON on read
+    expect((await loadLibrary({ fresh: true })).pieces.Mystery_Wall).toBeDefined();
   });
 
   it('says the base was read and the pieces are not in it, instead of "try again later"', async () => {

@@ -11,6 +11,7 @@ import { recordAudit } from '../../../lib/security/audit';
 import { getGuildSession, queryValue, requireGuildMutationOrigin } from './common';
 import { guildMemberId, guildMemberRole } from '../member-identity';
 import { guildVaultEmpty } from '../../bank/server/guild-store';
+import { asRecord as record } from '../../../lib/guards';
 
 const id = z.string().regex(/^[a-zA-Z0-9_-]{1,128}$/);
 const addSchema = z.object({ playerId: id, roleId: z.number().int().min(1).max(99).default(1) });
@@ -19,9 +20,6 @@ const memberSchema = z.object({
   confirmation: z.string().max(32).optional(),
 });
 type Action = 'add' | 'remove' | 'promote' | 'demote' | 'disband';
-function record(value: unknown): Record<string, unknown> {
-  return value && typeof value === 'object' && !Array.isArray(value) ? (value as Record<string, unknown>) : {};
-}
 
 export async function removeGuildStorage(guildId: string) {
   const redis = getRedisClient();

@@ -2,6 +2,34 @@
 
 <!-- docs/changelog/dashboard.md çevirisi. Orijinalle aynı bölümler ve aynı sayıda madde olmalı; yoksa çeviri kullanılmaz. -->
 
+## [3.0.3] - 2026-12-23
+
+### New Features
+
+- **Bounties on Discord**: the bot can keep a live board of active bounties, naming the target, the reward and who posted each one. The website still names posters only to themselves and staff.
+
+### Improvements
+
+- **Quieter logs**: successful calls from the Discord bot and routine chat message counts are no longer printed at the default log level. Warnings, errors and chat outages still are.
+- **Live map sidebar**: it scrolls now, so the layer toggles stay reachable.
+- **Status history**: the daily server restart no longer colours a day as degraded or down, including days already recorded.
+- **Graphs**: the staff dashboards and the bot's last 24 hours use the same smooth chart as the portal.
+- **Casino**: the tables use the same cards and rounded corners as the rest of the site.
+- **Spacing and figures**: the season showcase no longer touches the cards below it, and service uptime on the admin dashboard reads 100% instead of 1.00%.
+
+### Fixes
+
+- **Status page**: outages of five minutes or less are no longer counted against uptime or listed, since they are often one slow check. This covers days already recorded too.
+- **Layout**: space between the Plan and Compare buttons on the market, a footer that no longer presses against its edge on desktop, and an audit log that no longer scrolls sideways on phones.
+- **Pterodactyl egg**: updates now refresh the panel's egg when its description has no release number or an older one.
+- **Streaming now**: stream cards with a preview picture, title, channel description, viewers and time live, plus other Dune: Awakening streamers.
+- **Countdown**: the Christmas countdown is now a flip clock.
+- **Announcements**: attach up to 4 pictures, GIFs or videos (50 MB each), posted with the announcement. Needs bot 3.0.3.
+- **Announcements form**: the Channel and Ping a role boxes no longer overlap.
+- **Base backup converter**: what it learns from your bases is now kept. It was reading its saved library wrongly, so it stayed at the 61 placeables and 57 building pieces it shipped with. It relearns every base after the update.
+- The Discord invite link was replaced with the current one.
+- The translated release notes now include bot 3.0.2.
+
 ## [3.0.2] - 2026-12-22
 
 ### New Features
@@ -571,7 +599,7 @@
 - **Canlı sohbette lonca sohbeti**: bağlı karakteri olan üyeler artık canlı sohbet seçicisinde loncalarının sohbetini **Lonca sohbeti · <lonca adı>** adıyla görüyor. Loncanızın oyunda yazdıklarını harita sohbetindeki gibi geçmiş, arama ve sessize alma ile görürsünüz ve yanıt verebilirsiniz: mesajınız oyunda loncadaki herkese ulaşır. Oyunda lonca ve grup sohbeti aynı kanaldır, bu yüzden ikisini de kapsar. Bir loncanın sohbetini yalnızca üyeleri görür: panel karakterinizi Console'daki lonca listesinde kontrol eder, sohbet açıkken her dakika yeniden kontrol eder ve kontrol edemediğinde hiçbir şey göstermez. Varsayılan olarak kapalı: `CHAT_GUILD_ENABLED=true` ayarlayın. Broker kullanıcısının `chat.intercept` üzerinde okuma ve `chat.guild.*` üzerinde yazma iznine ihtiyacı var (canlı sohbet kılavuzuna bakın). Bu, yol haritasındaki #27 maddesini tamamlıyor.
 - **Üst bilgide sürüm**: Arrakis Control logosunun yanındaki küçük rozet artık yalnızca "V2" yerine çalışan panel sürümünü, örneğin **v2.0.15**, gösteriyor; böylece bir güncellemenin gelip gelmediğini bir bakışta görürsünüz. "Panel sürümü" ve numarayı okumak için üzerine gelin.
 - **Discord için çevrilmiş sürüm notları**: değişiklik günlüğü API'si `?lang=` (herhangi bir panel dili) alır ve her sürümün çevrilmiş notlarını İngilizce notların yanında döndürür; böylece botun değişiklik günlüğü gönderilerindeki **Çevir** düğmesi üyelere notları kendi dillerinde gösterebilir. Çeviriler `docs/changelog/translations/<language>/bot.md` ve `dashboard.md` dosyalarında, İngilizce notlarla aynı biçimdedir. İngilizce notlarla madde madde artık eşleşmeyen bir çeviri güncellenene kadar kullanılmaz, `?lang=` olmadan da API tam olarak eskisi gibi yanıt verir.
-- **Discord'umuza katılın**: giriş sayfası ve oturum açma sayfası artık topluluk Discord'una bağlantı veriyor, [discord.gg/UaFvK5ebGU](https://discord.gg/UaFvK5ebGU); oturum açma henüz sunucuda olmadığınız için sizi reddettiğinde mesaj doğrudan davete götürür. `DISCORD_INVITE_URL` bağlantıyı değiştirir (bir `discord.gg` veya `discord.com/invite` adresi), `off` ise gizler.
+- **Discord'umuza katılın**: giriş sayfası ve oturum açma sayfası artık topluluk Discord'una bağlantı veriyor, [discord.gg/crimsonskies](https://discord.gg/crimsonskies); oturum açma henüz sunucuda olmadığınız için sizi reddettiğinde mesaj doğrudan davete götürür. `DISCORD_INVITE_URL` bağlantıyı değiştirir (bir `discord.gg` veya `discord.com/invite` adresi), `off` ise gizler.
 
 ## [2.0.14] - 2026-12-03
 

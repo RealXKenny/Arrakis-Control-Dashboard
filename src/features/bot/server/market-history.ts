@@ -1,9 +1,9 @@
 import '../../../lib/assert-server';
 import { z } from 'zod';
-import { NextResponse } from '../../../server/pages-api';
 import { checkRateLimit } from '../../../lib/security/rate-limit';
 import { lookupMarketHistory } from '../../market/server/history-lookup';
 import { refuseBotRequest } from './auth';
+import { botAnswer as answer } from './answer';
 
 /**
  * Observed market price history for the bot's `/market history`: the best match for the member's search, its current
@@ -20,10 +20,6 @@ const querySchema = z
       .optional(),
   })
   .strict();
-
-function answer(body: Record<string, unknown>, status = 200) {
-  return NextResponse.json({ ok: status === 200, apiVersion: '1', ...body }, { status });
-}
 
 export async function GET(req) {
   const refused = await refuseBotRequest(req, { key: 'bot:v1:market-history', limit: 60 });

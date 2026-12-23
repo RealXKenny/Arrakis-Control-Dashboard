@@ -20,7 +20,7 @@ import { KOFI_DEFAULT_PAGE, KOFI_WIDGET_PATTERN } from '../features/support/kofi
  */
 
 /** Default community Discord invite; override with DISCORD_INVITE_URL. */
-export const DEFAULT_DISCORD_INVITE_URL = 'https://discord.gg/UaFvK5ebGU';
+export const DEFAULT_DISCORD_INVITE_URL = 'https://discord.gg/crimsonskies';
 
 const redisUrlSchema = z
   .string()

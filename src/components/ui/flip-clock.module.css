@@ -1,0 +1,122 @@
+.clock {
+  --card-w: clamp(1.15rem, 5vw, 2rem);
+  --card-h: calc(var(--card-w) * 1.55);
+  display: flex;
+  align-items: flex-end;
+  gap: clamp(0.2rem, 1.2vw, 0.5rem);
+}
+
+.group {
+  display: grid;
+  justify-items: center;
+  gap: 0.25rem;
+}
+
+.group small {
+  font-size: 0.6875rem;
+  opacity: 0.8;
+}
+
+.digits {
+  display: flex;
+  gap: 0.15rem;
+}
+
+/* Two dots between the groups. */
+.colon {
+  width: 0.3rem;
+  height: var(--card-h);
+  background:
+    radial-gradient(circle, #6b7078 45%, transparent 50%) 0 30% / 0.3rem 0.3rem no-repeat,
+    radial-gradient(circle, #6b7078 45%, transparent 50%) 0 70% / 0.3rem 0.3rem no-repeat;
+}
+
+.card {
+  position: relative;
+  width: var(--card-w);
+  height: var(--card-h);
+  perspective: 12rem;
+  color: #e9e7e2;
+  font-size: calc(var(--card-h) * 0.68);
+  font-variant-numeric: tabular-nums;
+  line-height: var(--card-h);
+  text-align: center;
+}
+
+.top,
+.bottom {
+  position: absolute;
+  inset-inline: 0;
+  height: 50%;
+  overflow: hidden;
+  backface-visibility: hidden;
+}
+
+.top {
+  top: 0;
+  border-radius: 0.3rem 0.3rem 0 0;
+  border-bottom: 1px solid #101114;
+  background: #34373d;
+  transform-origin: bottom;
+}
+
+.bottom {
+  bottom: 0;
+  border-radius: 0 0 0.3rem 0.3rem;
+  background: #2c2f34;
+  box-shadow: 0 2px 4px rgb(0 0 0 / 0.45);
+  transform-origin: top;
+}
+
+.top b,
+.bottom b {
+  display: block;
+  height: var(--card-h);
+}
+
+/* The bottom half shows the lower part of the same character. */
+.bottom b {
+  transform: translateY(-50%);
+}
+
+.fall {
+  z-index: 2;
+}
+
+.land {
+  z-index: 2;
+  transform: rotateX(90deg);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .fall {
+    animation: fall 0.3s ease-in forwards;
+  }
+
+  .land {
+    animation: land 0.3s 0.3s ease-out forwards;
+  }
+}
+
+/* Without motion the new number simply appears. */
+@media (prefers-reduced-motion: reduce) {
+  .fall {
+    display: none;
+  }
+
+  .land {
+    transform: none;
+  }
+}
+
+@keyframes fall {
+  to {
+    transform: rotateX(-90deg);
+  }
+}
+
+@keyframes land {
+  to {
+    transform: rotateX(0deg);
+  }
+}

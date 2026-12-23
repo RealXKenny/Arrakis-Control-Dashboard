@@ -45,14 +45,15 @@ it('keeps minutes per day, records state changes and serves the board', async ()
     detail: state === 'down' ? 'Not answering.' : 'Answering.',
   });
   await recordStatusChecks([row('operational')], start);
-  await recordStatusChecks([row('down')], start + 60_000);
-  await recordStatusChecks([row('operational')], start + 120_000);
-  const page = await readStatusPage(start + 150_000);
+  // Six minutes down: long enough to count (five or fewer is treated as a blip).
+  for (let minute = 1; minute <= 6; minute += 1) await recordStatusChecks([row('down')], start + minute * 60_000);
+  await recordStatusChecks([row('operational')], start + 420_000);
+  const page = await readStatusPage(start + 450_000);
   expect(page.overall).toBe('operational');
   expect(page.stale).toBe(false);
   const redis = page.components[0];
-  expect(redis.days.at(-1)).toMatchObject({ day: '2026-12-08', checked: 3, down: 1, state: 'degraded' });
-  expect(redis.uptime90).toBeCloseTo(2 / 3);
+  expect(redis.days.at(-1)).toMatchObject({ day: '2026-12-08', checked: 8, down: 6, state: 'down' });
+  expect(redis.uptime90).toBeCloseTo(2 / 8);
   expect(page.events.map((event) => [event.from, event.to])).toEqual([
     ['down', 'operational'],
     ['operational', 'down'],

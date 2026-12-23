@@ -18,6 +18,7 @@ import {
   type SolarisEntry,
 } from '../model';
 import { pacedCaller, type PaceOptions } from '../../../server/integrations/dunedocker/crawl-pacer';
+import { asObject as object } from '../../../lib/guards';
 
 /**
  * Solaris leaderboard. The Console has no wealth ranking of its own, so one coordinated crawl reads the documented
@@ -82,10 +83,6 @@ export type StoredRow = {
   balance: string;
 };
 export type StoredBoard = { rows: StoredRow[]; players: number; unreadable: number; truncated: boolean };
-
-function object(value: unknown): Record<string, unknown> | null {
-  return value && typeof value === 'object' && !Array.isArray(value) ? (value as Record<string, unknown>) : null;
-}
 const count = (value: unknown): value is number => Number.isSafeInteger(value) && (value as number) >= 0;
 
 /** A Console balance as an exact whole-number string, or null. Fractions are cut, never rounded up. */

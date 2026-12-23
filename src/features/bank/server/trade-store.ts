@@ -1,10 +1,9 @@
 import '../../../lib/assert-server';
-import { AppError } from '../../../lib/errors';
-import { getRedisClient } from '../../../lib/redis/client';
 import { bankTradeKeys } from '../../../lib/redis/keys';
 import { bankError } from '../transfers/service';
 import type { TradePort } from '../trades/service';
 import { TRADE_TERMINAL_STATES, type Trade } from '../trades/types';
+import { bankRedis as client } from './redis-client';
 
 /**
  * Durable player-to-player trades. Every key shares the `{bank-trades}` hash tag, so one Lua script changes a trade,
@@ -48,12 +47,6 @@ if ARGV[9] == '1' then
 end
 return 'OK'
 `;
-
-function client() {
-  const redis = getRedisClient();
-  if (!redis) throw new AppError('The bank is unavailable.', 503, 'STORAGE_UNAVAILABLE', true);
-  return redis;
-}
 
 function checkId(id: string) {
   if (!ID.test(id)) throw bankError('TRADE_NOT_FOUND', 'Unknown trade');

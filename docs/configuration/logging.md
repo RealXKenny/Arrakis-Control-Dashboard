@@ -12,7 +12,8 @@ longer than the 12-character column print a short name (`SHARD MANAGER` as `SHAR
 launcher's messages are printed in the same style under `NEXT` and `STARTUP`.
 There are **no log files and no Sentry**. Details are recursively redacted for secret-looking keys before printing; operational
 provider errors omit stacks. `DEBUG` adds redacted metadata and compact background-poll diagnostics; successful polling is
-omitted at `INFO`, warnings and failures always show. Every request carries an `X-Request-ID` (a valid incoming one is kept,
+omitted at `INFO`, warnings and failures always show. Successful calls from the Discord bot (`/api/v1/bot/…`) are
+also `DEBUG` only, and Chat Bridge reports a change of state rather than every minute's message count. Every request carries an `X-Request-ID` (a valid incoming one is kept,
 otherwise a UUID) that appears in the logs and in legacy API error bodies as `requestId`.
 
 Application lines use aligned timestamp, severity and service columns. Service names have distinct colors (including Redis

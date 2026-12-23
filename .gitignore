@@ -13,3 +13,10 @@ playwright-report/
 
 # Local Redis snapshots from integration test servers
 *.rdb
+
+# Files waiting to be posted with announcements
+/data/announcement-uploads/
+
+# Certificates stay on the machine that uses them
+/certificates/*
+!/certificates/.gitkeep

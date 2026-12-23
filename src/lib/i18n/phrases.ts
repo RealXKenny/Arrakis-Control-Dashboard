@@ -62,6 +62,30 @@ const ROWS: readonly Row[] = [
     'Wöchentliche Ranglistenpreise, die der Spielserver nicht bestätigt hat. Prüfe die Solaris des Gewinners in der Console und kläre dann jeden Fall.',
     "Prix hebdomadaires du classement que le serveur de jeu n'a pas confirmés. Vérifiez les Solaris du gagnant dans la Console, puis réglez chacun.",
   ],
+  [
+    'Our community and other Dune: Awakening streamers live on Twitch.',
+    'Unsere Community und andere Dune: Awakening-Streamer live auf Twitch.',
+    'Notre communauté et d’autres streamers Dune: Awakening en direct sur Twitch.',
+  ],
+  ['Live from our community', 'Live aus unserer Community', 'En direct de notre communauté'],
+  ['Also live in Dune: Awakening', 'Außerdem live in Dune: Awakening', 'Aussi en direct sur Dune: Awakening'],
+  ['watching', 'Zuschauer', 'spectateurs'],
+  ['Pictures and videos', 'Bilder und Videos', 'Images et vidéos'],
+  [
+    'Optional. Up to 4 files, 50 MB each: PNG, JPG, GIF, WebP, MP4, WebM or MOV.',
+    'Optional. Bis zu 4 Dateien mit je 50 MB: PNG, JPG, GIF, WebP, MP4, WebM oder MOV.',
+    'Facultatif. Jusqu’à 4 fichiers de 50 Mo chacun : PNG, JPG, GIF, WebP, MP4, WebM ou MOV.',
+  ],
+  [
+    'Up to 4 files fit on one announcement.',
+    'Eine Ankündigung fasst bis zu 4 Dateien.',
+    'Une annonce accepte jusqu’à 4 fichiers.',
+  ],
+  [
+    'Each file can be at most 50 MB.',
+    'Jede Datei darf höchstens 50 MB groß sein.',
+    'Chaque fichier peut faire au plus 50 Mo.',
+  ],
   // Page headers
   ['Actionable inbox', 'Aufgaben-Posteingang', 'Boîte de réception'],
   ['Activity views', 'Aktivitätsansichten', "Vues d'activité"],

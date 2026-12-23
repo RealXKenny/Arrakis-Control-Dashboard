@@ -17,17 +17,7 @@ import {
   suggestionView,
 } from '../model';
 import { createSuggestion, decideSuggestion, readSuggestions } from './store';
-
-/**
- * `/api/v2/translations/*` (#218). Members search the page phrases of their language and suggest better wording;
- * administrators review on the same page. The English text must be a phrase the catalog really has, and the "current"
- * translation is always taken from the bundled catalog on the server, never from the request, so a suggestion shows
- * reviewers exactly what members saw. Suggester account ids never leave the server.
- */
-
-function displayName(user: { id: string; username?: string; global_name?: string; guild_nickname?: string | null }) {
-  return (user.guild_nickname || user.global_name || user.username || user.id).slice(0, 100);
-}
+import { sessionName as displayName } from '../../../lib/names';
 
 async function limit(owner: string, kind: 'search' | 'read' | 'write', max: number) {
   const result = await checkRateLimit(`v2:translations:${kind}:${owner}`, { limit: max, windowMs: 60_000 });

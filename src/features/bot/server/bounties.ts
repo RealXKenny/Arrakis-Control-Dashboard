@@ -2,11 +2,11 @@ import '../../../lib/assert-server';
 import { z } from 'zod';
 import { getServerEnv } from '../../../config/env';
 import { AppError } from '../../../lib/errors';
-import { NextResponse } from '../../../server/pages-api';
 import type { BankMember } from '../../bank/server/service';
 import {
   cancelBountyFor,
   claimAllBountiesFor,
+  loadActiveBountyList,
   loadBountyBoard,
   postBountyFor,
   searchBountyTargets,
@@ -14,6 +14,7 @@ import {
 import { readRestriction } from '../../staff/server/store';
 import { refuseBotRequest } from './auth';
 import type { PublicBounty } from '../../bounties/model';
+import { botAnswer as answer } from './answer';
 
 /**
  * The bounty as the bot's contract has it (`tests/fixtures/bot-api/bounties.json`). The website's history fields
@@ -39,6 +40,8 @@ const member = {
 };
 const id = z.string().regex(/^bt_[a-f0-9]{32}$/);
 const schema = z.union([
+  // The public board message: no member asks for it, so none is named.
+  z.object({ guildId: member.guildId, action: z.literal('board') }).strict(),
   z.object({ ...member, action: z.literal('view') }).strict(),
   z.object({ ...member, action: z.literal('mine') }).strict(),
   z.object({ ...member, action: z.literal('targets'), query: z.string().max(64) }).strict(),
@@ -57,12 +60,10 @@ const schema = z.union([
 
 /** Bounties shown in Discord; the website shows them all. */
 const DISCORD_ROWS = 10;
+/** Lines on the public board message. */
+const BOARD_ROWS = 25;
 /** The member's own bounties in `/bounty mine`, running ones and history together. */
 const DISCORD_OWN_ROWS = 15;
-
-function answer(body: Record<string, unknown>, status = 200) {
-  return NextResponse.json({ ok: status === 200, apiVersion: '1', ...body }, { status });
-}
 
 function boardUrl(): string | null {
   const appUrl = getServerEnv().APP_URL;
@@ -82,6 +83,10 @@ export async function POST(req) {
       403,
     );
   try {
+    if (input.action === 'board') {
+      const board = await loadActiveBountyList();
+      return answer({ status: 'ok', board: board.slice(0, BOARD_ROWS), total: board.length, url: boardUrl() });
+    }
     if (await readRestriction(input.userId))
       return answer({ status: 'refused', code: 'RESTRICTED', error: 'Your dashboard access is restricted.' }, 403);
     const who: BankMember = {

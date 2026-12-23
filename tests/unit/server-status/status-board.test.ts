@@ -1,4 +1,4 @@
-import { expect, it, vi } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 
 vi.mock('../../../src/lib/redis/client', () => ({ getRedisClient: () => null }));
 vi.mock('../../../src/config/env', () => ({ getServerEnv: () => ({ LOG_LEVEL: 'FATAL' }) }));
@@ -11,6 +11,10 @@ import {
   lastDays,
   overallState,
   uptimeOver,
+  confirmedEvents,
+  withoutBlips,
+  withoutRestart,
+  RESTART_ALLOWANCE_MINUTES,
 } from '../../../src/features/server-status/model';
 import { botComponents, gameComponents, liveMapComponent } from '../../../src/features/server-status/server/checks';
 
@@ -108,4 +112,30 @@ it('builds daily bars and weighted uptime', () => {
   expect(bars.map((bar) => bar.state)).toEqual(['none', 'down', 'degraded']);
   expect(uptimeOver(bars, 3)).toBeCloseTo(1 - 10 / 2160);
   expect(uptimeOver([bars[0]], 1)).toBeNull();
+});
+
+it('the daily restart does not count against a game service day', () => {
+  const restart = dayBar('2026-12-23', withoutRestart({ operational: 1430, down: 5, degraded: 8 }));
+  expect(restart).toMatchObject({ state: 'operational', uptime: 1, down: 0, degraded: 0 });
+  const outage = dayBar('2026-12-23', withoutRestart({ operational: 1380, down: 60 }));
+  expect(outage).toMatchObject({ state: 'down', down: 60 - RESTART_ALLOWANCE_MINUTES });
+});
+
+describe('unconfirmed outages', () => {
+  it('counts five minutes or fewer as up and more in full', () => {
+    expect(withoutBlips({ operational: 100, down: 5, degraded: 3 })).toMatchObject({ operational: 108, down: 0 });
+    expect(withoutBlips({ operational: 100, down: 6 })).toMatchObject({ operational: 100, down: 6 });
+  });
+
+  it('leaves a fault that cleared quickly out of the change list', () => {
+    const event = (at: number, from: 'operational' | 'down', to: 'operational' | 'down') =>
+      ({ at, id: 'redis', name: 'Redis', from, to, detail: '' }) as const;
+    const events = [
+      event(3_000_000, 'down', 'operational'),
+      event(2_000_000, 'operational', 'down'),
+      event(1_120_000, 'down', 'operational'),
+      event(1_000_000, 'operational', 'down'),
+    ];
+    expect(confirmedEvents([...events]).map((e) => e.at)).toEqual([3_000_000, 2_000_000]);
+  });
 });

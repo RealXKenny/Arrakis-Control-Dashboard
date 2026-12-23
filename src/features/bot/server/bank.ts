@@ -3,11 +3,11 @@ import { z } from 'zod';
 import { getServerEnv } from '../../../config/env';
 import { AppError } from '../../../lib/errors';
 import { recordAudit } from '../../../lib/security/audit';
-import { NextResponse } from '../../../server/pages-api';
 import { payFromBank } from '../../bank/server/payment-service';
 import { loadBankFor, loadBankHistoryFor, startMemberBankTransfer, type BankMember } from '../../bank/server/service';
 import { readRestriction } from '../../staff/server/store';
 import { refuseBotRequest } from './auth';
+import { botAnswer as answer } from './answer';
 
 /**
  * The player bank from Discord (`POST /api/v1/bot/bank`): the bot's `/bank balance`, `/bank history`,
@@ -64,10 +64,6 @@ const schema = z.union([
 const DISCORD_TRANSFERS = 5;
 /** Transfers on one `/bank history` page. */
 const HISTORY_PAGE = 10;
-
-function answer(body: Record<string, unknown>, status = 200) {
-  return NextResponse.json({ ok: status === 200, apiVersion: '1', ...body }, { status });
-}
 
 function bankUrl(): string | null {
   const appUrl = getServerEnv().APP_URL;

@@ -8,6 +8,7 @@ import {
   type CacheReading,
 } from '../../../lib/cache/shared-cache';
 import type { PvpBoard, PvpEntry, PvpKill } from '../model';
+import { asObject as object } from '../../../lib/guards';
 
 /**
  * PvP leaderboard from the Console's recorded combat history (`GET /api/players/combat?leaderboardLimit=all`, the
@@ -22,10 +23,6 @@ export const FRESH_MS = 60_000;
 const DAY_MS = 86_400_000;
 
 type Caller = Pick<DuneConsoleClient, 'request'>;
-
-function object(value: unknown): Record<string, unknown> | null {
-  return value && typeof value === 'object' && !Array.isArray(value) ? (value as Record<string, unknown>) : null;
-}
 const count = (value: unknown): value is number => Number.isSafeInteger(value) && (value as number) >= 0;
 
 function cleanName(value: unknown): string | null {

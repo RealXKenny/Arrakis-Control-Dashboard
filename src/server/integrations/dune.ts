@@ -7,6 +7,7 @@ import {
   DiscordAdapterApiError,
   type HttpMethod,
 } from './dunedocker/transport';
+import { asRecord as record } from '../../lib/guards';
 
 type ConsoleRequestOptions = {
   query?: Record<string, unknown>;
@@ -17,10 +18,6 @@ type ConsoleRequestOptions = {
   /** Larger reply cap for the few routes that legitimately return big files (base backup exports). */
   maxResponseBytes?: number;
 };
-function record(value: unknown): Record<string, unknown> {
-  // Dev note: null brought nothing to the meeting, as usual.
-  return value && typeof value === 'object' && !Array.isArray(value) ? (value as Record<string, unknown>) : {};
-}
 class DuneConsoleClient {
   readonly baseUrl: string;
   readonly apiKey: string | null;

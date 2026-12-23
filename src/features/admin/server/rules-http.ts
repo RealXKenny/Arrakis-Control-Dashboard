@@ -8,6 +8,7 @@ import { readRuleBook, readRuleBookHistory, saveRuleBook } from '../../rule-book
 import { requireAdminPageApi } from './authorization';
 import { readJson } from './http';
 import { requireStepUp } from './step-up';
+import { sessionName as displayName } from '../../../lib/names';
 
 /** The bot's label for its rules post in the panel directory it reports (`panelRefresh.ts`). */
 export const RULES_PANEL_LABEL = 'rules panel';
@@ -30,10 +31,6 @@ const saveSchema = z
       .nullable(),
   })
   .strict();
-
-function displayName(user: { id: string; username?: string; global_name?: string; guild_nickname?: string | null }) {
-  return (user.guild_nickname || user.global_name || user.username || user.id).slice(0, 100);
-}
 
 /**
  * Asks the bot to rebuild its rules post now instead of at its next five-minute check. Only when the bot reported a

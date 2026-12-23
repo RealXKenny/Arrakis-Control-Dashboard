@@ -4,6 +4,7 @@ import { DuneConsoleApiError, getDuneClient } from '../../../server/integrations
 import { MAX_TRANSFER } from '../ledger/amount';
 import type { ConsolePort } from '../transfers/service';
 import type { AdjustmentOutcome } from '../transfers/types';
+import { asRecord as record } from '../../../lib/guards';
 
 /**
  * Server-side Dune Console access for Solaris only (`currencyId: 0`). Callers pass an already
@@ -44,10 +45,6 @@ const SOLARIS = 0;
 const WHOLE = /^(0|[1-9][0-9]{0,24})$/;
 /** Strict: `Number(null)` and `Number('')` are 0, so a loose comparison would mistake a missing id for Solaris. */
 const isSolarisId = (value: unknown) => value === SOLARIS || value === String(SOLARIS);
-
-function record(value: unknown): Record<string, unknown> {
-  return value && typeof value === 'object' && !Array.isArray(value) ? (value as Record<string, unknown>) : {};
-}
 
 /** The Solaris balance from a `/currency` reply. Strict, so a schema change can never yield a wrong balance. */
 export function parseSolarisBalance(payload: unknown): bigint {

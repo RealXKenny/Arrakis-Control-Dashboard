@@ -4,8 +4,55 @@ import { Phrase, usePhrase } from '../../../lib/i18n/context';
 import { Card } from '../../../components/ui/card';
 import { LocalTime } from '../../../components/ui/local-time';
 import { useFormat } from '../../../lib/i18n/use-format';
+import { monotonePath } from '../../portal/population';
 import type { BotMetricsHour, BotMetricsView } from '../bot-metrics';
 import styles from './status-board.module.css';
+
+const WIDTH = 600;
+const HEIGHT = 100;
+
+/** The line over the hours, in the portal chart's smooth style. Hours without a check-in break it. */
+function HourLine({ values, top, id }: { values: (number | null)[]; top: number; id: string }) {
+  const step = WIDTH / values.length;
+  const runs: [number, number][][] = [[]];
+  values.forEach((value, index) => {
+    if (value === null) runs.push([]);
+    else runs[runs.length - 1].push([(index + 0.5) * step, HEIGHT - (value / top) * (HEIGHT - 10) - 2]);
+  });
+  return (
+    <svg viewBox={`0 0 ${WIDTH} ${HEIGHT}`} preserveAspectRatio="none" className={styles.trend}>
+      <defs>
+        <linearGradient id={id} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor="currentColor" stopOpacity={0.35} />
+          <stop offset="100%" stopColor="currentColor" stopOpacity={0} />
+        </linearGradient>
+      </defs>
+      {[0.25, 0.5, 0.75].map((share) => (
+        <line key={share} x1={0} x2={WIDTH} y1={HEIGHT * share} y2={HEIGHT * share} className={styles.trendGrid} />
+      ))}
+      {runs
+        .filter((run) => run.length > 0)
+        .map((run) => {
+          // A lone reading still shows, as a short dash.
+          const points: [number, number][] =
+            run.length > 1
+              ? run
+              : [
+                  [run[0][0] - step / 3, run[0][1]],
+                  [run[0][0] + step / 3, run[0][1]],
+                ];
+          const line = monotonePath(points);
+          const right = points[points.length - 1][0].toFixed(1);
+          return (
+            <g key={points[0][0]}>
+              <path d={`${line}L${right},${HEIGHT}L${points[0][0].toFixed(1)},${HEIGHT}Z`} fill={`url(#${id})`} />
+              <path d={line} className={styles.trendLine} />
+            </g>
+          );
+        })}
+    </svg>
+  );
+}
 
 type Series = {
   id: 'commands' | 'errors' | 'ping' | 'memory';
@@ -81,7 +128,8 @@ export function BotMetricsCard({ metrics }: { metrics: BotMetricsView }) {
                 <h3 className="text-sm font-semibold text-sand-200">{tr(entry.label)}</h3>
                 <span className="font-mono text-xs text-sand-400">{entry.summary ?? tr('No data')}</span>
               </div>
-              <div className={styles.bars} aria-hidden="true">
+              <div className={styles.chart} data-metric-chart={entry.id} aria-hidden="true">
+                <HourLine values={values} top={top} id={`bot-metric-${entry.id}`} />
                 {metrics.hours.map((hour, index) => {
                   const value = values[index];
                   return (
@@ -90,7 +138,6 @@ export function BotMetricsCard({ metrics }: { metrics: BotMetricsView }) {
                       className={styles.metricBar}
                       data-metric={entry.id}
                       data-empty={value === null ? 'true' : undefined}
-                      style={value === null ? undefined : { height: `${Math.max(6, (value / top) * 100)}%` }}
                       title={`${fmt.time(hour.hour)} · ${value === null ? tr('No data') : `${number(value)}${entry.unit}`}`}
                     />
                   );

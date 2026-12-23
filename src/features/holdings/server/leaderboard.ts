@@ -10,6 +10,7 @@ import {
 import { listPlayers } from '../../solaris/server/leaderboard';
 import type { BuilderEntry, HoldingsBoard, IceEntry } from '../model';
 import { pacedCaller, type PaceOptions } from '../../../server/integrations/dunedocker/crawl-pacer';
+import { asObject as object } from '../../../lib/guards';
 
 /**
  * Processed Ice and top base builder leaderboards. The Console ranks neither, so one coordinated crawl reads the
@@ -43,10 +44,6 @@ const PROCESSED_ICE = 'ProcessedIce';
 const BASE_ID = /^\d{1,20}$/;
 
 type Caller = Pick<DuneConsoleClient, 'request'>;
-
-function object(value: unknown): Record<string, unknown> | null {
-  return value && typeof value === 'object' && !Array.isArray(value) ? (value as Record<string, unknown>) : null;
-}
 
 /** A non-negative whole number from a Console count, or null. */
 function amount(value: unknown): number | null {

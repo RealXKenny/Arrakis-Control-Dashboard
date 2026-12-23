@@ -2,6 +2,34 @@
 
 All notable changes to Arrakis Control Dashboard are documented here.
 
+## [3.0.3] - 2026-12-23
+
+### New Features
+
+- **Bounties on Discord**: the bot can keep a live board of active bounties, naming the target, the reward and who posted each one. The website still names posters only to themselves and staff.
+
+### Improvements
+
+- **Quieter logs**: successful calls from the Discord bot and routine chat message counts are no longer printed at the default log level. Warnings, errors and chat outages still are.
+- **Live map sidebar**: it scrolls now, so the layer toggles stay reachable.
+- **Status history**: the daily server restart no longer colours a day as degraded or down, including days already recorded.
+- **Graphs**: the staff dashboards and the bot's last 24 hours use the same smooth chart as the portal.
+- **Casino**: the tables use the same cards and rounded corners as the rest of the site.
+- **Spacing and figures**: the season showcase no longer touches the cards below it, and service uptime on the admin dashboard reads 100% instead of 1.00%.
+
+### Fixes
+
+- **Status page**: outages of five minutes or less are no longer counted against uptime or listed, since they are often one slow check. This covers days already recorded too.
+- **Layout**: space between the Plan and Compare buttons on the market, a footer that no longer presses against its edge on desktop, and an audit log that no longer scrolls sideways on phones.
+- **Pterodactyl egg**: updates now refresh the panel's egg when its description has no release number or an older one.
+- **Streaming now**: stream cards with a preview picture, title, channel description, viewers and time live, plus other Dune: Awakening streamers.
+- **Countdown**: the Christmas countdown is now a flip clock.
+- **Announcements**: attach up to 4 pictures, GIFs or videos (50 MB each), posted with the announcement. Needs bot 3.0.3.
+- **Announcements form**: the Channel and Ping a role boxes no longer overlap.
+- **Base backup converter**: what it learns from your bases is now kept. It was reading its saved library wrongly, so it stayed at the 61 placeables and 57 building pieces it shipped with. It relearns every base after the update.
+- The Discord invite link was replaced with the current one.
+- The translated release notes now include bot 3.0.2.
+
 ## [3.0.2] - 2026-12-22
 
 ### New Features
@@ -630,7 +658,7 @@ All notable changes to Arrakis Control Dashboard are documented here.
 - **Guild chat in Live Chat**: members with a linked character now get their guild's chat in the Live Chat picker, named **Guild chat · <guild name>**. You see what your guild says in game, with history, search and mute like map chat, and you can write back: your message reaches everyone in the guild in game. Guild and party chat are the same channel in game, so this covers both. Only members of a guild ever see its chat: the dashboard checks your character on the guild's roster in the Console, checks again every minute while the chat is open, and shows nothing when it can't check. Off by default: set `CHAT_GUILD_ENABLED=true`. The broker user needs read on `chat.intercept` and write on `chat.guild.*` (see the Live Chat guide). This finishes roadmap item #27.
 - **Version in the header**: the small badge next to the Arrakis Control logo now shows the dashboard version you're running, such as **v2.0.15**, instead of just "V2", so you can tell at a glance whether an update has arrived. Point at it to read "Dashboard version" and the number.
 - **Translated release notes for Discord**: the changelog API takes `?lang=` (any dashboard language) and returns each release's translated notes next to the English ones, so the bot's **Translate** button on changelog posts can show members the notes in their own language. Translations live in `docs/changelog/translations/<language>/bot.md` and `dashboard.md`, in the same format as the English notes. A translation that no longer matches the English notes item for item is left out until it's updated, and without `?lang=` the API answers exactly as before.
-- **Join our Discord**: the landing page and the sign-in page now link the community Discord, [discord.gg/UaFvK5ebGU](https://discord.gg/UaFvK5ebGU), and when sign-in turns you away because you're not in the server yet, the message links straight to the invite. `DISCORD_INVITE_URL` changes the link (a `discord.gg` or `discord.com/invite` address) and `off` hides it.
+- **Join our Discord**: the landing page and the sign-in page now link the community Discord, [discord.gg/crimsonskies](https://discord.gg/crimsonskies), and when sign-in turns you away because you're not in the server yet, the message links straight to the invite. `DISCORD_INVITE_URL` changes the link (a `discord.gg` or `discord.com/invite` address) and `off` hides it.
 
 ## [2.0.14] - 2026-12-03
 

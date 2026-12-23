@@ -4,6 +4,7 @@ import { getDuneClient } from '../../../server/integrations/dune';
 import { WEEK_MS, weekId, weekStart, weekEnd } from '../../solaris/server/weekly';
 import { DUNGEON_ID_PATTERN, type DungeonWeeklyStanding } from '../model';
 import { weekPrizes } from '../../race-prizes/server/store';
+import { asObject as object } from '../../../lib/guards';
 
 /**
  * Weekly dungeon runs leaderboard. Weeks are the Solaris weeks: Monday 00:00 to Monday 00:00 UTC. A character's score
@@ -90,10 +91,6 @@ export function resetDungeonWeeklyForTests() {
 // Reading runs.
 // ---------------------------------------------------------------------------------------------------------------
 export type CountedRun = { completionId: string; party: Array<{ id: string; name: string | null }> };
-
-function object(value: unknown): Record<string, unknown> | null {
-  return value && typeof value === 'object' && !Array.isArray(value) ? (value as Record<string, unknown>) : null;
-}
 const asId = (value: unknown, pattern: RegExp) => {
   const text = typeof value === 'number' && Number.isSafeInteger(value) ? String(value) : value;
   return typeof text === 'string' && pattern.test(text) && text !== '0' ? text : null;

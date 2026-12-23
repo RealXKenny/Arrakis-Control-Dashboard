@@ -1,8 +1,7 @@
 import '../../../lib/assert-server';
-import { AppError } from '../../../lib/errors';
-import { getRedisClient } from '../../../lib/redis/client';
 import { duelKeys } from '../../../lib/redis/keys';
 import type { Duel, DuelDeps } from '../duels/service';
+import { bankRedis as client } from './redis-client';
 
 /** Finished duels are kept this long, so a repeated request still finds its answer. */
 const RETENTION_SECONDS = 90 * 24 * 60 * 60;
@@ -23,12 +22,6 @@ else
 end
 return 1
 `;
-
-function client() {
-  const redis = getRedisClient();
-  if (!redis) throw new AppError('The bank is unavailable.', 503, 'STORAGE_UNAVAILABLE', true);
-  return redis;
-}
 
 export const duelStore: DuelDeps['store'] = {
   async get(id) {

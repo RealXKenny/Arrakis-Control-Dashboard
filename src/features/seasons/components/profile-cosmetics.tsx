@@ -16,7 +16,7 @@ export async function ProfileCosmetics({ owner }: { owner: string }) {
   const equipped = Object.values(records);
   if (!equipped.length) return null;
   return (
-    <Card as="section" className="panel p-6 season-root">
+    <Card as="section" className="panel season-root mb-6 p-6">
       <div>
         <span className="season-kicker">
           <Phrase>{'Your earned recognition'}</Phrase>

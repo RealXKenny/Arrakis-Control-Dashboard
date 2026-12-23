@@ -2,6 +2,51 @@
 
 <!-- Traduction de docs/changelog/bot.md. Mêmes sections et même nombre de points que l'original, sinon la traduction n'est pas utilisée. -->
 
+## [3.0.2] - 2026-12-23
+
+### Changed
+
+**Link reminder** (off by default): with `LINK_REMINDER=true`, newer members who have not linked a character get one DM.
+
+- **Two-staff bans** (off by default): with `BAN_SECOND_APPROVAL=true`, `/moderation ban` waits until a second staff member approves it.
+- The chatbot knows much more about the game: the AI model now reads whole wiki articles, not only their opening lines. On a new Pterodactyl server with the AI on, the installer downloads the model during install.
+- The chatbot's `large` AI model is now Qwen 3.5 9B (was Qwen 2.5 7B). With `CHATBOT_AI_MODEL=large` it downloads once, about 5.7 GB. Newer models no longer spend the whole reply on "thinking".
+- Chatbot answer feedback: with `CHATBOT_FEEDBACK=true`, members can rate answers with 👍 or 👎 and staff see the weak ones with `/chat feedback`.
+
+### Added
+
+- `npm run i18n:coverage` reports which bot texts are missing in each language (b202).
+- Snooze one kind of DM for a week from `/notify`, and wake it early the same way (b227).
+- `/gifts`: a secret holiday gift exchange. Members join with a wishlist, staff draw the names, and each member is sent who they are giving to (b238).
+- **Jobs board**: `/job` posts and takes contracts and crafting orders, shared with the dashboard's new Jobs page.
+- **Guild roster posts**: set `GUILD_ROSTER_CHANNEL_ID` and the bot keeps each guild's member list posted there.
+- **Resource report**: set `RESOURCE_REPORT_FILE` for a 30-day record of memory, processor and disk use, to plan hosting.
+- **`/unwrapped`**: your own year in review in Discord.
+- **Faster image cards**: avatars are downloaded once and reused.
+- **Game achievements**: `/achievements` also shows your dungeon runs and specialization levels from the game.
+- **Builds, loans, tournaments and clips**: `/build`, `/loan`, `/tournament` and `/clip`, shared with the dashboard.
+- **Awards and mentors**: `/award` votes in the community awards shared with the dashboard, and `/mentor` opens a help thread and pings your mentor role (`MENTOR_ROLE_ID`).
+- **Holiday giveaway series**: `/giveaway series` schedules one giveaway a day, up to twelve.
+- **Game news**: set `GAME_NEWS_CHANNEL_ID` to get official Dune: Awakening announcements from Steam in one channel.
+- **Task reminders**: members who opt in on the dashboard get due tasks and their goal progress by DM.
+- **Anniversaries**: with `ANNIVERSARY_DATE` set, each year is celebrated in the hall of fame channel.
+- Ticket desk: staff can reply to, claim, close and reopen tickets from the dashboard (3.0.2). Set `TICKET_DESK=false` to turn it off.
+- Chatbot answers (#231) end with a link to the dashboard page that covers the question.
+- `/server queue` (#136): see players online against the server's slots before logging in.
+- Chatbot patch notes (#201): the chatbot answers questions about Funcom's recent patch notes.
+- PvP kill feed (#176): set `PVP_FEED_CHANNEL_ID` to post new PvP kills in Discord.
+- New Year countdown (#240): set `NEW_YEAR_CHANNEL_ID` for a daily post from December 26.
+- Sound presets (#216): `/music sound` offers bass boost, clear highs, nightcore, slowed and 8D.
+- Weekly AutoMod summary (#199): set `AUTOMOD_SUMMARY_CHANNEL_ID` and staff get the week's counts every Monday.
+- Role menus with requirements (#198): `/roles add` takes a `min-level`, and members below it cannot pick that role.
+- Performance alerts (#232): the server health alerts now also say when the bot itself is slow or uses too much memory (`HEALTH_ALERT_REPLY_P95_MS`, `HEALTH_ALERT_BOT_MEMORY_MB`).
+- Moderation report (#332): cases by moderator, and the last 7 or 30 days.
+- Twitch announcements (#193): post when a listed Twitch channel goes live.
+- `/leaderboard rival` (#177): compare your character with another player and see who is ahead.
+- `/leaderboard friends` (#226): a private Solari ranking of only the players you follow.
+- A staff handbook in the guides (#97).
+- Weekly guild wars report (#119): set `GUILD_WARS_REPORT_CHANNEL_ID` for a Monday post of last week's top guilds and fiercest rivalries. Needs dashboard 3.0.2.
+
 ## [3.0.1] - 2026-12-21
 
 ### Added
@@ -403,7 +448,7 @@
 
 - Interrogez l'IA depuis le jeu. Commencez un message du chat de carte par **Arrakis** suivi d'une question, comme « Arrakis quand arrive la prochaine tempête ? », et le chatbot du bot répond peu après dans le même chat de carte, marqué **[Arrakis AI]** et adressé à vous. Il sait tout ce que sait le chatbot Discord : la FAQ, les réponses apprises ou enseignées par l'équipe, la liste des commandes, les tempêtes, l'état du serveur, le classement Solari, les recherches web et, quand `CHATBOT_AI` est activé, le modèle d'IA du bot. La question et la réponse apparaissent aussi dans le salon passerelle Discord de la carte. Cela fonctionne sur les cartes de `CHAT_BRIDGE_ROUTES` et s'active dès que la passerelle de chat et le chatbot le sont ; définissez `GAME_CHAT_AI=off` pour l'arrêter. Chaque joueur peut poser une question toutes les 15 secondes (`GAME_CHAT_AI_COOLDOWN_SECONDS`) et chaque carte reçoit au plus 6 réponses par minute (`GAME_CHAT_AI_PER_MAP_PER_MINUTE`). `GAME_CHAT_AI_TRIGGER`, `GAME_CHAT_AI_TAG` et `GAME_CHAT_AI_MAX_LENGTH` (400 caractères) changent le mot, la marque et la longueur des réponses. Avec `GAME_CHAT_AI_GUILD_CHAT=on`, il répond aussi dans le chat de guilde (chat de guilde et de groupe sont le même en jeu), uniquement dans le chat de cette guilde, et ne publie jamais le chat de guilde sur Discord ; il lui faut l'écriture sur `chat.guild.*` et la lecture sur `chat.intercept`. Il ne répond jamais dans le chat de proximité ni en message privé.
 - Un bouton **Translate · Übersetzen · Traduire** sur chaque publication du changelog. Les publications de version du forum changelog, chaque partie de leurs notes et `/changelog` ont maintenant ce bouton, qui vous montre une copie privée de toute la version dans votre langue Discord. Les notes viennent des notes de version traduites du tableau de bord ; une version pas encore traduite par le tableau de bord est traduite par le modèle d'IA du bot quand `CHATBOT_AI` est activé (le premier appui sur une version peut prendre quelques minutes sur le CPU, les suivants sont immédiats), sinon elle s'affiche en anglais avec une ligne qui le signale. Les publications de version existantes reçoivent le bouton au prochain démarrage du bot, par modification sur place, donc rien n'est republié.
-- Le README du bot renvoie maintenant vers notre Discord communautaire, [discord.gg/UaFvK5ebGU](https://discord.gg/UaFvK5ebGU).
+- Le README du bot renvoie maintenant vers notre Discord communautaire, [discord.gg/crimsonskies](https://discord.gg/crimsonskies).
 
 ### Corrections
 

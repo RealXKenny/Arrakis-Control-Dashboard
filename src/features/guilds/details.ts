@@ -1,3 +1,4 @@
+import { asRecord } from '../../lib/guards';
 export interface GuildDetails {
   id: string;
   name: string;
@@ -8,10 +9,6 @@ export interface GuildDetails {
 
 function text(value: unknown): string {
   return typeof value === 'string' ? value.trim() : typeof value === 'number' ? String(value) : '';
-}
-
-function asRecord(value: unknown): Record<string, unknown> {
-  return value && typeof value === 'object' && !Array.isArray(value) ? (value as Record<string, unknown>) : {};
 }
 
 function idOf(row: Record<string, unknown>): string {

@@ -2,6 +2,51 @@
 
 <!-- docs/changelog/bot.md 번역입니다. 원문과 같은 섹션, 같은 항목 수여야 하며, 다르면 이 번역은 쓰이지 않습니다. -->
 
+## [3.0.2] - 2026-12-23
+
+### Changed
+
+**Link reminder** (off by default): with `LINK_REMINDER=true`, newer members who have not linked a character get one DM.
+
+- **Two-staff bans** (off by default): with `BAN_SECOND_APPROVAL=true`, `/moderation ban` waits until a second staff member approves it.
+- The chatbot knows much more about the game: the AI model now reads whole wiki articles, not only their opening lines. On a new Pterodactyl server with the AI on, the installer downloads the model during install.
+- The chatbot's `large` AI model is now Qwen 3.5 9B (was Qwen 2.5 7B). With `CHATBOT_AI_MODEL=large` it downloads once, about 5.7 GB. Newer models no longer spend the whole reply on "thinking".
+- Chatbot answer feedback: with `CHATBOT_FEEDBACK=true`, members can rate answers with 👍 or 👎 and staff see the weak ones with `/chat feedback`.
+
+### Added
+
+- `npm run i18n:coverage` reports which bot texts are missing in each language (b202).
+- Snooze one kind of DM for a week from `/notify`, and wake it early the same way (b227).
+- `/gifts`: a secret holiday gift exchange. Members join with a wishlist, staff draw the names, and each member is sent who they are giving to (b238).
+- **Jobs board**: `/job` posts and takes contracts and crafting orders, shared with the dashboard's new Jobs page.
+- **Guild roster posts**: set `GUILD_ROSTER_CHANNEL_ID` and the bot keeps each guild's member list posted there.
+- **Resource report**: set `RESOURCE_REPORT_FILE` for a 30-day record of memory, processor and disk use, to plan hosting.
+- **`/unwrapped`**: your own year in review in Discord.
+- **Faster image cards**: avatars are downloaded once and reused.
+- **Game achievements**: `/achievements` also shows your dungeon runs and specialization levels from the game.
+- **Builds, loans, tournaments and clips**: `/build`, `/loan`, `/tournament` and `/clip`, shared with the dashboard.
+- **Awards and mentors**: `/award` votes in the community awards shared with the dashboard, and `/mentor` opens a help thread and pings your mentor role (`MENTOR_ROLE_ID`).
+- **Holiday giveaway series**: `/giveaway series` schedules one giveaway a day, up to twelve.
+- **Game news**: set `GAME_NEWS_CHANNEL_ID` to get official Dune: Awakening announcements from Steam in one channel.
+- **Task reminders**: members who opt in on the dashboard get due tasks and their goal progress by DM.
+- **Anniversaries**: with `ANNIVERSARY_DATE` set, each year is celebrated in the hall of fame channel.
+- Ticket desk: staff can reply to, claim, close and reopen tickets from the dashboard (3.0.2). Set `TICKET_DESK=false` to turn it off.
+- Chatbot answers (#231) end with a link to the dashboard page that covers the question.
+- `/server queue` (#136): see players online against the server's slots before logging in.
+- Chatbot patch notes (#201): the chatbot answers questions about Funcom's recent patch notes.
+- PvP kill feed (#176): set `PVP_FEED_CHANNEL_ID` to post new PvP kills in Discord.
+- New Year countdown (#240): set `NEW_YEAR_CHANNEL_ID` for a daily post from December 26.
+- Sound presets (#216): `/music sound` offers bass boost, clear highs, nightcore, slowed and 8D.
+- Weekly AutoMod summary (#199): set `AUTOMOD_SUMMARY_CHANNEL_ID` and staff get the week's counts every Monday.
+- Role menus with requirements (#198): `/roles add` takes a `min-level`, and members below it cannot pick that role.
+- Performance alerts (#232): the server health alerts now also say when the bot itself is slow or uses too much memory (`HEALTH_ALERT_REPLY_P95_MS`, `HEALTH_ALERT_BOT_MEMORY_MB`).
+- Moderation report (#332): cases by moderator, and the last 7 or 30 days.
+- Twitch announcements (#193): post when a listed Twitch channel goes live.
+- `/leaderboard rival` (#177): compare your character with another player and see who is ahead.
+- `/leaderboard friends` (#226): a private Solari ranking of only the players you follow.
+- A staff handbook in the guides (#97).
+- Weekly guild wars report (#119): set `GUILD_WARS_REPORT_CHANNEL_ID` for a Monday post of last week's top guilds and fiercest rivalries. Needs dashboard 3.0.2.
+
 ## [3.0.1] - 2026-12-21
 
 ### Added
@@ -403,7 +448,7 @@
 
 - 게임 안에서 AI에게 물어보세요. 지도 채팅 메시지를 **Arrakis**와 질문으로 시작하면(예: "Arrakis 다음 폭풍은 언제야?") 봇의 챗봇이 잠시 후 같은 지도 채팅에 **[Arrakis AI]** 태그를 달아 당신에게 답합니다. Discord 챗봇이 아는 모든 것을 압니다. FAQ, 스태프가 가르친 답변과 학습한 답변, 명령 목록, 폭풍, 서버 상태, Solari 순위표, 웹 검색, 그리고 `CHATBOT_AI`가 켜져 있으면 봇 자체의 AI 모델입니다. 질문과 답변은 해당 지도의 Discord 브리지 채널에도 표시됩니다. `CHAT_BRIDGE_ROUTES`의 지도에서 작동하며 채팅 브리지와 챗봇이 켜져 있으면 항상 켜집니다. 끄려면 `GAME_CHAT_AI=off`로 설정하세요. 각 플레이어는 15초에 한 번 질문할 수 있고(`GAME_CHAT_AI_COOLDOWN_SECONDS`), 각 지도는 분당 최대 6개의 답변을 받습니다(`GAME_CHAT_AI_PER_MAP_PER_MINUTE`). `GAME_CHAT_AI_TRIGGER`, `GAME_CHAT_AI_TAG`, `GAME_CHAT_AI_MAX_LENGTH`(400자)로 호출어, 태그, 답변 길이를 바꿀 수 있습니다. `GAME_CHAT_AI_GUILD_CHAT=on`이면 길드 채팅에서도 답합니다(게임에서 길드 채팅과 파티 채팅은 같습니다). 그 길드의 채팅에서만 답하며, 길드 채팅을 Discord에 올리지 않습니다. `chat.guild.*` 쓰기 권한과 `chat.intercept` 읽기 권한이 필요합니다. 근거리 채팅과 귓속말에는 절대 답하지 않습니다.
 - 모든 변경 기록 게시물에 **Translate · Übersetzen · Traduire** 버튼이 생겼습니다. 변경 기록 포럼의 릴리스 게시물, 그 노트의 각 부분, `/changelog`에 이제 이 버튼이 있으며, 누르면 릴리스 전체를 Discord 언어로 된 비공개 사본으로 보여 줍니다. 노트는 대시보드의 번역된 릴리스 노트에서 가져옵니다. 대시보드가 아직 번역하지 않은 릴리스는 `CHATBOT_AI`가 켜져 있으면 봇 자체의 AI 모델이 번역하고(릴리스별 첫 클릭은 CPU에서 몇 분 걸릴 수 있으며, 이후에는 즉시 표시됩니다), 그렇지 않으면 그 사실을 알리는 한 줄과 함께 영어로 표시됩니다. 기존 릴리스 게시물은 봇이 다음에 시작할 때 제자리에서 수정되어 버튼을 받으므로, 아무것도 다시 게시되지 않습니다.
-- 봇의 README에 커뮤니티 Discord 링크를 추가했습니다: [discord.gg/UaFvK5ebGU](https://discord.gg/UaFvK5ebGU).
+- 봇의 README에 커뮤니티 Discord 링크를 추가했습니다: [discord.gg/crimsonskies](https://discord.gg/crimsonskies).
 
 ### 수정
 

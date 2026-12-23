@@ -4,6 +4,7 @@ import { InvalidReadingError, peekShared, readShared, type CachePolicy } from '.
 import { playerId } from '../../solaris/server/leaderboard';
 import { createLogger } from '../../../lib/logger';
 import type { FactionSide, FactionSplit } from '../model';
+import { asObject as object } from '../../../lib/guards';
 
 const log = createLogger('FACTIONS');
 
@@ -22,10 +23,6 @@ const DAY_MS = 86_400_000;
 const MAX_COUNT = PAGE_SIZE * MAX_PAGES;
 
 type Caller = Pick<DuneConsoleClient, 'request'>;
-
-function object(value: unknown): Record<string, unknown> | null {
-  return value && typeof value === 'object' && !Array.isArray(value) ? (value as Record<string, unknown>) : null;
-}
 
 function house(row: Record<string, unknown>): 'atreides' | 'harkonnen' | null {
   const name = typeof row.faction_name === 'string' ? row.faction_name.trim().toLowerCase() : '';
