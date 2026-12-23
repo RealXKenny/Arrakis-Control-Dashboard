@@ -14,6 +14,10 @@ A leased background worker reads `GET /api/server/status?raw=0` once per minute 
 
 The timeline derives separate degraded, outage and unavailable episodes. Exact duplicate observations are collapsed. A different non-healthy state starts a new severity episode; a gap over three minutes ends coverage without establishing recovery; only a later healthy reading records recovery. Ongoing means the latest non-healthy observation is recent, not that its root cause is known. Members can filter health observations separately from verified restart rows. Health storage and restart-history failures remain independent and explicit.
 
+The daily totals on the status page forgive short gaps: a day with five minutes or less of downtime counts as up
+and is not listed, because one slow check looks the same as an outage. This also applies to days already recorded.
+Only daily totals are kept, so several short gaps that add up to more than five minutes still count.
+
 The worker follows `docs/architecture/background-workers.md`: one responsibility, a cross-instance Redis lease, timeout, retry budget and no HTTP entry point. It performs no Console mutation or game write. Focused unit tests cover projection, deduplication, state changes, gaps, recovery and sanitization. `tests/integration/redis-health.test.ts` covers real standalone/Cluster persistence when a disposable target is configured; the browser suite covers filtering, mobile layout and automated accessibility.
 
 ## Population activity (N073)

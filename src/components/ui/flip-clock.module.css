@@ -68,20 +68,15 @@
   transform-origin: top;
 }
 
+.top b,
+.bottom b {
+  display: block;
+  height: var(--card-h);
+}
+
 /* The bottom half shows the lower part of the same character. */
 .bottom b {
-  display: block;
   transform: translateY(-50%);
-}
-
-.top b {
-  display: block;
-  height: var(--card-h);
-}
-
-.bottom b {
-  height: var(--card-h);
-  margin-top: 0;
 }
 
 .fall {
