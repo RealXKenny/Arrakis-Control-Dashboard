@@ -45,7 +45,8 @@ export async function loadLibrary(options: { fresh?: boolean } = {}): Promise<Te
   if (redis) {
     try {
       const raw = await withTimeout(redis.get(baseBackupKeys.library), 8000);
-      const parsed = typeof raw === 'string' && raw ? JSON.parse(raw) : null;
+      // The client already decodes JSON, so the stored library normally arrives as an object, not as text.
+      const parsed = typeof raw === 'string' && raw ? JSON.parse(raw) : raw;
       if (isLibrary(parsed)) library = parsed;
     } catch (error) {
       // A learner must never save the seed over what was learned because one read failed.

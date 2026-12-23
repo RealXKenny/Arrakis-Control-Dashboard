@@ -19,6 +19,7 @@ All notable changes to Arrakis Control Dashboard are documented here.
 
 ### Fixes
 
+- **Base backup converter**: what it learns from your bases is now kept. It was reading its saved library wrongly, so it stayed at the 61 placeables and 57 building pieces it shipped with. It relearns every base after the update.
 - The Discord invite link was replaced with the current one.
 - The translated release notes now include bot 3.0.2.
 
