@@ -1843,11 +1843,12 @@
       "project": "dashboard",
       "number": 208,
       "title": "Season recap",
-      "status": "planned",
+      "status": "released",
       "target": "2027-06",
       "summary": "A recap when a season ends: results, rewards and your part in it.",
       "area": "community",
-      "kind": "feature"
+      "kind": "feature",
+      "version": "3.0.2"
     },
     {
       "id": "fd9c4560",
@@ -2343,11 +2344,12 @@
       "project": "dashboard",
       "number": 265,
       "title": "Owner log search",
-      "status": "planned",
+      "status": "released",
       "target": "2027-08",
       "summary": "The owner can search logs from the dashboard.",
       "area": "moderation",
-      "kind": "feature"
+      "kind": "feature",
+      "version": "3.0.2"
     },
     {
       "id": "2834d5aa",

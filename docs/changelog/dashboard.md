@@ -28,6 +28,7 @@ All notable changes to Arrakis Control Dashboard are documented here.
 - **Builds, loans, tournaments and clips**: four new community pages, shared with Discord.
 - **Game achievements**: the bot can show a member their dungeon runs and specialization levels.
 - **Your week**: one page with what you finished and what is coming up.
+- **Season recap**: your level, points and rewards once a season ends.
 - **`/unwrapped`**: the bot can show a member their own year.
 - **Streaming now**: see which community members are live on Twitch.
 - **Base ratings**: members rate shared bases from one to five stars.
@@ -456,6 +457,7 @@ All notable changes to Arrakis Control Dashboard are documented here.
 - **Bot numbers on the staff dashboards**: with bot 2.0.24, the **Moderator dashboard** shows open and unclaimed Discord tickets, tickets per day and by category, the median time to close one, honeypot catches and staff applications waiting. The **Admin dashboard** shows Discord members and how many are online, archived messages per day, open tickets, suggestions, running giveaways, members with levels, pending reminders and private voice rooms. The bot sends only numbers, every 5 minutes, to the new bot API route `POST /api/v1/bot/stats` (the same `BOT_API_TOKEN` as its check-in). A panel says when the bot has not sent them yet or stopped.
 - **Game achievements**: the bot can show a member their dungeon runs and specialization levels.
 - **Your week**: one page with what you finished and what is coming up.
+- **Season recap**: your level, points and rewards once a season ends.
 - **`/unwrapped`**: the bot can show a member their own year.
 - **Streaming now**: see which community members are live on Twitch.
 - **Base ratings**: members rate shared bases from one to five stars.
@@ -464,6 +466,7 @@ All notable changes to Arrakis Control Dashboard are documented here.
 - **Market price alerts by Discord DM**: price alerts on the **Market planner** watchlist no longer wait for you to check listings. The dashboard checks the lowest asking price of every watched item about every 10 minutes, and when it drops to your low alert or rises to your high alert, the Discord bot sends you one DM with the item, the price and your alert. Each crossing sends one DM (the price has to come back inside your range before the next one) and the watch's cooldown still applies. Untick **Send me a Discord DM when a watched price crosses my alert** on the watchlist to turn them off.
 - **Game achievements**: the bot can show a member their dungeon runs and specialization levels.
 - **Your week**: one page with what you finished and what is coming up.
+- **Season recap**: your level, points and rewards once a season ends.
 - **`/unwrapped`**: the bot can show a member their own year.
 - **Streaming now**: see which community members are live on Twitch.
 - **Base ratings**: members rate shared bases from one to five stars.

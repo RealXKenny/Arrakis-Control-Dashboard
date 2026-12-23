@@ -10277,4 +10277,9 @@ export const PAGE_ROWS: ReadonlyArray<readonly [en: string, de: string, fr: stri
   ],
   ['Twitch could not be read', 'Twitch konnte nicht gelesen werden', 'Impossible de lire Twitch'],
   ['Nobody is live right now.', 'Gerade ist niemand live.', 'Personne n’est en direct.'],
+  ['Season recap', 'Saisonrückblick', 'Récapitulatif de la saison'],
+  ['Final level', 'Endlevel', 'Niveau final'],
+  ['Season points', 'Saisonpunkte', 'Points de saison'],
+  ['Rewards unlocked', 'Freigeschaltete Belohnungen', 'Récompenses débloquées'],
+  ['Rewards claimed', 'Abgeholte Belohnungen', 'Récompenses réclamées'],
 ];

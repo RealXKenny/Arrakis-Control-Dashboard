@@ -33,3 +33,7 @@ A shared base's page shows its average rating. Any member who can open the listi
 ## Streaming now
 
 `/streaming` lists the community's Twitch channels that are live, refreshed at most once a minute. The owner sets `TWITCH_CHANNELS`, `TWITCH_CLIENT_ID` and `TWITCH_CLIENT_SECRET`; without them the page says it is not set up.
+
+## Season recap
+
+Once a season has ended, **Community Season** (`/seasons`) opens with your final level, points and rewards for it.

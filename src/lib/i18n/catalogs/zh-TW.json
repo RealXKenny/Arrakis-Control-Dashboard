@@ -5822,6 +5822,11 @@
     "Streaming is not set up": "未設定直播",
     "The owner can list the community’s Twitch channels to show them here.": "擁有者可以加入社群的 Twitch 頻道。",
     "Twitch could not be read": "無法讀取 Twitch",
-    "Nobody is live right now.": "目前沒有人直播。"
+    "Nobody is live right now.": "目前沒有人直播。",
+    "Season recap": "賽季回顧",
+    "Final level": "最終等級",
+    "Season points": "賽季積分",
+    "Rewards unlocked": "已解鎖獎勵",
+    "Rewards claimed": "已領取獎勵"
   }
 }

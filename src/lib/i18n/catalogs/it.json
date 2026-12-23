@@ -5822,6 +5822,11 @@
     "Streaming is not set up": "Lo streaming non è configurato",
     "The owner can list the community’s Twitch channels to show them here.": "Il proprietario può elencare i canali Twitch della community.",
     "Twitch could not be read": "Impossibile leggere Twitch",
-    "Nobody is live right now.": "Nessuno è in diretta ora."
+    "Nobody is live right now.": "Nessuno è in diretta ora.",
+    "Season recap": "Riepilogo stagione",
+    "Final level": "Livello finale",
+    "Season points": "Punti stagione",
+    "Rewards unlocked": "Ricompense sbloccate",
+    "Rewards claimed": "Ricompense riscattate"
   }
 }

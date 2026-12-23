@@ -5822,6 +5822,11 @@
     "Streaming is not set up": "방송이 설정되지 않았습니다",
     "The owner can list the community’s Twitch channels to show them here.": "소유자가 커뮤니티의 Twitch 채널을 등록하면 여기에 표시됩니다.",
     "Twitch could not be read": "Twitch를 읽을 수 없습니다",
-    "Nobody is live right now.": "지금 방송 중인 사람이 없습니다."
+    "Nobody is live right now.": "지금 방송 중인 사람이 없습니다.",
+    "Season recap": "시즌 결산",
+    "Final level": "최종 레벨",
+    "Season points": "시즌 점수",
+    "Rewards unlocked": "잠금 해제한 보상",
+    "Rewards claimed": "받은 보상"
   }
 }

@@ -5822,6 +5822,11 @@
     "Streaming is not set up": "配信は設定されていません",
     "The owner can list the community’s Twitch channels to show them here.": "オーナーがコミュニティのTwitchチャンネルを登録すると表示されます。",
     "Twitch could not be read": "Twitchを読み込めませんでした",
-    "Nobody is live right now.": "現在配信中の人はいません。"
+    "Nobody is live right now.": "現在配信中の人はいません。",
+    "Season recap": "シーズンの振り返り",
+    "Final level": "最終レベル",
+    "Season points": "シーズンポイント",
+    "Rewards unlocked": "解除した報酬",
+    "Rewards claimed": "受け取った報酬"
   }
 }

@@ -5822,6 +5822,11 @@
     "Streaming is not set up": "Стримы не настроены",
     "The owner can list the community’s Twitch channels to show them here.": "Владелец может указать Twitch-каналы сообщества.",
     "Twitch could not be read": "Не удалось получить данные Twitch",
-    "Nobody is live right now.": "Сейчас никто не в эфире."
+    "Nobody is live right now.": "Сейчас никто не в эфире.",
+    "Season recap": "Итоги сезона",
+    "Final level": "Итоговый уровень",
+    "Season points": "Очки сезона",
+    "Rewards unlocked": "Открытые награды",
+    "Rewards claimed": "Полученные награды"
   }
 }
