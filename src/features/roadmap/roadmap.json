@@ -2014,12 +2014,13 @@
       "project": "dashboard",
       "number": 228,
       "title": "Evidence on cases",
-      "status": "planned",
+      "status": "released",
       "target": "2027-07",
       "summary": "Show and add evidence on moderation cases in the dashboard, matching /moderation evidence.",
       "area": "moderation",
       "kind": "feature",
-      "related": ["b787f77d"]
+      "related": ["b787f77d"],
+      "version": "3.0.2"
     },
     {
       "id": "3b7b3527",

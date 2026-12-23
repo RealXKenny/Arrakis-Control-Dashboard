@@ -10107,4 +10107,11 @@ export const PAGE_ROWS: ReadonlyArray<readonly [en: string, de: string, fr: stri
     'Es gibt noch nichts zu prüfen. Handelsnachweis anfordern; nie allein aufgrund einer Behauptung strafen.',
     'Il n’y a rien à vérifier. Demandez la trace de l’échange ; ne sanctionnez pas sur une simple affirmation.',
   ],
+  ['Add evidence', 'Beweis hinzufügen', 'Ajouter une preuve'],
+  ['Add to case', 'Zum Fall hinzufügen', 'Ajouter au dossier'],
+  [
+    'This case has no room for more evidence.',
+    'In diesem Fall ist kein Platz für weitere Beweise.',
+    'Ce dossier ne peut plus recevoir de preuves.',
+  ],
 ];

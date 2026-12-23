@@ -5692,6 +5692,9 @@
     "Repeated advertising is clear from the messages themselves. Confirm, remove the messages and give the first step on your ladder.": "Повторная реклама очевидна. Подтвердите, удалите и примените первую меру.",
     "One cropped message is not enough context. Dismiss or ask for the full conversation before acting.": "Одного обрезанного сообщения мало. Отклоните или запросите всю переписку.",
     "The log is independent evidence and slurs are never acceptable. Confirm and record the exact message.": "Лог — независимое доказательство, оскорбления недопустимы. Подтвердите и запишите сообщение.",
-    "There is nothing to check yet. Ask for the trade record; do not punish on a claim alone.": "Пока проверять нечего. Запросите запись сделки и не наказывайте по одним словам."
+    "There is nothing to check yet. Ask for the trade record; do not punish on a claim alone.": "Пока проверять нечего. Запросите запись сделки и не наказывайте по одним словам.",
+    "Add evidence": "Добавить доказательство",
+    "Add to case": "Добавить к делу",
+    "This case has no room for more evidence.": "В этом деле больше нет места для доказательств."
   }
 }

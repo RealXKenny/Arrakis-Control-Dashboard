@@ -5692,6 +5692,9 @@
     "Repeated advertising is clear from the messages themselves. Confirm, remove the messages and give the first step on your ladder.": "重复广告从消息本身就很清楚。确认、删除消息并执行第一级处理。",
     "One cropped message is not enough context. Dismiss or ask for the full conversation before acting.": "一张裁剪截图缺少上下文。应驳回或先索取完整对话。",
     "The log is independent evidence and slurs are never acceptable. Confirm and record the exact message.": "记录是独立证据，侮辱言论绝不可接受。确认并记录原话。",
-    "There is nothing to check yet. Ask for the trade record; do not punish on a claim alone.": "目前无可核实。索取交易记录，不要仅凭一面之词处罚。"
+    "There is nothing to check yet. Ask for the trade record; do not punish on a claim alone.": "目前无可核实。索取交易记录，不要仅凭一面之词处罚。",
+    "Add evidence": "添加证据",
+    "Add to case": "添加到案件",
+    "This case has no room for more evidence.": "该案件无法再添加证据。"
   }
 }

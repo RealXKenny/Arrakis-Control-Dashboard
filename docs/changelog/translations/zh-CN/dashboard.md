@@ -23,6 +23,7 @@
 - **Records and anniversaries**: the hall of fame shows weekly records, and each anniversary is marked.
 - **Announcements and community awards**: a news board, and member voting for end-of-year awards.
 - **Spotlight, rivalries and practice cases**: highlight members, score friendly rivalries, and train new moderators on made-up reports.
+- **Case evidence**: moderators can add evidence to an open case.
 - **Task reminders**: opt in on the Tasks page to get due tasks and your goal progress as Discord messages.
 - **Season ranking on the races**: each month's weekly top tens add up to a season table.
 - **Your money records**: Personal data can now download your bank and casino records.

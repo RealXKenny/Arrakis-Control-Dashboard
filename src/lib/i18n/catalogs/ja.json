@@ -5692,6 +5692,9 @@
     "Repeated advertising is clear from the messages themselves. Confirm, remove the messages and give the first step on your ladder.": "繰り返しの宣伝は明らかです。認定して削除し、最初の段階の措置を行います。",
     "One cropped message is not enough context. Dismiss or ask for the full conversation before acting.": "切り抜き1枚では文脈が足りません。却下するか、会話全体を求めます。",
     "The log is independent evidence and slurs are never acceptable. Confirm and record the exact message.": "ログは独立した証拠であり、差別発言は許されません。認定して正確な内容を記録します。",
-    "There is nothing to check yet. Ask for the trade record; do not punish on a claim alone.": "確認できる材料がありません。取引記録を求め、申告だけで処分しないでください。"
+    "There is nothing to check yet. Ask for the trade record; do not punish on a claim alone.": "確認できる材料がありません。取引記録を求め、申告だけで処分しないでください。",
+    "Add evidence": "証拠を追加",
+    "Add to case": "ケースに追加",
+    "This case has no room for more evidence.": "このケースにはこれ以上証拠を追加できません。"
   }
 }

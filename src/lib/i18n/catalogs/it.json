@@ -5692,6 +5692,9 @@
     "Repeated advertising is clear from the messages themselves. Confirm, remove the messages and give the first step on your ladder.": "La pubblicità ripetuta è evidente. Conferma, rimuovi i messaggi e applica il primo passo.",
     "One cropped message is not enough context. Dismiss or ask for the full conversation before acting.": "Un messaggio ritagliato non basta. Archivia o chiedi la conversazione completa.",
     "The log is independent evidence and slurs are never acceptable. Confirm and record the exact message.": "Il registro è una prova indipendente e gli insulti non sono mai accettabili. Conferma e annota il messaggio.",
-    "There is nothing to check yet. Ask for the trade record; do not punish on a claim alone.": "Non c’è ancora nulla da verificare. Chiedi la prova; non punire sulla sola parola."
+    "There is nothing to check yet. Ask for the trade record; do not punish on a claim alone.": "Non c’è ancora nulla da verificare. Chiedi la prova; non punire sulla sola parola.",
+    "Add evidence": "Aggiungi prova",
+    "Add to case": "Aggiungi al caso",
+    "This case has no room for more evidence.": "Questo caso non ha spazio per altre prove."
   }
 }

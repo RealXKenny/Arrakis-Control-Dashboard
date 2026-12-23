@@ -5692,6 +5692,9 @@
     "Repeated advertising is clear from the messages themselves. Confirm, remove the messages and give the first step on your ladder.": "Tekrarlanan reklam açık. Onayla, mesajları sil ve ilk yaptırımı uygula.",
     "One cropped message is not enough context. Dismiss or ask for the full conversation before acting.": "Kırpılmış tek mesaj yeterli değil. Reddet veya tüm konuşmayı iste.",
     "The log is independent evidence and slurs are never acceptable. Confirm and record the exact message.": "Kayıt bağımsız kanıttır ve hakaret kabul edilemez. Onayla ve mesajı aynen kaydet.",
-    "There is nothing to check yet. Ask for the trade record; do not punish on a claim alone.": "Henüz kontrol edilecek bir şey yok. Kayıt iste; yalnızca iddiayla ceza verme."
+    "There is nothing to check yet. Ask for the trade record; do not punish on a claim alone.": "Henüz kontrol edilecek bir şey yok. Kayıt iste; yalnızca iddiayla ceza verme.",
+    "Add evidence": "Kanıt ekle",
+    "Add to case": "Vakaya ekle",
+    "This case has no room for more evidence.": "Bu vakada daha fazla kanıt için yer yok."
   }
 }

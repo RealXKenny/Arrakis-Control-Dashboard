@@ -58,3 +58,7 @@ Unit/API tests cover view privacy, fail-closed authorization and origin checks. 
 ## Practice cases
 
 The moderator cases page has made-up practice cases for new moderators. Choosing an answer shows the recommended call. Nothing is saved and no member is affected.
+
+## Adding evidence
+
+Under **Evidence and case history**, a moderator can add evidence (10 to 1,000 characters) to any case that is not closed. It is appended with the moderator name and date and recorded in the history. A case holds up to 4,000 characters.

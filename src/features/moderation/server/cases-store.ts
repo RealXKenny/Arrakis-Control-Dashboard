@@ -51,7 +51,7 @@ else
   if expected ~= '' then return 'conflict' end
   if redis.call('HLEN', KEYS[1]) >= tonumber(ARGV[5]) then return 'full' end
 end
-local allowed = (action == 'assign' and true) or (action == 'unassign' and true) or (action == 'decide' and true) or (action == 'close' and true)
+local allowed = (action == 'assign' and true) or (action == 'unassign' and true) or (action == 'decide' and true) or (action == 'close' and true) or (action == 'evidence' and true)
 if not allowed then return 'invalid' end
 if action == 'assign' then
   if raw and cjson.decode(raw).status ~= 'open' then return 'closed' end
@@ -61,6 +61,8 @@ elseif action == 'decide' then
   if raw and cjson.decode(raw).status ~= 'assigned' then return 'closed' end
 elseif action == 'close' then
   if raw and cjson.decode(raw).status ~= 'resolved' then return 'closed' end
+elseif action == 'evidence' then
+  if raw and cjson.decode(raw).status == 'closed' then return 'closed' end
 end
 redis.call('HSET', KEYS[1], id, ARGV[3])
 redis.call('EXPIRE', KEYS[1], tonumber(ARGV[6]))
@@ -249,6 +251,13 @@ export async function mutateModerationCase(id: string, input: unknown, actor: { 
   if (action === 'close') {
     next.status = 'closed';
     next.closedAt = now;
+  }
+  if (action === 'evidence') {
+    if (current.status === 'closed')
+      throw new AppError('This case is not in the required state for that action.', 409, 'MODERATION_CLOSED', true);
+    next.evidence = `${current.evidence}\n\n[${actor.name}, ${now.slice(0, 10)}] ${parsed.data.text}`;
+    if (next.evidence.length > 4000)
+      throw new AppError('This case has no room for more evidence.', 409, 'MODERATION_EVIDENCE_FULL', true);
   }
   next.history.push({ action, actorName: actor.name, at: now, note: action === 'decide' ? parsed.data.reason : null });
   next.history = next.history.slice(-MODERATION_HISTORY_LIMIT);

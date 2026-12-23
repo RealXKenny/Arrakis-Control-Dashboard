@@ -5692,6 +5692,9 @@
     "Repeated advertising is clear from the messages themselves. Confirm, remove the messages and give the first step on your ladder.": "반복 광고가 명확합니다. 인정하고 삭제한 뒤 첫 단계 조치를 하세요.",
     "One cropped message is not enough context. Dismiss or ask for the full conversation before acting.": "잘린 메시지 하나로는 부족합니다. 기각하거나 전체 대화를 요청하세요.",
     "The log is independent evidence and slurs are never acceptable. Confirm and record the exact message.": "기록은 독립 증거이며 비하 발언은 허용되지 않습니다. 인정하고 원문을 남기세요.",
-    "There is nothing to check yet. Ask for the trade record; do not punish on a claim alone.": "확인할 것이 없습니다. 거래 기록을 요청하고 주장만으로 제재하지 마세요."
+    "There is nothing to check yet. Ask for the trade record; do not punish on a claim alone.": "확인할 것이 없습니다. 거래 기록을 요청하고 주장만으로 제재하지 마세요.",
+    "Add evidence": "증거 추가",
+    "Add to case": "사례에 추가",
+    "This case has no room for more evidence.": "이 사례에는 증거를 더 추가할 수 없습니다."
   }
 }

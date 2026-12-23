@@ -157,6 +157,34 @@ export function ModerationCases({ initial, templates }: { initial: Case[]; templ
                   ))}
                 </ul>
               ) : null}
+              {record.status !== 'closed' && (
+                <form
+                  className="mt-3 flex flex-col gap-2"
+                  onSubmit={(event) => {
+                    event.preventDefault();
+                    const form = event.currentTarget;
+                    const text = String(new FormData(form).get('evidence') ?? '');
+                    void action(record, { action: 'evidence', revision: record.revision, text }).then(() =>
+                      form.reset(),
+                    );
+                  }}
+                >
+                  <label className="flex flex-col gap-1">
+                    <Phrase>{'Add evidence'}</Phrase>
+                    <textarea
+                      name="evidence"
+                      required
+                      minLength={10}
+                      maxLength={1000}
+                      rows={3}
+                      className="bg-obsidian-900 p-3"
+                    />
+                  </label>
+                  <Button type="submit" className="btn btn-secondary min-h-11 self-start" disabled={busy}>
+                    <Phrase>{'Add to case'}</Phrase>
+                  </Button>
+                </form>
+              )}
               <ul className="mt-3 space-y-2">
                 {record.history.map((item, index) => (
                   <li key={`${item.at}:${index}`} className="text-xs text-sand-400">
