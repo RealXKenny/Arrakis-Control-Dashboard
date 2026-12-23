@@ -1110,13 +1110,14 @@
       "project": "bot",
       "number": 223,
       "title": "/unwrapped",
-      "status": "planned",
+      "status": "released",
       "target": "2027-11",
       "priority": "high",
       "summary": "/unwrapped gives each member a summary of their year in Discord. The dashboard already has Unwrapped; this brings it to the bot.",
       "area": "community",
       "kind": "feature",
-      "related": ["7ca4ec2b"]
+      "related": ["7ca4ec2b"],
+      "version": "3.0.2"
     },
     {
       "id": "75d59050",

@@ -28,6 +28,7 @@
 - **Builds, loans, tournaments and clips**: four new community pages, shared with Discord.
 - **Game achievements**: the bot can show a member their dungeon runs and specialization levels.
 - **Your week**: one page with what you finished and what is coming up.
+- **`/unwrapped`**: the bot can show a member their own year.
 - **Streaming now**: see which community members are live on Twitch.
 - **Base ratings**: members rate shared bases from one to five stars.
 - **Event gallery**: approved event pictures in one place.
@@ -396,6 +397,7 @@
 - **员工仪表板上的机器人数据**：配合机器人 2.0.24，**版主仪表板**显示未关闭和未认领的 Discord 工单、每天及按类别的工单、关闭工单的中位时间、蜜罐捕获数和等待处理的员工申请。**管理员仪表板**显示 Discord 成员数及在线人数、每天归档的消息、未关闭的工单、建议、进行中的抽奖、有等级的成员、待发送的提醒和私人语音房间。机器人只发送数字，每 5 分钟一次，发送到新的机器人 API 路由 `POST /api/v1/bot/stats`（与其报到使用相同的 `BOT_API_TOKEN`）。机器人尚未发送或停止发送时，会有面板提示。
 - **Game achievements**: the bot can show a member their dungeon runs and specialization levels.
 - **Your week**: one page with what you finished and what is coming up.
+- **`/unwrapped`**: the bot can show a member their own year.
 - **Streaming now**: see which community members are live on Twitch.
 - **Base ratings**: members rate shared bases from one to five stars.
 - **Event gallery**: approved event pictures in one place.
@@ -403,6 +405,7 @@
 - **通过 Discord 私信接收市场价格提醒**：**Market planner** 关注列表上的价格提醒不再等你查看挂单。仪表板每隔约 10 分钟检查每个关注物品的最低挂单价，当价格跌到你的低价提醒或涨到你的高价提醒时，Discord 机器人会发一条私信，包含物品、价格和你的提醒。每次越过发送一条私信（下次之前价格必须先回到你的区间内），关注的冷却时间依然适用。在关注列表中取消勾选 **Send me a Discord DM when a watched price crosses my alert** 即可关闭。
 - **Game achievements**: the bot can show a member their dungeon runs and specialization levels.
 - **Your week**: one page with what you finished and what is coming up.
+- **`/unwrapped`**: the bot can show a member their own year.
 - **Streaming now**: see which community members are live on Twitch.
 - **Base ratings**: members rate shared bases from one to five stars.
 - **Event gallery**: approved event pictures in one place.

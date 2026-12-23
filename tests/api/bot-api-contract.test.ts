@@ -74,6 +74,7 @@ import statsRoute from '../../src/pages/api/v1/bot/stats';
 import weeklyRoute from '../../src/pages/api/v1/bot/weekly-leaderboards';
 import jobsRoute from '../../src/pages/api/v1/bot/jobs';
 import gameAchievementsRoute from '../../src/pages/api/v1/bot/game-achievements';
+import unwrappedRoute from '../../src/pages/api/v1/bot/unwrapped';
 import clubsRoute from '../../src/pages/api/v1/bot/clubs';
 import { runTool } from '../../src/features/clubs/server/store';
 import awardsRoute from '../../src/pages/api/v1/bot/awards';
@@ -1578,6 +1579,12 @@ describe('POST /api/v1/bot/clubs', () => {
 describe('POST /api/v1/bot/game-achievements', () => {
   it('answers only for the community server', async () => {
     await expectExample(gameAchievementsRoute, 'game-achievements.json', 'other-server');
+  });
+});
+
+describe('POST /api/v1/bot/unwrapped', () => {
+  it('answers only for the community server', async () => {
+    await expectExample(unwrappedRoute, 'unwrapped.json', 'other-server');
   });
 });
 
