@@ -1,4 +1,5 @@
 import { beforeEach, expect, it, vi } from 'vitest';
+import { easternDay } from '../../src/lib/time/eastern';
 import { AppError } from '../../src/lib/errors';
 import { emptyPlanner } from '../../src/features/market/planner';
 
@@ -229,8 +230,8 @@ it('validates observed price queries', async () => {
 });
 
 it('adds the 30-day daily lows (#105), filling recent days from the readings and keeping going without them', async () => {
-  const today = new Date().toISOString().slice(0, 10);
-  const old = new Date(Date.now() - 40 * 86_400_000).toISOString().slice(0, 10);
+  const today = easternDay(Date.now());
+  const old = easternDay(Date.now() - 40 * 86_400_000);
   state.prices.mockResolvedValue({
     points: [{ at: new Date().toISOString(), lowest: '90', stock: '1', orders: 1 }],
     rejected: 0,
