@@ -28,6 +28,7 @@
 - **Builds, loans, tournaments and clips**: four new community pages, shared with Discord.
 - **Game achievements**: the bot can show a member their dungeon runs and specialization levels.
 - **Your week**: one page with what you finished and what is coming up.
+- **Guild roster posts**: the bot can keep each guild’s member list posted in a Discord channel.
 - **Resource report**: the bot can record its memory, processor and disk use to plan hosting.
 - **Season recap**: your level, points and rewards once a season ends.
 - **`/unwrapped`**: the bot can show a member their own year.
@@ -399,6 +400,7 @@
 - **Цифры бота на панелях персонала**: с ботом 2.0.24 **панель модератора** показывает открытые и не взятые тикеты Discord, тикеты за день и по категориям, медианное время закрытия, пойманных honeypot и ожидающие заявки в персонал. **Панель администратора** показывает участников Discord и сколько из них в сети, архивированные сообщения за день, открытые тикеты, предложения, идущие розыгрыши, участников с уровнями, ожидающие напоминания и приватные голосовые комнаты. Бот отправляет только числа, каждые 5 минут, на новый маршрут API бота `POST /api/v1/bot/stats` (тот же `BOT_API_TOKEN`, что и для его отметки). Панель сообщает, если бот их ещё не отправил или перестал.
 - **Game achievements**: the bot can show a member their dungeon runs and specialization levels.
 - **Your week**: one page with what you finished and what is coming up.
+- **Guild roster posts**: the bot can keep each guild’s member list posted in a Discord channel.
 - **Resource report**: the bot can record its memory, processor and disk use to plan hosting.
 - **Season recap**: your level, points and rewards once a season ends.
 - **`/unwrapped`**: the bot can show a member their own year.
@@ -409,6 +411,7 @@
 - **Оповещения о ценах на рынке в ЛС Discord**: ценовые оповещения из списка наблюдения **Market planner** больше не ждут, пока вы проверите предложения. Панель примерно раз в 10 минут проверяет самую низкую цену предложения каждого отслеживаемого предмета, и когда она падает до вашего нижнего порога или поднимается до верхнего, бот Discord присылает вам одно ЛС с предметом, ценой и вашим порогом. Каждое пересечение — одно ЛС (цена должна вернуться в ваш диапазон до следующего), и время ожидания наблюдения по-прежнему действует. Снимите флажок **Send me a Discord DM when a watched price crosses my alert** в списке наблюдения, чтобы отключить их.
 - **Game achievements**: the bot can show a member their dungeon runs and specialization levels.
 - **Your week**: one page with what you finished and what is coming up.
+- **Guild roster posts**: the bot can keep each guild’s member list posted in a Discord channel.
 - **Resource report**: the bot can record its memory, processor and disk use to plan hosting.
 - **Season recap**: your level, points and rewards once a season ends.
 - **`/unwrapped`**: the bot can show a member their own year.

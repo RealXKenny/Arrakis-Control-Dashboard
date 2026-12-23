@@ -28,6 +28,7 @@
 - **Builds, loans, tournaments and clips**: four new community pages, shared with Discord.
 - **Game achievements**: the bot can show a member their dungeon runs and specialization levels.
 - **Your week**: one page with what you finished and what is coming up.
+- **Guild roster posts**: the bot can keep each guild’s member list posted in a Discord channel.
 - **Resource report**: the bot can record its memory, processor and disk use to plan hosting.
 - **Season recap**: your level, points and rewards once a season ends.
 - **`/unwrapped`**: the bot can show a member their own year.
@@ -399,6 +400,7 @@
 - **Cifras del bot en los paneles del staff**: con el bot 2.0.24, el **panel de Moderador** muestra los tickets de Discord abiertos y sin reclamar, los tickets por día y por categoría, el tiempo mediano para cerrar uno, las capturas del honeypot y las solicitudes de staff en espera. El **panel de Admin** muestra los miembros de Discord y cuántos están conectados, mensajes archivados por día, tickets abiertos, sugerencias, sorteos en curso, miembros con niveles, recordatorios pendientes y salas de voz privadas. El bot solo envía números, cada 5 minutos, a la nueva ruta de API del bot `POST /api/v1/bot/stats` (el mismo `BOT_API_TOKEN` que su aviso de estado). Un panel indica cuándo el bot aún no los ha enviado o ha dejado de hacerlo.
 - **Game achievements**: the bot can show a member their dungeon runs and specialization levels.
 - **Your week**: one page with what you finished and what is coming up.
+- **Guild roster posts**: the bot can keep each guild’s member list posted in a Discord channel.
 - **Resource report**: the bot can record its memory, processor and disk use to plan hosting.
 - **Season recap**: your level, points and rewards once a season ends.
 - **`/unwrapped`**: the bot can show a member their own year.
@@ -409,6 +411,7 @@
 - **Alertas de precio del mercado por MD de Discord**: las alertas de precio de la lista de seguimiento del **Market planner** ya no esperan a que revises los anuncios. El panel revisa cada 10 minutos aproximadamente el precio de venta más bajo de cada objeto seguido, y cuando baja a tu alerta baja o sube a tu alerta alta, el bot de Discord te envía un MD con el objeto, el precio y tu alerta. Cada cruce envía un MD (el precio tiene que volver a tu rango antes del siguiente) y el tiempo de espera del seguimiento sigue aplicándose. Desmarca **Send me a Discord DM when a watched price crosses my alert** en la lista de seguimiento para desactivarlas.
 - **Game achievements**: the bot can show a member their dungeon runs and specialization levels.
 - **Your week**: one page with what you finished and what is coming up.
+- **Guild roster posts**: the bot can keep each guild’s member list posted in a Discord channel.
 - **Resource report**: the bot can record its memory, processor and disk use to plan hosting.
 - **Season recap**: your level, points and rewards once a season ends.
 - **`/unwrapped`**: the bot can show a member their own year.

@@ -156,11 +156,12 @@
       "project": "bot",
       "number": 118,
       "title": "Guild roster posts",
-      "status": "planned",
+      "status": "released",
       "target": "2027-05",
       "summary": "Post a guild's member roster in Discord and keep it current, so members and officers can see who is in the guild without opening the game. Builds on the existing guild roles and guild channels.",
       "area": "community",
-      "kind": "feature"
+      "kind": "feature",
+      "version": "3.0.2"
     },
     {
       "id": "90b4a832",
