@@ -181,13 +181,13 @@ describe('DISCORD_INVITE_URL', () => {
   it('defaults to the community invite and can be turned off', async () => {
     vi.resetModules();
     const env = await import('../../../src/config/env');
-    expect(env.getDiscordInviteUrl()).toBe('https://discord.gg/UaFvK5ebGU');
+    expect(env.getDiscordInviteUrl()).toBe('https://discord.gg/crimsonskies');
     vi.resetModules();
     vi.stubEnv('DISCORD_INVITE_URL', 'off');
     expect((await import('../../../src/config/env')).getDiscordInviteUrl()).toBeUndefined();
   });
 
-  it.each(['https://discord.com/invite/abc-123', 'https://discord.gg/UaFvK5ebGU'])('accepts %s', async (url) => {
+  it.each(['https://discord.com/invite/abc-123', 'https://discord.gg/crimsonskies'])('accepts %s', async (url) => {
     vi.resetModules();
     vi.stubEnv('DISCORD_INVITE_URL', url);
     expect((await import('../../../src/config/env')).getDiscordInviteUrl()).toBe(url);

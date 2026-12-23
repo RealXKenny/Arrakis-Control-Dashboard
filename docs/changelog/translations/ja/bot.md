@@ -403,7 +403,7 @@
 
 - ゲーム内から AI に質問できます。マップチャットのメッセージを **Arrakis** と質問で始めると（例:「Arrakis 次の嵐はいつ?」）、少しあとでボットのチャットボットが同じマップチャットに **[Arrakis AI]** のタグを付けてあなた宛てに答えます。Discord のチャットボットが知っていることはすべて知っています。FAQ、スタッフが教えた回答と学習した回答、コマンド一覧、嵐、サーバーの状態、Solari ランキング、Web 検索、そして `CHATBOT_AI` がオンならボット自身の AI モデルです。質問と回答はそのマップの Discord ブリッジチャンネルにも表示されます。`CHAT_BRIDGE_ROUTES` のマップで動作し、チャットブリッジとチャットボットがオンなら常にオンです。止めるには `GAME_CHAT_AI=off` を設定してください。各プレイヤーは15秒に1回質問でき（`GAME_CHAT_AI_COOLDOWN_SECONDS`）、各マップへの回答は1分あたり最大6件です（`GAME_CHAT_AI_PER_MAP_PER_MINUTE`）。`GAME_CHAT_AI_TRIGGER`、`GAME_CHAT_AI_TAG`、`GAME_CHAT_AI_MAX_LENGTH`（400文字）で、呼びかけの言葉、タグ、回答の長さを変えられます。`GAME_CHAT_AI_GUILD_CHAT=on` にするとギルドチャットでも答えます（ゲーム内ではギルドチャットとパーティーチャットは同じです）。答えるのはそのギルドのチャットだけで、ギルドチャットを Discord に投稿することはありません。`chat.guild.*` への書き込みと `chat.intercept` の読み取り権限が必要です。近距離チャットとささやきには決して答えません。
 - すべての変更履歴の投稿に **Translate · Übersetzen · Traduire** ボタンが付きました。変更履歴フォーラムのリリース投稿、そのノートの各パート、`/changelog` にボタンがあり、押すとリリース全体をあなたの Discord 言語にした非公開のコピーが表示されます。ノートはダッシュボードの翻訳済みリリースノートから取得します。ダッシュボードでまだ翻訳されていないリリースは、`CHATBOT_AI` がオンならボット自身の AI モデルが翻訳し（リリースごとの最初の押下は CPU で数分かかることがありますが、以降はすぐです）、オフなら英語のまま、その旨の一文を添えて表示します。既存のリリース投稿には、ボットの次回起動時にその場で編集してボタンが付くため、再投稿はされません。
-- ボットの README にコミュニティ Discord へのリンクを追加しました: [discord.gg/UaFvK5ebGU](https://discord.gg/UaFvK5ebGU)。
+- ボットの README にコミュニティ Discord へのリンクを追加しました: [discord.gg/crimsonskies](https://discord.gg/crimsonskies)。
 
 ### 修正
 
