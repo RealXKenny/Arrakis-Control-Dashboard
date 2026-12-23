@@ -44,13 +44,14 @@ test('members use the shared lists on a phone', async ({ page, context }) => {
     ['/gallery', 'Event gallery'],
     ['/announcements', 'Announcements'],
     ['/jobs', 'Jobs board'],
+    ['/streaming', 'Streaming now'],
   ]) {
     await page.goto(path!);
     await expect(page.getByRole('heading', { level: 1, name: heading! })).toBeVisible();
     await expect(page.getByText('unavailable')).toHaveCount(0);
     expect(await page.evaluate(noOverflow), path).toBe(true);
   }
-  for (const path of ['/builds', '/loans', '/clips', '/week']) {
+  for (const path of ['/builds', '/loans', '/clips', '/week', '/streaming']) {
     await page.goto(path);
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
     await page.evaluate(axeSource);
