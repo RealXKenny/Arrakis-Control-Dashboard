@@ -59,6 +59,8 @@ self.addEventListener('push', (event) => {
   try { data = event.data ? event.data.json() : {}; } catch (error) { data = {}; }
   const title = typeof data.title === 'string' ? data.title.slice(0, 120) : 'Arrakis Control';
   const url = typeof data.url === 'string' && data.url.startsWith('/') && !data.url.startsWith('//') ? data.url : '/inbox';
+  // A dot on the installed app's icon until the inbox is opened, where the number is filled in (#314).
+  if (self.navigator && self.navigator.setAppBadge) event.waitUntil(self.navigator.setAppBadge().catch(() => undefined));
   event.waitUntil(self.registration.showNotification(title, {
     body: typeof data.body === 'string' ? data.body.slice(0, 300) : '',
     tag: typeof data.tag === 'string' ? data.tag.slice(0, 64) : 'arrakis',

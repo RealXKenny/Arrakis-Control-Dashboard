@@ -16,7 +16,7 @@ The planner and journal are stored per account **and** linked character. Each re
 
 The summary shows counts and opaque revision IDs without loading note text into the page. Sharing draft counts describe customized drafts; blank defaults are not counted. Published snapshots are counted separately. These are manually chosen dashboard cards, not a historical game inventory or location archive. Inventory observations and freshness history are view-local rather than a retained personal archive.
 
-Portal layout, notification preferences and pinned-item selections retain their own settings controls. Browser-local appearance has separate Default and color export/import controls; it is independent of account-owned data. Account credentials, sessions, security audits, game characters, shared guild records, chat messages, marketplace publications and financial/game ledgers are outside this feature. Shared publications retain the controls in their original workspace. This is not account deletion or erasure of all community records.
+Portal layout, notification preferences and pinned-item selections retain their own settings controls. Browser-local appearance has separate Default and color export/import controls; it is independent of account-owned data. Account credentials, sessions, security audits, game characters, shared guild records, chat messages, marketplace publications and game ledgers are outside this feature; bank and casino records can be downloaded below but not erased. Shared publications retain the controls in their original workspace. This is not account deletion or erasure of all community records.
 
 ## JSON export
 
@@ -25,6 +25,10 @@ Select any of the available scopes and choose **Export selected data**. A same-o
 Task records preserve their validated schema, revision and entries. Sharing exports explicitly project schema version, revision, drafts and publications; they omit the member-link identifier and Redis routing metadata. Account/session credentials and raw provider data are never included. There is no import/restore endpoint. Keep exports secure: chosen contact details, locations and private notes may be present.
 
 The server validates each selected scope's expected revision and rejects changed data with 409. Scopes are read independently, not as one synchronized account snapshot. Export is bounded to 512 KiB on both server and client; responses are schema-validated before creating a download. A concurrent export already read or in flight can complete after deletion. Downloaded, opened or previously received copies cannot be retracted.
+
+## Bank and casino records
+
+**Download your bank and casino records** saves `arrakis-money-records.json`: your bank transfers and trades, and your casino wallet entries and transfers, in the same shapes the bank and casino pages show. It is download only (`GET /api/v2/personal-data/records`); these ledgers are not erased here.
 
 ## Confirmed deletion and concurrency
 

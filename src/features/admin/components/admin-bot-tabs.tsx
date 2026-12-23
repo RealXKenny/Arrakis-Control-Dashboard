@@ -946,6 +946,69 @@ function ChannelListSettingRow({
   );
 }
 
+/** Download the saved picks as a file, or apply a file from another server or an earlier day (#172). */
+function SettingsTransfer({ view, busy, send }: TabProps) {
+  const phrase = usePhrase();
+  const [problem, setProblem] = useState('');
+
+  function download() {
+    const file = new Blob([`${JSON.stringify({ botSettings: 1, values: view.settings.values }, null, 2)}\n`], {
+      type: 'application/json',
+    });
+    const link = document.createElement('a');
+    link.href = URL.createObjectURL(file);
+    link.download = 'arrakis-bot-settings.json';
+    link.click();
+    URL.revokeObjectURL(link.href);
+  }
+
+  async function load(input: HTMLInputElement) {
+    const file = input.files?.[0];
+    input.value = '';
+    setProblem('');
+    if (!file) return;
+    let values: unknown;
+    try {
+      const parsed: unknown = file.size <= 65_536 ? JSON.parse(await file.text()) : null;
+      values = parsed && typeof parsed === 'object' ? (parsed as { values?: unknown }).values : null;
+    } catch {
+      values = null;
+    }
+    if (!values || typeof values !== 'object' || Array.isArray(values) || Object.keys(values).length === 0) {
+      setProblem(phrase('That file holds no bot settings.'));
+      return;
+    }
+    await send(
+      { action: 'import-settings', values, revision: view.settings.revision },
+      'import-settings',
+      phrase('Saved. Restart the bot to use it.'),
+    );
+  }
+
+  return (
+    <div className="flex flex-wrap items-center gap-3 text-sm">
+      <Button type="button" variant="ghost" disabled={busy !== null} onClick={download}>
+        <Phrase>{'Export settings'}</Phrase>
+      </Button>
+      <label className="grid gap-1 text-sand-200">
+        <Phrase>{'Import settings'}</Phrase>
+        <input
+          type="file"
+          accept="application/json,.json"
+          disabled={busy !== null}
+          onChange={(event) => void load(event.currentTarget)}
+          className="text-xs text-sand-300"
+        />
+      </label>
+      {problem && (
+        <p role="alert" className="text-status-danger">
+          {problem}
+        </p>
+      )}
+    </div>
+  );
+}
+
 /** Channel and role pickers for the bot's settings. Saved choices replace the env values when the bot next starts. */
 export function BotSettings({ view, busy, send }: TabProps) {
   const phrase = usePhrase();
@@ -1024,6 +1087,7 @@ export function BotSettings({ view, busy, send }: TabProps) {
             <Phrase>{'This bot version does not read these settings yet. Update the bot to use them.'}</Phrase>
           </p>
         )}
+        {view.guild && <SettingsTransfer view={view} busy={busy} send={send} />}
         {view.guild && (
           <label className="grid gap-1 text-sm text-sand-200 sm:max-w-sm">
             <Phrase>{'Filter'}</Phrase>

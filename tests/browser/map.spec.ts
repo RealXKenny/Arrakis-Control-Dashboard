@@ -898,8 +898,8 @@ test('the spice panel shows a past wipe from the picker and returns to the live 
   await expect(recorded.locator('[data-spice-sector]').first()).toContainText('2 Large');
   await picker.selectOption('live');
   await expect(panel.locator('[data-spice-cycle]')).toHaveCount(0);
-  // The list is read once; a cycle only when it is picked.
-  expect(asked).toEqual(['list', String(past)]);
+  // The list is read once, the current cycle once for the spawn estimate, and another cycle only when picked.
+  expect(asked).toEqual(['list', String(current), String(past)]);
 });
 
 test('the player finder jumps to a player, follows them as they move and stops when they leave (#101)', async ({

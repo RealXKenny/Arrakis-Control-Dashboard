@@ -162,3 +162,7 @@ details.source > summary {
   color: var(--color-spice-400);
   font-weight: 700;
 }
+
+.group {
+  grid-column: 1 / -1;
+}

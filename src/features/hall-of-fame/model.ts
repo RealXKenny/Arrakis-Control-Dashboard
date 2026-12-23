@@ -16,4 +16,19 @@ export type HallOfFame = {
 };
 
 export const HALL_OF_FAME_WEEKS = 8;
+
+/** The best single week in each race among the weeks kept (roadmap d310). Null when nobody has raced. */
+export function weekRecords(weeks: readonly HallWeek[]) {
+  let gain: { name: string | null; value: string; weekId: string } | null = null;
+  let runs: { name: string | null; value: number; weekId: string } | null = null;
+  for (const week of weeks) {
+    for (const winner of week.solaris)
+      if (winner.gain && /^\d+$/.test(winner.gain) && (!gain || BigInt(winner.gain) > BigInt(gain.value)))
+        gain = { name: winner.name, value: winner.gain, weekId: week.weekId };
+    for (const winner of week.dungeons)
+      if (winner.runs !== undefined && (!runs || winner.runs > runs.value))
+        runs = { name: winner.name, value: winner.runs, weekId: week.weekId };
+  }
+  return { gain, runs };
+}
 export const HALL_OF_FAME_CHAMPIONS = 5;

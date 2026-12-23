@@ -1,5 +1,63 @@
 # Changelog
 
+## Patch Notes v3.0.2
+
+### New Features
+
+- **A clearer roadmap**: progress by status at a glance, grouping by quarter, status or app, simpler filters and a detail panel for every item with its description and linked items.
+- **Every roadmap item explained**: all items now have a description and a stable eight-character ID. Votes and follows carry over, and work shipped in 3.0.1 shows as Released.
+- **Christmas countdown**: from December 1 a banner counts down to midnight Eastern Time on December 25. It can be made smaller and links to the advent calendar.
+- **A Christmas Day surprise**: on December 25 the banner offers a gift to unwrap, with a thank-you message and a keepsake card. It gives no in-game reward.
+- **Santa takes new routes**: the sleigh now appears on phones too, comes in from different places on different paths, flies above everything without blocking clicks, and sometimes has an elf peeking out.
+- **Lights that flicker one by one**: every light on the corner pines now flickers on its own.
+- **Guild checklists**: the guild leader makes shared lists, and any member can tick items off.
+- **Tickets on the dashboard**: staff read and answer support tickets under Moderation → Tickets, claim, release, close and reopen them, and see new messages without refreshing. Closed transcripts now look like a Discord conversation.
+- **Failing-request alerts**: the owner gets a direct message and the status board shows a warning when the share of failing requests rises.
+- **Snooze a kind of DM**: hold one kind of bot DM back for a week from `/notify`.
+- **Group alerts**: the inbox can group related alerts by category.
+- **Guild export**: download your guild's roster and records as a JSON file from My Guild.
+- **Jobs board**: post contracts and crafting orders, or take one on, from the new Jobs page or `/job` in Discord.
+- **Weekly owner report**: owners get a Monday message about the dashboard's health and resource use.
+- **Records and anniversaries**: the hall of fame shows weekly records, and each anniversary is marked.
+- **Announcements and community awards**: a news board, and member voting for end-of-year awards.
+- **Spotlight, rivalries and practice cases**: highlight members, score friendly rivalries, and train new moderators on made-up reports.
+- **Case evidence**: moderators can add evidence to an open case.
+- **Guild dues and activity**: record who paid this month, and see operation sign-ups per member.
+- **Builds, loans, tournaments and clips**: four new community pages, shared with Discord.
+- **Game achievements**: the bot can show a member their dungeon runs and specialization levels.
+- **Your week**: one page with what you finished and what is coming up.
+- **Guild roster posts**: the bot can keep each guild’s member list posted in a Discord channel.
+- **Resource report**: the bot can record its memory, processor and disk use to plan hosting.
+- **Season recap**: your level, points and rewards once a season ends.
+- **`/unwrapped`**: the bot can show a member their own year.
+- **Streaming now**: see which community members are live on Twitch.
+- **Base ratings**: members rate shared bases from one to five stars.
+- **Event gallery**: approved event pictures in one place.
+- **Base upkeep**: guild officers see which member bases are running low on power.
+- **Task reminders**: opt in on the Tasks page to get due tasks and your goal progress as Discord messages.
+- **Season ranking on the races**: each month's weekly top tens add up to a season table.
+- **Translation coverage**: `npm run translations:coverage` lists page text that no language can translate yet.
+- **Your money records**: Personal data can now download your bank and casino records.
+- **Unread badge**: the installed app's icon shows that you have unread notifications.
+- **New Year countdown**: from December 26 a countdown to midnight New York time sits under the top bar.
+- **Savings goal**: set your own Solari goal on the Bank page and follow the progress.
+- **What changed**: the Changelog page names the releases that came out since your last visit.
+- **Players in town**: the Service status page shows how many players are in Arrakeen and Harko Village.
+- **Journey progress**: the Journey tab shows how much of the story, contracts, codex and tutorials you have done.
+- **PvP hot spots and explorers**: see where players fight most and who has discovered the most, when a read-only game database login is set.
+- **Spice spawn estimate**: the spice panel shows about how often new Deep Desert fields have appeared, marked as an estimate.
+- **Demo Mode**: `npm run demo` opens the dashboard with sample data, cut off from every real service.
+- **Suggested goals**: the Achievements page shows the milestones you are closest to.
+- **Your race records**: the Achievements page shows your best score, best place and weeks placed.
+- **Casino statistics**: rounds, wins, amount staked and biggest win, per game, on the casino history page.
+- **Solari price index**: the Market page charts how prices move as a whole.
+- **Most wanted items**: the Market page shows which items the most members are watching.
+- **Achievement badges** can be added to your player card.
+- **Weekly guild wars report** in Discord on Mondays. Needs bot 3.0.2.
+- **Export and import the bot's settings** on the Bot page.
+- **Quicker on phones**: Market and Bank shortcuts for the installed app and larger map controls on touch screens.
+- **New guides**: setting up a new community, an owner guide and a generated list of API routes.
+
 ## Patch Notes v3.0.1
 
 ### New Features

@@ -3,7 +3,7 @@ import { sweepTransfers, quarantinedTransferCount } from '../../features/casino/
 import { recoverClaims } from '../../features/seasons/server/claims';
 import { ensureDefaultGenerator, resumeBlockedGenerator, runGenerator } from '../../features/seasons/server/generator';
 import { listSeasons } from '../../features/seasons/server/store';
-import { startWorkers, type WorkerDefinition } from './runner';
+import { readWorkerHealth, startWorkers, type WorkerDefinition } from './runner';
 
 /**
  * The only background operations the dashboard performs on its own. None of them accepts input from a player, none is
@@ -314,6 +314,21 @@ const WORKERS: ReadonlyArray<WorkerDefinition> = [
     async run() {
       const { runStatusWorker } = await import('../../features/server-status/server/history');
       return runStatusWorker();
+    },
+  },
+  {
+    name: 'weekly-report',
+    scope:
+      'Once a week (Monday) sends each owner one direct message about the dashboard’s own health and resource use. Reads only the dashboard’s own records.',
+    intervalMs: 60 * 60_000,
+    timeoutMs: 60_000,
+    retryBudget: 3,
+    cooldownMs: 60 * 60_000,
+    async run() {
+      const { sendWeeklyReport } = await import('../../features/server-status/server/weekly-report');
+      const health = await Promise.all(WORKERS.map((worker) => readWorkerHealth(worker.name).catch(() => null)));
+      const sent = await sendWeeklyReport(health.flatMap((entry) => (entry ? [entry] : [])));
+      return { sent: sent ? 1 : 0 };
     },
   },
   {

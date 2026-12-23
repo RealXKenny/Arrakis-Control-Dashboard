@@ -49,6 +49,8 @@ const browserServer = {
     BOT_CHANGELOG_LIVE: 'false',
     // Browser tests load nothing from third-party origins, so the Ko-fi support button stays off here.
     KOFI_WIDGET: 'off',
+    // The seasonal looks follow today's date; off keeps the tests and visual references the same all year.
+    HOLIDAY_THEME: 'off',
     // The first-visit tour would open over every page for the brand-new members each test signs in. Its own spec
     // (tests/browser/tour.spec.ts) answers the tour state itself to exercise the automatic opening.
     FIRST_VISIT_TOUR: 'off',

@@ -15,3 +15,5 @@ can't be read it shows its unavailable state.
 
 The bot's `/leaderboard halloffame` reads the same data through `GET /api/v1/bot/hall-of-fame` (see
 [Server API](../api/server.md)), and public [player cards](player-cards.md) can show a character's wins.
+
+The page also shows the records among those weeks: the biggest Solaris gain and the most dungeon runs in a single week. With `ANNIVERSARY_DATE` set, the portal marks each anniversary for two weeks.

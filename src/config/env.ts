@@ -185,6 +185,10 @@ const serverEnvSchema = z.object({
    * The site's Christmas look (lights along the top bar, falling snow, festive accents). `auto` shows it from December 1 to January 1
    * (Eastern Time); `on` and `off` force it.
    */
+  ANNIVERSARY_DATE: z
+    .string()
+    .regex(/^\d{4}-\d{2}-\d{2}$/)
+    .optional(),
   HOLIDAY_THEME: z.enum(['auto', 'on', 'off', 'christmas', 'new-year']).default('auto'),
   /**
    * First-visit tour (#121): `on` opens the dashboard tour once for every signed-in member who has not finished or
@@ -212,6 +216,13 @@ const serverEnvSchema = z.object({
    * /api/v2/support/kofi; unset turns that endpoint off. See src/features/support/server/kofi-donations.ts.
    */
   KOFI_VERIFICATION_TOKEN: z.string().trim().min(16).max(256).optional(),
+  /**
+   * Twitch channels shown on the Streaming now page, with an app's client ID and secret. All three unset leaves the
+   * page saying it is not set up. The bot reads the same names for its go-live posts.
+   */
+  TWITCH_CHANNELS: z.string().trim().max(2_600).optional(),
+  TWITCH_CLIENT_ID: z.string().trim().max(100).optional(),
+  TWITCH_CLIENT_SECRET: z.string().trim().max(100).optional(),
   /** Public roadmap: GitHub issues carrying ROADMAP_LABEL in these public repositories, refreshed at this interval. */
   ROADMAP_REPOSITORIES: z
     .string()
@@ -231,6 +242,15 @@ const serverEnvSchema = z.object({
   BOT_CHANGELOG_LIVE: z.enum(['true', 'false']).default('true'),
   /** Signing secret of the Dune Docker (RedBlink Console) Generic JSON webhook; unset turns /api/v2/updates/dune-docker off. */
   DUNE_WEBHOOK_SECRET: z.string().min(16).max(256).optional(),
+  /**
+   * Read-only login on the game server's PostgreSQL, for PvP hot spots and the exploration leaderboard. Unset turns
+   * both off.
+   */
+  GAME_DATABASE_URL: z
+    .string()
+    .regex(/^postgres(ql)?:\/\//)
+    .max(1024)
+    .optional(),
   /**
    * Console admin password, used only by that webhook to start an update (Console API keys can never start one). Sent
    * only over HTTPS or to a private address.

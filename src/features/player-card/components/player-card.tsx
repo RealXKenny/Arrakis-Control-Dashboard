@@ -24,6 +24,23 @@ export function PlayerCard({ view }: { view: PlayerCardView }) {
           </p>
         ) : null}
       </header>
+      {view.badges.length ? (
+        <section className="grid gap-2">
+          <h2 className="text-xs uppercase tracking-wide text-sand-400">
+            <Phrase>{'Achievement badges'}</Phrase>
+          </h2>
+          <ul className="flex flex-wrap gap-2">
+            {view.badges.map((badge) => (
+              <li
+                key={badge}
+                className="rounded-full border border-spice-400/40 bg-spice-500/10 px-3 py-1 text-sm text-spice-200"
+              >
+                <Phrase>{badge}</Phrase>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
       {view.stats.length ? (
         <dl className="grid gap-3 sm:grid-cols-2">
           {view.stats.map((stat) => {

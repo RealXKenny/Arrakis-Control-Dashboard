@@ -2,6 +2,64 @@
 
 <!-- Tradução de docs/changelog/dashboard.md. Mesmas seções e mesmo número de itens do original; caso contrário, a tradução não é usada. -->
 
+## [3.0.2] - 2026-12-22
+
+### New Features
+
+- **A clearer roadmap**: progress by status at a glance, grouping by quarter, status or app, simpler filters and a detail panel for every item with its description and linked items.
+- **Every roadmap item explained**: all items now have a description and a stable eight-character ID. Votes and follows carry over, and work shipped in 3.0.1 shows as Released.
+- **Christmas countdown**: from December 1 a banner counts down to midnight Eastern Time on December 25. It can be made smaller and links to the advent calendar.
+- **A Christmas Day surprise**: on December 25 the banner offers a gift to unwrap, with a thank-you message and a keepsake card. It gives no in-game reward.
+- **Santa takes new routes**: the sleigh now appears on phones too, comes in from different places on different paths, flies above everything without blocking clicks, and sometimes has an elf peeking out.
+- **Lights that flicker one by one**: every light on the corner pines now flickers on its own.
+- **Guild checklists**: the guild leader makes shared lists, and any member can tick items off.
+- **Tickets on the dashboard**: staff read and answer support tickets under Moderation → Tickets, claim, release, close and reopen them, and see new messages without refreshing. Closed transcripts now look like a Discord conversation.
+- **Failing-request alerts**: the owner gets a direct message and the status board shows a warning when the share of failing requests rises.
+- **Snooze a kind of DM**: hold one kind of bot DM back for a week from `/notify`.
+- **Group alerts**: the inbox can group related alerts by category.
+- **Guild export**: download your guild's roster and records as a JSON file from My Guild.
+- **Jobs board**: post contracts and crafting orders, or take one on, from the new Jobs page or `/job` in Discord.
+- **Weekly owner report**: owners get a Monday message about the dashboard's health and resource use.
+- **Records and anniversaries**: the hall of fame shows weekly records, and each anniversary is marked.
+- **Announcements and community awards**: a news board, and member voting for end-of-year awards.
+- **Spotlight, rivalries and practice cases**: highlight members, score friendly rivalries, and train new moderators on made-up reports.
+- **Case evidence**: moderators can add evidence to an open case.
+- **Guild dues and activity**: record who paid this month, and see operation sign-ups per member.
+- **Builds, loans, tournaments and clips**: four new community pages, shared with Discord.
+- **Game achievements**: the bot can show a member their dungeon runs and specialization levels.
+- **Your week**: one page with what you finished and what is coming up.
+- **Guild roster posts**: the bot can keep each guild’s member list posted in a Discord channel.
+- **Resource report**: the bot can record its memory, processor and disk use to plan hosting.
+- **Season recap**: your level, points and rewards once a season ends.
+- **`/unwrapped`**: the bot can show a member their own year.
+- **Streaming now**: see which community members are live on Twitch.
+- **Base ratings**: members rate shared bases from one to five stars.
+- **Event gallery**: approved event pictures in one place.
+- **Base upkeep**: guild officers see which member bases are running low on power.
+- **Task reminders**: opt in on the Tasks page to get due tasks and your goal progress as Discord messages.
+- **Season ranking on the races**: each month's weekly top tens add up to a season table.
+- **Your money records**: Personal data can now download your bank and casino records.
+- **Translation coverage**: `npm run translations:coverage` lists page text that no language can translate yet.
+- **Unread badge**: the installed app's icon shows that you have unread notifications.
+- **New Year countdown**: from December 26 a countdown to midnight New York time sits under the top bar.
+- **Savings goal**: set your own Solari goal on the Bank page and follow the progress.
+- **What changed**: the Changelog page names the releases that came out since your last visit.
+- **Players in town**: the Service status page shows how many players are in Arrakeen and Harko Village.
+- **Journey progress**: the Journey tab shows how much of the story, contracts, codex and tutorials you have done.
+- **PvP hot spots and explorers**: see where players fight most and who has discovered the most, when a read-only game database login is set.
+- **Spice spawn estimate**: the spice panel shows about how often new Deep Desert fields have appeared, marked as an estimate.
+- **Demo Mode**: `npm run demo` opens the dashboard with sample data, cut off from every real service.
+- **Suggested goals**: the Achievements page shows the milestones you are closest to.
+- **Your race records**: the Achievements page shows your best score, best place and weeks placed.
+- **Casino statistics**: rounds, wins, amount staked and biggest win, per game, on the casino history page.
+- **Solari price index**: the Market page charts how prices move as a whole.
+- **Most wanted items**: the Market page shows which items the most members are watching.
+- **Achievement badges** can be added to your player card.
+- **Weekly guild wars report** in Discord on Mondays. Needs bot 3.0.2.
+- **Export and import the bot's settings** on the Bot page.
+- **Quicker on phones**: Market and Bank shortcuts for the installed app and larger map controls on touch screens.
+- **New guides**: setting up a new community, an owner guide and a generated list of API routes.
+
 ## [3.0.1] - 2026-12-21
 
 ### Novos recursos
@@ -340,8 +398,26 @@
 - **Área do dono**: donos têm tudo que os administradores têm, mais um painel de quem é da staff com uma pontuação de segurança, uma página **Staff** para dar ou tirar acesso de moderador e administrador do painel a um membro sem cargo no Discord, e uma página **Security** para exigir um app autenticador em toda ação da staff, colocar as ferramentas da staff em **bloqueio de emergência** (só os donos mantêm acesso até desbloquear), desconectar toda a staff concedida pelo painel e baixar o registro de auditoria.
 - **Painéis da staff**: as páginas Moderation, Administration e Owner abrem em um painel completo no visual do Console. O **painel de Moderador** mostra casos abertos, sem responsável e os mais antigos, casos novos da semana, membros restritos, anúncios ocultos, a fila de casos (mais antigos primeiro), casos abertos por tipo, um gráfico de 14 dias de casos novos e atividade da staff, e ações recentes da staff. O **painel de Admin** acrescenta os jogadores online agora com os picos de hoje e da semana e um gráfico de 24 horas, cada verificação de status dos serviços com a disponibilidade de 30 dias, mudanças recentes de status, se o bot está se reportando, logins e recusas por hora, a mistura de eventos de auditoria, memória do painel, atraso do event loop, erros externos e workers em segundo plano, Solaris em circulação com os personagens mais ricos, e quantas transferências e prêmios semanais aguardam um administrador. O **painel do Dono** acrescenta uma pontuação de segurança de 0 a 100 com uma lista do que corrigir, a lista da staff (e se cada pessoa ainda está no servidor do Discord), cargos da staff por nível, atividade da staff por dia e por pessoa, ações da staff recusadas e quais recursos opcionais estão ligados (nunca os valores). Cada painel termina com um atalho para cada ferramenta do seu nível, e a aba dele na barra lateral agora se chama **Dashboard**. Uma fonte lenta ou indisponível mostra um aviso em vez de segurar a página.
 - **Números do bot nos painéis da staff**: com o bot 2.0.24, o **painel de Moderador** mostra tickets do Discord abertos e não assumidos, tickets por dia e por categoria, o tempo mediano para fechar um, capturas do honeypot e candidaturas à staff aguardando. O **painel de Admin** mostra membros do Discord e quantos estão online, mensagens arquivadas por dia, tickets abertos, sugestões, sorteios em andamento, membros com níveis, lembretes pendentes e salas de voz privadas. O bot envia só números, a cada 5 minutos, para a nova rota da API do bot `POST /api/v1/bot/stats` (o mesmo `BOT_API_TOKEN` do seu check-in). Um painel avisa quando o bot ainda não os enviou ou parou.
+- **Game achievements**: the bot can show a member their dungeon runs and specialization levels.
+- **Your week**: one page with what you finished and what is coming up.
+- **Guild roster posts**: the bot can keep each guild’s member list posted in a Discord channel.
+- **Resource report**: the bot can record its memory, processor and disk use to plan hosting.
+- **Season recap**: your level, points and rewards once a season ends.
+- **`/unwrapped`**: the bot can show a member their own year.
+- **Streaming now**: see which community members are live on Twitch.
+- **Base ratings**: members rate shared bases from one to five stars.
+- **Event gallery**: approved event pictures in one place.
 - **O cuidado das bases se verifica sozinho**: você não precisa mais abrir **Base upkeep** para mantê-lo atualizado. O painel verifica sozinho a água e o tempo de gerador das bases de cada membro logado a cada 30 minutos, mais ou menos, então a caixa de cuidados está pronta assim que você abre (aperte **Refresh readings** para uma leitura imediata), e o gráfico do histórico de água também se preenche entre as visitas. Se a água ou o tempo de gerador de uma base cair até seu nível de alerta (10% de água e 24 horas de gerador, ou seus próprios níveis em **Base plans**), o bot do Discord manda uma DM dizendo qual base precisa de água ou combustível e quando o gerador deve acabar, e mais uma se ficar crítico. Nada se repete até a base ser reabastecida. Desmarque **Send me a Discord DM when water or generator runtime gets low** na caixa de cuidados para desligar as DMs.
 - **Alertas de preço do mercado por DM no Discord**: os alertas de preço da lista de observação do **Market planner** não esperam mais você conferir os anúncios. O painel verifica a cada 10 minutos, mais ou menos, o menor preço pedido de cada item observado, e quando ele cai até seu alerta baixo ou sobe até seu alerta alto, o bot do Discord manda uma DM com o item, o preço e seu alerta. Cada cruzamento envia uma DM (o preço precisa voltar para dentro da sua faixa antes do próximo) e o tempo de espera da observação continua valendo. Desmarque **Send me a Discord DM when a watched price crosses my alert** na lista de observação para desligá-los.
+- **Game achievements**: the bot can show a member their dungeon runs and specialization levels.
+- **Your week**: one page with what you finished and what is coming up.
+- **Guild roster posts**: the bot can keep each guild’s member list posted in a Discord channel.
+- **Resource report**: the bot can record its memory, processor and disk use to plan hosting.
+- **Season recap**: your level, points and rewards once a season ends.
+- **`/unwrapped`**: the bot can show a member their own year.
+- **Streaming now**: see which community members are live on Twitch.
+- **Base ratings**: members rate shared bases from one to five stars.
+- **Event gallery**: approved event pictures in one place.
 - **Suas bases no Discord com `/base`**: o novo comando `/base` do bot mostra a água de cada uma das suas bases, quando ela deve acabar e quando o combustível do gerador acaba, com as mesmas leituras de **Base upkeep**.
 - **Uma barra superior mais arrumada**: no computador, a barra acima de cada página agora é um painel do Console próprio, com a mesma borda, os mesmos cantos e o mesmo preenchimento do painel da página abaixo e um curto destaque âmbar na borda de cima. Ela mostra o ícone da página em um bloco, nomeia a seção da barra lateral e a página em que você está (por exemplo **World / Base Marketplace**) com a descrição de uma linha da própria página, em vez da mesma linha em todas, e o painel da página não repete mais o nome da seção. As luzes de fim de ano ficam penduradas na borda de baixo da barra. Os botões de som, cores, ⌘K, notificações e conta agora são uma fileira de botões iguais com a borda e o brilho violeta ao passar o mouse da barra lateral. No Portal, os links de Quick actions são botões simples do Console em vez de links sublinhados, os rótulos pequenos usam o mesmo estilo de título do resto da página, e **Save current settings as activity** tem mais espaço acima da barra de layout. O fundo e a borda da barra lateral também vão até o fim da página em páginas longas.
 - **Visual de Ano Novo**: depois que as luzes de Natal saem, o painel coloca sozinho um visual de Ano Novo de 31 de dezembro a 2 de janeiro (horário do Leste dos EUA): uma guirlanda dourada com bolas douradas e champanhe ao longo da barra superior, confetes brilhantes prateados, dourados e violeta abaixo dela, um brilho dourado quente na barra e uma etiqueta de versão dourada na barra lateral. Como as luzes, é CSS puro e só cintila quando seu dispositivo permite animações.

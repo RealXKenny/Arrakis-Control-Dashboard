@@ -442,3 +442,30 @@ describe('recovery', () => {
     expect(h.intents.rows.get('bwd_c')?.state).toBe('completed');
   });
 });
+
+describe('simultaneous bank requests (#235)', () => {
+  it('sends one game change when the same request arrives twice at once', async () => {
+    const h = harness();
+    const input = {
+      ...base,
+      kind: 'deposit' as const,
+      asset: 'solaris' as const,
+      amount: '1200',
+      idempotencyKey: 'key-00000090',
+    };
+    await Promise.allSettled([startBankTransfer(h.deps, input), startBankTransfer(h.deps, input)]);
+    expect(h.game.adjustSolaris).toHaveBeenCalledTimes(1);
+    expect(h.vault.state.sol).toBe(1200n);
+  });
+
+  it('never spends the same Solaris twice across two withdrawals made at once', async () => {
+    const h = harness();
+    h.vault.state.sol = 500n;
+    const withdraw = (idempotencyKey: string) =>
+      startBankTransfer(h.deps, { ...base, kind: 'withdrawal', asset: 'solaris', amount: '400', idempotencyKey });
+    const results = await Promise.all([withdraw('key-00000091'), withdraw('key-00000092')]);
+    expect(results.map((done) => done.state).sort()).toEqual(['completed', 'failed']);
+    expect(h.vault.state.sol).toBe(100n);
+    expect(h.game.adjustSolaris).toHaveBeenCalledTimes(1);
+  });
+});

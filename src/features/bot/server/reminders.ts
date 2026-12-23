@@ -10,6 +10,7 @@ import { bountyNoticeFeed } from '../../bounties/server/notices';
 import { lastDoorReminderFeed } from '../../advent/server/last-door';
 import { applyDmSettings } from '../../inbox/server/discord-dms-store';
 import { discordDmKindOf } from '../../inbox/discord-dms';
+import { taskReminderFeed } from '../../tasks/server/reminders';
 import { routeDigests } from '../../inbox/server/dm-digest';
 import { routeQuietHours } from '../../inbox/server/dm-quiet';
 import { createLogger } from '../../../lib/logger';
@@ -49,6 +50,8 @@ export async function GET(req) {
     ...(await payoutNoticeFeed().catch(() => [])),
     ...(await bountyNoticeFeed().catch(() => [])),
     ...(await lastDoorReminderFeed().catch(() => [])),
+    // Due tasks and weekly goals, only for members who asked on the Tasks page.
+    ...(await taskReminderFeed().catch(() => [])),
   ];
   const muted = await applyDmSettings(collected, discordDmKindOf);
   // Members on the daily digest (#114) get their optional DMs collected into one DM at the hour they chose.

@@ -14,6 +14,7 @@ import { GuildWarsBoard } from '../../../features/guild-wars/components/guild-wa
 import { loadGuildWarsTab } from '../../../features/guild-wars/server/war';
 import { GuildWarSeasons } from '../../../features/guild-wars/components/guild-war-seasons';
 import { loadGuildWarSeasonsTab } from '../../../features/guild-wars/server/seasons';
+import { HotSpots } from '../../../features/game-records/components/hot-spots';
 import { FeatureOffNotice } from '../../../features/staff/components/feature-gate';
 import { featureOn } from '../../../features/staff/server/feature-switches';
 
@@ -23,6 +24,7 @@ const TABS = [
   { id: 'guilds', label: 'Guild wars' },
   { id: 'seasons', label: 'Guild war seasons' },
   { id: 'bounties', label: 'Bounties' },
+  { id: 'hotspots', label: 'Hot spots' },
 ] as const;
 
 export const metadata: Metadata = { title: 'PvP leaderboard' };
@@ -36,7 +38,11 @@ export default async function PvpPage({
   const locale = await requestLocale(session.user.id);
   const params = await searchParams;
   const tab =
-    params.tab === 'weekly' || params.tab === 'guilds' || params.tab === 'seasons' || params.tab === 'bounties'
+    params.tab === 'weekly' ||
+    params.tab === 'guilds' ||
+    params.tab === 'seasons' ||
+    params.tab === 'bounties' ||
+    params.tab === 'hotspots'
       ? params.tab
       : 'all';
   const requested = params.page;
@@ -71,7 +77,9 @@ export default async function PvpPage({
           href: `/pvp?tab=${entry.id}`,
         }))}
       />
-      {tab === 'weekly' ? (
+      {tab === 'hotspots' ? (
+        <HotSpots />
+      ) : tab === 'weekly' ? (
         <RaceWeekly board="pvp" />
       ) : tab === 'guilds' ? (
         <GuildWarsBoard view={guildWars?.view ?? null} now={guildWars?.now ?? 0} locale={locale} />

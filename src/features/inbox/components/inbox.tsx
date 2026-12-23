@@ -4,7 +4,8 @@ import { Button } from '../../../components/ui/button';
 import { Card } from '../../../components/ui/card';
 
 import Link from 'next/link';
-import { useEffect, useRef, useState } from 'react';
+import { Fragment, useEffect, useRef, useState } from 'react';
+import { showUnreadBadge } from '../../../lib/ui/app-badge';
 import { categoryNames, inboxCategories, inboxViewSchema, type InboxCategory, type InboxView } from '../model';
 import styles from './inbox.module.css';
 import {
@@ -52,6 +53,8 @@ export function Inbox({ activity = null }: { activity?: ActivityView | null }) {
   const [query, setQuery] = useState(activity?.inbox.query ?? '');
   const [type, setType] = useState<InboxType | 'all'>(activity?.inbox.type ?? 'all');
   const [read, setRead] = useState<InboxReadFilter>(activity?.inbox.read ?? 'all');
+  // Related alerts together (roadmap d255): off keeps the order by urgency.
+  const [grouped, setGrouped] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const [preferences, setPreferences] = useState<NotificationRecord | null>(null);
@@ -218,6 +221,17 @@ export function Inbox({ activity = null }: { activity?: ActivityView | null }) {
     };
   }, []);
   const states = preferences?.states ?? [];
+  // The app icon shows how many unmuted alerts are unread, whatever the filters on screen hide (#314).
+  const badge =
+    data && preferences
+      ? unreadIds(
+          data.alerts.filter((alert) => !mutedReason(alert, preferences, checkedAt)),
+          states,
+        ).length
+      : null;
+  useEffect(() => {
+    if (badge !== null) showUnreadBadge(badge);
+  }, [badge]);
   // Every filter applies together (#181); muted alerts stay out unless "Show muted alerts" is on. The translated
   // category and type names are searchable too, so a member can search in their own language.
   const alerts = filterAlerts(
@@ -227,6 +241,9 @@ export function Inbox({ activity = null }: { activity?: ActivityView | null }) {
     (alert) =>
       `${categoryNames[alert.category]} ${tr(categoryNames[alert.category])}${alert.mention ? ` ${tr('Mentions')}` : ''}`,
   );
+  const shown = grouped
+    ? [...alerts].sort((a, b) => inboxCategories.indexOf(a.category) - inboxCategories.indexOf(b.category))
+    : alerts;
   // "Mark all as read" acts on exactly the filtered list on screen.
   const unread = unreadIds(alerts, states);
   const filtered = query.trim() !== '' || type !== 'all' || category !== 'all' || read !== 'all' || urgent;
@@ -300,6 +317,10 @@ export function Inbox({ activity = null }: { activity?: ActivityView | null }) {
           <input type="checkbox" checked={showMuted} onChange={(e) => setShowMuted(e.target.checked)} />
           <Phrase>{'Show muted alerts'}</Phrase>
         </label>
+        <label className={styles.check}>
+          <input type="checkbox" checked={grouped} onChange={(e) => setGrouped(e.target.checked)} />
+          <Phrase>{'Group by category'}</Phrase>
+        </label>
         <label>
           <Phrase>{'Snooze duration'}</Phrase>
           <select
@@ -360,79 +381,88 @@ export function Inbox({ activity = null }: { activity?: ActivityView | null }) {
             </p>
           )}
           <div className={styles.alerts}>
-            {alerts.map((alert) => (
-              <Card
-                className={styles.card}
-                key={alert.id}
-                aria-label={alert.title}
-                data-inbox-alert
-                data-read={isRead(alert, states) ? 'true' : 'false'}
-              >
-                <p className={styles.eyebrow}>
-                  <Phrase>{categoryNames[alert.category]}</Phrase> ·{' '}
-                  {alert.priority === 'urgent' ? <Phrase>{'Urgent'}</Phrase> : <Phrase>{'Needs attention'}</Phrase>}
-                  {!isRead(alert, states) && (
-                    <>
-                      {' · '}
-                      <span className={styles.unread}>
-                        <Phrase>{'Unread'}</Phrase>
-                      </span>
-                    </>
-                  )}
-                </p>
-                <h2>{alert.title}</h2>
-                <p>{alert.detail}</p>
-                {mutedReason(alert, preferences, checkedAt) && <p>{mutedReason(alert, preferences, checkedAt)}</p>}
-                <Link href={alert.href} className={styles.link}>
-                  {alert.action} →
-                </Link>
-                <div className={styles.filters}>
-                  <Button
-                    className="btn btn-secondary min-h-11"
-                    disabled={controlsBusy}
-                    onClick={() => void control({ action: 'review', revision: preferences.revision, id: alert.id })}
-                  >
-                    <Phrase>{'Reviewed'}</Phrase>
-                  </Button>
-                  <Button
-                    className="btn btn-secondary min-h-11"
-                    disabled={controlsBusy}
-                    onClick={() =>
-                      void control({
-                        action: 'snooze',
-                        revision: preferences.revision,
-                        id: alert.id,
-                        minutes: snoozeMinutes,
-                      })
-                    }
-                  >
-                    <Phrase>{'Snooze'}</Phrase>
-                  </Button>
-                  <Button
-                    className="btn btn-secondary min-h-11"
-                    disabled={controlsBusy || !alert.fingerprint}
-                    onClick={() =>
-                      void control({
-                        action: 'dismiss',
-                        revision: preferences.revision,
-                        id: alert.id,
-                        fingerprint: alert.fingerprint!,
-                      })
-                    }
-                  >
-                    <Phrase>{'Dismiss'}</Phrase>
-                  </Button>
-                  {preferences.states.some((s) => s.id === alert.id) && (
+            {shown.map((alert, index) => (
+              <Fragment key={alert.id}>
+                {grouped && alert.category !== shown[index - 1]?.category && (
+                  <h2 className={`${styles.eyebrow} ${styles.group}`} data-inbox-group>
+                    <Phrase>{categoryNames[alert.category]}</Phrase> (
+                    {fmt.integer(shown.filter((other) => other.category === alert.category).length)})
+                  </h2>
+                )}
+                <Card
+                  className={styles.card}
+                  aria-label={alert.title}
+                  data-inbox-alert
+                  data-read={isRead(alert, states) ? 'true' : 'false'}
+                >
+                  <p className={styles.eyebrow}>
+                    <Phrase>{categoryNames[alert.category]}</Phrase> ·{' '}
+                    {alert.priority === 'urgent' ? <Phrase>{'Urgent'}</Phrase> : <Phrase>{'Needs attention'}</Phrase>}
+                    {!isRead(alert, states) && (
+                      <>
+                        {' · '}
+                        <span className={styles.unread}>
+                          <Phrase>{'Unread'}</Phrase>
+                        </span>
+                      </>
+                    )}
+                  </p>
+                  <h2>{alert.title}</h2>
+                  <p>{alert.detail}</p>
+                  {mutedReason(alert, preferences, checkedAt) && <p>{mutedReason(alert, preferences, checkedAt)}</p>}
+                  <Link href={alert.href} className={styles.link}>
+                    {alert.action} →
+                  </Link>
+                  <div className={styles.filters}>
                     <Button
                       className="btn btn-secondary min-h-11"
                       disabled={controlsBusy}
-                      onClick={() => void control({ action: 'restore', revision: preferences.revision, id: alert.id })}
+                      onClick={() => void control({ action: 'review', revision: preferences.revision, id: alert.id })}
                     >
-                      <Phrase>{'Restore alert'}</Phrase>
+                      <Phrase>{'Reviewed'}</Phrase>
                     </Button>
-                  )}
-                </div>
-              </Card>
+                    <Button
+                      className="btn btn-secondary min-h-11"
+                      disabled={controlsBusy}
+                      onClick={() =>
+                        void control({
+                          action: 'snooze',
+                          revision: preferences.revision,
+                          id: alert.id,
+                          minutes: snoozeMinutes,
+                        })
+                      }
+                    >
+                      <Phrase>{'Snooze'}</Phrase>
+                    </Button>
+                    <Button
+                      className="btn btn-secondary min-h-11"
+                      disabled={controlsBusy || !alert.fingerprint}
+                      onClick={() =>
+                        void control({
+                          action: 'dismiss',
+                          revision: preferences.revision,
+                          id: alert.id,
+                          fingerprint: alert.fingerprint!,
+                        })
+                      }
+                    >
+                      <Phrase>{'Dismiss'}</Phrase>
+                    </Button>
+                    {preferences.states.some((s) => s.id === alert.id) && (
+                      <Button
+                        className="btn btn-secondary min-h-11"
+                        disabled={controlsBusy}
+                        onClick={() =>
+                          void control({ action: 'restore', revision: preferences.revision, id: alert.id })
+                        }
+                      >
+                        <Phrase>{'Restore alert'}</Phrase>
+                      </Button>
+                    )}
+                  </div>
+                </Card>
+              </Fragment>
             ))}
           </div>
           <NotificationSettings

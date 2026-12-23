@@ -7,6 +7,7 @@ import { LocalTime } from '../../../../components/ui/local-time';
 import { requireSession } from '../../../../features/auth/server/session';
 import { formatCredits, gameById } from '../../../../features/casino/contracts';
 import { casinoHistory } from '../../../../features/casino/server/service';
+import { casinoStats } from '../../../../features/casino/stats';
 import { requestLocale } from '../../../../features/language/server/locale';
 
 export const metadata: Metadata = { title: 'Casino game history' };
@@ -14,7 +15,17 @@ export const metadata: Metadata = { title: 'Casino game history' };
 export default async function CasinoHistoryPage() {
   const session = await requireSession();
   const locale = await requestLocale(session.user.id);
-  const rows = await casinoHistory(session, 50);
+  const recent = await casinoHistory(session, 100);
+  const rows = recent.slice(0, 50);
+  const stats = casinoStats(recent);
+  const signed = (value: bigint) => `${value > 0n ? '+' : ''}${formatCredits(value.toString(), locale)}`;
+  const totals: Array<[string, string]> = [
+    ['Rounds played', String(stats.rounds)],
+    ['Rounds won', String(stats.wins)],
+    ['Staked', formatCredits(stats.staked.toString(), locale)],
+    ['Net', signed(stats.net)],
+    ['Biggest win', formatCredits(stats.biggestWin.toString(), locale)],
+  ];
 
   return (
     <>
@@ -23,6 +34,36 @@ export default async function CasinoHistoryPage() {
           <Phrase>{'Your own rounds only. Open rounds show nothing about the hidden state.'}</Phrase>
         </p>
       </PageHeader>
+      {stats.rounds > 0 && (
+        <Card as="section" aria-labelledby="casino-stats" className="panel mb-5 p-4">
+          <h2 id="casino-stats" className="text-sm font-semibold text-sand-100">
+            <Phrase>{'Your statistics'}</Phrase>
+          </h2>
+          <p className="mt-1 text-xs text-sand-500">
+            <Phrase>{'Finished rounds among your last 100.'}</Phrase>
+          </p>
+          <dl className="mt-3 grid grid-cols-2 gap-3 text-sm sm:grid-cols-5">
+            {totals.map(([name, value]) => (
+              <div key={name}>
+                <dt className="text-xs text-sand-500">
+                  <Phrase>{name}</Phrase>
+                </dt>
+                <dd className="text-lg text-sand-50">{value}</dd>
+              </div>
+            ))}
+          </dl>
+          <ul className="mt-3 divide-y divide-sand-200/10 text-sm text-sand-200">
+            {stats.games.map((game) => (
+              <li key={game.game} className="flex flex-wrap justify-between gap-x-4 py-1.5">
+                <span>{gameById(game.game)?.name ?? game.game}</span>
+                <span className="text-sand-400">
+                  {game.wins} / {game.rounds} <Phrase>{'won'}</Phrase> · {signed(game.net)}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </Card>
+      )}
       {rows.length === 0 ? (
         <p className="panel state-panel px-6 py-9 text-center text-sm text-sand-400">
           <Phrase>{'No rounds yet.'}</Phrase>{' '}

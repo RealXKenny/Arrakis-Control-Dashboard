@@ -111,3 +111,59 @@ export function parseRaceHistory(body: unknown): RaceHistoryResponse | null {
   if (!Number.isSafeInteger(body.weeksKept) || !body.weeks.every(isHistoryWeek)) return null;
   return body as RaceHistoryResponse;
 }
+
+export type SeasonRankingRow = { rank: number; name: string; points: number; wins: number; weeks: number };
+
+/** A season is one calendar month, like the guild wars seasons: a week belongs to the month of its Monday. */
+export const raceSeasons = (weeks: HistoryWeek[]): string[] =>
+  [...new Set(weeks.map((week) => week.weekId.slice(0, 7)))].sort().reverse();
+
+/**
+ * Season ranking across a race's weeks (#188): each week's top ten score 10 points for first down to 1 for tenth, so
+ * steady racers count, not only single wins. Equal points rank by weeks won. Characters are told apart by name, which
+ * is all the archive keeps.
+ */
+export function seasonRanking(weeks: HistoryWeek[], season: string): SeasonRankingRow[] {
+  const totals = new Map<string, { points: number; wins: number; weeks: number }>();
+  for (const week of weeks) {
+    if (!week.weekId.startsWith(season)) continue;
+    for (const row of week.top) {
+      if (row.name === null) continue;
+      const total = totals.get(row.name) ?? { points: 0, wins: 0, weeks: 0 };
+      total.points += Math.max(0, HISTORY_TOP + 1 - row.rank);
+      if (row.rank === 1) total.wins += 1;
+      total.weeks += 1;
+      totals.set(row.name, total);
+    }
+  }
+  return [...totals]
+    .map(([name, total]) => ({ name, ...total }))
+    .sort((a, b) => b.points - a.points || b.wins - a.wins || a.name.localeCompare(b.name))
+    .slice(0, HISTORY_TOP)
+    .map((row, index) => ({ rank: index + 1, ...row }));
+}
+
+export type PersonalRecord = { board: HistoryBoard; score: string; scoreWeek: string; rank: number; weeks: number };
+
+/**
+ * A character's best results in the weekly races (#150): highest score, best place and how many weeks it reached the
+ * top ten. Only the archived top ten is known, so a board the character never placed on is left out.
+ */
+export function personalRecords(boards: ReadonlyArray<[HistoryBoard, HistoryWeek[]]>, name: string): PersonalRecord[] {
+  const wanted = name.trim().toLocaleLowerCase();
+  return boards.flatMap(([board, weeks]) => {
+    let record: PersonalRecord | null = null;
+    for (const week of weeks) {
+      const row = week.top.find((entry) => entry.name?.trim().toLocaleLowerCase() === wanted);
+      if (!row) continue;
+      record ??= { board, score: row.score, scoreWeek: week.weekId, rank: row.rank, weeks: 0 };
+      record.weeks += 1;
+      record.rank = Math.min(record.rank, row.rank);
+      if (BigInt(row.score) > BigInt(record.score)) {
+        record.score = row.score;
+        record.scoreWeek = week.weekId;
+      }
+    }
+    return record ? [record] : [];
+  });
+}

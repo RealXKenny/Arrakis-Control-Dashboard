@@ -2,6 +2,64 @@
 
 <!-- docs/changelog/dashboard.md の翻訳です。原文と同じセクションと同じ項目数にしてください。違う場合、この翻訳は使われません。 -->
 
+## [3.0.2] - 2026-12-22
+
+### New Features
+
+- **A clearer roadmap**: progress by status at a glance, grouping by quarter, status or app, simpler filters and a detail panel for every item with its description and linked items.
+- **Every roadmap item explained**: all items now have a description and a stable eight-character ID. Votes and follows carry over, and work shipped in 3.0.1 shows as Released.
+- **Christmas countdown**: from December 1 a banner counts down to midnight Eastern Time on December 25. It can be made smaller and links to the advent calendar.
+- **A Christmas Day surprise**: on December 25 the banner offers a gift to unwrap, with a thank-you message and a keepsake card. It gives no in-game reward.
+- **Santa takes new routes**: the sleigh now appears on phones too, comes in from different places on different paths, flies above everything without blocking clicks, and sometimes has an elf peeking out.
+- **Lights that flicker one by one**: every light on the corner pines now flickers on its own.
+- **Guild checklists**: the guild leader makes shared lists, and any member can tick items off.
+- **Tickets on the dashboard**: staff read and answer support tickets under Moderation → Tickets, claim, release, close and reopen them, and see new messages without refreshing. Closed transcripts now look like a Discord conversation.
+- **Failing-request alerts**: the owner gets a direct message and the status board shows a warning when the share of failing requests rises.
+- **Snooze a kind of DM**: hold one kind of bot DM back for a week from `/notify`.
+- **Group alerts**: the inbox can group related alerts by category.
+- **Guild export**: download your guild's roster and records as a JSON file from My Guild.
+- **Jobs board**: post contracts and crafting orders, or take one on, from the new Jobs page or `/job` in Discord.
+- **Weekly owner report**: owners get a Monday message about the dashboard's health and resource use.
+- **Records and anniversaries**: the hall of fame shows weekly records, and each anniversary is marked.
+- **Announcements and community awards**: a news board, and member voting for end-of-year awards.
+- **Spotlight, rivalries and practice cases**: highlight members, score friendly rivalries, and train new moderators on made-up reports.
+- **Case evidence**: moderators can add evidence to an open case.
+- **Guild dues and activity**: record who paid this month, and see operation sign-ups per member.
+- **Builds, loans, tournaments and clips**: four new community pages, shared with Discord.
+- **Game achievements**: the bot can show a member their dungeon runs and specialization levels.
+- **Your week**: one page with what you finished and what is coming up.
+- **Guild roster posts**: the bot can keep each guild’s member list posted in a Discord channel.
+- **Resource report**: the bot can record its memory, processor and disk use to plan hosting.
+- **Season recap**: your level, points and rewards once a season ends.
+- **`/unwrapped`**: the bot can show a member their own year.
+- **Streaming now**: see which community members are live on Twitch.
+- **Base ratings**: members rate shared bases from one to five stars.
+- **Event gallery**: approved event pictures in one place.
+- **Base upkeep**: guild officers see which member bases are running low on power.
+- **Task reminders**: opt in on the Tasks page to get due tasks and your goal progress as Discord messages.
+- **Season ranking on the races**: each month's weekly top tens add up to a season table.
+- **Your money records**: Personal data can now download your bank and casino records.
+- **Translation coverage**: `npm run translations:coverage` lists page text that no language can translate yet.
+- **Unread badge**: the installed app's icon shows that you have unread notifications.
+- **New Year countdown**: from December 26 a countdown to midnight New York time sits under the top bar.
+- **Savings goal**: set your own Solari goal on the Bank page and follow the progress.
+- **What changed**: the Changelog page names the releases that came out since your last visit.
+- **Players in town**: the Service status page shows how many players are in Arrakeen and Harko Village.
+- **Journey progress**: the Journey tab shows how much of the story, contracts, codex and tutorials you have done.
+- **PvP hot spots and explorers**: see where players fight most and who has discovered the most, when a read-only game database login is set.
+- **Spice spawn estimate**: the spice panel shows about how often new Deep Desert fields have appeared, marked as an estimate.
+- **Demo Mode**: `npm run demo` opens the dashboard with sample data, cut off from every real service.
+- **Suggested goals**: the Achievements page shows the milestones you are closest to.
+- **Your race records**: the Achievements page shows your best score, best place and weeks placed.
+- **Casino statistics**: rounds, wins, amount staked and biggest win, per game, on the casino history page.
+- **Solari price index**: the Market page charts how prices move as a whole.
+- **Most wanted items**: the Market page shows which items the most members are watching.
+- **Achievement badges** can be added to your player card.
+- **Weekly guild wars report** in Discord on Mondays. Needs bot 3.0.2.
+- **Export and import the bot's settings** on the Bot page.
+- **Quicker on phones**: Market and Bank shortcuts for the installed app and larger map controls on touch screens.
+- **New guides**: setting up a new community, an owner guide and a generated list of API routes.
+
 ## [3.0.1] - 2026-12-21
 
 ### 新機能
@@ -340,8 +398,26 @@
 - **オーナーのバックエンド**: オーナーは管理者のすべてに加え、スタッフの顔ぶれとセキュリティスコアを示すダッシュボード、Discordロールのないメンバーにダッシュボードのモデレーター・管理者権限を付与・剥奪する **Staff** ページ、そしてすべてのスタッフ操作に認証アプリを必須にしたり、スタッフツールを**緊急ロックダウン**（解除するまでオーナーだけがアクセス可能）にしたり、ダッシュボードで付与したスタッフ全員をサインアウトさせたり、監査ログをダウンロードしたりできる **Security** ページを使えます。
 - **スタッフダッシュボード**: Moderation、Administration、Owner の各ページは Console 風の本格的なダッシュボードで開きます。**モデレーターダッシュボード**には、未解決・未割り当て・最も古いケース、今週の新規ケース、制限中のメンバー、非表示の出品、ケースの待ち行列（古い順）、種類別の未解決ケース、新規ケースとスタッフ活動の14日間グラフ、最近のスタッフ操作が表示されます。**管理者ダッシュボード**には、現在のオンラインプレイヤー数と今日・今週のピーク、24時間グラフ、各サービス状態チェックと30日間の稼働率、最近の状態変化、ボットが応答しているか、1時間あたりのサインインと拒否、監査イベントの内訳、ダッシュボードのメモリ、イベントループの遅延、外部サービスのエラーとバックグラウンドワーカー、最も裕福なキャラクターと流通中の Solaris、管理者待ちの送金と週間賞品の数が加わります。**オーナーダッシュボード**には、修正すべき点のチェックリスト付きの100点満点のセキュリティスコア、スタッフ名簿（各人がまだDiscordサーバーにいるか）、段階ごとのスタッフロール、日別・人別のスタッフ活動、拒否されたスタッフ操作、有効になっている任意機能（値は表示しません）が加わります。各ダッシュボードの最後には自分の段階のすべてのツールへのランチャーがあり、サイドバーのタブ名は **Dashboard** になりました。遅いまたは利用できないデータ元はページを止めずにメモを表示します。
 - **スタッフダッシュボードにボットの数値**: ボット2.0.24では、**モデレーターダッシュボード**に未解決・未担当のDiscordチケット、1日あたり・カテゴリ別のチケット、クローズまでの時間の中央値、ハニーポットの検出数、保留中のスタッフ応募が表示されます。**管理者ダッシュボード**には、Discordメンバー数とオンライン数、1日あたりのアーカイブされたメッセージ、未解決のチケット、提案、開催中のギブアウェイ、レベルを持つメンバー、保留中のリマインダー、プライベートボイスルームが表示されます。ボットは数値だけを5分ごとに新しいボットAPIルート `POST /api/v1/bot/stats`（チェックインと同じ `BOT_API_TOKEN`）に送ります。ボットがまだ送っていない、または送信が止まった場合はパネルに表示されます。
+- **Game achievements**: the bot can show a member their dungeon runs and specialization levels.
+- **Your week**: one page with what you finished and what is coming up.
+- **Guild roster posts**: the bot can keep each guild’s member list posted in a Discord channel.
+- **Resource report**: the bot can record its memory, processor and disk use to plan hosting.
+- **Season recap**: your level, points and rewards once a season ends.
+- **`/unwrapped`**: the bot can show a member their own year.
+- **Streaming now**: see which community members are live on Twitch.
+- **Base ratings**: members rate shared bases from one to five stars.
+- **Event gallery**: approved event pictures in one place.
 - **拠点の手入れが自動でチェックされるように**: 最新の状態にするために **Base upkeep** を開く必要はもうありません。ダッシュボードはサインインしている全メンバーの拠点の水と発電機の残り稼働時間を約30分ごとに自動でチェックするので、ケア受信箱は開いた瞬間に準備ができています（今すぐ測るには **Refresh readings** を押します）。水の履歴グラフも訪問の合間に埋まっていきます。拠点の水や発電機の残り時間が警告レベル（水10%と発電機24時間、または **Base plans** で設定した独自のレベル）まで下がると、Discordボットがどの拠点に水や燃料が必要か、発電機がいつ止まる見込みかを1通のDMで知らせ、危険な状態になるともう1通送ります。拠点が補充されるまで繰り返しません。DMをオフにするには、ケア受信箱で **Send me a Discord DM when water or generator runtime gets low** のチェックを外します。
 - **DiscordのDMでマーケット価格アラート**: **Market planner** のウォッチリストの価格アラートは、出品を確認するまで待たなくなりました。ダッシュボードは約10分ごとに監視中の各アイテムの最安出品価格をチェックし、下限アラートまで下がるか上限アラートまで上がると、Discordボットがアイテム、価格、アラートを1通のDMで知らせます。境界を越えるごとに1通（次の前に価格が範囲内に戻る必要があります）で、ウォッチのクールダウンも引き続き適用されます。オフにするには、ウォッチリストで **Send me a Discord DM when a watched price crosses my alert** のチェックを外します。
+- **Game achievements**: the bot can show a member their dungeon runs and specialization levels.
+- **Your week**: one page with what you finished and what is coming up.
+- **Guild roster posts**: the bot can keep each guild’s member list posted in a Discord channel.
+- **Resource report**: the bot can record its memory, processor and disk use to plan hosting.
+- **Season recap**: your level, points and rewards once a season ends.
+- **`/unwrapped`**: the bot can show a member their own year.
+- **Streaming now**: see which community members are live on Twitch.
+- **Base ratings**: members rate shared bases from one to five stars.
+- **Event gallery**: approved event pictures in one place.
 - **`/base` でDiscordから拠点を確認**: ボットの新しい `/base` コマンドは、**Base upkeep** と同じ値をもとに、各拠点の水、水が尽きる見込みの時刻、発電機の燃料が尽きる時刻を表示します。
 - **すっきりしたトップバー**: デスクトップでは、各ページ上部のバーが独立した Console パネルになり、下のページパネルと同じ枠線、角、塗りに、上端の短い琥珀色のアクセントが付きました。ページのサイドバーアイコンをタイルで表示し、サイドバーのセクションと現在のページ（例: **World / Base Marketplace**）を、全ページ共通の1行ではなくそのページ固有の1行説明とともに示し、下のページパネルではセクション名を繰り返さなくなりました。ホリデーのライトはバーの下端から吊り下がります。サウンド、カラー、⌘K、通知、アカウントのボタンは、サイドバーと同じ枠線と紫のホバーグローを持つ揃いのボタン1列になりました。ポータルでは Quick actions のリンクが下線付きリンクではなくシンプルな Console ボタンになり、小さなラベルはページの他の部分と同じ見出しスタイルを使い、**Save current settings as activity** はレイアウトバーの上に余白ができました。長いページでもサイドバーの背景と枠線がページの最後まで続くようになりました。
 - **新年の装い**: クリスマスのライトが片付くと、ダッシュボードは12月31日から1月2日（米国東部時間）まで自動で新年の装いになります。トップバーに沿った金とシャンパン色のオーナメント付きの金のガーランド、その下の銀・金・紫の紙吹雪のきらめき、バー内の温かい金色の輝き、サイドバーの金色のバージョンタグです。ライトと同様に純粋なCSSで、デバイスがアニメーションを許可している場合のみきらめきます。

@@ -25,7 +25,7 @@ const STATUSES = new Set<RoadmapStatus>(['planned', 'in-progress', 'testing', 'r
 
 const followSchema = z
   .object({
-    entry: z.string().regex(/^[\w.-]{1,100}\/[\w.-]{1,100}#[1-9]\d{0,8}$/),
+    entry: z.string().regex(/^([0-9a-f]{8}|[\w.-]{1,100}\/[\w.-]{1,100}#[1-9]\d{0,8})$/),
     follow: z.boolean(),
   })
   .strict();
@@ -44,7 +44,24 @@ export async function readFollows(userId: string): Promise<Map<string, RoadmapSt
       const status = String(raw[index + 1]) as RoadmapStatus;
       if (STATUSES.has(status)) map.set(String(raw[index]), status);
     }
+  await moveFollows(follows(userId), map);
   return map;
+}
+
+/** Follows saved before 3.0.2 move to the entries' new ids, once. */
+async function moveFollows(key: string, map: Map<string, RoadmapStatus>): Promise<void> {
+  const old = [...map.keys()].filter((entry) => entry.includes('#'));
+  if (!old.length) return;
+  const entries = (await readRoadmap()).data.entries;
+  for (const legacy of old) {
+    const id = entries.find((entry) => entry.legacyId === legacy)?.id;
+    if (!id) continue;
+    const status = map.get(legacy)!;
+    await storage().command(['HSET', key, id, status]);
+    await storage().command(['HDEL', key, legacy]);
+    map.delete(legacy);
+    map.set(id, status);
+  }
 }
 
 export async function getRoadmapFollows(): Promise<Response> {
@@ -69,11 +86,15 @@ export async function postRoadmapFollow(request: Request): Promise<Response> {
     throw new AppError('Choose an entry from the roadmap.', 400, 'INVALID_FOLLOW', true);
   }
   const key = follows(session.user.id);
+  // Carries over old follows first, so removing one by its new id finds it.
+  await readFollows(session.user.id);
   if (!input.follow) {
     await storage().command(['HDEL', key, input.entry]);
     return json({ ok: true, entry: input.entry, following: false });
   }
-  const entry = (await readRoadmap()).data.entries.find((row) => row.id === input.entry);
+  const entry = (await readRoadmap()).data.entries.find(
+    (row) => row.id === input.entry || row.legacyId === input.entry,
+  );
   if (!entry) throw new AppError('That entry is no longer on the roadmap.', 404, 'ROADMAP_ENTRY_NOT_FOUND', true);
   if (entry.status === 'released')
     throw new AppError('Released entries cannot be followed.', 409, 'ROADMAP_ENTRY_RELEASED', true);

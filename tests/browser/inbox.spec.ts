@@ -281,6 +281,12 @@ test('search, type and read filters combine and "Mark all as read" acts on the f
   await expect(alerts).toHaveCount(2);
   await expect(alerts.and(page.locator('[data-read="false"]'))).toHaveCount(2);
 
+  // Grouping (d255) adds a heading per category without changing which alerts show.
+  await inbox.getByLabel('Group by category').check();
+  await expect(inbox.locator('[data-inbox-group]')).not.toHaveCount(0);
+  await expect(alerts).toHaveCount(2);
+  await inbox.getByLabel('Group by category').uncheck();
+
   // Search is case- and accent-insensitive and combines with the type filter.
   await inbox.getByLabel('Search alerts').fill('FUEL');
   await expect(alerts).toHaveCount(1);

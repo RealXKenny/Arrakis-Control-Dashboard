@@ -65,3 +65,7 @@ Browser coverage includes solo/unlinked planning, project/goal links, completion
 The initial browser run exposed a base-text selector ambiguity from the new context link and an accessibility audit sampling a casino chip mid-fade. The assertion now targets the base heading, and the audit waits for fonts and finite animations to settle. No contrast assertions, route coverage or reduced-motion tests were removed. Planning-link focus now scrolls after saved entries load; blank existing Redis values fail closed rather than appearing to be missing lists.
 
 Visually reviewed screenshots from the running application with disposable fixture data: [desktop task editor](../assets/screenshots/personal-tasks-desktop.png) and [mobile task editor](../assets/screenshots/personal-tasks-mobile.png). Final documentation/screenshot-commit CI is recorded in PR #11's checks/comments. No production player records were modified.
+
+## Discord reminders
+
+Tick **Send me Discord DMs** on the Tasks page to get your due tasks each morning from 9 AM Eastern, and on Mondays the progress of each open goal (its finished linked tasks). Untick it to stop. The bot needs the dashboard connection.

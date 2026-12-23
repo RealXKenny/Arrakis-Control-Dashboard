@@ -5,6 +5,8 @@ import { taskSeed } from '../model';
 import { Tasks } from './tasks';
 import { resolveActivity } from '../../activity-views/server/resolve';
 import { ActivityBar } from '../../activity-views/components/activity-bar';
+import { TaskReminders } from './task-reminders';
+
 export const metadata: Metadata = { title: 'Personal tasks' };
 export default async function TasksPage({
   searchParams,
@@ -24,6 +26,7 @@ export default async function TasksPage({
         description="Keep tasks, projects and goals together, with links to the things you are working on."
       />
       <ActivityBar state={activity} area="tasks" />
+      <TaskReminders />
       {(activity.status === 'none' || activity.status === 'ok') && (
         <Tasks
           key={`${session.user.id}:${JSON.stringify(seed)}:${focus}:${activity.status === 'ok' ? JSON.stringify(activity.view) : 'normal'}`}

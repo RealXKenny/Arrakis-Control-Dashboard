@@ -73,6 +73,7 @@ export const reportInputSchema = z
   .strict();
 export const moderationActionSchema = z.discriminatedUnion('action', [
   z.object({ action: z.enum(['assign', 'unassign', 'close']), revision: z.uuid() }).strict(),
+  z.object({ action: z.literal('evidence'), revision: z.uuid(), text: z.string().trim().min(10).max(1000) }).strict(),
   z
     .object({
       action: z.literal('decide'),

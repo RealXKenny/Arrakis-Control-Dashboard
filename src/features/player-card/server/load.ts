@@ -1,4 +1,5 @@
 import '../../../lib/assert-server';
+import { achievementsFor } from '../../achievements/server/service';
 import { readHallOfFame } from '../../hall-of-fame/server/hall-of-fame';
 import { peekHoldingsBoard } from '../../holdings/server/leaderboard';
 import { formatPlaytime } from '../../playtime/model';
@@ -56,13 +57,22 @@ export async function buildCardView(record: CardRecord): Promise<PlayerCardView>
 
   const name = record.character.name;
   const on = record.sections;
-  const [solaris, pvp, playtime, holdings, fame, supporters] = await Promise.all([
+  const [solaris, pvp, playtime, holdings, fame, supporters, achievements] = await Promise.all([
     on.solaris ? settle(peekSolarisBoard()) : null,
     on.pvp ? settle(peekPvpBoard()) : null,
     on.playtime ? settle(peekPlaytimeBoard()) : null,
     on.ice || on.builders ? settle(peekHoldingsBoard()) : null,
     on.hallOfFame ? settle(readHallOfFame()) : null,
     on.supporter ? settle(kofiSupporterIds()) : null,
+    on.badges
+      ? settle(
+          achievementsFor(record.owner, {
+            ids: new Set(
+              [record.character.pawnId, record.character.controllerId].filter((id): id is string => Boolean(id)),
+            ),
+          }),
+        )
+      : null,
   ]);
 
   const stats: CardStat[] = [];
@@ -152,6 +162,7 @@ export async function buildCardView(record: CardRecord): Promise<PlayerCardView>
     stats,
     hallOfFame,
     supporter: Boolean(supporters?.has(record.owner)),
+    badges: (achievements ?? []).filter((entry) => entry.state !== 'locked').map((entry) => entry.name),
     readAt: readAt.length ? Math.min(...readAt) : null,
   };
   cache.set(record.slug, { at: Date.now(), key, view });

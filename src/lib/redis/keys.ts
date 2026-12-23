@@ -92,6 +92,8 @@ export const guildKeys = {
   logistics: (guildId: string, section: 'templates' | 'availability' | 'fleet' | 'landsraad') =>
     `arrakis:${GUILD_TAG}:logistics:${section}:${guildId}`,
   noticeboard: (guildId: string) => `arrakis:${GUILD_TAG}:noticeboard:${guildId}`,
+  checklists: (guildId: string) => `arrakis:${GUILD_TAG}:checklists:${guildId}`,
+  dues: (guildId: string) => `arrakis:${GUILD_TAG}:dues:${guildId}`,
   applications: (guildId: string) => `arrakis:${GUILD_TAG}:applications:${guildId}`,
   applicationsIndex: (guildId: string) => `arrakis:${GUILD_TAG}:applications-index:${guildId}`,
   requirements: (guildId: string) => `arrakis:${GUILD_TAG}:requirements:${guildId}`,
@@ -250,6 +252,8 @@ export const bankKeys = {
   transfer: (owner: string, id: string) => `arrakis:{bank:${owner}}:transfer:${id}`,
   /** Newest-first ids of one account's bank transfers, for its history. */
   index: (owner: string) => `arrakis:{bank:${owner}}:transfers`,
+  /** The member's own savings goal (#294). */
+  goal: (owner: string) => `arrakis:{bank:${owner}}:goal`,
   /** Global set of non-terminal bank transfers (`owner|id`, scored by last update) for recovery and admin review. */
   open: 'arrakis:{bank-admin}:transfers-open',
 };
@@ -438,4 +442,12 @@ export const tourKeys = {
  */
 export const ticketTranscriptKeys = {
   transcript: (ticketId: number) => `arrakis:{ticket-transcripts}:v1:${ticketId}`,
+};
+
+/** The ticket desk: the bot's latest ticket list, jobs staff asked for and their outcomes. All short-lived. */
+export const ticketDeskKeys = {
+  snapshot: 'arrakis:{ticket-desk}:v1:snapshot',
+  jobs: 'arrakis:{ticket-desk}:v1:jobs',
+  watched: 'arrakis:{ticket-desk}:v1:watched',
+  outcome: (jobId: string) => `arrakis:{ticket-desk}:v1:outcome:${jobId}`,
 };

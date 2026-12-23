@@ -27,12 +27,12 @@ export default async function RoadmapPage({
           <Phrase>{'Arrakis Control'}</Phrase>
         </p>
         <h1 className="mt-2 text-3xl">
-          <Phrase>{'Roadmap'}</Phrase>
+          <Phrase>{'Development Roadmap'}</Phrase>
         </h1>
         <p className="mt-3 text-[0.9375rem] leading-relaxed text-sand-200">
           <Phrase>
             {
-              'What is planned, in development, in testing and already released for the dashboard and the Discord bot. Entries come from approved public GitHub issues. Target versions appear only once they are confirmed.'
+              'What is planned, being built, being tested and already released for the dashboard and the Discord bot. Open an item to read what it is for.'
             }
           </Phrase>
         </p>

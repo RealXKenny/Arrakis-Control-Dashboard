@@ -19,7 +19,11 @@ import { DisbandPanel } from '../../../features/guilds/components/management';
 import { RankPermissionsEditor } from '../../../features/guilds/components/rank-permissions';
 import { GuildEmblem } from '../../../features/guilds/components/logo-uploader';
 import { Roster } from '../../../features/guilds/components/roster';
+import { ExportGuild } from '../../../features/guilds/components/export-guild';
 import { SettingsForm } from '../../../features/guilds/components/settings-form';
+import { GuildUpkeep } from '../../../features/guilds/components/upkeep';
+import { GuildActivity, GuildDues } from '../../../features/guilds/components/dues';
+import { GuildChecklists } from '../../../features/guilds/components/checklists';
 import { GuildNoticeboard } from '../../../features/guilds/components/noticeboard';
 import { GuildOperationsPlanner } from '../../../features/guilds/components/operations-planner';
 import { GuildResourceRequests } from '../../../features/guilds/components/resource-requests';
@@ -190,7 +194,10 @@ async function MyGuild({
           <GuildOnboarding key={guild.id} guildId={guild.id} />
         </div>
       ) : tab === 'bases' ? (
-        <GuildBaseDirectory key={guild.id} guildId={guild.id} />
+        <>
+          <GuildUpkeep key={`upkeep-${guild.id}`} guildId={guild.id} />
+          <GuildBaseDirectory key={guild.id} guildId={guild.id} />
+        </>
       ) : tab === 'projects' || tab === 'crafting' ? (
         <GuildProjectsWorkspace key={`${guild.id}-${tab}`} guildId={guild.id} section={tab} />
       ) : tab === 'resources' ? (
@@ -242,7 +249,11 @@ async function MyGuild({
             </div>
           </Card>
           <GuildNoticeboard key={guild.id} guildId={guild.id} />
+          <GuildChecklists key={`checklists-${guild.id}`} guildId={guild.id} />
+          <GuildDues key={`dues-${guild.id}`} guildId={guild.id} />
+          <GuildActivity key={`activity-${guild.id}`} guildId={guild.id} />
           <Roster guildId={guild.id} guildName={guild.name} groups={groups} canEdit={canEdit} />
+          <ExportGuild guildId={guild.id} guildName={guild.name} groups={groups} />
         </div>
       ) : (
         <div className="flex flex-col gap-8">

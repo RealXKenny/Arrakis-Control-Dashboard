@@ -91,6 +91,12 @@ Successful writes return `{ ok: true, data: { operation } }`, with the updated c
 
 Storage is bounded to 20 records of 64 KiB each. Read/write budgets also protect Console verification. Retention refreshes on changes and extends through the run end plus 90 days; reads do not refresh it. Dashboard disbanding deletes the guild's operations key. This metadata-only API never changes in-game inventory, currency or movement.
 
+## Guild checklists (V2)
+
+`GET /api/v2/guilds/{guildId}/checklists` returns `{ ok: true, data: { board, canEdit } }` after linked-character membership verification. `board` holds `guildId`, a nullable UUID `revision` and up to 10 `lists`, each with an `id`, a `title` and up to 30 `items` (`id`, `text`, and `doneBy`, the verified name of the member who ticked it, or `null`).
+
+`POST` takes one change with the current `revision`: `add-list`, `delete-list`, `add-item`, `delete-item` (leader only) or `tick` (any member). A stale revision returns `409 CHECKLISTS_CONFLICT`. Lists expire after 90 days without a change and are cleared by dashboard disbanding.
+
 ## Private noticeboard (V2)
 
 `GET /api/v2/guilds/{guildId}/noticeboard` returns `{ ok: true, data: { board, canEdit } }` only after fresh linked-character membership verification. `board` contains `guildId`, a nullable UUID `revision`, `message`, `priorities` and up to 20 `posts`. Each post has a UUID `id`, `title`, `body`, `pinned`, a verified `authorName` and an ISO `updatedAt`. At most 5 posts may be pinned. No dashboard account IDs are included in posts.

@@ -16,6 +16,7 @@ The member picks the sections:
 | Processed Ice         | off     | Processed Ice and its rank                                                                   |
 | Base building         | off     | Base building figures and rank                                                               |
 | Hall of fame wins     | on      | Weekly race wins and podiums from the [hall of fame](hall-of-fame.md)                        |
+| Achievement badges    | off     | Names of the game and Discord achievements the member has earned                             |
 | Ko-fi supporter badge | off     | A badge when the member supported the server on Ko-fi ([Ko-fi donations](kofi-donations.md)) |
 
 Everything on a card already shows on the signed-in leaderboards. A card adds no private data: no Discord identity,

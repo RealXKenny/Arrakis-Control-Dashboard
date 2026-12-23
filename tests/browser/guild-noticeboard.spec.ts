@@ -43,11 +43,11 @@ test('leaders publish private notices while ordinary members can only read them'
 
   await context.setExtraHTTPHeaders({ Cookie: leader.cookie });
   await page.goto('/guild');
-  await board.getByRole('button', { name: 'Edit Deep Desert briefing', exact: true }).click();
+  await board.getByRole('button', { name: 'Edit announcement: Deep Desert briefing', exact: true }).click();
   await board.getByLabel('Announcement title').fill('Updated briefing');
   await board.getByRole('button', { name: 'Save announcement', exact: true }).click();
   await expect(board.getByRole('heading', { name: 'Updated briefing' })).toBeVisible();
-  await board.getByRole('button', { name: 'Remove Updated briefing', exact: true }).click();
+  await board.getByRole('button', { name: 'Remove announcement: Updated briefing', exact: true }).click();
   await board.getByRole('button', { name: 'Confirm removal' }).click();
   await expect(board.getByRole('heading', { name: 'Updated briefing' })).toHaveCount(0);
 });
@@ -78,6 +78,6 @@ test('a conflicting save keeps the leader draft until an explicit refresh and sa
   await expect(board.getByLabel('Announcement text')).toHaveValue('Keep this draft after a conflict.');
   await board.getByRole('button', { name: 'Save announcement', exact: true }).click();
   await expect(board.getByRole('heading', { name: 'My unsaved plan' })).toBeVisible();
-  await board.getByRole('button', { name: 'Remove My unsaved plan', exact: true }).click();
+  await board.getByRole('button', { name: 'Remove announcement: My unsaved plan', exact: true }).click();
   await board.getByRole('button', { name: 'Confirm removal' }).click();
 });

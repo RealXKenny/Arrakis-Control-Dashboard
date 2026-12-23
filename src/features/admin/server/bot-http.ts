@@ -107,6 +107,16 @@ const actionSchema = z.discriminatedUnion('action', [
     })
     .strict(),
   z.object({ action: z.literal('restart') }).strict(),
+  /** Apply an exported settings file (#172): every entry is checked before the first one is saved. */
+  z
+    .object({
+      action: z.literal('import-settings'),
+      values: z
+        .record(z.string().regex(SETTING_KEY), z.string().regex(SETTING_VALUE))
+        .refine((values) => Object.keys(values).length <= 200),
+      revision,
+    })
+    .strict(),
   /** Cancel a scheduled announcement that is still waiting (#152). */
   z.object({ action: z.literal('cancel-announcement'), id: z.string().uuid() }).strict(),
   /** Undo one change from the settings history (#153): applies its old value as a new change. */
@@ -289,6 +299,23 @@ async function apply(input: AdminBotAction, actor: string, level: StaffLevel): P
       return {};
     case 'undo':
       return undo(input.id, actor);
+    case 'import-settings': {
+      const guild = needGuild(await readBotGuild());
+      const entries = Object.entries(input.values);
+      for (const [key, value] of entries) checkSettingTarget(guild, key, value);
+      let expectedRevision = input.revision;
+      let changed = 0;
+      for (const [key, value] of entries) {
+        const current = await readBotSettings();
+        const before = current.values[key] ?? null;
+        if (before === value) continue;
+        await setBotSetting({ key, value, expectedRevision, actor });
+        await recordChange({ kind: 'setting', target: key, before, after: value, actor });
+        expectedRevision = (await readBotSettings()).revision;
+        changed++;
+      }
+      return { imported: entries.length, changed };
+    }
   }
 }
 

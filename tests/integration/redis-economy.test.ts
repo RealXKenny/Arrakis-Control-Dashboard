@@ -6,6 +6,7 @@ const target = integrationTarget();
 configureApplication(target);
 
 let direct: Redis | Cluster;
+import { economyDay } from '../../src/features/economy/model';
 let economy: typeof import('../../src/features/economy/server/store');
 let vault: typeof import('../../src/features/bank/server/vault-store');
 let wallet: typeof import('../../src/features/casino/server/wallet-store');
@@ -64,7 +65,7 @@ describe('economy overview (#148) against a real Redis', () => {
     expect(await economy.noteCirculation({ solari: '5000', players: 2, at })).toBe(true);
     expect(await economy.noteCirculation({ solari: '4000', players: 2, at: at - 1 })).toBe(false);
     expect((await economy.readEconomyView(at)).circulation).toEqual({ solari: '5000', players: 2, at });
-    const ttl = await direct.ttl(economy.economyDayKey(new Date(at).toISOString().slice(0, 10)));
+    const ttl = await direct.ttl(economy.economyDayKey(economyDay(at)));
     expect(ttl).toBeGreaterThan(39 * 86_400);
   });
 });

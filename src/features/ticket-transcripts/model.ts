@@ -6,6 +6,8 @@
  * moderators (or higher) can open it, and it expires after `TICKET_TRANSCRIPT_RETENTION_DAYS`.
  */
 
+import type { DeskMessage } from '../ticket-desk/messages';
+
 /** Largest transcript text accepted, in UTF-8 bytes; the bot builds at most 7,000,000. */
 export const MAX_TRANSCRIPT_BYTES = 7_000_000;
 
@@ -21,6 +23,8 @@ export type TicketTranscript = {
   messageCount: number;
   /** The plain-text transcript exactly as the bot wrote it. */
   transcript: string;
+  /** The conversation message by message, sent by bot 3.0.2 and later. */
+  messages?: DeskMessage[];
   /** When the dashboard received it, and when it will be removed. */
   storedAt: string;
   expiresAt: string;

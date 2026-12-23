@@ -309,3 +309,11 @@ export async function runMarketAlertWatch(now = Date.now()) {
   }
   return { checked, alerts, failed, dropped };
 }
+
+/** Members enrolled for market alerts, for counting what people are watching (#296). */
+export async function enrolledMarketMembers(limit = 500): Promise<string[]> {
+  const client = redis();
+  if (!client) return [];
+  const keys = await client.command(['HKEYS', MEMBERS]);
+  return Array.isArray(keys) ? keys.map(String).slice(0, limit) : [];
+}

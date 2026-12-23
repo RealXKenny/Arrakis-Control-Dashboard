@@ -137,3 +137,13 @@ Shared examples: `tests/fixtures/bot-api/market-watch.json`.
 ## Live verification still needed
 
 The fixture Console has no transaction history, so N044 and N047 were verified against synthetic rows. The transaction field names (`created_at`/`completed_at`, `quantity`, `total_price`/`price`, `seller_id`) are read defensively; confirm them against the installed Console before relying on sales attribution.
+
+## Solari price index
+
+The Market page shows an index that starts at 100 and moves each day by the median change of the lowest asking price,
+across the items seen both that day and the day before. A day with fewer than five such items adds no point.
+
+## Most wanted items
+
+The Market page lists the items the most members watch for a price. It shows counts only, and an item appears once at
+least three members watch it.

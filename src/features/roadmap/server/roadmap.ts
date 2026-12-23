@@ -1,4 +1,5 @@
 import '../../../lib/assert-server';
+import { createHash } from 'node:crypto';
 import { getServerEnv } from '../../../config/env';
 import {
   InvalidReadingError,
@@ -206,8 +207,11 @@ export function toEntry(issue: unknown, repository: string, approvalLabel: strin
       : null;
   const targetVersion =
     milestone && VERSION.test(milestone.title.trim()) ? milestone.title.trim().replace(/^v/i, '') : null;
+  const legacyId = `${repository}#${row.number as number}`;
   return {
-    id: `${repository}#${row.number}`,
+    // Derived from the issue's own identity, so it is the same on every reading.
+    id: createHash('sha256').update(legacyId).digest('hex').slice(0, 8),
+    legacyId,
     title: row.title.replace(/\s+/g, ' ').trim().slice(0, 160),
     summary: summarize(row.body),
     status,
@@ -242,8 +246,8 @@ function validateStored(raw: unknown): Stored | undefined {
 
 const policy = (): CachePolicy<Stored> => ({
   name: 'roadmap',
-  // 2: entries carry priority and kind. 3: entries carry a target month. 4: entries carry their area label.
-  version: 4,
+  // 2: entries carry priority and kind. 3: entries carry a target month. 4: entries carry their area label. 5: hexadecimal ids.
+  version: 5,
   freshMs: getServerEnv().ROADMAP_REFRESH_SECONDS * 1000,
   retainMs: 30 * DAY_MS,
   validate: validateStored,

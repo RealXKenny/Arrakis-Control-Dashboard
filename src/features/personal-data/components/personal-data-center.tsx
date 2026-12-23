@@ -192,6 +192,11 @@ export function PersonalDataCenter() {
       <p className={styles.note}>
         <Phrase>{'Exports hold private text, so keep the file safe.'}</Phrase>
       </p>
+      <p className={styles.note}>
+        <a className="underline" href="/api/v2/personal-data/records" download>
+          <Phrase>{'Download your bank and casino records'}</Phrase>
+        </a>
+      </p>
       <p role="status">{busy ? <Phrase>{'Reading or processing your personal data…'}</Phrase> : message}</p>
       {error && (
         <p role="alert" className={styles.error}>

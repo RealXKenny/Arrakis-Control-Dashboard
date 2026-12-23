@@ -45,3 +45,11 @@ A week's standings are fixed when it closes, so the archive only changes when we
 `GET /api/v2/weekly-races?board=pvp|playtime&view=weekly|personal` (members, 60 weekly and 10 personal reads per account per minute) and `POST /api/v2/weekly-races?board=…` with `{ "action": "claim", "weekId": "YYYY-MM-DD" }` (same origin, 5 per account per minute).
 
 The bot reads both races from `GET /api/v1/bot/weekly-leaderboards` (`pvp` standings carry `kills`, `playtime` standings carry `seconds`) for its live leaderboard posts, `/leaderboard` and the weekly results post. Winners' `payment` is `paid` (in their bank) or `waiting` (not collected yet).
+
+## Season ranking and your records
+
+Each race page adds up the archived weekly top tens of a calendar month (a week belongs to the month of its Monday):
+10 points for first place down to 1 for tenth, with equal points ranked by weeks won.
+
+The Achievements page shows your own best score, best place and number of weeks placed for each race. It only knows
+the weeks in which your character reached the top ten.

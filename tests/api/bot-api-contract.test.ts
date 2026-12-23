@@ -16,6 +16,8 @@ import { readCommunityXp } from '../../src/features/bot/server/community-xp-stor
 import bankRoute from '../../src/pages/api/v1/bot/bank';
 import marketReportRoute from '../../src/pages/api/v1/bot/market-report';
 import { marketReport } from '../../src/features/market/server/daily-report';
+import guildWarsReportRoute from '../../src/pages/api/v1/bot/guild-wars-report';
+import { loadGuildWarWeek, warRivalries } from '../../src/features/guild-wars/server/war';
 import duelRoute from '../../src/pages/api/v1/bot/duel';
 import { duelFor } from '../../src/features/bank/server/duel-service';
 import bountiesRoute from '../../src/pages/api/v1/bot/bounties';
@@ -45,6 +47,7 @@ import { bountyClaimFeed } from '../../src/features/bounties/server/claims';
 import { donationFeed } from '../../src/features/support/server/kofi-donations';
 import hallOfFameRoute from '../../src/pages/api/v1/bot/hall-of-fame';
 import heartbeatRoute from '../../src/pages/api/v1/bot/heartbeat';
+import ticketDeskRoute from '../../src/pages/api/v1/bot/tickets';
 import ticketTranscriptsRoute from '../../src/pages/api/v1/bot/ticket-transcripts';
 import { getRedisClient } from '../../src/lib/redis/client';
 import controlRoute from '../../src/pages/api/v1/bot/control';
@@ -69,6 +72,14 @@ import { readRuleBook } from '../../src/features/rule-book/server/store';
 import staffRolesRoute from '../../src/pages/api/v1/bot/staff-roles';
 import statsRoute from '../../src/pages/api/v1/bot/stats';
 import weeklyRoute from '../../src/pages/api/v1/bot/weekly-leaderboards';
+import jobsRoute from '../../src/pages/api/v1/bot/jobs';
+import gameAchievementsRoute from '../../src/pages/api/v1/bot/game-achievements';
+import unwrappedRoute from '../../src/pages/api/v1/bot/unwrapped';
+import clubsRoute from '../../src/pages/api/v1/bot/clubs';
+import { runTool } from '../../src/features/clubs/server/store';
+import awardsRoute from '../../src/pages/api/v1/bot/awards';
+import { changeBoard, readBoard } from '../../src/features/community/server/store';
+import { changeJobs, readJobs } from '../../src/features/jobs/server/store';
 import upkeepAlertsRoute from '../../src/pages/api/v1/bot/upkeep-alerts';
 import marketHistoryRoute from '../../src/pages/api/v1/bot/market-history';
 import dmSettingsRoute from '../../src/pages/api/v1/bot/dm-settings';
@@ -92,7 +103,7 @@ import {
   proposeTradeAs,
   publicTrade,
 } from '../../src/features/bank/server/trade-service';
-import { readDmSettings, saveDmSettings } from '../../src/features/inbox/server/discord-dms-store';
+import { readDmSettings, saveDmSettings, snoozeDmKind } from '../../src/features/inbox/server/discord-dms-store';
 import { checkRateLimit } from '../../src/lib/security/rate-limit';
 import { AppError } from '../../src/lib/errors';
 import { loadBankFor, loadBankHistoryFor, startMemberBankTransfer } from '../../src/features/bank/server/service';
@@ -153,6 +164,12 @@ import { weeklyEconomyView } from '../../src/features/bank/server/weekly-economy
 const TOKEN = 'independent-bot-credential-32-characters';
 const NOW = Date.parse('2026-12-08T20:00:00.000Z');
 
+vi.mock('../../src/features/jobs/server/store', () => ({ readJobs: vi.fn(), changeJobs: vi.fn() }));
+vi.mock('../../src/features/clubs/server/store', () => ({
+  isToolName: (value: string) => ['builds', 'clips', 'loans', 'tournaments'].includes(value),
+  runTool: vi.fn(),
+}));
+vi.mock('../../src/features/community/server/store', () => ({ readBoard: vi.fn(), changeBoard: vi.fn() }));
 vi.mock('../../src/config/env', () => ({
   getServerEnv: () => ({
     NODE_ENV: 'test',
@@ -289,6 +306,7 @@ vi.mock('../../src/features/market/server/planner-store', () => ({ readPlanner: 
 vi.mock('../../src/features/advent/server/last-door', () => ({ lastDoorReminderFeed: vi.fn() }));
 // market-report (#124): the maths is covered by tests/unit/market/daily-report.test.ts.
 vi.mock('../../src/features/market/server/daily-report', () => ({ marketReport: vi.fn() }));
+// guild-wars-report (#119): the week maths is covered by the guild wars unit tests.
 // market-history
 vi.mock('../../src/features/market/server/history-lookup', () => ({
   lookupMarketHistory: vi.fn(),
@@ -306,6 +324,7 @@ vi.mock('../../src/features/events/server/community-polls-store', () => ({ saveC
 vi.mock('../../src/features/inbox/server/discord-dms-store', () => ({
   readDmSettings: vi.fn(),
   saveDmSettings: vi.fn(),
+  snoozeDmKind: vi.fn(),
   // The feed filter is covered by its own unit test; here every recipient keeps every DM.
   applyDmSettings: vi.fn(async (items: unknown[]) => ({ items, held: false })),
 }));
@@ -327,7 +346,11 @@ vi.mock('../../src/features/bot/server/bot-stats-store', async (original) => ({
 vi.mock('../../src/features/solaris/server/http', () => ({ weeklyView: vi.fn() }));
 vi.mock('../../src/features/dungeons/server/http', () => ({ dungeonWeeklyView: vi.fn() }));
 vi.mock('../../src/features/weekly-races/server/http', () => ({ raceWeeklyView: vi.fn() }));
-vi.mock('../../src/features/guild-wars/server/war', () => ({ guildWarsView: vi.fn() }));
+vi.mock('../../src/features/guild-wars/server/war', () => ({
+  guildWarsView: vi.fn(),
+  loadGuildWarWeek: vi.fn(),
+  warRivalries: vi.fn(),
+}));
 vi.mock('../../src/features/bank/server/weekly-economy', () => ({ weeklyEconomyView: vi.fn() }));
 vi.mock('../../src/features/portal/server/world', () => ({ readWorld: vi.fn() }));
 vi.mock('../../src/features/portal/server/population', () => ({ readPopulationHistory: vi.fn() }));
@@ -765,6 +788,19 @@ describe('GET /api/v1/bot/market-report', () => {
     const { response } = botApiExample('market-report.json', 'ok');
     vi.mocked(marketReport).mockResolvedValueOnce(withoutEnvelope(response, 'generatedAt', 'url') as never);
     await expectExample(marketReportRoute, 'market-report.json', 'ok');
+  });
+});
+
+describe('GET /api/v1/bot/guild-wars-report', () => {
+  it("answers last week's result, and nothing before the week is closed", async () => {
+    // The example is answered the Monday after the week it reports.
+    vi.setSystemTime(new Date('2026-12-14T13:00:00.000Z'));
+    const week = (botApiExample('guild-wars-report.json', 'ok').response as { week: Record<string, never> }).week;
+    vi.mocked(loadGuildWarWeek).mockResolvedValueOnce({ id: week.id, closed: { winners: week.winners } } as never);
+    vi.mocked(warRivalries).mockReturnValueOnce(week.rivalries as never);
+    await expectExample(guildWarsReportRoute, 'guild-wars-report.json', 'ok');
+    vi.mocked(loadGuildWarWeek).mockResolvedValueOnce(null);
+    await expectExample(guildWarsReportRoute, 'guild-wars-report.json', 'none');
   });
 });
 
@@ -1448,6 +1484,16 @@ describe('POST /api/v1/bot/dm-settings (#85)', () => {
     expect(saveDmSettings).toHaveBeenCalledWith('100000000000000001', ['market', 'weekly']);
   });
 
+  it('snoozes one kind for a week', async () => {
+    vi.mocked(snoozeDmKind).mockResolvedValue({
+      off: ['weekly'],
+      updatedAt: '2026-12-30T00:00:00.000Z',
+      snoozed: { storm: '2027-01-06T00:00:00.000Z' },
+    });
+    await expectExample(dmSettingsRoute, 'dm-settings.json', 'snooze');
+    expect(snoozeDmKind).toHaveBeenCalledWith('100000000000000001', 'storm', 7);
+  });
+
   it('answers unavailable when the settings cannot be read', async () => {
     vi.mocked(readDmSettings).mockRejectedValue(new Error('redis down'));
     await expectExample(dmSettingsRoute, 'dm-settings.json', 'unavailable');
@@ -1476,6 +1522,69 @@ describe('POST /api/v1/bot/upkeep-alerts', () => {
     vi.mocked(getLinkedPlayer).mockResolvedValue({ linked: false } as never);
     await expectExample(upkeepAlertsRoute, 'upkeep-alerts.json', 'unlinked');
     expect(setDiscordUpkeepAlerts).not.toHaveBeenCalled();
+  });
+});
+
+describe('POST /api/v1/bot/jobs', () => {
+  it('lists running jobs without account IDs and passes on a refusal', async () => {
+    vi.mocked(readJobs).mockResolvedValue({
+      revision: 'r',
+      jobs: [
+        {
+          id: 'a1b2c3d4',
+          kind: 'order',
+          title: 'Ornithopter wing',
+          details: '',
+          reward: '5000 Solari',
+          poster: { id: '100000000000000002', name: 'stilgar' },
+          worker: null,
+          status: 'open',
+          updatedAt: 1,
+        },
+      ],
+    });
+    await expectExample(jobsRoute, 'jobs.json', 'list');
+    vi.mocked(changeJobs).mockRejectedValue(new AppError('That job is not open.', 409, 'JOB_REFUSED', true));
+    await expectExample(jobsRoute, 'jobs.json', 'refused');
+  });
+});
+
+describe('POST /api/v1/bot/awards', () => {
+  it('hides results while voting is open and passes on a refusal', async () => {
+    vi.mocked(readBoard).mockResolvedValue({
+      revision: 'r',
+      announcements: [],
+      spotlights: [],
+      rivalries: [],
+      awards: [{ id: 'a1b2c3d4', title: 'Best builder', open: true, votes: { '100000000000000002': 'Chani' } }],
+    });
+    await expectExample(awardsRoute, 'awards.json', 'list');
+    vi.mocked(changeBoard).mockRejectedValue(
+      new AppError('Voting has already closed for this award.', 409, 'BOARD_REFUSED', true),
+    );
+    await expectExample(awardsRoute, 'awards.json', 'refused');
+  });
+});
+
+describe('POST /api/v1/bot/clubs', () => {
+  it('answers with lines and passes on a refusal', async () => {
+    const tool = { lines: () => ({ title: 'Top clips', lines: [] }) };
+    vi.mocked(runTool).mockResolvedValue({ tool, input: {}, data: {} } as never);
+    await expectExample(clubsRoute, 'clubs.json', 'list');
+    vi.mocked(runTool).mockRejectedValue(new AppError('Only staff can run tournaments.', 409, 'CLUBS_REFUSED', true));
+    await expectExample(clubsRoute, 'clubs.json', 'refused');
+  });
+});
+
+describe('POST /api/v1/bot/game-achievements', () => {
+  it('answers only for the community server', async () => {
+    await expectExample(gameAchievementsRoute, 'game-achievements.json', 'other-server');
+  });
+});
+
+describe('POST /api/v1/bot/unwrapped', () => {
+  it('answers only for the community server', async () => {
+    await expectExample(unwrappedRoute, 'unwrapped.json', 'other-server');
   });
 });
 
@@ -1831,6 +1940,26 @@ describe('POST /api/v1/bot/player-reports', () => {
       request: { ...(example.request as object), outcome: 'banned' },
     });
     expect(bad.status).toBe(400);
+  });
+});
+
+describe('POST /api/v1/bot/tickets', () => {
+  it('stores the ticket list and outcomes, and hands out the waiting jobs', async () => {
+    const example = botApiExample('tickets.json', 'ok');
+    const jobs = (example.response as { actions: unknown[] }).actions;
+    const set = vi.fn();
+    const redis = {
+      set,
+      get: vi.fn().mockResolvedValue(1),
+      eval: vi.fn().mockResolvedValue(jobs.map((job) => JSON.stringify(job))),
+    };
+    vi.mocked(getRedisClient).mockReturnValue(redis as never);
+    await expectExample(ticketDeskRoute, 'tickets.json', 'ok');
+    expect(set.mock.calls.map(([key]) => key)).toEqual([
+      'arrakis:{ticket-desk}:v1:outcome:0b9e7c1a-2f3d-4e5f-8a6b-7c8d9e0f1a2b',
+      'arrakis:{ticket-desk}:v1:snapshot',
+    ]);
+    vi.mocked(getRedisClient).mockReturnValue(null);
   });
 });
 

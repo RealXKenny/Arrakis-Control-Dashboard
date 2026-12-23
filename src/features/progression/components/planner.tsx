@@ -36,6 +36,7 @@ import {
   schematicObserved,
   type GoalProgress,
   type Reading,
+  journeyProgress,
 } from '../reading';
 import type { ProgressionTab } from './tabs';
 import { useFormat } from '../../../lib/i18n/use-format';
@@ -1097,6 +1098,8 @@ function UnlocksView({ record, reading, busy, mutate }: Shared) {
   );
 }
 
+const JOURNEY_GROUP_LABELS = { story: 'Story', contract: 'Contracts', codex: 'Codex', tutorial: 'Tutorials' } as const;
+
 /* N015: pinned journey objectives and next-session checklist */
 function JourneyView({ record, reading, busy, mutate }: Shared) {
   const trPhrase = usePhrase();
@@ -1117,6 +1120,20 @@ function JourneyView({ record, reading, busy, mutate }: Shared) {
   }
   return (
     <>
+      {reading.journeyNodes && (
+        <Section title={trPhrase('Your progress')}>
+          <dl className="grid gap-3 sm:grid-cols-4">
+            {journeyProgress(reading.journeyNodes).map(({ group, done, total }) => (
+              <div key={group}>
+                <dt className="text-sm text-sand-400">{trPhrase(JOURNEY_GROUP_LABELS[group])}</dt>
+                <dd className="font-semibold text-sand-50">
+                  {done} / {total}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </Section>
+      )}
       <Section
         title={trPhrase('Pinned journey objectives')}
         description={trPhrase('Completion comes from the Console journey reading. Notes are yours.')}

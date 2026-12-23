@@ -15,6 +15,7 @@ import {
 } from '../model';
 import { readBotHeartbeat, type BotHeartbeat } from './bot-heartbeat';
 import { checkRedisMemory } from './redis-memory';
+import { checkRequestErrors } from './error-rate';
 
 const record = (value: unknown): Record<string, unknown> =>
   value && typeof value === 'object' && !Array.isArray(value) ? (value as Record<string, unknown>) : {};
@@ -353,12 +354,13 @@ export async function runStatusChecks(now = Date.now()): Promise<StatusCheckResu
           note: memoryNote,
         }
       : { id: 'redis', group: 'arrakis', name: 'Redis', state: 'down', detail: DETAILS.redisDown };
+  const failingRequests = await checkRequestErrors(now).catch(() => false);
   const dashboard: ComponentReading = {
     id: 'dashboard',
     group: 'arrakis',
     name: 'Dashboard',
-    state: 'operational',
-    detail: DETAILS.dashboardUp,
+    state: failingRequests ? 'degraded' : 'operational',
+    detail: failingRequests ? DETAILS.dashboardErrors : DETAILS.dashboardUp,
     note: process.env.NEXT_PUBLIC_APP_VERSION ? `v${process.env.NEXT_PUBLIC_APP_VERSION}` : null,
   };
   const observation: HealthObservation = (status?.ok ? projectServerStatus(status.value, now) : null) ?? {

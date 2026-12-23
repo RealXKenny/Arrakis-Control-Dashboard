@@ -85,6 +85,19 @@ export const NAVIGATION_DE: NavigationText = {
     label: 'Community-Kalender',
     description: 'Events, deine Zusagen und geplante Neustarts.',
   },
+  announcements: { label: 'Ankündigungen', description: 'Neuigkeiten von den Betreibern dieser Community.' },
+  awards: {
+    label: 'Community-Auszeichnungen',
+    description: 'Stimme für Community-Auszeichnungen ab und sieh die Gewinner.',
+  },
+  builds: { label: 'Builds', description: 'Ausrüstungs-, Skill- und Fahrzeug-Builds planen und teilen.' },
+  loans: { label: 'Darlehen', description: 'Darlehen zwischen Mitgliedern festhalten.' },
+  tournaments: { label: 'Turniere', description: 'Anmelden und den Turnierbaum verfolgen.' },
+  clips: { label: 'Clips', description: 'Spielclips teilen und abstimmen.' },
+  week: { label: 'Deine Woche', description: 'Was du geschafft hast und was ansteht.' },
+  gallery: { label: 'Event-Galerie', description: 'Bilder von Community-Events.' },
+  streaming: { label: 'Jetzt live', description: 'Community-Mitglieder, die auf Twitch live sind.' },
+  jobs: { label: 'Auftragsbörse', description: 'Aufträge und Bestellungen einstellen oder annehmen.' },
   'community-assistance': {
     label: 'Spielerhilfe',
     description: 'Bitte um Hilfe oder hilf freiwillig einem anderen Spieler.',
@@ -189,6 +202,10 @@ export const NAVIGATION_DE: NavigationText = {
   'staff-mod-marketplace': {
     label: 'Marktplatz',
     description: 'Basenangebote, die gegen Regeln verstoßen, ausblenden, entfernen oder wiederherstellen.',
+  },
+  'staff-mod-tickets': {
+    label: 'Tickets',
+    description: 'Support-Tickets lesen und beantworten, übernehmen und schließen.',
   },
   'staff-mod-members': {
     label: 'Mitglieder',
@@ -336,6 +353,19 @@ export const NAVIGATION_FR: NavigationText = {
     label: 'Calendrier communautaire',
     description: 'Événements, vos engagements et redémarrages prévus.',
   },
+  announcements: { label: 'Annonces', description: 'Des nouvelles de l’équipe de cette communauté.' },
+  awards: {
+    label: 'Récompenses de la communauté',
+    description: 'Votez pour les récompenses et découvrez les gagnants.',
+  },
+  builds: { label: 'Builds', description: 'Planifiez et partagez équipements, compétences et véhicules.' },
+  loans: { label: 'Prêts entre membres', description: 'Noter les prêts entre membres.' },
+  tournaments: { label: 'Tournois', description: 'Inscrivez-vous et suivez les tableaux.' },
+  clips: { label: 'Clips', description: 'Partagez des clips et votez.' },
+  week: { label: 'Votre semaine', description: 'Ce que vous avez fini et ce qui arrive.' },
+  gallery: { label: 'Galerie des événements', description: 'Images des événements de la communauté.' },
+  streaming: { label: 'En direct', description: 'Membres de la communauté en direct sur Twitch.' },
+  jobs: { label: 'Tableau des tâches', description: 'Publiez des contrats et des commandes, ou prenez-en un.' },
   'community-assistance': {
     label: 'Aide aux joueurs',
     description: "Demandez de l'aide ou proposez d'aider un autre joueur.",
@@ -452,6 +482,10 @@ export const NAVIGATION_FR: NavigationText = {
   'staff-mod-marketplace': {
     label: 'Place de marché',
     description: 'Masquer, retirer ou rétablir les annonces de bases qui enfreignent les règles.',
+  },
+  'staff-mod-tickets': {
+    label: 'Tickets',
+    description: 'Lire et répondre aux tickets, les prendre en charge et les fermer.',
   },
   'staff-mod-members': {
     label: 'Membres',

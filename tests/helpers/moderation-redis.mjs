@@ -35,7 +35,7 @@ export function moderationReply(operation, script, args) {
   const old = cases.get(id) ? JSON.parse(cases.get(id)) : null;
   if ((old?.revision ?? '') !== expected) return { value: 'conflict' };
   const required = { assign: 'open', unassign: 'assigned', decide: 'assigned', close: 'resolved' }[action];
-  if (old && old.status !== required) return { value: 'closed' };
+  if (old && (action === 'evidence' ? old.status === 'closed' : old.status !== required)) return { value: 'closed' };
   cases.set(id, payload);
   return { value: 'ok' };
 }

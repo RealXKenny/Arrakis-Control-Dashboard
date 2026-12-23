@@ -172,6 +172,7 @@ export const SECRET_VARIABLES = Object.freeze([
   'AUTO_UPDATE_GITHUB_TOKEN',
   'UPDATE_WEBHOOK_SECRET',
   'DUNE_WEBHOOK_SECRET',
+  'GAME_DATABASE_URL',
   'DUNE_ADMIN_PASSWORD',
   'KOFI_VERIFICATION_TOKEN',
   'PTERODACTYL_APPLICATION_KEY',
@@ -737,6 +738,13 @@ function buildEgg() {
       ),
       // Dune Console reads, shared caching and community pages.
       variable(
+        'Game Database URL',
+        'Optional read-only PostgreSQL login on the game server, for PvP hot spots and the exploration leaderboard. Reach it over a private network or tunnel. Empty turns both off.',
+        'GAME_DATABASE_URL',
+        '',
+        { rules: 'nullable|string|max:1024' },
+      ),
+      variable(
         'Dune API Timeout (ms)',
         'Optional read timeout for Console requests (1000-120000). Empty uses 20000; status probes cap at 10000.',
         'DUNE_API_TIMEOUT_MS',
@@ -904,6 +912,26 @@ function buildEgg() {
         'auto',
         { rules: 'required|string|in:auto,on,off,christmas,new-year' },
       ),
+      variable(
+        'Anniversary Date',
+        'Your community start date (YYYY-MM-DD). The portal marks each anniversary for two weeks. Leave empty for no anniversary.',
+        'ANNIVERSARY_DATE',
+        '',
+        { rules: 'nullable|string|max:10' },
+      ),
+      variable(
+        'Twitch Channels',
+        'Comma-separated Twitch channel names for the Streaming now page. Leave empty to leave it off.',
+        'TWITCH_CHANNELS',
+        '',
+        { rules: 'nullable|string|max:2600' },
+      ),
+      variable('Twitch Client ID', 'Client ID of your Twitch app.', 'TWITCH_CLIENT_ID', '', {
+        rules: 'nullable|string|max:100',
+      }),
+      variable('Twitch Client Secret', 'Client secret of your Twitch app.', 'TWITCH_CLIENT_SECRET', '', {
+        rules: 'nullable|string|max:100',
+      }),
       variable(
         'First-visit Tour',
         'Open the dashboard tour once for every member who has not seen it, including members who signed up before it existed. off only stops it opening by itself; the account menu still starts it.',

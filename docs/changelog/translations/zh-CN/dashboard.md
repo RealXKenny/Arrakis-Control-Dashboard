@@ -2,6 +2,64 @@
 
 <!-- docs/changelog/dashboard.md 的译文。须与原文的章节和条目数量一致，否则不会使用此译文。 -->
 
+## [3.0.2] - 2026-12-22
+
+### New Features
+
+- **A clearer roadmap**: progress by status at a glance, grouping by quarter, status or app, simpler filters and a detail panel for every item with its description and linked items.
+- **Every roadmap item explained**: all items now have a description and a stable eight-character ID. Votes and follows carry over, and work shipped in 3.0.1 shows as Released.
+- **Christmas countdown**: from December 1 a banner counts down to midnight Eastern Time on December 25. It can be made smaller and links to the advent calendar.
+- **A Christmas Day surprise**: on December 25 the banner offers a gift to unwrap, with a thank-you message and a keepsake card. It gives no in-game reward.
+- **Santa takes new routes**: the sleigh now appears on phones too, comes in from different places on different paths, flies above everything without blocking clicks, and sometimes has an elf peeking out.
+- **Lights that flicker one by one**: every light on the corner pines now flickers on its own.
+- **Guild checklists**: the guild leader makes shared lists, and any member can tick items off.
+- **Tickets on the dashboard**: staff read and answer support tickets under Moderation → Tickets, claim, release, close and reopen them, and see new messages without refreshing. Closed transcripts now look like a Discord conversation.
+- **Failing-request alerts**: the owner gets a direct message and the status board shows a warning when the share of failing requests rises.
+- **Snooze a kind of DM**: hold one kind of bot DM back for a week from `/notify`.
+- **Group alerts**: the inbox can group related alerts by category.
+- **Guild export**: download your guild's roster and records as a JSON file from My Guild.
+- **Jobs board**: post contracts and crafting orders, or take one on, from the new Jobs page or `/job` in Discord.
+- **Weekly owner report**: owners get a Monday message about the dashboard's health and resource use.
+- **Records and anniversaries**: the hall of fame shows weekly records, and each anniversary is marked.
+- **Announcements and community awards**: a news board, and member voting for end-of-year awards.
+- **Spotlight, rivalries and practice cases**: highlight members, score friendly rivalries, and train new moderators on made-up reports.
+- **Case evidence**: moderators can add evidence to an open case.
+- **Guild dues and activity**: record who paid this month, and see operation sign-ups per member.
+- **Builds, loans, tournaments and clips**: four new community pages, shared with Discord.
+- **Game achievements**: the bot can show a member their dungeon runs and specialization levels.
+- **Your week**: one page with what you finished and what is coming up.
+- **Guild roster posts**: the bot can keep each guild’s member list posted in a Discord channel.
+- **Resource report**: the bot can record its memory, processor and disk use to plan hosting.
+- **Season recap**: your level, points and rewards once a season ends.
+- **`/unwrapped`**: the bot can show a member their own year.
+- **Streaming now**: see which community members are live on Twitch.
+- **Base ratings**: members rate shared bases from one to five stars.
+- **Event gallery**: approved event pictures in one place.
+- **Base upkeep**: guild officers see which member bases are running low on power.
+- **Task reminders**: opt in on the Tasks page to get due tasks and your goal progress as Discord messages.
+- **Season ranking on the races**: each month's weekly top tens add up to a season table.
+- **Your money records**: Personal data can now download your bank and casino records.
+- **Translation coverage**: `npm run translations:coverage` lists page text that no language can translate yet.
+- **Unread badge**: the installed app's icon shows that you have unread notifications.
+- **New Year countdown**: from December 26 a countdown to midnight New York time sits under the top bar.
+- **Savings goal**: set your own Solari goal on the Bank page and follow the progress.
+- **What changed**: the Changelog page names the releases that came out since your last visit.
+- **Players in town**: the Service status page shows how many players are in Arrakeen and Harko Village.
+- **Journey progress**: the Journey tab shows how much of the story, contracts, codex and tutorials you have done.
+- **PvP hot spots and explorers**: see where players fight most and who has discovered the most, when a read-only game database login is set.
+- **Spice spawn estimate**: the spice panel shows about how often new Deep Desert fields have appeared, marked as an estimate.
+- **Demo Mode**: `npm run demo` opens the dashboard with sample data, cut off from every real service.
+- **Suggested goals**: the Achievements page shows the milestones you are closest to.
+- **Your race records**: the Achievements page shows your best score, best place and weeks placed.
+- **Casino statistics**: rounds, wins, amount staked and biggest win, per game, on the casino history page.
+- **Solari price index**: the Market page charts how prices move as a whole.
+- **Most wanted items**: the Market page shows which items the most members are watching.
+- **Achievement badges** can be added to your player card.
+- **Weekly guild wars report** in Discord on Mondays. Needs bot 3.0.2.
+- **Export and import the bot's settings** on the Bot page.
+- **Quicker on phones**: Market and Bank shortcuts for the installed app and larger map controls on touch screens.
+- **New guides**: setting up a new community, an owner guide and a generated list of API routes.
+
 ## [3.0.1] - 2026-12-21
 
 ### 新功能
@@ -340,8 +398,26 @@
 - **所有者后台**：所有者拥有管理员的全部功能，外加一个显示员工名单和安全评分的仪表板、一个 **Staff** 页面（为没有 Discord 角色的成员授予或收回仪表板版主和管理员权限），以及一个 **Security** 页面，可要求每个员工操作都使用身份验证器应用、将员工工具置于**紧急锁定**（解锁前只有所有者保留权限）、让所有由仪表板授予的员工退出登录，并下载审计日志。
 - **员工仪表板**：Moderation、Administration 和 Owner 页面打开时是完整的 Console 风格仪表板。**版主仪表板**显示未结、未分配和最早的案件、本周新案件、受限成员、隐藏的挂单、案件队列（最早的在前）、按类型的未结案件、14 天新案件和员工活动图表以及近期员工操作。**管理员仪表板**增加当前在线玩家及今日和本周峰值和 24 小时图表、每项服务状态检查及其 30 天可用率、近期状态变化、机器人是否在报到、每小时登录和拒绝次数、审计事件构成、仪表板内存、事件循环延迟、上游错误和后台任务、流通中的 Solaris 及最富有的角色，以及有多少转账和每周奖励在等待管理员。**所有者仪表板**增加满分 100 的安全评分及待修复清单、员工名单（以及每人是否仍在 Discord 服务器中）、各级员工角色、按天和按人的员工活动、被拒绝的员工操作，以及哪些可选功能已开启（从不显示其值）。每个仪表板末尾都有通往你级别所有工具的快捷入口，其侧边栏标签现在叫 **Dashboard**。缓慢或不可用的数据源会显示提示，而不会拖慢页面。
 - **员工仪表板上的机器人数据**：配合机器人 2.0.24，**版主仪表板**显示未关闭和未认领的 Discord 工单、每天及按类别的工单、关闭工单的中位时间、蜜罐捕获数和等待处理的员工申请。**管理员仪表板**显示 Discord 成员数及在线人数、每天归档的消息、未关闭的工单、建议、进行中的抽奖、有等级的成员、待发送的提醒和私人语音房间。机器人只发送数字，每 5 分钟一次，发送到新的机器人 API 路由 `POST /api/v1/bot/stats`（与其报到使用相同的 `BOT_API_TOKEN`）。机器人尚未发送或停止发送时，会有面板提示。
+- **Game achievements**: the bot can show a member their dungeon runs and specialization levels.
+- **Your week**: one page with what you finished and what is coming up.
+- **Guild roster posts**: the bot can keep each guild’s member list posted in a Discord channel.
+- **Resource report**: the bot can record its memory, processor and disk use to plan hosting.
+- **Season recap**: your level, points and rewards once a season ends.
+- **`/unwrapped`**: the bot can show a member their own year.
+- **Streaming now**: see which community members are live on Twitch.
+- **Base ratings**: members rate shared bases from one to five stars.
+- **Event gallery**: approved event pictures in one place.
 - **基地照料自动检查**：你不再需要打开 **Base upkeep** 来保持它最新。仪表板每隔约 30 分钟自动检查每位已登录成员基地的水量和发电机剩余时间，因此照料收件箱一打开就已就绪（按 **Refresh readings** 立即读取），用水历史图表在你访问之间也会补全。如果某个基地的水量或发电机剩余时间降到你的提醒线（10% 水量和 24 小时发电机时间，或你在 **Base plans** 中设置的数值），Discord 机器人会发一条私信，说明哪个基地需要水或燃料以及发电机预计何时耗尽，变得危急时再发一条。在基地补充之前不会重复。在照料收件箱中取消勾选 **Send me a Discord DM when water or generator runtime gets low** 即可关闭这些私信。
 - **通过 Discord 私信接收市场价格提醒**：**Market planner** 关注列表上的价格提醒不再等你查看挂单。仪表板每隔约 10 分钟检查每个关注物品的最低挂单价，当价格跌到你的低价提醒或涨到你的高价提醒时，Discord 机器人会发一条私信，包含物品、价格和你的提醒。每次越过发送一条私信（下次之前价格必须先回到你的区间内），关注的冷却时间依然适用。在关注列表中取消勾选 **Send me a Discord DM when a watched price crosses my alert** 即可关闭。
+- **Game achievements**: the bot can show a member their dungeon runs and specialization levels.
+- **Your week**: one page with what you finished and what is coming up.
+- **Guild roster posts**: the bot can keep each guild’s member list posted in a Discord channel.
+- **Resource report**: the bot can record its memory, processor and disk use to plan hosting.
+- **Season recap**: your level, points and rewards once a season ends.
+- **`/unwrapped`**: the bot can show a member their own year.
+- **Streaming now**: see which community members are live on Twitch.
+- **Base ratings**: members rate shared bases from one to five stars.
+- **Event gallery**: approved event pictures in one place.
 - **用 `/base` 在 Discord 查看你的基地**：机器人新的 `/base` 命令根据与 **Base upkeep** 相同的读数，显示你每个基地的水量、预计何时用完以及发电机燃料何时耗尽。
 - **更整洁的顶栏**：在桌面端，每个页面上方的栏现在是一个独立的 Console 面板，与下方页面面板有相同的边框、圆角和填充，顶边还有一小段琥珀色点缀。它在图块中显示页面的侧边栏图标，标明侧边栏分区和当前页面（例如 **World / Base Marketplace**）以及该页面自己的一行说明，而不是每页都一样的那行字，下方的页面面板也不再重复分区名称。节日彩灯挂在栏的下边缘。声音、颜色、⌘K、通知和账号按钮现在是一排风格统一的按钮，带有侧边栏的边框和紫色悬停光晕。在门户页面，Quick actions 链接变成了简洁的 Console 按钮而不是带下划线的链接，小标签使用与页面其他部分相同的标题样式，**Save current settings as activity** 在布局栏上方也有了更多空间。在长页面上，侧边栏的背景和边框现在也会一直延伸到页面底部。
 - **新年装饰**：圣诞彩灯撤下后，仪表板会在 12 月 31 日至 1 月 2 日（美国东部时间）自动换上新年装饰：沿顶栏的金色花环配金色和香槟色彩球、其下的银色、金色和紫色闪光彩屑、栏内温暖的金色光晕，以及侧边栏中的金色版本标签。与彩灯一样，它是纯 CSS，只有在你的设备允许动画时才会闪烁。

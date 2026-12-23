@@ -35,6 +35,26 @@ export function decodeSpiceRecord(id: string, value: unknown): (SpiceField & { f
   return { id, sector: spiceSector(sector), size: spiceSize(size), firstSeen };
 }
 
+/** Gaps needed before a pace is worth showing. */
+const PACE_MIN_GAPS = 3;
+
+export type SpicePace = { lastNewAt: number; typicalMinutes: number };
+
+/**
+ * How often new fields have turned up in this cycle: the middle gap between the readings that found one. An estimate
+ * from what was recorded, not a game timer; the game publishes no next spawn time. The first reading is left out,
+ * because the fields it saw were already there.
+ */
+export function spicePace(fields: readonly { firstSeen: number }[]): SpicePace | null {
+  const seen = [...new Set(fields.map((field) => field.firstSeen))].sort((a, b) => a - b).slice(1);
+  const gaps = seen.slice(1).map((time, index) => time - seen[index]);
+  if (gaps.length < PACE_MIN_GAPS) return null;
+  gaps.sort((a, b) => a - b);
+  const middle = Math.floor(gaps.length / 2);
+  const median = gaps.length % 2 ? gaps[middle] : (gaps[middle - 1] + gaps[middle]) / 2;
+  return { lastNewAt: seen[seen.length - 1], typicalMinutes: Math.max(1, Math.round(median / 60_000)) };
+}
+
 export type SpiceCycleSummary = {
   /** Cycle id: the wipe that ends it, in milliseconds. */
   id: number;
@@ -48,13 +68,15 @@ export type SpiceCycleView = SpiceCycleSummary & {
   fields: number;
   large: number;
   sectors: SpiceSector[];
+  /** Estimated pace of new fields, when the cycle has recorded enough of them. */
+  pace: SpicePace | null;
   /** When the worker last recorded this cycle (ISO); a gap means the history may be incomplete. */
   lastRecordedAt: string | null;
 };
 
 /** The whole cycle from its stored hash: fields grouped by sector, richest first. Damaged entries are skipped. */
 export function spiceCycleView(id: number, stored: Record<string, string>, now: number): SpiceCycleView {
-  const fields: SpiceField[] = [];
+  const fields: (SpiceField & { firstSeen: number })[] = [];
   for (const [key, value] of Object.entries(stored)) {
     if (key.startsWith('@')) continue;
     const field = decodeSpiceRecord(key, value);
@@ -68,6 +90,7 @@ export function spiceCycleView(id: number, stored: Record<string, string>, now: 
     fields: fields.length,
     large: fields.filter((field) => field.size === 'large').length,
     sectors: spiceBySector(fields),
+    pace: spicePace(fields),
     lastRecordedAt: Number.isSafeInteger(last) && last > 0 ? new Date(last).toISOString() : null,
   };
 }

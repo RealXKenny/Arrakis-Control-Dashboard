@@ -10,6 +10,7 @@ import { CaseTemplatesEditor } from '../../../features/moderation/components/cas
 import { readCaseTemplates } from '../../../features/moderation/server/templates-store';
 import { isAdministrator } from '../../../features/admin/server/authorization';
 import { ReportTrendsCard } from '../../../features/moderation/components/report-trends';
+import { PracticeCases } from '../../../features/moderation/components/practice-cases';
 import { readReportTrends } from '../../../features/moderation/server/trends-store';
 
 export const metadata: Metadata = { title: 'Moderator cases' };
@@ -40,6 +41,7 @@ export default async function ModerationPage() {
           <Phrase>{'Review evidence, assign cases and record decisions. No game enforcement happens here.'}</Phrase>
         </p>
       </PageHeader>
+      <PracticeCases />
       {admin && templates && <CaseTemplatesEditor initial={templates} />}
       {trends && <ReportTrendsCard trends={trends} />}
       {cases ? (

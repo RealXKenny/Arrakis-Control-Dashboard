@@ -13,7 +13,8 @@ const LIVE = 'live';
  * The Deep Desert's spice fields by sector, richest first (most Large fields, then most fields). The live view (the
  * default) uses the markers already on the map. The wipe picker (#123) switches to a recorded cycle: every field that
  * bloomed between two wipes, from `/api/v2/map/spice-history`. The list of cycles is read once when the panel opens;
- * a cycle is read when picked. Field positions are decoded and not always exact, so sectors are what players act on.
+ * the current cycle is also read
+ * once for the spawn estimate, and another cycle only when picked. Field positions are decoded and not always exact, so sectors are what players act on.
  */
 export default function SpiceSectorsPanel({ markers }: { markers: readonly unknown[] }) {
   const tr = usePhrase();
@@ -34,6 +35,18 @@ export default function SpiceSectorsPanel({ markers }: { markers: readonly unkno
       });
     return () => abort.abort();
   }, []);
+
+  const [pace, setPace] = React.useState<SpiceCycleView['pace']>(null);
+  const currentId = cycles?.find((entry) => entry.current)?.id;
+  React.useEffect(() => {
+    if (currentId === undefined) return;
+    const abort = new AbortController();
+    void readHistory(currentId, abort.signal)
+      .then((body) => setPace(body.cycle?.pace ?? null))
+      // No estimate is better than a broken one.
+      .catch(() => undefined);
+    return () => abort.abort();
+  }, [currentId]);
 
   React.useEffect(() => {
     setCycle(null);
@@ -72,6 +85,16 @@ export default function SpiceSectorsPanel({ markers }: { markers: readonly unkno
             ))}
           </select>
         </label>
+      )}
+      {!showingHistory && pace && (
+        <p className={styles.sidebarHint} data-spice-pace>
+          <strong>
+            <Phrase>{'Estimate'}</Phrase>:
+          </strong>{' '}
+          {tr('minutes between new fields this cycle')}: {fmt.integer(pace.typicalMinutes)} · {tr('Last new field')}{' '}
+          {fmt.dateTime(new Date(pace.lastNewAt).toISOString())}.{' '}
+          <Phrase>{'Based on past spawns; the game publishes no next spawn time.'}</Phrase>
+        </p>
       )}
       {!showingHistory ? (
         live.length ? (

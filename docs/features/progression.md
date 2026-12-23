@@ -31,3 +31,7 @@ Tracking is off until the member chooses **Start tracking**. While it is on, ope
 - The owner comes only from the session and the character from a fresh adapter link. Every mutation carries the character ID the page was rendered for; a changed link returns 409 `CHARACTER_CHANGED`. Mutations require same-origin JSON. Text renders as plain React text.
 - Portal pinned goals reuse the portal's own profile reading, so pinning adds no Console reads.
 - Personal data export and erasure ([personal data](personal-data.md)) include the planner and journal of your currently linked character as the `planner` and `journal` scopes. Records for a previously linked character are not listed there and expire after 90 days without use.
+
+## Journey progress
+
+The Journey tab on the Progression page shows how many story, contract, codex and tutorial entries your character has done, from what the game server reports.
