@@ -1,19 +1,9 @@
 import '../../../lib/assert-server';
 import { AppError } from '../../../lib/errors';
-import { getRedisClient } from '../../../lib/redis/client';
 import { bankKeys } from '../../../lib/redis/keys';
 import { logger } from '../../../lib/logger';
 import { parseGuildBankGoal, type GuildBankGoal } from '../guild/goal';
-
-/**
- * One member's own savings goal (#294), stored like the guild goal (#129): only the goal, never the progress, which
- * the page works out from the bank balance it shows. A goal never holds or blocks Solaris.
- */
-function client() {
-  const redis = getRedisClient();
-  if (!redis) throw new AppError('The bank is unavailable.', 503, 'STORAGE_UNAVAILABLE', true);
-  return redis;
-}
+import { bankRedis as client } from './redis-client';
 
 /** The saved goal or null. An unreadable document is reported, not shown as "no goal". */
 export async function readPersonalGoal(owner: string): Promise<GuildBankGoal | null> {

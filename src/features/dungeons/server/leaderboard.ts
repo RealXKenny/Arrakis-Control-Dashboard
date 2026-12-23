@@ -12,6 +12,7 @@ import {
   type DungeonRunPage,
   type Freshness,
 } from '../model';
+import { asObject as object } from '../../../lib/guards';
 
 /**
  * Dungeon leaderboard reads from the Console's documented `/api/dungeons/leaderboard` and `/api/dungeons/runs`.
@@ -21,10 +22,6 @@ import {
 const MAX_RECORDS = 2_000;
 const MAX_PARTY = 16;
 const DAY_MS = 86_400_000;
-
-function object(value: unknown): Record<string, unknown> | null {
-  return value && typeof value === 'object' && !Array.isArray(value) ? (value as Record<string, unknown>) : null;
-}
 const nonNegativeInt = (value: unknown): value is number => Number.isSafeInteger(value) && (value as number) >= 0;
 
 /** One run, sanitized. Returns null for anything that does not match the documented shape. */

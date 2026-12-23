@@ -9,6 +9,7 @@ import {
 } from '../../../lib/cache/shared-cache';
 import { playerId } from '../../solaris/server/leaderboard';
 import type { PlaytimeBoard, PlaytimeEntry } from '../model';
+import { asObject as object } from '../../../lib/guards';
 
 /**
  * Playtime leaderboard: every character in the Console's player directory (`GET /api/players?status=all`) ranked by
@@ -25,10 +26,6 @@ const DAY_MS = 86_400_000;
 const MAX_SECONDS = 315_360_000_000;
 
 type Caller = Pick<DuneConsoleClient, 'request'>;
-
-function object(value: unknown): Record<string, unknown> | null {
-  return value && typeof value === 'object' && !Array.isArray(value) ? (value as Record<string, unknown>) : null;
-}
 
 function characterName(row: Record<string, unknown>): string | null {
   for (const key of ['character_name', 'characterName', 'name']) {

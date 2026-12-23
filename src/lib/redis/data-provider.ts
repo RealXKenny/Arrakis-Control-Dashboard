@@ -18,6 +18,7 @@ import type {
   SystemLogEntry,
   SystemLogLevel,
 } from '../../types/dashboard';
+import { asRecord } from '../guards';
 
 /**
  * Server-only data provider for the App Router dashboard.
@@ -265,10 +266,6 @@ export type RedisKeyValueLike = {
 export type ConsoleFetchLike = {
   request(method: 'GET', path: string): Promise<unknown>;
 };
-
-function asRecord(value: unknown): Record<string, unknown> {
-  return value && typeof value === 'object' && !Array.isArray(value) ? (value as Record<string, unknown>) : {};
-}
 
 function asRows(value: unknown): Record<string, unknown>[] {
   return Array.isArray(value)

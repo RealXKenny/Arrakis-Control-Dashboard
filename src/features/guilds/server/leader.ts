@@ -6,10 +6,7 @@ import { getGuildSession } from './common';
 import { guildMemberRole } from '../member-identity';
 import { GUILD_LEADER_ROLE, GUILD_PERMISSION_LABELS, type GuildPermission, type GuildPermissionSet } from '../ranks';
 import { guildPermissionsFor } from './ranks-store';
-
-function record(value: unknown): Record<string, unknown> {
-  return value && typeof value === 'object' && !Array.isArray(value) ? (value as Record<string, unknown>) : {};
-}
+import { asRecord as record } from '../../../lib/guards';
 
 /**
  * The in-game role of the session's freshly linked character in this roster response, or null when the character is

@@ -12,14 +12,11 @@ import {
 import { requireAdminPageApi } from './authorization';
 import { readJson } from './http';
 import { requireStepUp } from './step-up';
+import { sessionName as displayName } from '../../../lib/names';
 
 const saveSchema = z
   .object({ revision: z.number().int().min(0), boards: prizeBoardsSchema, holidayBonus: z.boolean() })
   .strict();
-
-function displayName(user: { id: string; username?: string; global_name?: string; guild_nickname?: string | null }) {
-  return (user.guild_nickname || user.global_name || user.username || user.id).slice(0, 100);
-}
 
 const serverSettings = () =>
   Object.fromEntries(PRIZE_BOARDS.map((board) => [board, serverSettingPrizes(board)])) as Record<PrizeBoard, string[]>;

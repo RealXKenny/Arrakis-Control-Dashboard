@@ -1,9 +1,8 @@
 import '../../../lib/assert-server';
-import { AppError } from '../../../lib/errors';
-import { getRedisClient } from '../../../lib/redis/client';
 import { bankKeys } from '../../../lib/redis/keys';
 import { bankError, type IntentPort } from '../transfers/service';
 import { BANK_TERMINAL_STATES, type BankTransfer, type BankTransferRef } from '../transfers/types';
+import { bankRedis as client } from './redis-client';
 
 /**
  * Durable bank transfers in Redis, the same way as Solaris Exchange transfers: state changes are compare-and-set in
@@ -34,12 +33,6 @@ if current ~= ARGV[1] then return current end
 redis.call('HSET', KEYS[1], 'state', ARGV[2], 'json', ARGV[3])
 return 'OK'
 `;
-
-function client() {
-  const redis = getRedisClient();
-  if (!redis) throw new AppError('The bank is unavailable.', 503, 'STORAGE_UNAVAILABLE', true);
-  return redis;
-}
 
 const member = (ref: BankTransferRef) => `${ref.owner}|${ref.id}`;
 

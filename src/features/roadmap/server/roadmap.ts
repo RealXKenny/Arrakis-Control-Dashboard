@@ -19,6 +19,7 @@ import type {
   RoadmapStatus,
   RoadmapTarget,
 } from '../model';
+import { asObject as object } from '../../../lib/guards';
 
 /**
  * The roadmap comes from `roadmap.json` (see `file.ts`). Only while that file is empty is it read from GitHub: Only issues that a maintainer explicitly approved by
@@ -95,10 +96,6 @@ export function parseArea(labels: readonly string[]): string | null {
 }
 
 type Stored = RoadmapReading & { etags: Record<string, string> };
-
-function object(value: unknown): Record<string, unknown> | null {
-  return value && typeof value === 'object' && !Array.isArray(value) ? (value as Record<string, unknown>) : null;
-}
 
 export function repositories(): string[] {
   return [

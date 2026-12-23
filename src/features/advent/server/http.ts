@@ -1,7 +1,6 @@
 import '../../../lib/assert-server';
 import { getServerEnv } from '../../../config/env';
 import { AppError } from '../../../lib/errors';
-import { checkRateLimit } from '../../../lib/security/rate-limit';
 import { assertSameOrigin, json } from '../../../server/http';
 import { currentSession } from '../../auth/server/session';
 import type { DashboardSession } from '../../auth/server/session-store';
@@ -12,18 +11,9 @@ import { ADVENT_GIFTS, adventStatus, doorOpensAt } from '../calendar';
 import type { AdventClaimState, AdventView } from '../model';
 import { claimDoor, confirmReceived, memberClaims } from './claims';
 import { lastDoorReminderOn, setLastDoorReminder } from './last-door';
+import { limited } from '../../../server/limited';
 
 const VIEWS = new Set(['public', 'member']);
-
-async function limited(key: string, limit: number) {
-  const result = await checkRateLimit(key, { limit, windowMs: 60_000 });
-  if (result.allowed) return null;
-  return json(
-    { ok: false, error: 'Too many requests. Try again shortly.', code: 'RATE_LIMITED' },
-    result.storageUnavailable ? 503 : 429,
-    { 'Retry-After': String(Math.max(1, result.retryAfter)) },
-  );
-}
 
 /** The calendar as anyone may see it: a door's gift is only revealed once the door has opened. */
 export function adventView(claims: Record<number, AdventClaimState> = {}, now = Date.now()): AdventView {

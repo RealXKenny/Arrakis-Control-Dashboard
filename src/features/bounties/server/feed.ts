@@ -1,4 +1,5 @@
 import type { BountyTarget, Kill } from './engine';
+import { asObject as object } from '../../../lib/guards';
 
 /**
  * Validates the Console's combat history (`GET /api/players/combat`) into what the bounty board needs: recent PvP
@@ -10,10 +11,6 @@ export const FEED_KILLS = 50;
 const MAX_NAME_LENGTH = 64;
 const ID = /^[1-9]\d{0,19}$/;
 const KILL_ID = /^[A-Za-z0-9:_.|-]{1,120}$/;
-
-function object(value: unknown): Record<string, unknown> | null {
-  return value && typeof value === 'object' && !Array.isArray(value) ? (value as Record<string, unknown>) : null;
-}
 
 function cleanName(value: unknown): string | null {
   if (typeof value !== 'string') return null;

@@ -13,6 +13,7 @@ import { requireStaffApi } from '../../staff/server/access';
 import { effectiveStaffLevel } from '../../staff/server/levels';
 import { LIVE_MAP_NAMES } from '../maps';
 import { PLACE_LIMITS, namedPlaceSchema, placeActionSchema, visiblePlaces, type NamedPlace } from '../named-places';
+import { sessionName as displayName } from '../../../lib/names';
 
 /**
  * Storage and API for named places (#202).
@@ -173,10 +174,6 @@ export async function removePlace(id: string, revision: string): Promise<NamedPl
   if (!current) throw missing();
   await change(id, revision, null);
   return current;
-}
-
-function displayName(user: { id: string; username?: string; global_name?: string; guild_nickname?: string | null }) {
-  return (user.guild_nickname || user.global_name || user.username || user.id).slice(0, 100);
 }
 
 const mapSchema = z.enum(LIVE_MAP_NAMES);

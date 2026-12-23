@@ -1,7 +1,6 @@
 import '../../../lib/assert-server';
 import { getServerEnv } from '../../../config/env';
 import { AppError } from '../../../lib/errors';
-import { checkRateLimit } from '../../../lib/security/rate-limit';
 import { assertSameOrigin, json } from '../../../server/http';
 import { currentSession } from '../../auth/server/session';
 import type { DashboardSession } from '../../auth/server/session-store';
@@ -11,19 +10,10 @@ import { isRaceBoard, type RaceBoard, type RacePayment, type RaceWeeklyResponse 
 import { claimRacePrize, racePayments, racePrizesFor } from './prizes';
 import { loadRaceWeek, publicRaceStandings, raceStandings, type RaceRow } from './race';
 import { weekPrizeView } from '../../race-prizes/server/store';
+import { limited } from '../../../server/limited';
 
 const VIEWS = new Set(['weekly', 'personal']);
 const ID = /^[1-9]\d{0,19}$/;
-
-async function limited(key: string, limit: number) {
-  const result = await checkRateLimit(key, { limit, windowMs: 60_000 });
-  if (result.allowed) return null;
-  return json(
-    { ok: false, error: 'Too many requests. Try again shortly.', code: 'RATE_LIMITED' },
-    result.storageUnavailable ? 503 : 429,
-    { 'Retry-After': String(Math.max(1, result.retryAfter)) },
-  );
-}
 
 const unavailable = () =>
   json({ ok: false, error: 'The weekly race is temporarily unavailable.', code: 'UNAVAILABLE' }, 503);

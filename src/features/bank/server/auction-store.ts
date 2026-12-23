@@ -1,10 +1,9 @@
 import '../../../lib/assert-server';
-import { AppError } from '../../../lib/errors';
-import { getRedisClient } from '../../../lib/redis/client';
 import { bankAuctionKeys } from '../../../lib/redis/keys';
 import type { AuctionPort } from '../auctions/service';
 import { AUCTION_TERMINAL_STATES, type Auction } from '../auctions/types';
 import { bankError } from '../transfers/service';
+import { bankRedis as client } from './redis-client';
 
 /**
  * Durable bank auctions (#147). Every key shares the `{bank-auctions}` hash tag, so one Lua script changes an auction,
@@ -43,12 +42,6 @@ if ARGV[7] == '1' then
 end
 return 'OK'
 `;
-
-function client() {
-  const redis = getRedisClient();
-  if (!redis) throw new AppError('The bank is unavailable.', 503, 'STORAGE_UNAVAILABLE', true);
-  return redis;
-}
 
 function checkId(id: string) {
   if (!ID.test(id)) throw bankError('AUCTION_NOT_FOUND', 'Unknown auction');

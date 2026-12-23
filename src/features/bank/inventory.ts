@@ -1,5 +1,6 @@
 import type { InventoryRow } from './transfers/service';
 import type { Augment, BankItem, Durability } from './transfers/types';
+import { asRecord as record } from '../../lib/guards';
 
 /**
  * Strict parsing of the Console's `GET /api/players/{id}/inventory` rows for the bank. A row that does not parse is
@@ -14,10 +15,6 @@ const ID = /^[A-Za-z0-9_-]{1,64}$/;
 const TEMPLATE = /^[A-Za-z0-9_.:/&-]{1,200}$/;
 const AUGMENT_FIELDS = ['augments', 'applied_augments', 'appliedAugments'] as const;
 const MAX_AUGMENTS = 20;
-
-function record(value: unknown): Record<string, unknown> {
-  return value && typeof value === 'object' && !Array.isArray(value) ? (value as Record<string, unknown>) : {};
-}
 
 function whole(value: unknown): number | null {
   const n = typeof value === 'string' && /^(0|[1-9][0-9]{0,15})$/.test(value) ? Number(value) : value;

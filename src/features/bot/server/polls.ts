@@ -1,9 +1,9 @@
 import '../../../lib/assert-server';
 import { z } from 'zod';
 import { getServerEnv } from '../../../config/env';
-import { NextResponse } from '../../../server/pages-api';
 import { saveCommunityPoll } from '../../events/server/community-polls-store';
 import { refuseBotRequest } from './auth';
+import { botAnswer as answer } from './answer';
 
 /**
  * `POST /api/v1/bot/polls` (bot #104): the bot sends a snapshot of one community poll whenever its tally changes
@@ -38,10 +38,6 @@ const pollSchema = z
   .strict()
   .refine((poll) => (poll.status === 'closed') === (poll.closedAt !== null), 'closedAt goes with closed only');
 const requestSchema = z.object({ guildId: z.string().regex(/^\d{15,25}$/), poll: pollSchema }).strict();
-
-function answer(body: Record<string, unknown>, status = 200) {
-  return NextResponse.json({ ok: status === 200, apiVersion: '1', ...body }, { status });
-}
 
 export async function POST(req) {
   const refused = await refuseBotRequest(req, { key: 'bot:v1:polls', limit: 120 });

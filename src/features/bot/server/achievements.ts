@@ -2,10 +2,10 @@ import '../../../lib/assert-server';
 import { z } from 'zod';
 import { getServerEnv } from '../../../config/env';
 import { recordAudit } from '../../../lib/security/audit';
-import { NextResponse } from '../../../server/pages-api';
 import { reportDiscordAchievements } from '../../achievements/server/service';
 import { readRestriction } from '../../staff/server/store';
 import { refuseBotRequest } from './auth';
+import { botAnswer as answer } from './answer';
 
 /**
  * Discord community achievements (`POST /api/v1/bot/achievements`). When the bot's leveling system unlocks an
@@ -22,10 +22,6 @@ const schema = z
     unlocked: z.array(z.string().regex(/^[a-z0-9][a-z0-9-]{0,63}$/)).max(64),
   })
   .strict();
-
-function answer(body: Record<string, unknown>, status = 200) {
-  return NextResponse.json({ ok: status === 200, apiVersion: '1', ...body }, { status });
-}
 
 export async function POST(req) {
   const refused = await refuseBotRequest(req, { key: 'bot:v1:achievements', limit: 240 });

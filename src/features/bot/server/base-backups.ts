@@ -2,10 +2,10 @@ import '../../../lib/assert-server';
 import { z } from 'zod';
 import { getServerEnv } from '../../../config/env';
 import { AppError } from '../../../lib/errors';
-import { NextResponse } from '../../../server/pages-api';
 import { importBaseBackup, limitImports } from '../../base-backups/server/http';
 import { readRestriction } from '../../staff/server/store';
 import { refuseBotRequest } from './auth';
+import { botAnswer as answer } from './answer';
 
 /**
  * Base backup import from Discord (`POST /api/v1/bot/base-backups`): the bot's base import panel. The bot names the
@@ -55,10 +55,6 @@ async function readBody(req: { body?: unknown; headers: Record<string, unknown> 
   } catch {
     return undefined;
   }
-}
-
-function answer(body: Record<string, unknown>, status = 200) {
-  return NextResponse.json({ ok: status === 200, apiVersion: '1', ...body }, { status });
 }
 
 function pageUrl(): string | null {

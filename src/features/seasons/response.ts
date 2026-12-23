@@ -1,3 +1,4 @@
+import { asRecord as record } from '../../lib/guards';
 /** Browser-safe reading of season API responses: never surfaces a raw JSON parser error to members. */
 export class SeasonResponseError extends Error {
   constructor(
@@ -12,9 +13,6 @@ export class SeasonResponseError extends Error {
 }
 // 422 (game data the dashboard cannot use yet) and 424 (a game read failed) can clear on their own, like a 5xx.
 const transient = (status: number) => [0, 408, 422, 424, 429].includes(status) || status >= 500;
-function record(value: unknown): Record<string, unknown> {
-  return value && typeof value === 'object' && !Array.isArray(value) ? (value as Record<string, unknown>) : {};
-}
 export async function readSeasonResponse<T>(response: Response, fallback = 'Season request failed.'): Promise<T> {
   const text = await response.text();
   let data: unknown;

@@ -1,10 +1,10 @@
 import '../../../lib/assert-server';
 import { z } from 'zod';
 import { getServerEnv } from '../../../config/env';
-import { NextResponse } from '../../../server/pages-api';
 import { readSeasonPassSummary } from '../../seasons/server/pass-summary';
 import { readRestriction } from '../../staff/server/store';
 import { refuseBotRequest } from './auth';
+import { botAnswer as answer } from './answer';
 
 /**
  * The member's season pass for Discord (`POST /api/v1/bot/season`, bot #134 and dashboard #207): the bot's `/season`
@@ -23,10 +23,6 @@ const schema = z
     action: z.literal('view'),
   })
   .strict();
-
-function answer(body: Record<string, unknown>, status = 200) {
-  return NextResponse.json({ ok: status === 200, apiVersion: '1', ...body }, { status });
-}
 
 function seasonUrl(): string | null {
   const appUrl = getServerEnv().APP_URL;

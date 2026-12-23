@@ -1,11 +1,10 @@
 import '../../../lib/assert-server';
-import { AppError } from '../../../lib/errors';
-import { getRedisClient } from '../../../lib/redis/client';
 import { bankKeys } from '../../../lib/redis/keys';
 import { MAX_BALANCE } from '../../casino/ledger/amount';
 import { noteEconomyFlow } from '../../economy/server/store';
 import { bankError, type VaultOperation, type VaultPort } from '../transfers/service';
 import type { BankItem } from '../transfers/types';
+import { bankRedis as client } from './redis-client';
 
 /**
  * The bank vault: one Redis hash per account (`{bank:<owner>}`), changed only by one Lua script, so every step is
@@ -85,12 +84,6 @@ end
 redis.call('HSET', steps, key, '1')
 return 'OK'
 `;
-
-function client() {
-  const redis = getRedisClient();
-  if (!redis) throw new AppError('The bank is unavailable.', 503, 'STORAGE_UNAVAILABLE', true);
-  return redis;
-}
 
 function args(op: VaultOperation, maxLots: number): Array<string | number> {
   switch (op.type) {

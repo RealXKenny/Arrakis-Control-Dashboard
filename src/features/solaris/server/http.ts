@@ -1,6 +1,5 @@
 import '../../../lib/assert-server';
 import { AppError } from '../../../lib/errors';
-import { checkRateLimit } from '../../../lib/security/rate-limit';
 import { currentSession } from '../../auth/server/session';
 import { getLinkedPlayer } from '../../player/server/linked-player';
 import { assertSameOrigin, json } from '../../../server/http';
@@ -20,21 +19,12 @@ import {
   weekEnd,
 } from './weekly';
 import { weekPrizeView } from '../../race-prizes/server/store';
+import { limited } from '../../../server/limited';
 
 const VIEWS = new Set(['board', 'personal', 'weekly']);
 
 const unavailable = () =>
   json({ ok: false, error: 'The Solaris leaderboard is temporarily unavailable.', code: 'UNAVAILABLE' }, 503);
-
-async function limited(key: string, limit: number) {
-  const result = await checkRateLimit(key, { limit, windowMs: 60_000 });
-  if (result.allowed) return null;
-  return json(
-    { ok: false, error: 'Too many requests. Try again shortly.', code: 'RATE_LIMITED' },
-    result.storageUnavailable ? 503 : 429,
-    { 'Retry-After': String(Math.max(1, result.retryAfter)) },
-  );
-}
 
 /** The member's own character, checked freshly through the Discord adapter. Never taken from the request. */
 async function linkedCharacter(session: DashboardSession) {

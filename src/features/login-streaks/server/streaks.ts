@@ -6,6 +6,7 @@ import { playerId as directoryPlayerId } from '../../solaris/server/leaderboard'
 import { isOnlineStatus } from '../../portal/character-summary';
 import { streakReward, type StreakStanding } from '../model';
 import { easternDay } from '../../../lib/time/eastern';
+import { asObject as object } from '../../../lib/guards';
 /**
  * Daily login streaks. A streak day runs from one 4:00 AM Eastern server reboot to the next (the daily reboot,
  * America/New_York, daylight saving included). The `weekly-races` worker reads the whole player directory every five
@@ -113,13 +114,6 @@ export async function loadEarned(id: string, today: string): Promise<EarnedDay[]
   const raw = await read<unknown>(earnedKey(id));
   if (!Array.isArray(raw)) return [];
   return raw.filter(validEarned).filter((entry) => daysBetween(entry.day, today) < KEEP_DAYS);
-}
-
-// ---------------------------------------------------------------------------------------------------------------
-// Readings.
-// ---------------------------------------------------------------------------------------------------------------
-function object(value: unknown): Record<string, unknown> | null {
-  return value && typeof value === 'object' && !Array.isArray(value) ? (value as Record<string, unknown>) : null;
 }
 
 function cleanName(value: unknown): string | null {

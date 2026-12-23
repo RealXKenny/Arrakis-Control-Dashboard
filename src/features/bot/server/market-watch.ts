@@ -4,7 +4,6 @@ import { z } from 'zod';
 import { getServerEnv } from '../../../config/env';
 import { AppError } from '../../../lib/errors';
 import { checkRateLimit } from '../../../lib/security/rate-limit';
-import { NextResponse } from '../../../server/pages-api';
 import { COOLDOWN_MINUTES, TEMPLATE_ID, WATCH_LIMIT, type Planner, type Watch } from '../../market/planner';
 import { enrollMarketAlerts, readMarketAlertDm } from '../../market/server/alert-watch';
 import { searchMarket } from '../../market/server/history-lookup';
@@ -12,6 +11,7 @@ import type { MarketItem } from '../../market/normalize';
 import { readPlanner, savePlanner } from '../../market/server/planner-store';
 import { readRestriction } from '../../staff/server/store';
 import { refuseBotRequest } from './auth';
+import { botAnswer as answer } from './answer';
 
 /**
  * Market price alerts from Discord (`POST /api/v1/bot/market-watch`, #74): the bot's `/market-watch`.
@@ -63,10 +63,6 @@ type Input = z.infer<typeof schema>;
 
 /** Autocomplete suggestions per answer: Discord shows at most 25. */
 const SUGGESTIONS = 25;
-
-function answer(body: Record<string, unknown>, status = 200) {
-  return NextResponse.json({ ok: status === 200, apiVersion: '1', ...body }, { status });
-}
 function refuse(code: string, error: string, status: number) {
   return answer({ status: 'refused', code, error }, status);
 }

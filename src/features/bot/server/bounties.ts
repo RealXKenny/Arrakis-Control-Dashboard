@@ -2,7 +2,6 @@ import '../../../lib/assert-server';
 import { z } from 'zod';
 import { getServerEnv } from '../../../config/env';
 import { AppError } from '../../../lib/errors';
-import { NextResponse } from '../../../server/pages-api';
 import type { BankMember } from '../../bank/server/service';
 import {
   cancelBountyFor,
@@ -15,6 +14,7 @@ import {
 import { readRestriction } from '../../staff/server/store';
 import { refuseBotRequest } from './auth';
 import type { PublicBounty } from '../../bounties/model';
+import { botAnswer as answer } from './answer';
 
 /**
  * The bounty as the bot's contract has it (`tests/fixtures/bot-api/bounties.json`). The website's history fields
@@ -64,10 +64,6 @@ const DISCORD_ROWS = 10;
 const BOARD_ROWS = 25;
 /** The member's own bounties in `/bounty mine`, running ones and history together. */
 const DISCORD_OWN_ROWS = 15;
-
-function answer(body: Record<string, unknown>, status = 200) {
-  return NextResponse.json({ ok: status === 200, apiVersion: '1', ...body }, { status });
-}
 
 function boardUrl(): string | null {
   const appUrl = getServerEnv().APP_URL;

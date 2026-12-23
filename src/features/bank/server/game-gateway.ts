@@ -7,6 +7,7 @@ import { itemGrantMismatch } from '../../seasons/server/delivery-gateway';
 import { countOf, parseInventory } from '../inventory';
 import { MAX_ITEM_QUANTITY, type GamePort, type InventoryRow } from '../transfers/service';
 import type { BankItem, GameOutcome } from '../transfers/types';
+import { asRecord as record } from '../../../lib/guards';
 
 /**
  * Server-side Dune Console access for the bank. Callers pass an already verified, offline `playerId`.
@@ -32,10 +33,6 @@ const PLAYER = /^[A-Za-z0-9_-]{1,64}$/;
 const REJECTED_STATUS = new Set([400, 401, 403, 404, 409, 422]);
 const WRITE_TIMEOUT_MS = 15_000;
 const READ_TIMEOUT_MS = 10_000;
-
-function record(value: unknown): Record<string, unknown> {
-  return value && typeof value === 'object' && !Array.isArray(value) ? (value as Record<string, unknown>) : {};
-}
 const path = (playerId: string, rest = '') => `/api/players/${encodeURIComponent(playerId)}${rest}`;
 
 /** Waits before each confirming read after an unproven reply (tests shorten them). */

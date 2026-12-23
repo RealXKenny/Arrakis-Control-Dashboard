@@ -17,6 +17,7 @@ import {
   type TerritoryMap,
   type TerritoryView,
 } from '../territory';
+import { asObject as object } from '../../../lib/guards';
 
 /**
  * Guild territory (#164): which guild holds which part of Hagga Basin and the Deep Desert.
@@ -53,10 +54,6 @@ export type TerritoryReading = {
   unreadable: number;
   truncated: boolean;
 };
-
-function object(value: unknown): Record<string, unknown> | null {
-  return value && typeof value === 'object' && !Array.isArray(value) ? (value as Record<string, unknown>) : null;
-}
 
 function text(value: unknown): string {
   return typeof value === 'string' ? value.trim() : typeof value === 'number' ? String(value) : '';

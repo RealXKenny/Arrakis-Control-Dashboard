@@ -4,6 +4,7 @@ import { getDuneClient } from '../../../server/integrations/dune';
 import { DuneConsoleApiError } from '../../../server/integrations/dunedocker/transport';
 import { getLinkedPlayer } from '../../player/server/linked-player';
 import type { GuildApplication } from '../applications';
+import { asRecord as record } from '../../../lib/guards';
 
 export function linkedGuildPlayerIds(player: {
   linked: boolean;
@@ -16,10 +17,6 @@ export function linkedGuildPlayerIds(player: {
         .map(String)
         .filter((id) => /^[a-zA-Z0-9_-]{1,128}$/.test(id))
     : [];
-}
-
-function record(value: unknown): Record<string, unknown> {
-  return value && typeof value === 'object' && !Array.isArray(value) ? (value as Record<string, unknown>) : {};
 }
 
 export async function addAcceptedApplicant(

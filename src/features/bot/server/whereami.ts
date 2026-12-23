@@ -1,7 +1,6 @@
 import '../../../lib/assert-server';
 import { z } from 'zod';
 import { getServerEnv } from '../../../config/env';
-import { NextResponse } from '../../../server/pages-api';
 import { checkRateLimit } from '../../../lib/security/rate-limit';
 import { getDuneClient } from '../../../server/integrations/dune';
 import { isSecureConsoleOrigin } from '../../../server/integrations/console-origin';
@@ -9,6 +8,7 @@ import { getLinkedPlayer } from '../../player/server/linked-player';
 import { MAP_LABELS, MAP_PATHS, type MapName } from '../../map/maps';
 import { mapForActorMap, namedPlace, type NamedPlace } from '../../map/place';
 import { refuseBotRequest } from './auth';
+import { botAnswer as answer } from './answer';
 
 /**
  * The bot's `/whereami` (#113): where the member's own character is, or was when they just logged out, named after the
@@ -129,10 +129,6 @@ export function storedPosition(reply: unknown, pawn: string): StoredPosition | n
   const [x, y, z] = [position.x, position.y, position.z].map(Number);
   if (![x, y, z].every((n) => Number.isFinite(n))) return null;
   return { map: position.map, x: x!, y: y!, z: z! };
-}
-
-function answer(body: Record<string, unknown>, status = 200) {
-  return NextResponse.json({ ok: status === 200, apiVersion: '1', ...body }, { status });
 }
 
 async function linkedPawn(actor: Parameters<typeof getLinkedPlayer>[0]): Promise<string | null> {
