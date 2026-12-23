@@ -62,6 +62,14 @@ const ROWS: readonly Row[] = [
     'Wöchentliche Ranglistenpreise, die der Spielserver nicht bestätigt hat. Prüfe die Solaris des Gewinners in der Console und kläre dann jeden Fall.',
     "Prix hebdomadaires du classement que le serveur de jeu n'a pas confirmés. Vérifiez les Solaris du gagnant dans la Console, puis réglez chacun.",
   ],
+  [
+    'Our community and other Dune: Awakening streamers live on Twitch.',
+    'Unsere Community und andere Dune: Awakening-Streamer live auf Twitch.',
+    'Notre communauté et d’autres streamers Dune: Awakening en direct sur Twitch.',
+  ],
+  ['Live from our community', 'Live aus unserer Community', 'En direct de notre communauté'],
+  ['Also live in Dune: Awakening', 'Außerdem live in Dune: Awakening', 'Aussi en direct sur Dune: Awakening'],
+  ['watching', 'Zuschauer', 'spectateurs'],
   // Page headers
   ['Actionable inbox', 'Aufgaben-Posteingang', 'Boîte de réception'],
   ['Activity views', 'Aktivitätsansichten', "Vues d'activité"],

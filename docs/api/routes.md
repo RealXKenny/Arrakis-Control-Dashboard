@@ -263,6 +263,7 @@ edit this page by hand. What each route takes and returns is in the other pages 
 | `/api/v2/status`                                                               | GET               | `src/app/api/v2/status/route.ts`                                                               |
 | `/api/v2/status/incidents`                                                     | GET, POST         | `src/app/api/v2/status/incidents/route.ts`                                                     |
 | `/api/v2/status/outage`                                                        | GET               | `src/app/api/v2/status/outage/route.ts`                                                        |
+| `/api/v2/streaming/picture`                                                    | GET               | `src/app/api/v2/streaming/picture/route.ts`                                                    |
 | `/api/v2/support/kofi`                                                         | POST              | `src/app/api/v2/support/kofi/route.ts`                                                         |
 | `/api/v2/tasks`                                                                | GET, POST         | `src/app/api/v2/tasks/route.ts`                                                                |
 | `/api/v2/tasks/reminders`                                                      | GET, POST         | `src/app/api/v2/tasks/reminders/route.ts`                                                      |

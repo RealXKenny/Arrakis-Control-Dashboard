@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { channelLogins, liveStreams } from '../../src/features/streaming/model';
+import { channelLogins, liveFor, liveStreams, withChannels } from '../../src/features/streaming/model';
 import { readStreams } from '../../src/features/streaming/server/load';
 
 describe('streaming now', () => {
@@ -13,10 +13,24 @@ describe('streaming now', () => {
           { user_login: 'chani', type: '' },
         ],
       }),
-    ).toEqual([{ login: 'paul', name: 'Paul', title: 'Raid', game: 'Dune' }]);
+    ).toMatchObject([{ login: 'paul', name: 'Paul', title: 'Raid', game: 'Dune', viewers: 0, preview: '' }]);
   });
 
-  it('is off until channels and credentials are set', async () => {
+  it('shows only pictures from Twitch and adds each channel’s own description', () => {
+    const [row] = liveStreams({
+      data: [
+        { user_login: 'paul', type: 'live', thumbnail_url: 'https://static-cdn.jtvnw.net/p-{width}x{height}.jpg' },
+      ],
+    });
+    expect(row.preview).toBe('https://static-cdn.jtvnw.net/p-640x360.jpg');
+    const [full] = withChannels([row], {
+      data: [{ login: 'paul', profile_image_url: 'https://example.com/x.png', description: 'Desert runs' }],
+    });
+    expect(full).toMatchObject({ avatar: '', about: 'Desert runs' });
+    expect(liveFor('2026-12-23T10:00:00Z', Date.parse('2026-12-23T12:05:00Z'))).toBe('2h 5m');
+  });
+
+  it('is off until credentials are set', async () => {
     await expect(readStreams({ NODE_ENV: 'test', TWITCH_CHANNELS: 'paul' })).resolves.toBe('off');
   });
 });

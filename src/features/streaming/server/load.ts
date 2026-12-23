@@ -1,9 +1,26 @@
 import '../../../lib/assert-server';
-import { channelLogins, liveStreams, type LiveStream } from '../model';
+import { channelLogins, liveStreams, withChannels, type LiveStream, type Streams } from '../model';
 
 const FRESH_MS = 60_000;
 let token: { value: string; expiresAt: number } | null = null;
-let cached: { at: number; key: string; value: Promise<LiveStream[]> } | null = null;
+let cached: { at: number; key: string; value: Promise<Streams> } | null = null;
+let gameId: string | null = null;
+
+const GAME = 'Dune: Awakening';
+const OTHERS = 12;
+
+const demo = (login: string, name: string, title: string, viewers: number): LiveStream => ({
+  login,
+  name,
+  title,
+  game: GAME,
+  viewers,
+  startedAt: new Date(Date.now() - 95 * 60_000).toISOString(),
+  preview: '/api/assets/share/preview-v1.png',
+  avatar: '',
+  about: 'Sample channel: base tours, Deep Desert runs and trading on Arrakis.',
+  tags: ['English', 'PvE'],
+});
 
 async function accessToken(id: string, secret: string): Promise<string> {
   if (token && Date.now() < token.expiresAt) return token.value;
@@ -20,9 +37,8 @@ async function accessToken(id: string, secret: string): Promise<string> {
   return token.value;
 }
 
-async function fetchStreams(id: string, secret: string, logins: string[]): Promise<LiveStream[]> {
-  const query = logins.map((login) => `user_login=${encodeURIComponent(login)}`).join('&');
-  const response = await fetch(`https://api.twitch.tv/helix/streams?first=100&${query}`, {
+async function helix(id: string, secret: string, path: string): Promise<unknown> {
+  const response = await fetch(`https://api.twitch.tv/helix/${path}`, {
     headers: { 'Client-Id': id, Authorization: `Bearer ${await accessToken(id, secret)}` },
     signal: AbortSignal.timeout(10_000),
     cache: 'no-store',
@@ -30,20 +46,66 @@ async function fetchStreams(id: string, secret: string, logins: string[]): Promi
   // A token revoked early is replaced on the next reading.
   if (response.status === 401) token = null;
   if (!response.ok) throw new Error(`Twitch answered ${response.status}`);
-  return liveStreams(await response.json());
+  return response.json();
+}
+
+const logins = (name: string, values: string[]) =>
+  values.map((value) => `${name}=${encodeURIComponent(value)}`).join('&');
+
+/** Everyone else streaming the game, busiest first. A failure leaves the community's streams on the page. */
+async function otherStreams(id: string, secret: string, community: Set<string>): Promise<LiveStream[]> {
+  try {
+    if (!gameId) {
+      const games = (await helix(id, secret, `games?name=${encodeURIComponent(GAME)}`)) as {
+        data?: { id?: unknown }[];
+      };
+      const found = games.data?.[0]?.id;
+      if (typeof found !== 'string') return [];
+      gameId = found;
+    }
+    const body = (await helix(id, secret, `streams?first=40&game_id=${encodeURIComponent(gameId)}`)) as {
+      data?: { is_mature?: unknown }[];
+    };
+    const family = { data: body.data?.filter((row) => row.is_mature !== true) };
+    return liveStreams(family)
+      .filter((stream) => !community.has(stream.login))
+      .slice(0, OTHERS);
+  } catch {
+    return [];
+  }
+}
+
+async function fetchStreams(id: string, secret: string, channels: string[]): Promise<Streams> {
+  const community = channels.length
+    ? liveStreams(await helix(id, secret, `streams?first=100&${logins('user_login', channels)}`))
+    : [];
+  const others = await otherStreams(id, secret, new Set(community.map((stream) => stream.login)));
+  const everyone = [...community, ...others].map((stream) => stream.login);
+  if (!everyone.length) return { community, others };
+  // Pictures and descriptions are extra: without them the cards still show the stream.
+  const users = await helix(id, secret, `users?${logins('login', everyone.slice(0, 100))}`).catch(() => null);
+  return users
+    ? { community: withChannels(community, users), others: withChannels(others, users) }
+    : { community, others };
 }
 
 /** `off` when not configured; null when Twitch cannot be read. One reading is shared for a minute. */
-export async function readStreams(env: NodeJS.ProcessEnv = process.env): Promise<LiveStream[] | 'off' | null> {
+export async function readStreams(env: NodeJS.ProcessEnv = process.env): Promise<Streams | 'off' | null> {
   if (env.DEMO_MODE === 'true')
-    return [{ login: 'demo', name: 'Demo streamer', title: 'Spice run', game: 'Dune: Awakening' }];
+    return {
+      community: [demo('demo', 'Demo streamer', 'Spice run in the Deep Desert', 42)],
+      others: [
+        demo('demo2', 'Sietch builder', 'Building a cliffside base', 310),
+        demo('demo3', 'Ornithopter ace', 'Guild wars night', 87),
+      ],
+    };
   const id = env.TWITCH_CLIENT_ID?.trim();
   const secret = env.TWITCH_CLIENT_SECRET?.trim();
-  const logins = channelLogins(env.TWITCH_CHANNELS);
-  if (!id || !secret || !logins.length) return 'off';
-  const key = logins.join(',');
+  if (!id || !secret) return 'off';
+  const channels = channelLogins(env.TWITCH_CHANNELS);
+  const key = channels.join(',');
   if (!cached || cached.key !== key || Date.now() - cached.at > FRESH_MS)
-    cached = { at: Date.now(), key, value: fetchStreams(id, secret, logins) };
+    cached = { at: Date.now(), key, value: fetchStreams(id, secret, channels) };
   try {
     return await cached.value;
   } catch {
