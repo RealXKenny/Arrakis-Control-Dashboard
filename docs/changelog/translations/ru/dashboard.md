@@ -28,6 +28,7 @@
 - **Builds, loans, tournaments and clips**: four new community pages, shared with Discord.
 - **Game achievements**: the bot can show a member their dungeon runs and specialization levels.
 - **Your week**: one page with what you finished and what is coming up.
+- **Streaming now**: see which community members are live on Twitch.
 - **Base ratings**: members rate shared bases from one to five stars.
 - **Event gallery**: approved event pictures in one place.
 - **Base upkeep**: guild officers see which member bases are running low on power.
@@ -395,12 +396,14 @@
 - **Цифры бота на панелях персонала**: с ботом 2.0.24 **панель модератора** показывает открытые и не взятые тикеты Discord, тикеты за день и по категориям, медианное время закрытия, пойманных honeypot и ожидающие заявки в персонал. **Панель администратора** показывает участников Discord и сколько из них в сети, архивированные сообщения за день, открытые тикеты, предложения, идущие розыгрыши, участников с уровнями, ожидающие напоминания и приватные голосовые комнаты. Бот отправляет только числа, каждые 5 минут, на новый маршрут API бота `POST /api/v1/bot/stats` (тот же `BOT_API_TOKEN`, что и для его отметки). Панель сообщает, если бот их ещё не отправил или перестал.
 - **Game achievements**: the bot can show a member their dungeon runs and specialization levels.
 - **Your week**: one page with what you finished and what is coming up.
+- **Streaming now**: see which community members are live on Twitch.
 - **Base ratings**: members rate shared bases from one to five stars.
 - **Event gallery**: approved event pictures in one place.
 - **Уход за базами проверяется сам**: больше не нужно открывать **Base upkeep**, чтобы он был актуален. Панель сама примерно раз в 30 минут проверяет воду и время работы генераторов на базах каждого вошедшего участника, поэтому ящик ухода готов сразу при открытии (нажмите **Refresh readings** для мгновенного показания), а график истории воды заполняется и между визитами. Если вода или время работы генератора на базе опускаются до вашего порога (10% воды и 24 часа генератора или ваши собственные пороги из **Base plans**), бот Discord присылает вам одно ЛС о том, какой базе нужна вода или топливо и когда генератор, по оценке, остановится, и ещё одно, если станет критично. Больше ничего не повторяется, пока базу не пополнят. Снимите флажок **Send me a Discord DM when water or generator runtime gets low** в ящике ухода, чтобы отключить ЛС.
 - **Оповещения о ценах на рынке в ЛС Discord**: ценовые оповещения из списка наблюдения **Market planner** больше не ждут, пока вы проверите предложения. Панель примерно раз в 10 минут проверяет самую низкую цену предложения каждого отслеживаемого предмета, и когда она падает до вашего нижнего порога или поднимается до верхнего, бот Discord присылает вам одно ЛС с предметом, ценой и вашим порогом. Каждое пересечение — одно ЛС (цена должна вернуться в ваш диапазон до следующего), и время ожидания наблюдения по-прежнему действует. Снимите флажок **Send me a Discord DM when a watched price crosses my alert** в списке наблюдения, чтобы отключить их.
 - **Game achievements**: the bot can show a member their dungeon runs and specialization levels.
 - **Your week**: one page with what you finished and what is coming up.
+- **Streaming now**: see which community members are live on Twitch.
 - **Base ratings**: members rate shared bases from one to five stars.
 - **Event gallery**: approved event pictures in one place.
 - **Ваши базы в Discord через `/base`**: новая команда бота `/base` показывает для каждой вашей базы воду, когда она, по оценке, закончится и когда закончится топливо генератора, по тем же показаниям, что и **Base upkeep**.

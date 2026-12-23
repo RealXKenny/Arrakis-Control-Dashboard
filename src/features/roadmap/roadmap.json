@@ -2416,11 +2416,12 @@
       "project": "dashboard",
       "number": 274,
       "title": "Streaming now",
-      "status": "planned",
+      "status": "released",
       "target": "2027-09",
       "summary": "Show which community members are live on a streaming service.",
       "area": "integrations",
-      "kind": "feature"
+      "kind": "feature",
+      "version": "3.0.2"
     },
     {
       "id": "47b21ff9",

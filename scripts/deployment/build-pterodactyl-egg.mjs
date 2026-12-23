@@ -920,6 +920,19 @@ function buildEgg() {
         { rules: 'nullable|string|max:10' },
       ),
       variable(
+        'Twitch Channels',
+        'Comma-separated Twitch channel names for the Streaming now page. Leave empty to leave it off.',
+        'TWITCH_CHANNELS',
+        '',
+        { rules: 'nullable|string|max:2600' },
+      ),
+      variable('Twitch Client ID', 'Client ID of your Twitch app.', 'TWITCH_CLIENT_ID', '', {
+        rules: 'nullable|string|max:100',
+      }),
+      variable('Twitch Client Secret', 'Client secret of your Twitch app.', 'TWITCH_CLIENT_SECRET', '', {
+        rules: 'nullable|string|max:100',
+      }),
+      variable(
         'First-visit Tour',
         'Open the dashboard tour once for every member who has not seen it, including members who signed up before it existed. off only stops it opening by itself; the account menu still starts it.',
         'FIRST_VISIT_TOUR',

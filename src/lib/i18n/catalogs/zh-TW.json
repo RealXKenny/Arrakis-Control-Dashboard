@@ -452,6 +452,10 @@
     "gallery": {
       "label": "活動相簿",
       "description": "社群活動的圖片。"
+    },
+    "streaming": {
+      "label": "正在直播",
+      "description": "正在 Twitch 直播的社群成員。"
     }
   },
   "phrases": {
@@ -5812,6 +5816,12 @@
     "Rating": "評分",
     "No ratings yet.": "暫無評分。",
     "Rate": "評分",
-    "Your rating could not be saved.": "無法儲存你的評分。"
+    "Your rating could not be saved.": "無法儲存你的評分。",
+    "Streaming now": "正在直播",
+    "Community members who are live on Twitch.": "正在 Twitch 直播的社群成員。",
+    "Streaming is not set up": "未設定直播",
+    "The owner can list the community’s Twitch channels to show them here.": "擁有者可以加入社群的 Twitch 頻道。",
+    "Twitch could not be read": "無法讀取 Twitch",
+    "Nobody is live right now.": "目前沒有人直播。"
   }
 }

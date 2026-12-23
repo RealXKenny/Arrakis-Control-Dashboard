@@ -96,6 +96,7 @@ export const NAVIGATION_DE: NavigationText = {
   clips: { label: 'Clips', description: 'Spielclips teilen und abstimmen.' },
   week: { label: 'Deine Woche', description: 'Was du geschafft hast und was ansteht.' },
   gallery: { label: 'Event-Galerie', description: 'Bilder von Community-Events.' },
+  streaming: { label: 'Jetzt live', description: 'Community-Mitglieder, die auf Twitch live sind.' },
   jobs: { label: 'Auftragsbörse', description: 'Aufträge und Bestellungen einstellen oder annehmen.' },
   'community-assistance': {
     label: 'Spielerhilfe',
@@ -363,6 +364,7 @@ export const NAVIGATION_FR: NavigationText = {
   clips: { label: 'Clips', description: 'Partagez des clips et votez.' },
   week: { label: 'Votre semaine', description: 'Ce que vous avez fini et ce qui arrive.' },
   gallery: { label: 'Galerie des événements', description: 'Images des événements de la communauté.' },
+  streaming: { label: 'En direct', description: 'Membres de la communauté en direct sur Twitch.' },
   jobs: { label: 'Tableau des tâches', description: 'Publiez des contrats et des commandes, ou prenez-en un.' },
   'community-assistance': {
     label: 'Aide aux joueurs',

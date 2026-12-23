@@ -452,6 +452,10 @@
     "gallery": {
       "label": "イベントギャラリー",
       "description": "コミュニティイベントの写真。"
+    },
+    "streaming": {
+      "label": "配信中",
+      "description": "Twitchで配信中のコミュニティメンバー。"
     }
   },
   "phrases": {
@@ -5812,6 +5816,12 @@
     "Rating": "評価",
     "No ratings yet.": "評価はまだありません。",
     "Rate": "評価する",
-    "Your rating could not be saved.": "評価を保存できませんでした。"
+    "Your rating could not be saved.": "評価を保存できませんでした。",
+    "Streaming now": "配信中",
+    "Community members who are live on Twitch.": "Twitchで配信中のコミュニティメンバー。",
+    "Streaming is not set up": "配信は設定されていません",
+    "The owner can list the community’s Twitch channels to show them here.": "オーナーがコミュニティのTwitchチャンネルを登録すると表示されます。",
+    "Twitch could not be read": "Twitchを読み込めませんでした",
+    "Nobody is live right now.": "現在配信中の人はいません。"
   }
 }

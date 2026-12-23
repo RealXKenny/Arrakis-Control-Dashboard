@@ -120,6 +120,7 @@ describe('unified navigation configuration', () => {
       '/tournaments',
       '/clips',
       '/gallery',
+      '/streaming',
       '/events',
       '/calendar',
       '/seasons',

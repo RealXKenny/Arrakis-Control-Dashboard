@@ -28,6 +28,7 @@
 - **Builds, loans, tournaments and clips**: four new community pages, shared with Discord.
 - **Game achievements**: the bot can show a member their dungeon runs and specialization levels.
 - **Your week**: one page with what you finished and what is coming up.
+- **Streaming now**: see which community members are live on Twitch.
 - **Base ratings**: members rate shared bases from one to five stars.
 - **Event gallery**: approved event pictures in one place.
 - **Base upkeep**: guild officers see which member bases are running low on power.
@@ -395,12 +396,14 @@
 - **Yetkili panellerinde bot sayıları**: bot 2.0.24 ile **Moderatör paneli** açık ve sahiplenilmemiş Discord biletlerini, günlük ve kategoriye göre biletleri, kapanma süresinin medyanını, honeypot yakalamalarını ve bekleyen yetkili başvurularını gösterir. **Yönetici paneli** Discord üyelerini ve kaçının çevrimiçi olduğunu, günlük arşivlenen mesajları, açık biletleri, önerileri, süren çekilişleri, seviyesi olan üyeleri, bekleyen hatırlatmaları ve özel ses odalarını gösterir. Bot yalnızca sayıları, her 5 dakikada bir, yeni bot API rotası `POST /api/v1/bot/stats`'a gönderir (bildirimiyle aynı `BOT_API_TOKEN`). Bot bunları henüz göndermediğinde veya durduğunda bir panel bunu söyler.
 - **Game achievements**: the bot can show a member their dungeon runs and specialization levels.
 - **Your week**: one page with what you finished and what is coming up.
+- **Streaming now**: see which community members are live on Twitch.
 - **Base ratings**: members rate shared bases from one to five stars.
 - **Event gallery**: approved event pictures in one place.
 - **Üs bakımı kendini kontrol ediyor**: güncel tutmak için artık **Base upkeep**'i açman gerekmiyor. Panel, giriş yapmış her üyenin üslerinin suyunu ve jeneratör süresini yaklaşık 30 dakikada bir kendisi kontrol eder; böylece bakım kutusu açtığın anda hazırdır (anında okuma için **Refresh readings**'e bas) ve su geçmişi grafiği ziyaretlerin arasında da dolar. Bir üssün suyu veya jeneratör süresi uyarı seviyene düşerse (%10 su ve 24 saat jeneratör süresi ya da **Base plans**'taki kendi seviyelerin), Discord botu sana hangi üssün suya veya yakıta ihtiyacı olduğunu ve jeneratörün ne zaman bitmesinin beklendiğini söyleyen bir DM, kritikleşirse bir DM daha gönderir. Üs doldurulana kadar hiçbir şey tekrarlanmaz. DM'leri kapatmak için bakım kutusunda **Send me a Discord DM when water or generator runtime gets low** işaretini kaldır.
 - **Discord DM ile pazar fiyat uyarıları**: **Market planner** izleme listesindeki fiyat uyarıları artık ilanları kontrol etmeni beklemiyor. Panel yaklaşık 10 dakikada bir izlenen her eşyanın en düşük satış fiyatını kontrol eder ve fiyat alt uyarına düştüğünde veya üst uyarına çıktığında Discord botu sana eşya, fiyat ve uyarınla bir DM gönderir. Her geçiş bir DM gönderir (bir sonrakinden önce fiyatın aralığına geri dönmesi gerekir) ve izlemenin bekleme süresi yine geçerlidir. Kapatmak için izleme listesinde **Send me a Discord DM when a watched price crosses my alert** işaretini kaldır.
 - **Game achievements**: the bot can show a member their dungeon runs and specialization levels.
 - **Your week**: one page with what you finished and what is coming up.
+- **Streaming now**: see which community members are live on Twitch.
 - **Base ratings**: members rate shared bases from one to five stars.
 - **Event gallery**: approved event pictures in one place.
 - **`/base` ile Discord'da üslerin**: botun yeni `/base` komutu her üssünün suyunu, suyun ne zaman bitmesinin beklendiğini ve jeneratör yakıtının ne zaman bittiğini **Base upkeep** ile aynı okumalardan gösterir.

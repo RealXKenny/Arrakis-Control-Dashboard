@@ -216,6 +216,13 @@ const serverEnvSchema = z.object({
    * /api/v2/support/kofi; unset turns that endpoint off. See src/features/support/server/kofi-donations.ts.
    */
   KOFI_VERIFICATION_TOKEN: z.string().trim().min(16).max(256).optional(),
+  /**
+   * Twitch channels shown on the Streaming now page, with an app's client ID and secret. All three unset leaves the
+   * page saying it is not set up. The bot reads the same names for its go-live posts.
+   */
+  TWITCH_CHANNELS: z.string().trim().max(2_600).optional(),
+  TWITCH_CLIENT_ID: z.string().trim().max(100).optional(),
+  TWITCH_CLIENT_SECRET: z.string().trim().max(100).optional(),
   /** Public roadmap: GitHub issues carrying ROADMAP_LABEL in these public repositories, refreshed at this interval. */
   ROADMAP_REPOSITORIES: z
     .string()

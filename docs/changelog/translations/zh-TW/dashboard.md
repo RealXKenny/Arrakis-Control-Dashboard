@@ -28,6 +28,7 @@
 - **Builds, loans, tournaments and clips**: four new community pages, shared with Discord.
 - **Game achievements**: the bot can show a member their dungeon runs and specialization levels.
 - **Your week**: one page with what you finished and what is coming up.
+- **Streaming now**: see which community members are live on Twitch.
 - **Base ratings**: members rate shared bases from one to five stars.
 - **Event gallery**: approved event pictures in one place.
 - **Base upkeep**: guild officers see which member bases are running low on power.
@@ -395,12 +396,14 @@
 - **員工儀表板上的機器人資料**：配合機器人 2.0.24，**版主儀表板**顯示未關閉和未認領的 Discord 工單、每天及按類別的工單、關閉工單的中位時間、蜜罐捕獲數和等待處理的員工申請。**管理員儀表板**顯示 Discord 成員數及線上人數、每天歸檔的訊息、未關閉的工單、建議、進行中的抽獎、有等級的成員、待傳送的提醒和私人語音房間。機器人只傳送數字，每 5 分鐘一次，傳送到新的機器人 API 路由 `POST /api/v1/bot/stats`（與其報到使用相同的 `BOT_API_TOKEN`）。機器人尚未傳送或停止傳送時，會有面板提示。
 - **Game achievements**: the bot can show a member their dungeon runs and specialization levels.
 - **Your week**: one page with what you finished and what is coming up.
+- **Streaming now**: see which community members are live on Twitch.
 - **Base ratings**: members rate shared bases from one to five stars.
 - **Event gallery**: approved event pictures in one place.
 - **基地照料自動檢查**：你不再需要開啟 **Base upkeep** 來保持它最新。儀表板每隔約 30 分鐘自動檢查每位已登入成員基地的水量和發電機剩餘時間，因此照料收件箱一開啟就已就緒（按 **Refresh readings** 立即讀取），用水歷史圖表在你訪問之間也會補全。如果某個基地的水量或發電機剩餘時間降到你的提醒線（10% 水量和 24 小時發電機時間，或你在 **Base plans** 中設定的數值），Discord 機器人會發一條私信，說明哪個基地需要水或燃料以及發電機預計何時耗盡，變得危急時再發一條。在基地補充之前不會重複。在照料收件箱中取消勾選 **Send me a Discord DM when water or generator runtime gets low** 即可關閉這些私信。
 - **透過 Discord 私信接收市場價格提醒**：**Market planner** 關注列表上的價格提醒不再等你檢視掛單。儀表板每隔約 10 分鐘檢查每個關注物品的最低掛單價，當價格跌到你的低價提醒或漲到你的高價提醒時，Discord 機器人會發一條私信，包含物品、價格和你的提醒。每次越過傳送一條私信（下次之前價格必須先回到你的區間內），關注的冷卻時間依然適用。在關注列表中取消勾選 **Send me a Discord DM when a watched price crosses my alert** 即可關閉。
 - **Game achievements**: the bot can show a member their dungeon runs and specialization levels.
 - **Your week**: one page with what you finished and what is coming up.
+- **Streaming now**: see which community members are live on Twitch.
 - **Base ratings**: members rate shared bases from one to five stars.
 - **Event gallery**: approved event pictures in one place.
 - **用 `/base` 在 Discord 檢視你的基地**：機器人新的 `/base` 命令根據與 **Base upkeep** 相同的讀數，顯示你每個基地的水量、預計何時用完以及發電機燃料何時耗盡。

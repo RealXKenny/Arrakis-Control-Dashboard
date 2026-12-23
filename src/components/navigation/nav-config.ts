@@ -456,6 +456,14 @@ export const NAVIGATION_ITEMS: readonly NavigationItem[] = [
             description: 'Pictures from community events.',
             order: 54,
           },
+          {
+            id: 'streaming',
+            label: 'Streaming now',
+            href: '/streaming',
+            icon: 'chat',
+            description: 'Community members who are live on Twitch.',
+            order: 55,
+          },
         ],
       },
       {

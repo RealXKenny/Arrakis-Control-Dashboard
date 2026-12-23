@@ -29,3 +29,7 @@ Administrators open signups on `/tournaments`, members join, and **Start** draws
 ## Base ratings
 
 A shared base's page shows its average rating. Any member who can open the listing gives it one to five stars and can change it later; owners cannot rate their own base.
+
+## Streaming now
+
+`/streaming` lists the community's Twitch channels that are live, refreshed at most once a minute. The owner sets `TWITCH_CHANNELS`, `TWITCH_CLIENT_ID` and `TWITCH_CLIENT_SECRET`; without them the page says it is not set up.

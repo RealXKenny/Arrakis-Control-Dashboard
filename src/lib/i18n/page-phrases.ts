@@ -10263,4 +10263,18 @@ export const PAGE_ROWS: ReadonlyArray<readonly [en: string, de: string, fr: stri
     'Deine Bewertung konnte nicht gespeichert werden.',
     'Impossible d’enregistrer votre note.',
   ],
+  ['Streaming now', 'Jetzt live', 'En direct'],
+  [
+    'Community members who are live on Twitch.',
+    'Community-Mitglieder, die auf Twitch live sind.',
+    'Membres de la communauté en direct sur Twitch.',
+  ],
+  ['Streaming is not set up', 'Streaming ist nicht eingerichtet', 'Le streaming n’est pas configuré'],
+  [
+    'The owner can list the community’s Twitch channels to show them here.',
+    'Der Besitzer kann die Twitch-Kanäle der Community hinterlegen.',
+    'Le propriétaire peut indiquer les chaînes Twitch de la communauté.',
+  ],
+  ['Twitch could not be read', 'Twitch konnte nicht gelesen werden', 'Impossible de lire Twitch'],
+  ['Nobody is live right now.', 'Gerade ist niemand live.', 'Personne n’est en direct.'],
 ];

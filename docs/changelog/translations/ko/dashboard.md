@@ -28,6 +28,7 @@
 - **Builds, loans, tournaments and clips**: four new community pages, shared with Discord.
 - **Game achievements**: the bot can show a member their dungeon runs and specialization levels.
 - **Your week**: one page with what you finished and what is coming up.
+- **Streaming now**: see which community members are live on Twitch.
 - **Base ratings**: members rate shared bases from one to five stars.
 - **Event gallery**: approved event pictures in one place.
 - **Base upkeep**: guild officers see which member bases are running low on power.
@@ -395,12 +396,14 @@
 - **스태프 대시보드의 봇 수치**: 봇 2.0.24와 함께 **모더레이터 대시보드**는 열린 Discord 티켓과 담당자 없는 티켓, 하루별·카테고리별 티켓, 닫기까지의 중앙값 시간, 허니팟 적발 수, 대기 중인 스태프 지원서를 보여 줍니다. **관리자 대시보드**는 Discord 멤버 수와 온라인 수, 하루별 보관된 메시지, 열린 티켓, 제안, 진행 중인 경품 행사, 레벨이 있는 멤버, 대기 중인 알림, 개인 음성 채널을 보여 줍니다. 봇은 숫자만 5분마다 새 봇 API 경로 `POST /api/v1/bot/stats`(체크인과 같은 `BOT_API_TOKEN`)로 보냅니다. 봇이 아직 보내지 않았거나 멈추면 패널에 표시됩니다.
 - **Game achievements**: the bot can show a member their dungeon runs and specialization levels.
 - **Your week**: one page with what you finished and what is coming up.
+- **Streaming now**: see which community members are live on Twitch.
 - **Base ratings**: members rate shared bases from one to five stars.
 - **Event gallery**: approved event pictures in one place.
 - **기지 관리가 스스로 확인됩니다**: 최신 상태로 유지하려고 **Base upkeep**을 열 필요가 없어졌습니다. 대시보드는 로그인한 모든 멤버 기지의 물과 발전기 남은 시간을 약 30분마다 스스로 확인하므로 관리 수신함은 열자마자 준비되어 있고(바로 측정하려면 **Refresh readings**를 누르세요), 물 기록 차트도 방문 사이에 채워집니다. 기지의 물이나 발전기 남은 시간이 알림 기준(물 10%와 발전기 24시간, 또는 **Base plans**에서 정한 내 기준)까지 떨어지면 Discord 봇이 어느 기지에 물이나 연료가 필요한지, 발전기가 언제 멈출 것으로 예상되는지 DM 한 통을 보내고, 위급해지면 한 통 더 보냅니다. 기지를 다시 채울 때까지 반복되지 않습니다. DM을 끄려면 관리 수신함에서 **Send me a Discord DM when water or generator runtime gets low** 체크를 해제하세요.
 - **Discord DM으로 받는 마켓 가격 알림**: **Market planner** 관심 목록의 가격 알림은 더 이상 매물을 확인할 때까지 기다리지 않습니다. 대시보드는 약 10분마다 관심 아이템마다 최저 판매가를 확인하고, 가격이 하한 알림까지 내려가거나 상한 알림까지 오르면 Discord 봇이 아이템, 가격, 알림 기준이 담긴 DM 한 통을 보냅니다. 기준을 넘을 때마다 DM 한 통이며(다음 알림 전에 가격이 범위 안으로 돌아와야 함) 관심 항목의 재사용 대기시간도 그대로 적용됩니다. 끄려면 관심 목록에서 **Send me a Discord DM when a watched price crosses my alert** 체크를 해제하세요.
 - **Game achievements**: the bot can show a member their dungeon runs and specialization levels.
 - **Your week**: one page with what you finished and what is coming up.
+- **Streaming now**: see which community members are live on Twitch.
 - **Base ratings**: members rate shared bases from one to five stars.
 - **Event gallery**: approved event pictures in one place.
 - **`/base`로 Discord에서 내 기지 확인**: 봇의 새 `/base` 명령은 **Base upkeep**과 같은 값으로 각 기지의 물, 물이 바닥날 예상 시각, 발전기 연료가 떨어지는 시각을 보여 줍니다.

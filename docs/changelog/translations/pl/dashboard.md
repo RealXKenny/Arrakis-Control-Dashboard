@@ -28,6 +28,7 @@
 - **Builds, loans, tournaments and clips**: four new community pages, shared with Discord.
 - **Game achievements**: the bot can show a member their dungeon runs and specialization levels.
 - **Your week**: one page with what you finished and what is coming up.
+- **Streaming now**: see which community members are live on Twitch.
 - **Base ratings**: members rate shared bases from one to five stars.
 - **Event gallery**: approved event pictures in one place.
 - **Base upkeep**: guild officers see which member bases are running low on power.
@@ -395,12 +396,14 @@
 - **Liczby z bota na panelach personelu**: z botem 2.0.24 **Panel Moderatora** pokazuje otwarte i nieprzejęte zgłoszenia na Discordzie, zgłoszenia dziennie i według kategorii, medianę czasu zamknięcia, złapanych przez honeypot i oczekujące podania do personelu. **Panel Admina** pokazuje członków Discorda i ilu jest online, zarchiwizowane wiadomości dziennie, otwarte zgłoszenia, sugestie, trwające giveawaye, członków z poziomami, oczekujące przypomnienia i prywatne pokoje głosowe. Bot wysyła tylko liczby, co 5 minut, na nową trasę API bota `POST /api/v1/bot/stats` (ten sam `BOT_API_TOKEN` co jego meldunek). Panel informuje, gdy bot jeszcze ich nie wysłał lub przestał.
 - **Game achievements**: the bot can show a member their dungeon runs and specialization levels.
 - **Your week**: one page with what you finished and what is coming up.
+- **Streaming now**: see which community members are live on Twitch.
 - **Base ratings**: members rate shared bases from one to five stars.
 - **Event gallery**: approved event pictures in one place.
 - **Opieka nad bazą sprawdza się sama**: nie musisz już otwierać **Base upkeep**, żeby był aktualny. Panel sam sprawdza mniej więcej co 30 minut wodę i czas pracy generatora w bazach każdego zalogowanego członka, więc skrzynka opieki jest gotowa od razu po otwarciu (naciśnij **Refresh readings**, by uzyskać odczyt teraz), a wykres historii wody uzupełnia się także między wizytami. Jeśli woda lub czas pracy generatora w bazie spadnie do twojego progu (10% wody i 24 godziny generatora albo twoje własne progi z **Base plans**), bot Discorda wysyła ci jedną DM z informacją, która baza potrzebuje wody lub paliwa i kiedy generator prawdopodobnie się wyczerpie, oraz jeszcze jedną, gdy sytuacja stanie się krytyczna. Nic się nie powtarza, dopóki baza nie zostanie uzupełniona. Odznacz **Send me a Discord DM when water or generator runtime gets low** w skrzynce opieki, aby wyłączyć te wiadomości.
 - **Alerty cen rynkowych przez DM na Discordzie**: alerty cenowe z listy obserwowanych w **Market planner** nie czekają już, aż sprawdzisz oferty. Panel mniej więcej co 10 minut sprawdza najniższą cenę ofertową każdego obserwowanego przedmiotu, a gdy spadnie ona do twojego dolnego alertu lub wzrośnie do górnego, bot Discorda wysyła ci jedną DM z przedmiotem, ceną i twoim alertem. Każde przekroczenie to jedna DM (cena musi wrócić do twojego zakresu przed następnym) i nadal obowiązuje czas odnowienia obserwacji. Odznacz **Send me a Discord DM when a watched price crosses my alert** na liście obserwowanych, aby je wyłączyć.
 - **Game achievements**: the bot can show a member their dungeon runs and specialization levels.
 - **Your week**: one page with what you finished and what is coming up.
+- **Streaming now**: see which community members are live on Twitch.
 - **Base ratings**: members rate shared bases from one to five stars.
 - **Event gallery**: approved event pictures in one place.
 - **Twoje bazy na Discordzie z `/base`**: nowa komenda bota `/base` pokazuje wodę w każdej z twoich baz, kiedy prawdopodobnie się skończy i kiedy skończy się paliwo w generatorze, na podstawie tych samych odczytów co **Base upkeep**.

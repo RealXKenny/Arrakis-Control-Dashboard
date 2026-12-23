@@ -452,6 +452,10 @@
     "gallery": {
       "label": "Галерея событий",
       "description": "Снимки с событий сообщества."
+    },
+    "streaming": {
+      "label": "Сейчас в эфире",
+      "description": "Участники сообщества в эфире на Twitch."
     }
   },
   "phrases": {
@@ -5812,6 +5816,12 @@
     "Rating": "Оценка",
     "No ratings yet.": "Оценок пока нет.",
     "Rate": "Оценить",
-    "Your rating could not be saved.": "Не удалось сохранить оценку."
+    "Your rating could not be saved.": "Не удалось сохранить оценку.",
+    "Streaming now": "Сейчас в эфире",
+    "Community members who are live on Twitch.": "Участники сообщества в эфире на Twitch.",
+    "Streaming is not set up": "Стримы не настроены",
+    "The owner can list the community’s Twitch channels to show them here.": "Владелец может указать Twitch-каналы сообщества.",
+    "Twitch could not be read": "Не удалось получить данные Twitch",
+    "Nobody is live right now.": "Сейчас никто не в эфире."
   }
 }

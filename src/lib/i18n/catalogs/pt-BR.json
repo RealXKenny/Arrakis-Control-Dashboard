@@ -452,6 +452,10 @@
     "gallery": {
       "label": "Galeria de eventos",
       "description": "Imagens dos eventos da comunidade."
+    },
+    "streaming": {
+      "label": "Ao vivo agora",
+      "description": "Membros da comunidade ao vivo na Twitch."
     }
   },
   "phrases": {
@@ -5812,6 +5816,12 @@
     "Rating": "Avaliação",
     "No ratings yet.": "Ainda sem avaliações.",
     "Rate": "Avaliar",
-    "Your rating could not be saved.": "Não foi possível salvar a avaliação."
+    "Your rating could not be saved.": "Não foi possível salvar a avaliação.",
+    "Streaming now": "Ao vivo agora",
+    "Community members who are live on Twitch.": "Membros da comunidade ao vivo na Twitch.",
+    "Streaming is not set up": "A transmissão não está configurada",
+    "The owner can list the community’s Twitch channels to show them here.": "O dono pode listar os canais da Twitch da comunidade.",
+    "Twitch could not be read": "Não foi possível ler a Twitch",
+    "Nobody is live right now.": "Ninguém está ao vivo agora."
   }
 }

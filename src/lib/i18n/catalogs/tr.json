@@ -452,6 +452,10 @@
     "gallery": {
       "label": "Etkinlik galerisi",
       "description": "Topluluk etkinliklerinden görseller."
+    },
+    "streaming": {
+      "label": "Şu an yayında",
+      "description": "Twitch’te yayında olan topluluk üyeleri."
     }
   },
   "phrases": {
@@ -5812,6 +5816,12 @@
     "Rating": "Puan",
     "No ratings yet.": "Henüz puan yok.",
     "Rate": "Puanla",
-    "Your rating could not be saved.": "Puanın kaydedilemedi."
+    "Your rating could not be saved.": "Puanın kaydedilemedi.",
+    "Streaming now": "Şu an yayında",
+    "Community members who are live on Twitch.": "Twitch’te yayında olan topluluk üyeleri.",
+    "Streaming is not set up": "Yayın kurulu değil",
+    "The owner can list the community’s Twitch channels to show them here.": "Sahip topluluğun Twitch kanallarını ekleyebilir.",
+    "Twitch could not be read": "Twitch okunamadı",
+    "Nobody is live right now.": "Şu an kimse yayında değil."
   }
 }
