@@ -119,12 +119,13 @@
       "project": "bot",
       "number": 100,
       "title": "Suggestions linked to roadmap",
-      "status": "planned",
+      "status": "released",
       "target": "2027-03",
       "summary": "Connect /suggestions with the roadmap, so members can see when their suggestion became a planned item and follow its progress.",
       "area": "community",
       "kind": "feature",
-      "related": ["ee7f2f14"]
+      "related": ["ee7f2f14"],
+      "version": "3.0.2"
     },
     {
       "id": "7f58c69c",
