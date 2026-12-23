@@ -73,6 +73,8 @@ import staffRolesRoute from '../../src/pages/api/v1/bot/staff-roles';
 import statsRoute from '../../src/pages/api/v1/bot/stats';
 import weeklyRoute from '../../src/pages/api/v1/bot/weekly-leaderboards';
 import jobsRoute from '../../src/pages/api/v1/bot/jobs';
+import awardsRoute from '../../src/pages/api/v1/bot/awards';
+import { changeBoard, readBoard } from '../../src/features/community/server/store';
 import { changeJobs, readJobs } from '../../src/features/jobs/server/store';
 import upkeepAlertsRoute from '../../src/pages/api/v1/bot/upkeep-alerts';
 import marketHistoryRoute from '../../src/pages/api/v1/bot/market-history';
@@ -159,6 +161,7 @@ const TOKEN = 'independent-bot-credential-32-characters';
 const NOW = Date.parse('2026-12-08T20:00:00.000Z');
 
 vi.mock('../../src/features/jobs/server/store', () => ({ readJobs: vi.fn(), changeJobs: vi.fn() }));
+vi.mock('../../src/features/community/server/store', () => ({ readBoard: vi.fn(), changeBoard: vi.fn() }));
 vi.mock('../../src/config/env', () => ({
   getServerEnv: () => ({
     NODE_ENV: 'test',
@@ -1535,6 +1538,23 @@ describe('POST /api/v1/bot/jobs', () => {
     await expectExample(jobsRoute, 'jobs.json', 'list');
     vi.mocked(changeJobs).mockRejectedValue(new AppError('That job is not open.', 409, 'JOB_REFUSED', true));
     await expectExample(jobsRoute, 'jobs.json', 'refused');
+  });
+});
+
+describe('POST /api/v1/bot/awards', () => {
+  it('hides results while voting is open and passes on a refusal', async () => {
+    vi.mocked(readBoard).mockResolvedValue({
+      revision: 'r',
+      announcements: [],
+      spotlights: [],
+      rivalries: [],
+      awards: [{ id: 'a1b2c3d4', title: 'Best builder', open: true, votes: { '100000000000000002': 'Chani' } }],
+    });
+    await expectExample(awardsRoute, 'awards.json', 'list');
+    vi.mocked(changeBoard).mockRejectedValue(
+      new AppError('Voting has already closed for this award.', 409, 'BOARD_REFUSED', true),
+    );
+    await expectExample(awardsRoute, 'awards.json', 'refused');
   });
 });
 

@@ -15,3 +15,5 @@ Votes are stored in Redis and are never sent to other members.
 ## Spotlight and rivalries
 
 The announcements page also shows member spotlights (the 20 newest) and up to 10 friendly rivalries with their score. Administrators add them and change scores. The bot posts its own thank-you with `/spotlight`; the two are not synced.
+
+Members can also vote from Discord with `/award list` and `/award vote`.

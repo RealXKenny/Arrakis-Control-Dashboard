@@ -42,6 +42,7 @@ edit this page by hand. What each route takes and returns is in the other pages 
 | `/api/server/status`                                                           | GET               | `src/pages/api/server/status/index.ts`                                                         |
 | `/api/session`                                                                 | GET               | `src/pages/api/session.ts`                                                                     |
 | `/api/v1/bot/achievements`                                                     | POST              | `src/pages/api/v1/bot/achievements.ts`                                                         |
+| `/api/v1/bot/awards`                                                           | POST              | `src/pages/api/v1/bot/awards.ts`                                                               |
 | `/api/v1/bot/bank`                                                             | POST              | `src/pages/api/v1/bot/bank.ts`                                                                 |
 | `/api/v1/bot/bank-trades`                                                      | POST              | `src/pages/api/v1/bot/bank-trades.ts`                                                          |
 | `/api/v1/bot/base-backups`                                                     | POST              | `src/pages/api/v1/bot/base-backups.ts`                                                         |

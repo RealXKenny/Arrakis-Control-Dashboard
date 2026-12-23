@@ -442,12 +442,13 @@
       "project": "bot",
       "number": 165,
       "title": "Mentor threads",
-      "status": "planned",
+      "status": "released",
       "target": "2027-07",
       "summary": "Threads where an experienced player helps a newcomer, giving new members a clear place to ask questions. Pairs with mentor matching on the dashboard.",
       "area": "community",
       "kind": "feature",
-      "related": ["b44a03d6"]
+      "related": ["b44a03d6"],
+      "version": "3.0.2"
     },
     {
       "id": "6684cc04",
@@ -1296,11 +1297,12 @@
       "project": "bot",
       "number": 239,
       "title": "Awards voting",
-      "status": "planned",
+      "status": "released",
       "target": "2027-12",
       "summary": "Members vote for community awards at the end of the year.",
       "area": "community",
-      "kind": "feature"
+      "kind": "feature",
+      "version": "3.0.2"
     },
     {
       "id": "41835d98",
