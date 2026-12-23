@@ -118,6 +118,14 @@ export type BotGuildDirectory = {
   receivedAt: number;
 };
 
+/** Pictures, GIFs and videos an announcement may carry, and the size of each. */
+export const ANNOUNCEMENT_FILE_LIMIT = 4;
+export const ANNOUNCEMENT_FILE_MAX_BYTES = 50 * 1024 * 1024;
+export const ANNOUNCEMENT_FILE_TYPES = 'image/png,image/jpeg,image/gif,image/webp,video/mp4,video/webm,video/quicktime';
+/** An uploaded file's id: a random UUID and the extension its content was recognised as. */
+export const ANNOUNCEMENT_FILE_ID =
+  /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\.(png|jpg|gif|webp|mp4|webm|mov)$/;
+
 /** Link buttons an announcement may carry: one Discord action row. */
 export const ANNOUNCEMENT_BUTTON_LIMIT = 5;
 

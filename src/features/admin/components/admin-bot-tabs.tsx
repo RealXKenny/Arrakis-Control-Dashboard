@@ -7,6 +7,9 @@ import { LocalTime } from '../../../components/ui/local-time';
 import { StatusBadge } from '../../../components/ui/status-badge';
 import {
   ANNOUNCEMENT_BUTTON_LIMIT,
+  ANNOUNCEMENT_FILE_LIMIT,
+  ANNOUNCEMENT_FILE_MAX_BYTES,
+  ANNOUNCEMENT_FILE_TYPES,
   ANNOUNCEMENT_TRANSLATE_LABEL,
   BOT_MODULES,
   MAX_SETTING_CHANNELS,
@@ -22,7 +25,7 @@ import {
   type BotSettingsChange,
   type ScheduledAnnouncement,
 } from '../../bot/control';
-import { adminInputClass } from './admin-client';
+import { adminInputClass, adminFetch } from './admin-client';
 
 /** A change sent to `/api/v2/admin/bot`, kept so it can be sent again after the step-up check. */
 export type BotChange = Record<string, unknown> & { action: string };
@@ -350,6 +353,9 @@ export function BotAnnouncements({ view, busy, send }: TabProps) {
   const [buttons, setButtons] = useState<Array<AnnouncementButton & { key: number }>>([]);
   const [nextKey, setNextKey] = useState(0);
   const [translate, setTranslate] = useState(true);
+  const [files, setFiles] = useState<File[]>([]);
+  const [uploading, setUploading] = useState(false);
+  const [fileProblem, setFileProblem] = useState<string | null>(null);
   // #152: empty means "send now"; otherwise a `datetime-local` value, read in this browser's time zone.
   const [when, setWhen] = useState('');
   const [timeProblem, setTimeProblem] = useState<string | null>(null);
@@ -385,7 +391,40 @@ export function BotAnnouncements({ view, busy, send }: TabProps) {
     [view.guild],
   );
 
+  function addFiles(picked: FileList | null) {
+    const all = [...files, ...Array.from(picked ?? [])];
+    setFileProblem(
+      all.length > ANNOUNCEMENT_FILE_LIMIT
+        ? phrase('Up to 4 files fit on one announcement.')
+        : all.some((file) => file.size > ANNOUNCEMENT_FILE_MAX_BYTES)
+          ? phrase('Each file can be at most 50 MB.')
+          : null,
+    );
+    setFiles(all.filter((file) => file.size <= ANNOUNCEMENT_FILE_MAX_BYTES).slice(0, ANNOUNCEMENT_FILE_LIMIT));
+  }
+
+  /** Uploads the chosen files and returns what the announcement names them by; null when one was refused. */
+  async function upload(): Promise<Array<{ id: string; name: string }> | null> {
+    const uploaded: Array<{ id: string; name: string }> = [];
+    for (const file of files) {
+      const form = new FormData();
+      form.set('file', file);
+      const answer = await adminFetch<{ id: string }>('/api/v2/admin/bot/files', form, 180_000);
+      if (!answer.ok) {
+        setFileProblem(phrase('error' in answer ? answer.error : 'The request failed. Try again.'));
+        return null;
+      }
+      uploaded.push({ id: answer.data.id, name: file.name.slice(0, 80) });
+    }
+    return uploaded;
+  }
+
   async function submit() {
+    setFileProblem(null);
+    setUploading(true);
+    const uploaded = await upload();
+    setUploading(false);
+    if (!uploaded) return;
     const saved = await send(
       {
         action: 'announce',
@@ -395,6 +434,7 @@ export function BotAnnouncements({ view, busy, send }: TabProps) {
         roleId: roleId || null,
         ...(buttons.length ? { buttons: buttons.map(({ label, url }) => ({ label, url })) } : {}),
         translate,
+        ...(uploaded.length ? { files: uploaded } : {}),
         ...(postAt !== null ? { postAt } : {}),
       },
       'announce',
@@ -406,6 +446,7 @@ export function BotAnnouncements({ view, busy, send }: TabProps) {
       setTitle('');
       setBody('');
       setButtons([]);
+      setFiles([]);
       pickTime('');
     }
   }
@@ -435,7 +476,7 @@ export function BotAnnouncements({ view, busy, send }: TabProps) {
           }}
         >
           <div className="grid gap-3 sm:grid-cols-2">
-            <label className="grid gap-1 text-sm text-sand-200">
+            <label className="grid min-w-0 grid-cols-1 gap-1 text-sm text-sand-200">
               <Phrase>{'Channel'}</Phrase>
               <select
                 className={adminInputClass}
@@ -451,7 +492,7 @@ export function BotAnnouncements({ view, busy, send }: TabProps) {
                 ))}
               </select>
             </label>
-            <label className="grid gap-1 text-sm text-sand-200">
+            <label className="grid min-w-0 grid-cols-1 gap-1 text-sm text-sand-200">
               <Phrase>{'Ping a role'}</Phrase>
               <select className={adminInputClass} value={roleId} onChange={(event) => setRoleId(event.target.value)}>
                 <option value="">{phrase('No ping')}</option>
@@ -486,6 +527,47 @@ export function BotAnnouncements({ view, busy, send }: TabProps) {
               {body.length} / {bodyLimit} · <Phrase>{'Discord formatting works here.'}</Phrase>
             </span>
           </label>
+          <fieldset className="grid gap-2">
+            <legend className="text-sm text-sand-200">
+              <Phrase>{'Pictures and videos'}</Phrase>
+            </legend>
+            <p className="text-xs text-sand-400">
+              <Phrase>{'Optional. Up to 4 files, 50 MB each: PNG, JPG, GIF, WebP, MP4, WebM or MOV.'}</Phrase>
+            </p>
+            <input
+              type="file"
+              className={`${adminInputClass} py-2`}
+              aria-label={phrase('Pictures and videos')}
+              accept={ANNOUNCEMENT_FILE_TYPES}
+              multiple
+              disabled={uploading || files.length >= ANNOUNCEMENT_FILE_LIMIT}
+              onChange={(event) => {
+                addFiles(event.target.files);
+                event.target.value = '';
+              }}
+            />
+            {files.map((file, index) => (
+              <div
+                key={`${file.name}-${index}`}
+                className="flex items-center justify-between gap-3 rounded-[9px] border border-sand-200/10 bg-obsidian-900/40 px-3 py-2 text-sm text-sand-200"
+              >
+                <span className="min-w-0 break-all">{file.name}</span>
+                <Button
+                  type="button"
+                  variant="ghost"
+                  disabled={uploading}
+                  onClick={() => setFiles((current) => current.filter((_, at) => at !== index))}
+                >
+                  <Phrase>{'Remove'}</Phrase>
+                </Button>
+              </div>
+            ))}
+            {fileProblem && (
+              <p role="alert" className="text-sm text-status-danger">
+                {fileProblem}
+              </p>
+            )}
+          </fieldset>
           <fieldset className="grid gap-2">
             <legend className="text-sm text-sand-200">
               <Phrase>{'Link buttons'}</Phrase>
@@ -592,7 +674,7 @@ export function BotAnnouncements({ view, busy, send }: TabProps) {
             timeProblem={timeProblem}
           />
           <div>
-            <Button type="submit" variant="primary" disabled={busy !== null || !channelId}>
+            <Button type="submit" variant="primary" disabled={uploading || busy !== null || !channelId}>
               {busy === 'announce' ? (
                 <Phrase>{'Saving…'}</Phrase>
               ) : postAt !== null ? (

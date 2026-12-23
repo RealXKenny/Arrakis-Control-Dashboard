@@ -7,6 +7,8 @@ import { readBotHeartbeat } from '../../server-status/server/bot-heartbeat';
 import { readBotStats } from '../../bot/server/bot-stats-store';
 import {
   ANNOUNCEMENT_BUTTON_LIMIT,
+  ANNOUNCEMENT_FILE_ID,
+  ANNOUNCEMENT_FILE_LIMIT,
   BOT_MODULE_IDS,
   MAX_SETTING_CHANNELS,
   PAUSE_HISTORY_LIMIT,
@@ -26,6 +28,7 @@ import {
   readScheduledAnnouncements,
   scheduleAnnouncement,
 } from '../../bot/server/scheduled-announcements';
+import { announcementFileSize } from '../../bot/server/announcement-files';
 import { findSettingsChange, readSettingsHistory, recordSettingsChange } from '../../bot/server/settings-history';
 import { createLogger } from '../../../lib/logger';
 import {
@@ -87,6 +90,11 @@ const actionSchema = z.discriminatedUnion('action', [
       buttons: z.array(linkButton).max(ANNOUNCEMENT_BUTTON_LIMIT).optional(),
       /** The bot's Translate button (private AI translation for members). On unless false; older pages send none. */
       translate: z.boolean().optional(),
+      /** Pictures and videos already uploaded to `/api/v2/admin/bot/files`, with the name to describe each. */
+      files: z
+        .array(z.object({ id: z.string().regex(ANNOUNCEMENT_FILE_ID), name: z.string().max(80) }).strict())
+        .max(ANNOUNCEMENT_FILE_LIMIT)
+        .optional(),
       /**
        * When to post it (#152), epoch milliseconds. Absent or null posts now. The time is checked against the server
        * clock in `apply`: at least SCHEDULE_MIN_LEAD_MS and at most SCHEDULE_MAX_LEAD_MS ahead.
@@ -249,6 +257,9 @@ async function apply(input: AdminBotAction, actor: string, level: StaffLevel): P
         if (!role || role.managed || role.id === guild.guildId)
           throw new AppError('Pick a role the bot can ping, or none.', 400, 'UNKNOWN_ROLE', true);
       }
+      for (const file of input.files ?? [])
+        if ((await announcementFileSize(file.id)) === null)
+          throw new AppError('A file is no longer there. Add it again.', 400, 'MISSING_FILE', true);
       const params = {
         channelId: input.channelId,
         title: input.title,
@@ -258,6 +269,7 @@ async function apply(input: AdminBotAction, actor: string, level: StaffLevel): P
         ...(input.buttons?.length ? { buttons: JSON.stringify(input.buttons) } : {}),
         // The bot adds its Translate button unless told `off`, so only the opt-out travels.
         ...(input.translate === false ? { translate: 'off' } : {}),
+        ...(input.files?.length ? { files: JSON.stringify(input.files) } : {}),
       };
       const summary = `${input.title} → #${channel.name}`;
       const details = {
@@ -265,6 +277,7 @@ async function apply(input: AdminBotAction, actor: string, level: StaffLevel): P
         role: input.roleId ?? 'none',
         buttons: input.buttons?.length ?? 0,
         translate: input.translate !== false,
+        files: input.files?.length ?? 0,
       };
       if (input.postAt !== undefined && input.postAt !== null) {
         // Scheduled (#152): the same params wait in the schedule and become this job at `postAt`.
