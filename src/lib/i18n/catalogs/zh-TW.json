@@ -416,6 +416,10 @@
     "staff-mod-tickets": {
       "label": "工單",
       "description": "查看並回覆支援工單、認領和關閉。"
+    },
+    "jobs": {
+      "label": "任務板",
+      "description": "發布委託和製作訂單，或接下一個。"
     }
   },
   "phrases": {
@@ -5606,6 +5610,22 @@
     "Download the roster, noticeboard, checklists, projects, requests, operations and polls you can see.": "下載你可查看的成員名單、公告欄、清單、專案、請求、行動和投票。",
     "Download as JSON": "下載 JSON",
     "Exported, but some sections could not be read.": "已匯出，但部分內容無法讀取。",
-    "Guild data exported.": "公會資料已匯出。"
+    "Guild data exported.": "公會資料已匯出。",
+    "Jobs board": "任務板",
+    "Post contracts and crafting orders, or take one on.": "發布委託和製作訂單，或接下一個。",
+    "Post contracts and crafting orders, or take one on. The same board as /job in Discord.": "發布或接取委託和訂單，與 Discord 中的 /job 是同一個任務板。",
+    "Contract": "委託",
+    "Crafting order": "製作訂單",
+    "Post a job": "發布任務",
+    "What you need": "你需要什麼",
+    "Reward": "報酬",
+    "The board does not hold or pay rewards. Settle them between yourselves.": "任務板不保管也不發放報酬，請自行結算。",
+    "Post job": "發布",
+    "Loading jobs": "正在載入任務",
+    "No jobs yet. Post the first one.": "還沒有任務。發布第一個吧。",
+    "Take job": "接取",
+    "Release job": "放棄",
+    "Cancel job": "取消任務",
+    "Unable to load the jobs board.": "無法載入任務板。"
   }
 }

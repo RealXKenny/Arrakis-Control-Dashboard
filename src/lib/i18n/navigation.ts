@@ -85,6 +85,7 @@ export const NAVIGATION_DE: NavigationText = {
     label: 'Community-Kalender',
     description: 'Events, deine Zusagen und geplante Neustarts.',
   },
+  jobs: { label: 'Auftragsbörse', description: 'Aufträge und Bestellungen einstellen oder annehmen.' },
   'community-assistance': {
     label: 'Spielerhilfe',
     description: 'Bitte um Hilfe oder hilf freiwillig einem anderen Spieler.',
@@ -340,6 +341,7 @@ export const NAVIGATION_FR: NavigationText = {
     label: 'Calendrier communautaire',
     description: 'Événements, vos engagements et redémarrages prévus.',
   },
+  jobs: { label: 'Tableau des tâches', description: 'Publiez des contrats et des commandes, ou prenez-en un.' },
   'community-assistance': {
     label: 'Aide aux joueurs',
     description: "Demandez de l'aide ou proposez d'aider un autre joueur.",

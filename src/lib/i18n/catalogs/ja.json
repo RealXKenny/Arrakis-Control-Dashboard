@@ -416,6 +416,10 @@
     "staff-mod-tickets": {
       "label": "チケット",
       "description": "サポートチケットの確認、返信、担当、終了。"
+    },
+    "jobs": {
+      "label": "依頼掲示板",
+      "description": "依頼や製作注文を投稿したり、引き受けたりします。"
     }
   },
   "phrases": {
@@ -5606,6 +5610,22 @@
     "Download the roster, noticeboard, checklists, projects, requests, operations and polls you can see.": "閲覧できる名簿、掲示板、チェックリスト、プロジェクト、依頼、作戦、投票をダウンロードします。",
     "Download as JSON": "JSONでダウンロード",
     "Exported, but some sections could not be read.": "書き出しましたが、一部のセクションを読み取れませんでした。",
-    "Guild data exported.": "ギルドデータを書き出しました。"
+    "Guild data exported.": "ギルドデータを書き出しました。",
+    "Jobs board": "依頼掲示板",
+    "Post contracts and crafting orders, or take one on.": "依頼や製作注文を投稿したり、引き受けたりします。",
+    "Post contracts and crafting orders, or take one on. The same board as /job in Discord.": "依頼や製作注文を投稿・受注します。Discord の /job と同じ掲示板です。",
+    "Contract": "依頼",
+    "Crafting order": "製作注文",
+    "Post a job": "依頼を投稿",
+    "What you need": "必要なもの",
+    "Reward": "報酬",
+    "The board does not hold or pay rewards. Settle them between yourselves.": "掲示板は報酬を預かりも支払いもしません。当事者間で受け渡してください。",
+    "Post job": "投稿する",
+    "Loading jobs": "依頼を読み込み中",
+    "No jobs yet. Post the first one.": "依頼はまだありません。最初の依頼を投稿しましょう。",
+    "Take job": "引き受ける",
+    "Release job": "手放す",
+    "Cancel job": "依頼を取り消す",
+    "Unable to load the jobs board.": "依頼掲示板を読み込めません。"
   }
 }

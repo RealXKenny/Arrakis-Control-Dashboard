@@ -109,6 +109,7 @@ describe('unified navigation configuration', () => {
       '/guilds',
       '/guild',
       '/chat',
+      '/jobs',
       '/help',
       '/reports',
       '/events',

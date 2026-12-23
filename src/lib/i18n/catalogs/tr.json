@@ -416,6 +416,10 @@
     "staff-mod-tickets": {
       "label": "Destek talepleri",
       "description": "Destek taleplerini okuyun, yanıtlayın, üstlenin ve kapatın."
+    },
+    "jobs": {
+      "label": "İş panosu",
+      "description": "Sözleşme ve sipariş ver ya da birini üstlen."
     }
   },
   "phrases": {
@@ -5606,6 +5610,22 @@
     "Download the roster, noticeboard, checklists, projects, requests, operations and polls you can see.": "Görebildiğin kadroyu, duyuru panosunu, listeleri, projeleri, istekleri, operasyonları ve anketleri indir.",
     "Download as JSON": "JSON olarak indir",
     "Exported, but some sections could not be read.": "Dışa aktarıldı, ancak bazı bölümler okunamadı.",
-    "Guild data exported.": "Lonca verileri dışa aktarıldı."
+    "Guild data exported.": "Lonca verileri dışa aktarıldı.",
+    "Jobs board": "İş panosu",
+    "Post contracts and crafting orders, or take one on.": "Sözleşme ve sipariş ver ya da birini üstlen.",
+    "Post contracts and crafting orders, or take one on. The same board as /job in Discord.": "Sözleşme ve sipariş ver ya da al. Discord’daki /job ile aynı pano.",
+    "Contract": "Sözleşme",
+    "Crafting order": "Üretim siparişi",
+    "Post a job": "İş ver",
+    "What you need": "Neye ihtiyacın var",
+    "Reward": "Ödül",
+    "The board does not hold or pay rewards. Settle them between yourselves.": "Pano ödül tutmaz veya ödemez. Aranızda halledin.",
+    "Post job": "Yayınla",
+    "Loading jobs": "İşler yükleniyor",
+    "No jobs yet. Post the first one.": "Henüz iş yok. İlkini sen ver.",
+    "Take job": "İşi al",
+    "Release job": "Bırak",
+    "Cancel job": "İşi iptal et",
+    "Unable to load the jobs board.": "İş panosu yüklenemedi."
   }
 }

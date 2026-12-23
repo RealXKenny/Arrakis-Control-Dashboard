@@ -416,6 +416,10 @@
     "staff-mod-tickets": {
       "label": "Tickets",
       "description": "Ler e responder tickets, assumi-los e fechá-los."
+    },
+    "jobs": {
+      "label": "Quadro de trabalhos",
+      "description": "Publique contratos e pedidos ou aceite um."
     }
   },
   "phrases": {
@@ -5606,6 +5610,22 @@
     "Download the roster, noticeboard, checklists, projects, requests, operations and polls you can see.": "Baixe a lista de membros, mural, listas, projetos, pedidos, operações e enquetes que você pode ver.",
     "Download as JSON": "Baixar como JSON",
     "Exported, but some sections could not be read.": "Exportado, mas algumas seções não puderam ser lidas.",
-    "Guild data exported.": "Dados da guilda exportados."
+    "Guild data exported.": "Dados da guilda exportados.",
+    "Jobs board": "Quadro de trabalhos",
+    "Post contracts and crafting orders, or take one on.": "Publique contratos e pedidos ou aceite um.",
+    "Post contracts and crafting orders, or take one on. The same board as /job in Discord.": "Publique ou aceite contratos e pedidos. O mesmo quadro que /job no Discord.",
+    "Contract": "Contrato",
+    "Crafting order": "Pedido de fabricação",
+    "Post a job": "Publicar trabalho",
+    "What you need": "Do que você precisa",
+    "Reward": "Recompensa",
+    "The board does not hold or pay rewards. Settle them between yourselves.": "O quadro não guarda nem paga recompensas. Acertem entre vocês.",
+    "Post job": "Publicar",
+    "Loading jobs": "Carregando trabalhos",
+    "No jobs yet. Post the first one.": "Ainda não há trabalhos. Publique o primeiro.",
+    "Take job": "Aceitar",
+    "Release job": "Liberar",
+    "Cancel job": "Cancelar trabalho",
+    "Unable to load the jobs board.": "Não foi possível carregar o quadro."
   }
 }

@@ -416,6 +416,10 @@
     "staff-mod-tickets": {
       "label": "工单",
       "description": "查看并回复支持工单、认领和关闭。"
+    },
+    "jobs": {
+      "label": "任务板",
+      "description": "发布委托和制作订单，或接下一个。"
     }
   },
   "phrases": {
@@ -5606,6 +5610,22 @@
     "Download the roster, noticeboard, checklists, projects, requests, operations and polls you can see.": "下载你可查看的成员名单、公告栏、清单、项目、请求、行动和投票。",
     "Download as JSON": "下载 JSON",
     "Exported, but some sections could not be read.": "已导出，但部分内容无法读取。",
-    "Guild data exported.": "公会数据已导出。"
+    "Guild data exported.": "公会数据已导出。",
+    "Jobs board": "任务板",
+    "Post contracts and crafting orders, or take one on.": "发布委托和制作订单，或接下一个。",
+    "Post contracts and crafting orders, or take one on. The same board as /job in Discord.": "发布或接取委托和订单，与 Discord 中的 /job 是同一个任务板。",
+    "Contract": "委托",
+    "Crafting order": "制作订单",
+    "Post a job": "发布任务",
+    "What you need": "你需要什么",
+    "Reward": "报酬",
+    "The board does not hold or pay rewards. Settle them between yourselves.": "任务板不保管也不发放报酬，请自行结算。",
+    "Post job": "发布",
+    "Loading jobs": "正在加载任务",
+    "No jobs yet. Post the first one.": "还没有任务。发布第一个吧。",
+    "Take job": "接取",
+    "Release job": "放弃",
+    "Cancel job": "取消任务",
+    "Unable to load the jobs board.": "无法加载任务板。"
   }
 }

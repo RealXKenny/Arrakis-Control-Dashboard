@@ -416,6 +416,10 @@
     "staff-mod-tickets": {
       "label": "Тикеты",
       "description": "Читать тикеты и отвечать, брать в работу и закрывать."
+    },
+    "jobs": {
+      "label": "Доска заданий",
+      "description": "Публикуйте контракты и заказы или берите их."
     }
   },
   "phrases": {
@@ -5606,6 +5610,22 @@
     "Download the roster, noticeboard, checklists, projects, requests, operations and polls you can see.": "Скачайте состав, доску объявлений, списки, проекты, запросы, операции и опросы, которые вам доступны.",
     "Download as JSON": "Скачать в JSON",
     "Exported, but some sections could not be read.": "Экспорт выполнен, но часть разделов прочитать не удалось.",
-    "Guild data exported.": "Данные гильдии экспортированы."
+    "Guild data exported.": "Данные гильдии экспортированы.",
+    "Jobs board": "Доска заданий",
+    "Post contracts and crafting orders, or take one on.": "Публикуйте контракты и заказы или берите их.",
+    "Post contracts and crafting orders, or take one on. The same board as /job in Discord.": "Контракты и заказы. Та же доска, что и /job в Discord.",
+    "Contract": "Контракт",
+    "Crafting order": "Заказ на изготовление",
+    "Post a job": "Новое задание",
+    "What you need": "Что нужно",
+    "Reward": "Награда",
+    "The board does not hold or pay rewards. Settle them between yourselves.": "Доска не хранит и не выплачивает награды. Рассчитывайтесь сами.",
+    "Post job": "Опубликовать",
+    "Loading jobs": "Загрузка заданий",
+    "No jobs yet. Post the first one.": "Заданий пока нет. Создайте первое.",
+    "Take job": "Взять",
+    "Release job": "Освободить",
+    "Cancel job": "Отменить задание",
+    "Unable to load the jobs board.": "Не удалось загрузить доску заданий."
   }
 }

@@ -416,6 +416,10 @@
     "staff-mod-tickets": {
       "label": "Ticket",
       "description": "Leggi e rispondi ai ticket, prendili in carico e chiudili."
+    },
+    "jobs": {
+      "label": "Bacheca dei lavori",
+      "description": "Pubblica contratti e ordini o accettane uno."
     }
   },
   "phrases": {
@@ -5606,6 +5610,22 @@
     "Download the roster, noticeboard, checklists, projects, requests, operations and polls you can see.": "Scarica membri, bacheca, liste, progetti, richieste, operazioni e sondaggi che puoi vedere.",
     "Download as JSON": "Scarica in JSON",
     "Exported, but some sections could not be read.": "Esportato, ma non è stato possibile leggere alcune sezioni.",
-    "Guild data exported.": "Dati della gilda esportati."
+    "Guild data exported.": "Dati della gilda esportati.",
+    "Jobs board": "Bacheca dei lavori",
+    "Post contracts and crafting orders, or take one on.": "Pubblica contratti e ordini o accettane uno.",
+    "Post contracts and crafting orders, or take one on. The same board as /job in Discord.": "Pubblica o accetta contratti e ordini. La stessa bacheca di /job su Discord.",
+    "Contract": "Contratto",
+    "Crafting order": "Ordine di fabbricazione",
+    "Post a job": "Pubblica un lavoro",
+    "What you need": "Cosa ti serve",
+    "Reward": "Ricompensa",
+    "The board does not hold or pay rewards. Settle them between yourselves.": "La bacheca non custodisce né paga ricompense. Accordatevi tra voi.",
+    "Post job": "Pubblica",
+    "Loading jobs": "Caricamento dei lavori",
+    "No jobs yet. Post the first one.": "Ancora nessun lavoro. Pubblica il primo.",
+    "Take job": "Accetta lavoro",
+    "Release job": "Rilascia lavoro",
+    "Cancel job": "Annulla lavoro",
+    "Unable to load the jobs board.": "Impossibile caricare la bacheca."
   }
 }

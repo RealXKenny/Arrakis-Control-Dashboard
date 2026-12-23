@@ -416,6 +416,10 @@
     "staff-mod-tickets": {
       "label": "Zgłoszenia",
       "description": "Czytaj i odpowiadaj na zgłoszenia, przejmuj je i zamykaj."
+    },
+    "jobs": {
+      "label": "Tablica zleceń",
+      "description": "Dodawaj zlecenia i zamówienia albo je przyjmuj."
     }
   },
   "phrases": {
@@ -5606,6 +5610,22 @@
     "Download the roster, noticeboard, checklists, projects, requests, operations and polls you can see.": "Pobierz skład, tablicę ogłoszeń, listy, projekty, prośby, operacje i ankiety, które widzisz.",
     "Download as JSON": "Pobierz jako JSON",
     "Exported, but some sections could not be read.": "Wyeksportowano, ale części sekcji nie udało się odczytać.",
-    "Guild data exported.": "Wyeksportowano dane gildii."
+    "Guild data exported.": "Wyeksportowano dane gildii.",
+    "Jobs board": "Tablica zleceń",
+    "Post contracts and crafting orders, or take one on.": "Dodawaj zlecenia i zamówienia albo je przyjmuj.",
+    "Post contracts and crafting orders, or take one on. The same board as /job in Discord.": "Dodawaj lub przyjmuj zlecenia. Ta sama tablica co /job na Discordzie.",
+    "Contract": "Kontrakt",
+    "Crafting order": "Zamówienie na wytwarzanie",
+    "Post a job": "Dodaj zlecenie",
+    "What you need": "Czego potrzebujesz",
+    "Reward": "Nagroda",
+    "The board does not hold or pay rewards. Settle them between yourselves.": "Tablica nie przechowuje ani nie wypłaca nagród. Rozliczcie się między sobą.",
+    "Post job": "Dodaj",
+    "Loading jobs": "Ładowanie zleceń",
+    "No jobs yet. Post the first one.": "Brak zleceń. Dodaj pierwsze.",
+    "Take job": "Przyjmij",
+    "Release job": "Zwolnij",
+    "Cancel job": "Anuluj zlecenie",
+    "Unable to load the jobs board.": "Nie można wczytać tablicy zleceń."
   }
 }

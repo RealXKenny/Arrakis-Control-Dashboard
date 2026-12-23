@@ -65,6 +65,7 @@ edit this page by hand. What each route takes and returns is in the other pages 
 | `/api/v1/bot/guild-wars-report`                                                | GET               | `src/pages/api/v1/bot/guild-wars-report.ts`                                                    |
 | `/api/v1/bot/hall-of-fame`                                                     | GET               | `src/pages/api/v1/bot/hall-of-fame.ts`                                                         |
 | `/api/v1/bot/heartbeat`                                                        | POST              | `src/pages/api/v1/bot/heartbeat.ts`                                                            |
+| `/api/v1/bot/jobs`                                                             | POST              | `src/pages/api/v1/bot/jobs.ts`                                                                 |
 | `/api/v1/bot/language`                                                         | POST              | `src/pages/api/v1/bot/language.ts`                                                             |
 | `/api/v1/bot/languages`                                                        | GET               | `src/pages/api/v1/bot/languages.ts`                                                            |
 | `/api/v1/bot/market-history`                                                   | GET               | `src/pages/api/v1/bot/market-history.ts`                                                       |
@@ -84,12 +85,10 @@ edit this page by hand. What each route takes and returns is in the other pages 
 | `/api/v1/bot/streaks`                                                          | POST              | `src/pages/api/v1/bot/streaks.ts`                                                              |
 | `/api/v1/bot/ticket-transcripts`                                               | POST              | `src/pages/api/v1/bot/ticket-transcripts.ts`                                                   |
 | `/api/v1/bot/tickets`                                                          | POST              | `src/pages/api/v1/bot/tickets.ts`                                                              |
-| `/api/v1/bot/jobs`                                                             | POST              | `src/pages/api/v1/bot/jobs.ts`                                                                 |
 | `/api/v1/bot/upkeep-alerts`                                                    | POST              | `src/pages/api/v1/bot/upkeep-alerts.ts`                                                        |
 | `/api/v1/bot/weekly-leaderboards`                                              | GET               | `src/pages/api/v1/bot/weekly-leaderboards.ts`                                                  |
 | `/api/v1/bot/whereami`                                                         | GET               | `src/pages/api/v1/bot/whereami.ts`                                                             |
 | `/api/v1/bot/world`                                                            | GET               | `src/pages/api/v1/bot/world.ts`                                                                |
-| `/api/v2/jobs`                                                                 | GET, POST         | `src/app/api/v2/jobs/route.ts`                                                                 |
 | `/api/v2/achievements`                                                         | GET, POST         | `src/app/api/v2/achievements/route.ts`                                                         |
 | `/api/v2/activity-views`                                                       | GET, POST         | `src/app/api/v2/activity-views/route.ts`                                                       |
 | `/api/v2/admin/backups`                                                        | GET               | `src/app/api/v2/admin/backups/route.ts`                                                        |
@@ -190,6 +189,7 @@ edit this page by hand. What each route takes and returns is in the other pages 
 | `/api/v2/items/find`                                                           | GET               | `src/app/api/v2/items/find/route.ts`                                                           |
 | `/api/v2/items/pins`                                                           | GET, POST         | `src/app/api/v2/items/pins/route.ts`                                                           |
 | `/api/v2/items/pins/readings`                                                  | GET               | `src/app/api/v2/items/pins/readings/route.ts`                                                  |
+| `/api/v2/jobs`                                                                 | GET, POST         | `src/app/api/v2/jobs/route.ts`                                                                 |
 | `/api/v2/language`                                                             | POST              | `src/app/api/v2/language/route.ts`                                                             |
 | `/api/v2/login-streaks`                                                        | GET, POST         | `src/app/api/v2/login-streaks/route.ts`                                                        |
 | `/api/v2/map`                                                                  | GET               | `src/app/api/v2/map/route.ts`                                                                  |
