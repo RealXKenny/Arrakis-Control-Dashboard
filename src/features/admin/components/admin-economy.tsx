@@ -33,7 +33,7 @@ export function AdminEconomy({ view }: { view: EconomyView | null }) {
     );
   const days = [...view.days].reverse();
   return (
-    <>
+    <div className="grid grid-cols-1 gap-3">
       <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
         <Card as="section" className="panel p-4" aria-labelledby="economy-circulation">
           <h2 id="economy-circulation" className="text-sm text-sand-400">
@@ -151,6 +151,6 @@ export function AdminEconomy({ view }: { view: EconomyView | null }) {
           </tbody>
         </table>
       </Card>
-    </>
+    </div>
   );
 }

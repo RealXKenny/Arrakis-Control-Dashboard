@@ -7,6 +7,7 @@ All notable changes to Arrakis Control Dashboard are documented here.
 ### Fixes
 
 - **German release notes**: the 3.0.3 notes are now written in German. They showed the English text.
+- **Economy overview**: space between the figures and the two tables below them.
 
 ## [3.0.3] - 2026-12-23
 

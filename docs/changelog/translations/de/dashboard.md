@@ -7,6 +7,7 @@
 ### Fixes
 
 - **Deutsche Versionshinweise**: Die Hinweise zu 3.0.3 sind jetzt auf Deutsch. Vorher zeigten sie den englischen Text.
+- **Wirtschaftsübersicht**: Abstand zwischen den Kennzahlen und den zwei Tabellen darunter.
 
 ## [3.0.3] - 2026-12-23
 
