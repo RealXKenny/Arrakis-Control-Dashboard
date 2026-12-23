@@ -109,11 +109,12 @@
       "project": "bot",
       "number": 99,
       "title": "Faster image cards",
-      "status": "planned",
+      "status": "released",
       "target": "2027-03",
       "summary": "Draw rank cards, leaderboards and other images faster, so commands that reply with a picture answer sooner and use less memory. Reply times per command are already measured, which gives a before and after.",
       "area": "community",
-      "kind": "improvement"
+      "kind": "improvement",
+      "version": "3.0.2"
     },
     {
       "id": "773921ae",
