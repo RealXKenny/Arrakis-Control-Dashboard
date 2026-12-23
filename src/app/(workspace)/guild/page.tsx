@@ -19,6 +19,7 @@ import { DisbandPanel } from '../../../features/guilds/components/management';
 import { RankPermissionsEditor } from '../../../features/guilds/components/rank-permissions';
 import { GuildEmblem } from '../../../features/guilds/components/logo-uploader';
 import { Roster } from '../../../features/guilds/components/roster';
+import { ExportGuild } from '../../../features/guilds/components/export-guild';
 import { SettingsForm } from '../../../features/guilds/components/settings-form';
 import { GuildChecklists } from '../../../features/guilds/components/checklists';
 import { GuildNoticeboard } from '../../../features/guilds/components/noticeboard';
@@ -245,6 +246,7 @@ async function MyGuild({
           <GuildNoticeboard key={guild.id} guildId={guild.id} />
           <GuildChecklists key={`checklists-${guild.id}`} guildId={guild.id} />
           <Roster guildId={guild.id} guildName={guild.name} groups={groups} canEdit={canEdit} />
+          <ExportGuild guildId={guild.id} guildName={guild.name} groups={groups} />
         </div>
       ) : (
         <div className="flex flex-col gap-8">

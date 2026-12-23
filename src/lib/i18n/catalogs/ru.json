@@ -5601,6 +5601,11 @@
     "Support tickets": "Тикеты поддержки",
     "More requests than usual are failing.": "Запросов с ошибками больше обычного.",
     "Snoozed until": "Отключено до",
-    "Group by category": "Группировать по категориям"
+    "Group by category": "Группировать по категориям",
+    "Export guild data": "Экспорт данных гильдии",
+    "Download the roster, noticeboard, checklists, projects, requests, operations and polls you can see.": "Скачайте состав, доску объявлений, списки, проекты, запросы, операции и опросы, которые вам доступны.",
+    "Download as JSON": "Скачать в JSON",
+    "Exported, but some sections could not be read.": "Экспорт выполнен, но часть разделов прочитать не удалось.",
+    "Guild data exported.": "Данные гильдии экспортированы."
   }
 }

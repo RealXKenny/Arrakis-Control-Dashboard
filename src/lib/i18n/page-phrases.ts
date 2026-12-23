@@ -9900,4 +9900,9 @@ export const PAGE_ROWS: ReadonlyArray<readonly [en: string, de: string, fr: stri
   ],
   ['Snoozed until', 'Pausiert bis', 'En pause jusqu’au'],
   ['Group by category', 'Nach Kategorie gruppieren', 'Grouper par catégorie'],
+  ['Export guild data', 'Gildendaten exportieren', 'Exporter les données de la guilde'],
+  ['Download the roster, noticeboard, checklists, projects, requests, operations and polls you can see.', 'Lade Mitgliederliste, Schwarzes Brett, Checklisten, Projekte, Anfragen, Einsätze und Umfragen herunter, die du sehen kannst.', 'Téléchargez l’effectif, le tableau d’annonces, les listes, projets, demandes, opérations et sondages que vous voyez.'],
+  ['Download as JSON', 'Als JSON herunterladen', 'Télécharger en JSON'],
+  ['Exported, but some sections could not be read.', 'Exportiert, aber einige Bereiche konnten nicht gelesen werden.', 'Exporté, mais certaines sections n’ont pas pu être lues.'],
+  ['Guild data exported.', 'Gildendaten exportiert.', 'Données de la guilde exportées.'],
 ];

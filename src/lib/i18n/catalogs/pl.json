@@ -5601,6 +5601,11 @@
     "Support tickets": "Zgłoszenia pomocy",
     "More requests than usual are failing.": "Więcej żądań niż zwykle kończy się błędem.",
     "Snoozed until": "Wyciszone do",
-    "Group by category": "Grupuj według kategorii"
+    "Group by category": "Grupuj według kategorii",
+    "Export guild data": "Eksportuj dane gildii",
+    "Download the roster, noticeboard, checklists, projects, requests, operations and polls you can see.": "Pobierz skład, tablicę ogłoszeń, listy, projekty, prośby, operacje i ankiety, które widzisz.",
+    "Download as JSON": "Pobierz jako JSON",
+    "Exported, but some sections could not be read.": "Wyeksportowano, ale części sekcji nie udało się odczytać.",
+    "Guild data exported.": "Wyeksportowano dane gildii."
   }
 }

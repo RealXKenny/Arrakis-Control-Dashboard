@@ -15,6 +15,7 @@
 - **Failing-request alerts**: the owner gets a direct message and the status board shows a warning when the share of failing requests rises.
 - **Snooze a kind of DM**: hold one kind of bot DM back for a week from `/notify`.
 - **Group alerts**: the inbox can group related alerts by category.
+- **Guild export**: download your guild's roster and records as a JSON file from My Guild.
 - **Season ranking on the races**: each month's weekly top tens add up to a season table.
 - **Translation coverage**: `npm run translations:coverage` lists page text that no language can translate yet.
 - **Your money records**: Personal data can now download your bank and casino records.

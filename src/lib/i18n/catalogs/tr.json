@@ -5601,6 +5601,11 @@
     "Support tickets": "Destek talepleri",
     "More requests than usual are failing.": "Normalden fazla istek başarısız oluyor.",
     "Snoozed until": "Ertelenme bitişi:",
-    "Group by category": "Kategoriye göre grupla"
+    "Group by category": "Kategoriye göre grupla",
+    "Export guild data": "Lonca verilerini dışa aktar",
+    "Download the roster, noticeboard, checklists, projects, requests, operations and polls you can see.": "Görebildiğin kadroyu, duyuru panosunu, listeleri, projeleri, istekleri, operasyonları ve anketleri indir.",
+    "Download as JSON": "JSON olarak indir",
+    "Exported, but some sections could not be read.": "Dışa aktarıldı, ancak bazı bölümler okunamadı.",
+    "Guild data exported.": "Lonca verileri dışa aktarıldı."
   }
 }

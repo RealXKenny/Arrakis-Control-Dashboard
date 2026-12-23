@@ -2903,11 +2903,12 @@
       "project": "dashboard",
       "number": 322,
       "title": "Guild export",
-      "status": "planned",
+      "status": "released",
       "target": "2027-11",
       "summary": "Export a guild's data.",
       "area": "community",
-      "kind": "feature"
+      "kind": "feature",
+      "version": "3.0.2"
     },
     {
       "id": "5cf3e0f3",

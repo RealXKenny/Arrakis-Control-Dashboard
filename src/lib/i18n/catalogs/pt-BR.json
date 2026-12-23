@@ -5601,6 +5601,11 @@
     "Support tickets": "Tickets de suporte",
     "More requests than usual are failing.": "Mais solicitações do que o normal estão falhando.",
     "Snoozed until": "Silenciado até",
-    "Group by category": "Agrupar por categoria"
+    "Group by category": "Agrupar por categoria",
+    "Export guild data": "Exportar dados da guilda",
+    "Download the roster, noticeboard, checklists, projects, requests, operations and polls you can see.": "Baixe a lista de membros, mural, listas, projetos, pedidos, operações e enquetes que você pode ver.",
+    "Download as JSON": "Baixar como JSON",
+    "Exported, but some sections could not be read.": "Exportado, mas algumas seções não puderam ser lidas.",
+    "Guild data exported.": "Dados da guilda exportados."
   }
 }

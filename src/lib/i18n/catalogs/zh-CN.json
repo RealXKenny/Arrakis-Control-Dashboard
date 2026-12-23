@@ -5601,6 +5601,11 @@
     "Support tickets": "支持工单",
     "More requests than usual are failing.": "失败的请求比平时多。",
     "Snoozed until": "暂停至",
-    "Group by category": "按类别分组"
+    "Group by category": "按类别分组",
+    "Export guild data": "导出公会数据",
+    "Download the roster, noticeboard, checklists, projects, requests, operations and polls you can see.": "下载你可查看的成员名单、公告栏、清单、项目、请求、行动和投票。",
+    "Download as JSON": "下载 JSON",
+    "Exported, but some sections could not be read.": "已导出，但部分内容无法读取。",
+    "Guild data exported.": "公会数据已导出。"
   }
 }

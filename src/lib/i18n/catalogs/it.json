@@ -5601,6 +5601,11 @@
     "Support tickets": "Ticket di assistenza",
     "More requests than usual are failing.": "Stanno fallendo più richieste del solito.",
     "Snoozed until": "In pausa fino al",
-    "Group by category": "Raggruppa per categoria"
+    "Group by category": "Raggruppa per categoria",
+    "Export guild data": "Esporta i dati della gilda",
+    "Download the roster, noticeboard, checklists, projects, requests, operations and polls you can see.": "Scarica membri, bacheca, liste, progetti, richieste, operazioni e sondaggi che puoi vedere.",
+    "Download as JSON": "Scarica in JSON",
+    "Exported, but some sections could not be read.": "Esportato, ma non è stato possibile leggere alcune sezioni.",
+    "Guild data exported.": "Dati della gilda esportati."
   }
 }

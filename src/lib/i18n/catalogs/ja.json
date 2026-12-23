@@ -5601,6 +5601,11 @@
     "Support tickets": "サポートチケット",
     "More requests than usual are failing.": "通常より多くのリクエストが失敗しています。",
     "Snoozed until": "スヌーズ終了:",
-    "Group by category": "カテゴリ別にまとめる"
+    "Group by category": "カテゴリ別にまとめる",
+    "Export guild data": "ギルドデータを書き出す",
+    "Download the roster, noticeboard, checklists, projects, requests, operations and polls you can see.": "閲覧できる名簿、掲示板、チェックリスト、プロジェクト、依頼、作戦、投票をダウンロードします。",
+    "Download as JSON": "JSONでダウンロード",
+    "Exported, but some sections could not be read.": "書き出しましたが、一部のセクションを読み取れませんでした。",
+    "Guild data exported.": "ギルドデータを書き出しました。"
   }
 }

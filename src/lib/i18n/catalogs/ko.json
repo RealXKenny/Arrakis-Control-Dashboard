@@ -5601,6 +5601,11 @@
     "Support tickets": "지원 티켓",
     "More requests than usual are failing.": "평소보다 많은 요청이 실패하고 있습니다.",
     "Snoozed until": "다시 받는 날:",
-    "Group by category": "분류별로 묶기"
+    "Group by category": "분류별로 묶기",
+    "Export guild data": "길드 데이터 내보내기",
+    "Download the roster, noticeboard, checklists, projects, requests, operations and polls you can see.": "볼 수 있는 명단, 게시판, 체크리스트, 프로젝트, 요청, 작전, 투표를 내려받습니다.",
+    "Download as JSON": "JSON으로 내려받기",
+    "Exported, but some sections could not be read.": "내보냈지만 일부 항목을 읽지 못했습니다.",
+    "Guild data exported.": "길드 데이터를 내보냈습니다."
   }
 }
