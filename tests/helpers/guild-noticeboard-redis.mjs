@@ -4,9 +4,10 @@ export function noticeboardReply(operation, script, args) {
   if (operation.toUpperCase() !== 'EVAL') return undefined;
   const key = args[1];
   if (script.includes('-- guild-noticeboard-read')) return { value: boards.get(key) ?? '' };
-  // Jobs board: one key with a revision, like the noticeboard.
-  if (script.includes('-- jobs-read')) return { value: boards.get(key) ?? '' };
-  if (script.includes('-- jobs-save')) {
+  // Jobs, the community board and the shared lists: one key with a revision each, like the noticeboard.
+  if (['-- jobs-read', '-- community-board-read', '-- clubs-read'].some((name) => script.includes(name)))
+    return { value: boards.get(key) ?? '' };
+  if (['-- jobs-save', '-- community-board-save', '-- clubs-save'].some((name) => script.includes(name))) {
     const current = boards.get(key);
     if ((current ? JSON.parse(current).revision : '') !== args[2]) return { value: 'conflict' };
     boards.set(key, args[3]);
