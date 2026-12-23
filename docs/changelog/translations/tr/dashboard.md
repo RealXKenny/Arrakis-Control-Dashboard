@@ -14,6 +14,7 @@
 - **Yayın sayfaları**: tüm Dune: Awakening yayınlarına sayfa başına 12 olacak şekilde göz atılabilir.
 - **Topluluk yayınları**: listedeki bir kanal yalnızca Dune: Awakening oynarken gösterilir.
 - **Lonca logoları**: bir logo yüklenmezse artık Safari’de de loncanın baş harfleri görünür.
+- **Noel ağaçları**: artık alttaki mesajları kapatmak yerine sağ üst köşede duruyor.
 
 ## [3.0.3] - 2026-12-23
 

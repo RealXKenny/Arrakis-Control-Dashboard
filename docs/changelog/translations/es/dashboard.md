@@ -14,6 +14,7 @@
 - **Páginas de directos**: se pueden ver todas las emisiones de Dune: Awakening, 12 por página.
 - **Directos de la comunidad**: un canal de la lista solo aparece mientras juega a Dune: Awakening.
 - **Logotipos de gremio**: si un logotipo no carga, ahora también en Safari aparecen las iniciales del gremio.
+- **Árboles de Navidad**: ahora están arriba a la derecha en lugar de tapar mensajes abajo.
 
 ## [3.0.3] - 2026-12-23
 

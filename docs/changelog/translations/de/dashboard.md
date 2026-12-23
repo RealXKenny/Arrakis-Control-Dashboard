@@ -14,6 +14,7 @@
 - **Streaming-Seiten**: Alle Dune: Awakening-Streams lassen sich durchblättern, 12 pro Seite.
 - **Community-Streams**: Ein gelisteter Kanal wird nur angezeigt, während er Dune: Awakening spielt.
 - **Gildenlogos**: Lädt ein Logo nicht, erscheinen jetzt auch in Safari die Initialen der Gilde.
+- **Weihnachtsbäume**: Sie stehen jetzt oben rechts, statt unten Meldungen zu verdecken.
 
 ## [3.0.3] - 2026-12-23
 

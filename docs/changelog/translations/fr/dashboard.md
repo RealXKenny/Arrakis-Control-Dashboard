@@ -14,6 +14,7 @@
 - **Pages des diffusions** : toutes les diffusions Dune: Awakening sont consultables, 12 par page.
 - **Diffusions de la communauté** : une chaîne listée n’apparaît que lorsqu’elle joue à Dune: Awakening.
 - **Logos de guilde** : si un logo ne se charge pas, les initiales de la guilde s’affichent désormais aussi dans Safari.
+- **Sapins de Noël** : ils sont désormais en haut à droite au lieu de masquer les messages en bas.
 
 ## [3.0.3] - 2026-12-23
 
