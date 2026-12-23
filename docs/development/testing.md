@@ -161,3 +161,19 @@ version pinning, hostile archives (parent paths, absolute paths, symlinks, hard 
 ## What is not covered by automated tests
 
 Real GitHub Actions runs, a real Pterodactyl panel, the real Discord round trip and Redis TLS/auth are verified manually ([staging](../deployment/staging.md)).
+
+## Smoke and load tests
+
+Before a release, check a staging copy. It opens the main pages and fails on a missing page or server error:
+
+```bash
+SMOKE_URL=https://staging.example.com node scripts/maintenance/smoke.mjs
+```
+
+The load test sends many visitors at once and prints the median and slowest times per page. It only runs against a local address unless you set `LOAD_ALLOW_REMOTE=true` for your own staging copy:
+
+```bash
+LOAD_URL=http://127.0.0.1:3000 LOAD_USERS=50 LOAD_SECONDS=20 node scripts/maintenance/load-test.mjs
+```
+
+On a development PC with the test server (22 December 2026), 50 visitors for 20 seconds got 3,400 pages with no errors, 95% of them within 0.4 seconds.

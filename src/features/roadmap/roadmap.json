@@ -1524,12 +1524,13 @@
       "project": "dashboard",
       "number": 160,
       "title": "Release smoke test on staging",
-      "status": "planned",
+      "status": "released",
       "target": "2027-03",
       "priority": "high",
       "summary": "Run a short automated check on a staging copy before each release, to catch broken pages before the real site does.",
       "area": "infrastructure",
-      "kind": "improvement"
+      "kind": "improvement",
+      "version": "3.0.2"
     },
     {
       "id": "53137564",
@@ -1847,11 +1848,12 @@
       "project": "dashboard",
       "number": 212,
       "title": "Weekly health report",
-      "status": "planned",
+      "status": "released",
       "target": "2027-06",
       "summary": "A weekly report to the owner about the health of the dashboard and its connections.",
       "area": "infrastructure",
-      "kind": "feature"
+      "kind": "feature",
+      "version": "3.0.2"
     },
     {
       "id": "38aaf2de",
@@ -1869,11 +1871,12 @@
       "project": "dashboard",
       "number": 216,
       "title": "Load test",
-      "status": "planned",
+      "status": "released",
       "target": "2027-06",
       "summary": "Measure how the dashboard behaves with many users at once and fix the slow points.",
       "area": "infrastructure",
-      "kind": "improvement"
+      "kind": "improvement",
+      "version": "3.0.2"
     },
     {
       "id": "d704af7c",
@@ -2856,11 +2859,12 @@
       "project": "dashboard",
       "number": 317,
       "title": "Resource report",
-      "status": "planned",
+      "status": "released",
       "target": "2027-11",
       "summary": "A report of the resources the dashboard uses.",
       "area": "infrastructure",
-      "kind": "feature"
+      "kind": "feature",
+      "version": "3.0.2"
     },
     {
       "id": "1cc322f6",

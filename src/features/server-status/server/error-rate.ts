@@ -21,7 +21,7 @@ function requestTotals(at: number): RequestTotals {
 }
 
 /** A direct message to each configured owner. A failed message is logged and never fails the status check. */
-async function tellOwners(content: string): Promise<void> {
+export async function tellOwners(content: string): Promise<void> {
   const env = getServerEnv();
   if (!env.DISCORD_BOT_TOKEN) return;
   const owners = (env.OWNER_DISCORD_USER_IDS ?? '')
@@ -39,7 +39,7 @@ async function tellOwners(content: string): Promise<void> {
       });
       if (!sent.ok) throw new Error(`Discord answered ${sent.status}`);
     } catch (error) {
-      log.warn('Could not message an owner about the request error rate.', {
+      log.warn('Could not message an owner.', {
         reason: error instanceof Error ? error.message : 'unknown',
       });
     }

@@ -99,3 +99,7 @@ get warned before that happens.
 ## Failing requests
 
 The status check watches the share of requests that end in a server error. At 10% or more over five minutes (with at least 50 requests), the Dashboard card shows as degraded, a warning is logged, and each user in `OWNER_DISCORD_USER_IDS` gets a direct message. It clears below 5%, with a second message. The messages need `DISCORD_BOT_TOKEN`. The count covers the instance that runs the check, and starts again when it restarts.
+
+## Weekly owner report
+
+On Mondays from 13:00 UTC each owner (`OWNER_DISCORD_USER_IDS`) gets one direct message: failing background jobs, the share of failed requests, how long the dashboard has been running, and the memory, processor time and Redis memory it uses. It needs `DISCORD_BOT_TOKEN`.
