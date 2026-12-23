@@ -93,6 +93,7 @@ export const guildKeys = {
     `arrakis:${GUILD_TAG}:logistics:${section}:${guildId}`,
   noticeboard: (guildId: string) => `arrakis:${GUILD_TAG}:noticeboard:${guildId}`,
   checklists: (guildId: string) => `arrakis:${GUILD_TAG}:checklists:${guildId}`,
+  dues: (guildId: string) => `arrakis:${GUILD_TAG}:dues:${guildId}`,
   applications: (guildId: string) => `arrakis:${GUILD_TAG}:applications:${guildId}`,
   applicationsIndex: (guildId: string) => `arrakis:${GUILD_TAG}:applications-index:${guildId}`,
   requirements: (guildId: string) => `arrakis:${GUILD_TAG}:requirements:${guildId}`,

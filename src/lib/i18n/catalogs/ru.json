@@ -5695,6 +5695,17 @@
     "There is nothing to check yet. Ask for the trade record; do not punish on a claim alone.": "Пока проверять нечего. Запросите запись сделки и не наказывайте по одним словам.",
     "Add evidence": "Добавить доказательство",
     "Add to case": "Добавить к делу",
-    "This case has no room for more evidence.": "В этом деле больше нет места для доказательств."
+    "This case has no room for more evidence.": "В этом деле больше нет места для доказательств.",
+    "Guild dues": "Взносы гильдии",
+    "Loading guild dues": "Загрузка взносов",
+    "Unable to load guild dues.": "Не удалось загрузить взносы.",
+    "Dues each month:": "Взнос в месяц:",
+    "Not paid": "Не оплачено",
+    "Member name": "Имя участника",
+    "Guild activity": "Активность гильдии",
+    "Sign-ups for the operations currently listed.": "Записи на операции из текущего списка.",
+    "Show activity": "Показать активность",
+    "Unable to load guild activity.": "Не удалось загрузить активность.",
+    "Operations listed:": "Операций в списке:"
   }
 }

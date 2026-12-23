@@ -1614,11 +1614,12 @@
       "project": "dashboard",
       "number": 185,
       "title": "Guild activity report",
-      "status": "planned",
+      "status": "released",
       "target": "2027-05",
       "summary": "A report of a guild's activity, to help officers see who is taking part.",
       "area": "community",
-      "kind": "feature"
+      "kind": "feature",
+      "version": "3.0.2"
     },
     {
       "id": "44f43390",
@@ -2210,11 +2211,12 @@
       "project": "dashboard",
       "number": 245,
       "title": "Guild dues",
-      "status": "planned",
+      "status": "released",
       "target": "2027-08",
       "summary": "Guilds can set regular contributions and see who has paid.",
       "area": "economy",
-      "kind": "feature"
+      "kind": "feature",
+      "version": "3.0.2"
     },
     {
       "id": "313e0596",

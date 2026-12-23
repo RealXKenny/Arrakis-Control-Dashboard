@@ -10114,4 +10114,27 @@ export const PAGE_ROWS: ReadonlyArray<readonly [en: string, de: string, fr: stri
     'In diesem Fall ist kein Platz für weitere Beweise.',
     'Ce dossier ne peut plus recevoir de preuves.',
   ],
+  ['Guild dues', 'Gildenbeiträge', 'Cotisations de guilde'],
+  ['Loading guild dues', 'Gildenbeiträge werden geladen', 'Chargement des cotisations'],
+  [
+    'Unable to load guild dues.',
+    'Gildenbeiträge konnten nicht geladen werden.',
+    'Impossible de charger les cotisations.',
+  ],
+  ['Dues each month:', 'Monatsbeitrag:', 'Cotisation mensuelle :'],
+  ['Not paid', 'Nicht bezahlt', 'Non payé'],
+  ['Member name', 'Name des Mitglieds', 'Nom du membre'],
+  ['Guild activity', 'Gildenaktivität', 'Activité de la guilde'],
+  [
+    'Sign-ups for the operations currently listed.',
+    'Anmeldungen für die derzeit gelisteten Operationen.',
+    'Inscriptions aux opérations actuellement listées.',
+  ],
+  ['Show activity', 'Aktivität anzeigen', 'Afficher l’activité'],
+  [
+    'Unable to load guild activity.',
+    'Gildenaktivität konnte nicht geladen werden.',
+    'Impossible de charger l’activité.',
+  ],
+  ['Operations listed:', 'Gelistete Operationen:', 'Opérations listées :'],
 ];

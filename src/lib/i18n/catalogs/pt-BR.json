@@ -5695,6 +5695,17 @@
     "There is nothing to check yet. Ask for the trade record; do not punish on a claim alone.": "Ainda não há o que verificar. Peça o registro; não puna só pela alegação.",
     "Add evidence": "Adicionar prova",
     "Add to case": "Adicionar ao caso",
-    "This case has no room for more evidence.": "Este caso não tem espaço para mais provas."
+    "This case has no room for more evidence.": "Este caso não tem espaço para mais provas.",
+    "Guild dues": "Contribuições da guilda",
+    "Loading guild dues": "Carregando contribuições",
+    "Unable to load guild dues.": "Não foi possível carregar as contribuições.",
+    "Dues each month:": "Contribuição mensal:",
+    "Not paid": "Não pago",
+    "Member name": "Nome do membro",
+    "Guild activity": "Atividade da guilda",
+    "Sign-ups for the operations currently listed.": "Inscrições nas operações listadas agora.",
+    "Show activity": "Mostrar atividade",
+    "Unable to load guild activity.": "Não foi possível carregar a atividade.",
+    "Operations listed:": "Operações listadas:"
   }
 }

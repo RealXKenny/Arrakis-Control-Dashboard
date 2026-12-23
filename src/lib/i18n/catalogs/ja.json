@@ -5695,6 +5695,17 @@
     "There is nothing to check yet. Ask for the trade record; do not punish on a claim alone.": "確認できる材料がありません。取引記録を求め、申告だけで処分しないでください。",
     "Add evidence": "証拠を追加",
     "Add to case": "ケースに追加",
-    "This case has no room for more evidence.": "このケースにはこれ以上証拠を追加できません。"
+    "This case has no room for more evidence.": "このケースにはこれ以上証拠を追加できません。",
+    "Guild dues": "ギルド会費",
+    "Loading guild dues": "ギルド会費を読み込み中",
+    "Unable to load guild dues.": "ギルド会費を読み込めませんでした。",
+    "Dues each month:": "月会費：",
+    "Not paid": "未払い",
+    "Member name": "メンバー名",
+    "Guild activity": "ギルドの活動",
+    "Sign-ups for the operations currently listed.": "現在掲載中の作戦への参加登録数です。",
+    "Show activity": "活動を表示",
+    "Unable to load guild activity.": "活動を読み込めませんでした。",
+    "Operations listed:": "掲載中の作戦："
   }
 }

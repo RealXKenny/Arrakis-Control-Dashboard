@@ -5695,6 +5695,17 @@
     "There is nothing to check yet. Ask for the trade record; do not punish on a claim alone.": "확인할 것이 없습니다. 거래 기록을 요청하고 주장만으로 제재하지 마세요.",
     "Add evidence": "증거 추가",
     "Add to case": "사례에 추가",
-    "This case has no room for more evidence.": "이 사례에는 증거를 더 추가할 수 없습니다."
+    "This case has no room for more evidence.": "이 사례에는 증거를 더 추가할 수 없습니다.",
+    "Guild dues": "길드 회비",
+    "Loading guild dues": "길드 회비 불러오는 중",
+    "Unable to load guild dues.": "길드 회비를 불러올 수 없습니다.",
+    "Dues each month:": "월 회비:",
+    "Not paid": "미납",
+    "Member name": "멤버 이름",
+    "Guild activity": "길드 활동",
+    "Sign-ups for the operations currently listed.": "현재 목록의 작전 참가 신청 수입니다.",
+    "Show activity": "활동 보기",
+    "Unable to load guild activity.": "길드 활동을 불러올 수 없습니다.",
+    "Operations listed:": "목록의 작전:"
   }
 }

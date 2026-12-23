@@ -5695,6 +5695,17 @@
     "There is nothing to check yet. Ask for the trade record; do not punish on a claim alone.": "目前无可核实。索取交易记录，不要仅凭一面之词处罚。",
     "Add evidence": "添加证据",
     "Add to case": "添加到案件",
-    "This case has no room for more evidence.": "该案件无法再添加证据。"
+    "This case has no room for more evidence.": "该案件无法再添加证据。",
+    "Guild dues": "公会会费",
+    "Loading guild dues": "正在加载公会会费",
+    "Unable to load guild dues.": "无法加载公会会费。",
+    "Dues each month:": "每月会费：",
+    "Not paid": "未缴",
+    "Member name": "成员名称",
+    "Guild activity": "公会活跃度",
+    "Sign-ups for the operations currently listed.": "当前列出的行动的报名情况。",
+    "Show activity": "查看活跃度",
+    "Unable to load guild activity.": "无法加载活跃度。",
+    "Operations listed:": "列出的行动："
   }
 }

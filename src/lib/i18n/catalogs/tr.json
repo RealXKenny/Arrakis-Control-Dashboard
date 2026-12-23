@@ -5695,6 +5695,17 @@
     "There is nothing to check yet. Ask for the trade record; do not punish on a claim alone.": "Henüz kontrol edilecek bir şey yok. Kayıt iste; yalnızca iddiayla ceza verme.",
     "Add evidence": "Kanıt ekle",
     "Add to case": "Vakaya ekle",
-    "This case has no room for more evidence.": "Bu vakada daha fazla kanıt için yer yok."
+    "This case has no room for more evidence.": "Bu vakada daha fazla kanıt için yer yok.",
+    "Guild dues": "Lonca aidatları",
+    "Loading guild dues": "Aidatlar yükleniyor",
+    "Unable to load guild dues.": "Aidatlar yüklenemedi.",
+    "Dues each month:": "Aylık aidat:",
+    "Not paid": "Ödenmedi",
+    "Member name": "Üye adı",
+    "Guild activity": "Lonca etkinliği",
+    "Sign-ups for the operations currently listed.": "Şu an listelenen operasyonlara kayıtlar.",
+    "Show activity": "Etkinliği göster",
+    "Unable to load guild activity.": "Etkinlik yüklenemedi.",
+    "Operations listed:": "Listelenen operasyon:"
   }
 }

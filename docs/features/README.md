@@ -15,6 +15,7 @@
 | [Poker Activity](poker-activity.md)                                                                                                                                      | Verified members                | Discord Activity (`/activity/poker`)                   |
 | [Guilds](guilds.md)                                                                                                                                                      | Members; leaders manage         | `/guilds`, `/guild`                                    |
 | [Announcements and awards](announcements-and-awards.md)                                                                                                                  | Every member                    | `/announcements`, `/awards`                            |
+| [Guild dues and activity](guild-dues.md)                                                                                                                                 | Guild members                   | `/guild`                                               |
 | [Jobs board](jobs-board.md)                                                                                                                                              | Every member                    | `/jobs`, `/job` in Discord                             |
 | [Guild recruitment and applications](guild-recruitment.md)                                                                                                               | Applicants, leaders             | `/guilds`, `/guild`                                    |
 | [Base marketplace](marketplace.md)                                                                                                                                       | Every member                    | `/bases`, `/bases/upload`, `/bases/[id]`               |
@@ -82,6 +83,7 @@ The [actionable inbox](actionable-inbox.md) combines authorized asset, supply an
 | [Poker Activity](poker-activity.md)                        | Verified members                     | Discord Activity (`/activity/poker`)                   |
 | [Guilds](guilds.md)                                        | Members; leaders manage              | `/guilds`, `/guild`                                    |
 | [Announcements and awards](announcements-and-awards.md)    | Every member                         | `/announcements`, `/awards`                            |
+| [Guild dues and activity](guild-dues.md)                   | Guild members                        | `/guild`                                               |
 | [Jobs board](jobs-board.md)                                | Every member                         | `/jobs`, `/job` in Discord                             |
 | [Guild recruitment and applications](guild-recruitment.md) | Applicants, leaders                  | `/guilds`, `/guild`                                    |
 | [Base marketplace](marketplace.md)                         | Every member                         | `/bases`, `/bases/upload`, `/bases/[id]`               |

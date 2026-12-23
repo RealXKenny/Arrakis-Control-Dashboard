@@ -14,6 +14,7 @@ export function noticeboardReply(operation, script, args) {
   }
   // Checklists: read only, so the guild page and export have an empty board.
   if (script.includes('-- guild-checklists-read')) return { value: '' };
+  if (script.includes('-- guild-dues-read')) return { value: '' };
   if (!script.includes('-- guild-noticeboard-save')) return undefined;
   const old = boards.get(key);
   if ((old ? JSON.parse(old).revision : '') !== args[2]) return { value: 'conflict' };
