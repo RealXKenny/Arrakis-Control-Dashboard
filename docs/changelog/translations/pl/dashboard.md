@@ -2,6 +2,12 @@
 
 <!-- Tłumaczenie docs/changelog/dashboard.md. Te same sekcje i tyle samo punktów co w oryginale, inaczej tłumaczenie nie jest używane. -->
 
+## [3.0.4] - 2026-12-23
+
+### Fixes
+
+- **German release notes**: the 3.0.3 notes are now written in German. They showed the English text.
+
 ## [3.0.3] - 2026-12-23
 
 ### New Features

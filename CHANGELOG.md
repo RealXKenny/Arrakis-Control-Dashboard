@@ -1,5 +1,11 @@
 # Changelog
 
+## Patch Notes v3.0.4
+
+### Fixes
+
+- **German release notes**: the 3.0.3 notes are now written in German. They showed the English text.
+
 ## Patch Notes v3.0.3
 
 ### New Features
