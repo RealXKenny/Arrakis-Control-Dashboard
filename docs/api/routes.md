@@ -132,6 +132,7 @@ edit this page by hand. What each route takes and returns is in the other pages 
 | `/api/v2/bases/marketplace`                                                    | POST              | `src/app/api/v2/bases/marketplace/route.ts`                                                    |
 | `/api/v2/bases/marketplace/[id]`                                               | GET, DELETE       | `src/app/api/v2/bases/marketplace/[id]/route.ts`                                               |
 | `/api/v2/bases/marketplace/[id]/image`                                         | GET               | `src/app/api/v2/bases/marketplace/[id]/image/route.ts`                                         |
+| `/api/v2/bases/marketplace/[id]/rating`                                        | GET, POST         | `src/app/api/v2/bases/marketplace/[id]/rating/route.ts`                                        |
 | `/api/v2/bases/marketplace/[id]/renew`                                         | POST              | `src/app/api/v2/bases/marketplace/[id]/renew/route.ts`                                         |
 | `/api/v2/bases/marketplace/[id]/report`                                        | POST              | `src/app/api/v2/bases/marketplace/[id]/report/route.ts`                                        |
 | `/api/v2/bounties`                                                             | GET, POST         | `src/app/api/v2/bounties/route.ts`                                                             |

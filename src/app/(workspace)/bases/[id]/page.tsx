@@ -13,6 +13,7 @@ import { RetryNotice } from '../../../../components/ui/retry-notice';
 import { Thumbnail } from '../../../../features/bases/components/marketplace/base-card';
 import { DeleteButton } from '../../../../features/bases/components/marketplace/delete-button';
 import { ImportButton } from '../../../../features/bases/components/marketplace/import-button';
+import { BaseRating } from '../../../../features/clubs/components/base-rating';
 import { ListingLifecycle } from '../../../../features/bases/components/marketplace/listing-lifecycle';
 import { FormattedInteger } from '../../../../components/ui/formatted-number';
 
@@ -89,6 +90,7 @@ export default async function BaseDetailPage({ params }: { params: Promise<{ id:
             <ImportButton id={summary.id} title={summary.title} />
             {result.isOwner && <DeleteButton id={summary.id} />}
           </div>
+          <BaseRating id={summary.id} />
           <ListingLifecycle
             id={summary.id}
             isOwner={result.isOwner}

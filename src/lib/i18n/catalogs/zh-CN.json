@@ -5808,6 +5808,10 @@
     "Pictures from community events.": "社区活动的图片。",
     "The gallery is temporarily unavailable": "相册暂时无法使用",
     "Refresh the page to try again.": "请刷新页面重试。",
-    "No event pictures yet.": "暂无活动图片。"
+    "No event pictures yet.": "暂无活动图片。",
+    "Rating": "评分",
+    "No ratings yet.": "暂无评分。",
+    "Rate": "打分",
+    "Your rating could not be saved.": "无法保存你的评分。"
   }
 }

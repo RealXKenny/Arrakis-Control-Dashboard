@@ -5808,6 +5808,10 @@
     "Pictures from community events.": "Immagini dagli eventi della community.",
     "The gallery is temporarily unavailable": "La galleria non è al momento disponibile",
     "Refresh the page to try again.": "Aggiorna la pagina per riprovare.",
-    "No event pictures yet.": "Ancora nessuna immagine."
+    "No event pictures yet.": "Ancora nessuna immagine.",
+    "Rating": "Valutazione",
+    "No ratings yet.": "Ancora nessuna valutazione.",
+    "Rate": "Vota",
+    "Your rating could not be saved.": "Impossibile salvare la valutazione."
   }
 }

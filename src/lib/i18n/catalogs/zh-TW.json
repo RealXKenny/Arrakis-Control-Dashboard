@@ -5808,6 +5808,10 @@
     "Pictures from community events.": "社群活動的圖片。",
     "The gallery is temporarily unavailable": "相簿暫時無法使用",
     "Refresh the page to try again.": "請重新整理頁面再試一次。",
-    "No event pictures yet.": "暫無活動圖片。"
+    "No event pictures yet.": "暫無活動圖片。",
+    "Rating": "評分",
+    "No ratings yet.": "暫無評分。",
+    "Rate": "評分",
+    "Your rating could not be saved.": "無法儲存你的評分。"
   }
 }

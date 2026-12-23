@@ -5808,6 +5808,10 @@
     "Pictures from community events.": "Снимки с событий сообщества.",
     "The gallery is temporarily unavailable": "Галерея временно недоступна",
     "Refresh the page to try again.": "Обновите страницу, чтобы повторить.",
-    "No event pictures yet.": "Снимков пока нет."
+    "No event pictures yet.": "Снимков пока нет.",
+    "Rating": "Оценка",
+    "No ratings yet.": "Оценок пока нет.",
+    "Rate": "Оценить",
+    "Your rating could not be saved.": "Не удалось сохранить оценку."
   }
 }

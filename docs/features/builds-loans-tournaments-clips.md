@@ -25,3 +25,7 @@ Administrators open signups on `/tournaments`, members join, and **Start** draws
 ## Event gallery
 
 `/gallery` shows the staff-approved pictures members submitted to the newest 30 published events. Submissions are kept for 90 days, so older pictures leave the gallery.
+
+## Base ratings
+
+A shared base's page shows its average rating. Any member who can open the listing gives it one to five stars and can change it later; owners cannot rate their own base.

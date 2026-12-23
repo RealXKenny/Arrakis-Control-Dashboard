@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { buildsTool } from '../../src/features/clubs/builds';
 import { clipsTool, clipUrl } from '../../src/features/clubs/clips';
 import { isOverdue, loansTool } from '../../src/features/clubs/loans';
+import { ratingSummary, ratingsTool } from '../../src/features/clubs/ratings';
 import { tournamentsTool } from '../../src/features/clubs/tournaments';
 import type { Actor, Tool } from '../../src/features/clubs/tool';
 
@@ -78,5 +79,16 @@ describe('clips', () => {
     expect(clips.run({ action: 'vote', id }, chani).clips[0]!.votes).toEqual([chani.id]);
     expect(clips.run({ action: 'vote', id }, chani).clips[0]!.votes).toEqual([]);
     expect(() => clips.run({ action: 'delete', id }, chani)).toThrow('cannot remove');
+  });
+});
+
+describe('base ratings', () => {
+  it('keeps one rating per member and averages them', () => {
+    const ratings = runner(ratingsTool);
+    ratings.run({ action: 'rate', id: 'b1', stars: 2 }, paul);
+    ratings.run({ action: 'rate', id: 'b1', stars: 4 }, paul);
+    const state = ratings.run({ action: 'rate', id: 'b1', stars: 5 }, chani);
+    expect(ratingSummary(state, 'b1', paul)).toEqual({ count: 2, average: 4.5, mine: 4 });
+    expect(() => ratings.run({ action: 'rate', id: 'b1', stars: 9 }, paul)).toThrow();
   });
 });

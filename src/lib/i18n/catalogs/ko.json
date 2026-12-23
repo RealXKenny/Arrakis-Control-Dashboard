@@ -5808,6 +5808,10 @@
     "Pictures from community events.": "커뮤니티 이벤트 사진.",
     "The gallery is temporarily unavailable": "갤러리를 잠시 사용할 수 없습니다",
     "Refresh the page to try again.": "페이지를 새로 고쳐 다시 시도하세요.",
-    "No event pictures yet.": "아직 이벤트 사진이 없습니다."
+    "No event pictures yet.": "아직 이벤트 사진이 없습니다.",
+    "Rating": "평점",
+    "No ratings yet.": "아직 평점이 없습니다.",
+    "Rate": "평가",
+    "Your rating could not be saved.": "평점을 저장할 수 없습니다."
   }
 }

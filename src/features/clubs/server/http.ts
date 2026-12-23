@@ -11,7 +11,7 @@ type Context = { params: Promise<{ tool: string }> };
 async function context(ctx: Context, action: 'read' | 'write') {
   const session = await requireApiSession();
   const { tool } = await ctx.params;
-  if (!isToolName(tool)) throw new AppError('Not found.', 404, 'CLUBS_NOT_FOUND', true);
+  if (!isToolName(tool) || tool === 'ratings') throw new AppError('Not found.', 404, 'CLUBS_NOT_FOUND', true);
   const limit = await checkRateLimit(`clubs:${action}:${session.user.id}`, {
     limit: action === 'read' ? 60 : 30,
     windowMs: 60_000,
@@ -25,7 +25,7 @@ const listAction = { builds: 'list', clips: 'top', loans: 'list', tournaments: '
 
 export async function getClub(_request: Request, ctx: Context) {
   const { tool, actor } = await context(ctx, 'read');
-  const result = await runTool(tool, { action: listAction[tool] }, actor);
+  const result = await runTool(tool, { action: listAction[tool as keyof typeof listAction] }, actor);
   return json({ ok: true, data: result.tool.view(result.data, actor) });
 }
 

@@ -10255,4 +10255,12 @@ export const PAGE_ROWS: ReadonlyArray<readonly [en: string, de: string, fr: stri
   ],
   ['Refresh the page to try again.', 'Lade die Seite neu.', 'Actualisez la page pour réessayer.'],
   ['No event pictures yet.', 'Noch keine Event-Bilder.', 'Aucune image d’événement pour le moment.'],
+  ['Rating', 'Bewertung', 'Note'],
+  ['No ratings yet.', 'Noch keine Bewertungen.', 'Aucune note pour le moment.'],
+  ['Rate', 'Bewerten', 'Noter'],
+  [
+    'Your rating could not be saved.',
+    'Deine Bewertung konnte nicht gespeichert werden.',
+    'Impossible d’enregistrer votre note.',
+  ],
 ];

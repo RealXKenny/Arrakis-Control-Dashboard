@@ -28,6 +28,7 @@
 - **Builds, loans, tournaments and clips**: four new community pages, shared with Discord.
 - **Game achievements**: the bot can show a member their dungeon runs and specialization levels.
 - **Your week**: one page with what you finished and what is coming up.
+- **Base ratings**: members rate shared bases from one to five stars.
 - **Event gallery**: approved event pictures in one place.
 - **Base upkeep**: guild officers see which member bases are running low on power.
 - **Task reminders**: opt in on the Tasks page to get due tasks and your goal progress as Discord messages.
@@ -394,11 +395,13 @@
 - **员工仪表板上的机器人数据**：配合机器人 2.0.24，**版主仪表板**显示未关闭和未认领的 Discord 工单、每天及按类别的工单、关闭工单的中位时间、蜜罐捕获数和等待处理的员工申请。**管理员仪表板**显示 Discord 成员数及在线人数、每天归档的消息、未关闭的工单、建议、进行中的抽奖、有等级的成员、待发送的提醒和私人语音房间。机器人只发送数字，每 5 分钟一次，发送到新的机器人 API 路由 `POST /api/v1/bot/stats`（与其报到使用相同的 `BOT_API_TOKEN`）。机器人尚未发送或停止发送时，会有面板提示。
 - **Game achievements**: the bot can show a member their dungeon runs and specialization levels.
 - **Your week**: one page with what you finished and what is coming up.
+- **Base ratings**: members rate shared bases from one to five stars.
 - **Event gallery**: approved event pictures in one place.
 - **基地照料自动检查**：你不再需要打开 **Base upkeep** 来保持它最新。仪表板每隔约 30 分钟自动检查每位已登录成员基地的水量和发电机剩余时间，因此照料收件箱一打开就已就绪（按 **Refresh readings** 立即读取），用水历史图表在你访问之间也会补全。如果某个基地的水量或发电机剩余时间降到你的提醒线（10% 水量和 24 小时发电机时间，或你在 **Base plans** 中设置的数值），Discord 机器人会发一条私信，说明哪个基地需要水或燃料以及发电机预计何时耗尽，变得危急时再发一条。在基地补充之前不会重复。在照料收件箱中取消勾选 **Send me a Discord DM when water or generator runtime gets low** 即可关闭这些私信。
 - **通过 Discord 私信接收市场价格提醒**：**Market planner** 关注列表上的价格提醒不再等你查看挂单。仪表板每隔约 10 分钟检查每个关注物品的最低挂单价，当价格跌到你的低价提醒或涨到你的高价提醒时，Discord 机器人会发一条私信，包含物品、价格和你的提醒。每次越过发送一条私信（下次之前价格必须先回到你的区间内），关注的冷却时间依然适用。在关注列表中取消勾选 **Send me a Discord DM when a watched price crosses my alert** 即可关闭。
 - **Game achievements**: the bot can show a member their dungeon runs and specialization levels.
 - **Your week**: one page with what you finished and what is coming up.
+- **Base ratings**: members rate shared bases from one to five stars.
 - **Event gallery**: approved event pictures in one place.
 - **用 `/base` 在 Discord 查看你的基地**：机器人新的 `/base` 命令根据与 **Base upkeep** 相同的读数，显示你每个基地的水量、预计何时用完以及发电机燃料何时耗尽。
 - **更整洁的顶栏**：在桌面端，每个页面上方的栏现在是一个独立的 Console 面板，与下方页面面板有相同的边框、圆角和填充，顶边还有一小段琥珀色点缀。它在图块中显示页面的侧边栏图标，标明侧边栏分区和当前页面（例如 **World / Base Marketplace**）以及该页面自己的一行说明，而不是每页都一样的那行字，下方的页面面板也不再重复分区名称。节日彩灯挂在栏的下边缘。声音、颜色、⌘K、通知和账号按钮现在是一排风格统一的按钮，带有侧边栏的边框和紫色悬停光晕。在门户页面，Quick actions 链接变成了简洁的 Console 按钮而不是带下划线的链接，小标签使用与页面其他部分相同的标题样式，**Save current settings as activity** 在布局栏上方也有了更多空间。在长页面上，侧边栏的背景和边框现在也会一直延伸到页面底部。

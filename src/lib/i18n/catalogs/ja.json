@@ -5808,6 +5808,10 @@
     "Pictures from community events.": "コミュニティイベントの写真。",
     "The gallery is temporarily unavailable": "ギャラリーは一時的に利用できません",
     "Refresh the page to try again.": "ページを更新してもう一度お試しください。",
-    "No event pictures yet.": "イベントの写真はまだありません。"
+    "No event pictures yet.": "イベントの写真はまだありません。",
+    "Rating": "評価",
+    "No ratings yet.": "評価はまだありません。",
+    "Rate": "評価する",
+    "Your rating could not be saved.": "評価を保存できませんでした。"
   }
 }

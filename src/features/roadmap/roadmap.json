@@ -2151,11 +2151,12 @@
       "project": "dashboard",
       "number": 239,
       "title": "Base ratings",
-      "status": "planned",
+      "status": "released",
       "target": "2027-08",
       "summary": "Members rate shared bases.",
       "area": "community",
-      "kind": "feature"
+      "kind": "feature",
+      "version": "3.0.2"
     },
     {
       "id": "0ad78fc4",

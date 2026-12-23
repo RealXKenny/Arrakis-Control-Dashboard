@@ -13,7 +13,7 @@ const requestSchema = z
     username: z.string().min(1).max(100),
     /** The bot's own staff check; the API token is what is trusted. */
     staff: z.boolean(),
-    tool: z.string().refine(isToolName),
+    tool: z.string().refine((value) => isToolName(value) && value !== 'ratings'),
     input: z.record(z.string(), z.unknown()),
   })
   .strict();

@@ -5808,6 +5808,10 @@
     "Pictures from community events.": "Topluluk etkinliklerinden görseller.",
     "The gallery is temporarily unavailable": "Galeri geçici olarak kullanılamıyor",
     "Refresh the page to try again.": "Yeniden denemek için sayfayı yenileyin.",
-    "No event pictures yet.": "Henüz etkinlik görseli yok."
+    "No event pictures yet.": "Henüz etkinlik görseli yok.",
+    "Rating": "Puan",
+    "No ratings yet.": "Henüz puan yok.",
+    "Rate": "Puanla",
+    "Your rating could not be saved.": "Puanın kaydedilemedi."
   }
 }

@@ -6,10 +6,17 @@ import { AppError } from '../../../lib/errors';
 import { buildsTool } from '../builds';
 import { clipsTool } from '../clips';
 import { loansTool } from '../loans';
+import { ratingsTool } from '../ratings';
 import { tournamentsTool } from '../tournaments';
 import { Refused, type Actor, type Tool } from '../tool';
 
-export const tools = { builds: buildsTool, clips: clipsTool, loans: loansTool, tournaments: tournamentsTool } as const;
+export const tools = {
+  builds: buildsTool,
+  clips: clipsTool,
+  loans: loansTool,
+  ratings: ratingsTool,
+  tournaments: tournamentsTool,
+} as const;
 export type ToolName = keyof typeof tools;
 export const isToolName = (value: string): value is ToolName => Object.hasOwn(tools, value);
 
