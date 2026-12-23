@@ -2,6 +2,7 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { Button } from '../../../components/ui/button';
+import { FlipClock } from '../../../components/ui/flip-clock';
 import { usePhrase } from '../../../lib/i18n/context';
 import { christmasState, remainingUntil, type ChristmasPhase } from '../event';
 import { GiftReveal } from './gift-reveal';
@@ -111,14 +112,7 @@ export function ChristmasBanner({
         <>
           {/* Screen readers hear the days once, never a ticking clock. */}
           <p className="sr-only">{days}</p>
-          <div className={styles.clock} aria-hidden="true">
-            {units.map(([value, label]) => (
-              <span key={label} className={styles.unit}>
-                <strong>{String(value).padStart(2, '0')}</strong>
-                <small>{label}</small>
-              </span>
-            ))}
-          </div>
+          <FlipClock units={units} />
         </>
       )}
 
