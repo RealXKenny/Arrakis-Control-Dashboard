@@ -13,3 +13,7 @@ playwright-report/
 
 # Local Redis snapshots from integration test servers
 *.rdb
+
+# Certificates stay on the machine that uses them
+/certificates/*
+!/certificates/.gitkeep
