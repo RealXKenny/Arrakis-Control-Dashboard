@@ -448,6 +448,10 @@
     "week": {
       "label": "나의 한 주",
       "description": "끝낸 일과 다가오는 일."
+    },
+    "gallery": {
+      "label": "이벤트 갤러리",
+      "description": "커뮤니티 이벤트 사진."
     }
   },
   "phrases": {
@@ -5799,6 +5803,11 @@
     "Jobs in progress": "진행 중인 일감",
     "Loans outstanding": "미상환 대출",
     "This could not be loaded.": "불러올 수 없습니다.",
-    "Nothing here.": "없습니다."
+    "Nothing here.": "없습니다.",
+    "Event gallery": "이벤트 갤러리",
+    "Pictures from community events.": "커뮤니티 이벤트 사진.",
+    "The gallery is temporarily unavailable": "갤러리를 잠시 사용할 수 없습니다",
+    "Refresh the page to try again.": "페이지를 새로 고쳐 다시 시도하세요.",
+    "No event pictures yet.": "아직 이벤트 사진이 없습니다."
   }
 }

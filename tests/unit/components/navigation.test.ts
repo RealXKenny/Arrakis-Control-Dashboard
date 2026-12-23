@@ -119,6 +119,7 @@ describe('unified navigation configuration', () => {
       '/loans',
       '/tournaments',
       '/clips',
+      '/gallery',
       '/events',
       '/calendar',
       '/seasons',

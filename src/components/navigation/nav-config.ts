@@ -448,6 +448,14 @@ export const NAVIGATION_ITEMS: readonly NavigationItem[] = [
             description: 'What you finished and what is coming up.',
             order: 49,
           },
+          {
+            id: 'gallery',
+            label: 'Event gallery',
+            href: '/gallery',
+            icon: 'calendar',
+            description: 'Pictures from community events.',
+            order: 54,
+          },
         ],
       },
       {

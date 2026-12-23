@@ -28,6 +28,7 @@
 - **Builds, loans, tournaments and clips**: four new community pages, shared with Discord.
 - **Game achievements**: the bot can show a member their dungeon runs and specialization levels.
 - **Your week**: one page with what you finished and what is coming up.
+- **Event gallery**: approved event pictures in one place.
 - **Base upkeep**: guild officers see which member bases are running low on power.
 - **Task reminders**: opt in on the Tasks page to get due tasks and your goal progress as Discord messages.
 - **Season ranking on the races**: each month's weekly top tens add up to a season table.
@@ -393,10 +394,12 @@
 - **스태프 대시보드의 봇 수치**: 봇 2.0.24와 함께 **모더레이터 대시보드**는 열린 Discord 티켓과 담당자 없는 티켓, 하루별·카테고리별 티켓, 닫기까지의 중앙값 시간, 허니팟 적발 수, 대기 중인 스태프 지원서를 보여 줍니다. **관리자 대시보드**는 Discord 멤버 수와 온라인 수, 하루별 보관된 메시지, 열린 티켓, 제안, 진행 중인 경품 행사, 레벨이 있는 멤버, 대기 중인 알림, 개인 음성 채널을 보여 줍니다. 봇은 숫자만 5분마다 새 봇 API 경로 `POST /api/v1/bot/stats`(체크인과 같은 `BOT_API_TOKEN`)로 보냅니다. 봇이 아직 보내지 않았거나 멈추면 패널에 표시됩니다.
 - **Game achievements**: the bot can show a member their dungeon runs and specialization levels.
 - **Your week**: one page with what you finished and what is coming up.
+- **Event gallery**: approved event pictures in one place.
 - **기지 관리가 스스로 확인됩니다**: 최신 상태로 유지하려고 **Base upkeep**을 열 필요가 없어졌습니다. 대시보드는 로그인한 모든 멤버 기지의 물과 발전기 남은 시간을 약 30분마다 스스로 확인하므로 관리 수신함은 열자마자 준비되어 있고(바로 측정하려면 **Refresh readings**를 누르세요), 물 기록 차트도 방문 사이에 채워집니다. 기지의 물이나 발전기 남은 시간이 알림 기준(물 10%와 발전기 24시간, 또는 **Base plans**에서 정한 내 기준)까지 떨어지면 Discord 봇이 어느 기지에 물이나 연료가 필요한지, 발전기가 언제 멈출 것으로 예상되는지 DM 한 통을 보내고, 위급해지면 한 통 더 보냅니다. 기지를 다시 채울 때까지 반복되지 않습니다. DM을 끄려면 관리 수신함에서 **Send me a Discord DM when water or generator runtime gets low** 체크를 해제하세요.
 - **Discord DM으로 받는 마켓 가격 알림**: **Market planner** 관심 목록의 가격 알림은 더 이상 매물을 확인할 때까지 기다리지 않습니다. 대시보드는 약 10분마다 관심 아이템마다 최저 판매가를 확인하고, 가격이 하한 알림까지 내려가거나 상한 알림까지 오르면 Discord 봇이 아이템, 가격, 알림 기준이 담긴 DM 한 통을 보냅니다. 기준을 넘을 때마다 DM 한 통이며(다음 알림 전에 가격이 범위 안으로 돌아와야 함) 관심 항목의 재사용 대기시간도 그대로 적용됩니다. 끄려면 관심 목록에서 **Send me a Discord DM when a watched price crosses my alert** 체크를 해제하세요.
 - **Game achievements**: the bot can show a member their dungeon runs and specialization levels.
 - **Your week**: one page with what you finished and what is coming up.
+- **Event gallery**: approved event pictures in one place.
 - **`/base`로 Discord에서 내 기지 확인**: 봇의 새 `/base` 명령은 **Base upkeep**과 같은 값으로 각 기지의 물, 물이 바닥날 예상 시각, 발전기 연료가 떨어지는 시각을 보여 줍니다.
 - **더 깔끔한 상단 바**: 데스크톱에서 각 페이지 위의 바는 이제 독립된 Console 패널로, 아래 페이지 패널과 같은 테두리, 모서리, 채우기에 위쪽 가장자리의 짧은 호박색 강조선이 있습니다. 페이지의 사이드바 아이콘을 타일로 보여 주고, 모든 페이지에 같은 줄 대신 그 페이지만의 한 줄 설명과 함께 사이드바 섹션과 현재 페이지(예: **World / Base Marketplace**)를 표시하며, 아래 페이지 패널은 더 이상 섹션 이름을 반복하지 않습니다. 연휴 조명은 바의 아래 가장자리에 매달립니다. 소리, 색상, ⌘K, 알림, 계정 버튼은 이제 사이드바와 같은 테두리와 보라색 호버 빛을 가진 한 줄의 통일된 버튼입니다. 포털에서는 Quick actions 링크가 밑줄 링크 대신 단순한 Console 버튼이 되었고, 작은 라벨은 페이지의 다른 부분과 같은 제목 스타일을 쓰며, **Save current settings as activity**는 레이아웃 바 위로 여유 공간이 생겼습니다. 긴 페이지에서도 사이드바 배경과 테두리가 페이지 끝까지 이어집니다.
 - **새해 분위기**: 크리스마스 조명이 내려가면 대시보드는 12월 31일부터 1월 2일까지(미국 동부 시간) 스스로 새해 분위기로 바뀝니다. 상단 바를 따라 금색과 샴페인색 장식볼이 달린 금색 가랜드, 그 아래 은색·금색·보라색 반짝이는 색종이, 바 안의 따뜻한 금빛, 사이드바의 금색 버전 태그입니다. 조명과 마찬가지로 순수 CSS이며 기기가 움직임을 허용할 때만 반짝입니다.

@@ -448,6 +448,10 @@
     "week": {
       "label": "あなたの1週間",
       "description": "完了したことと今後の予定。"
+    },
+    "gallery": {
+      "label": "イベントギャラリー",
+      "description": "コミュニティイベントの写真。"
     }
   },
   "phrases": {
@@ -5799,6 +5803,11 @@
     "Jobs in progress": "進行中の仕事",
     "Loans outstanding": "未返済のローン",
     "This could not be loaded.": "読み込めませんでした。",
-    "Nothing here.": "ありません。"
+    "Nothing here.": "ありません。",
+    "Event gallery": "イベントギャラリー",
+    "Pictures from community events.": "コミュニティイベントの写真。",
+    "The gallery is temporarily unavailable": "ギャラリーは一時的に利用できません",
+    "Refresh the page to try again.": "ページを更新してもう一度お試しください。",
+    "No event pictures yet.": "イベントの写真はまだありません。"
   }
 }

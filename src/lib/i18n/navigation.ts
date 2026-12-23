@@ -95,6 +95,7 @@ export const NAVIGATION_DE: NavigationText = {
   tournaments: { label: 'Turniere', description: 'Anmelden und den Turnierbaum verfolgen.' },
   clips: { label: 'Clips', description: 'Spielclips teilen und abstimmen.' },
   week: { label: 'Deine Woche', description: 'Was du geschafft hast und was ansteht.' },
+  gallery: { label: 'Event-Galerie', description: 'Bilder von Community-Events.' },
   jobs: { label: 'Auftragsbörse', description: 'Aufträge und Bestellungen einstellen oder annehmen.' },
   'community-assistance': {
     label: 'Spielerhilfe',
@@ -361,6 +362,7 @@ export const NAVIGATION_FR: NavigationText = {
   tournaments: { label: 'Tournois', description: 'Inscrivez-vous et suivez les tableaux.' },
   clips: { label: 'Clips', description: 'Partagez des clips et votez.' },
   week: { label: 'Votre semaine', description: 'Ce que vous avez fini et ce qui arrive.' },
+  gallery: { label: 'Galerie des événements', description: 'Images des événements de la communauté.' },
   jobs: { label: 'Tableau des tâches', description: 'Publiez des contrats et des commandes, ou prenez-en un.' },
   'community-assistance': {
     label: 'Aide aux joueurs',

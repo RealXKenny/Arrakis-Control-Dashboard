@@ -448,6 +448,10 @@
     "week": {
       "label": "La tua settimana",
       "description": "Cosa hai finito e cosa ti aspetta."
+    },
+    "gallery": {
+      "label": "Galleria eventi",
+      "description": "Immagini dagli eventi della community."
     }
   },
   "phrases": {
@@ -5799,6 +5803,11 @@
     "Jobs in progress": "Lavori in corso",
     "Loans outstanding": "Prestiti aperti",
     "This could not be loaded.": "Impossibile caricare.",
-    "Nothing here.": "Niente qui."
+    "Nothing here.": "Niente qui.",
+    "Event gallery": "Galleria eventi",
+    "Pictures from community events.": "Immagini dagli eventi della community.",
+    "The gallery is temporarily unavailable": "La galleria non è al momento disponibile",
+    "Refresh the page to try again.": "Aggiorna la pagina per riprovare.",
+    "No event pictures yet.": "Ancora nessuna immagine."
   }
 }

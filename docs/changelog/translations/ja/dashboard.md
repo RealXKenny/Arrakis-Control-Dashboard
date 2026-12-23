@@ -28,6 +28,7 @@
 - **Builds, loans, tournaments and clips**: four new community pages, shared with Discord.
 - **Game achievements**: the bot can show a member their dungeon runs and specialization levels.
 - **Your week**: one page with what you finished and what is coming up.
+- **Event gallery**: approved event pictures in one place.
 - **Base upkeep**: guild officers see which member bases are running low on power.
 - **Task reminders**: opt in on the Tasks page to get due tasks and your goal progress as Discord messages.
 - **Season ranking on the races**: each month's weekly top tens add up to a season table.
@@ -393,10 +394,12 @@
 - **スタッフダッシュボードにボットの数値**: ボット2.0.24では、**モデレーターダッシュボード**に未解決・未担当のDiscordチケット、1日あたり・カテゴリ別のチケット、クローズまでの時間の中央値、ハニーポットの検出数、保留中のスタッフ応募が表示されます。**管理者ダッシュボード**には、Discordメンバー数とオンライン数、1日あたりのアーカイブされたメッセージ、未解決のチケット、提案、開催中のギブアウェイ、レベルを持つメンバー、保留中のリマインダー、プライベートボイスルームが表示されます。ボットは数値だけを5分ごとに新しいボットAPIルート `POST /api/v1/bot/stats`（チェックインと同じ `BOT_API_TOKEN`）に送ります。ボットがまだ送っていない、または送信が止まった場合はパネルに表示されます。
 - **Game achievements**: the bot can show a member their dungeon runs and specialization levels.
 - **Your week**: one page with what you finished and what is coming up.
+- **Event gallery**: approved event pictures in one place.
 - **拠点の手入れが自動でチェックされるように**: 最新の状態にするために **Base upkeep** を開く必要はもうありません。ダッシュボードはサインインしている全メンバーの拠点の水と発電機の残り稼働時間を約30分ごとに自動でチェックするので、ケア受信箱は開いた瞬間に準備ができています（今すぐ測るには **Refresh readings** を押します）。水の履歴グラフも訪問の合間に埋まっていきます。拠点の水や発電機の残り時間が警告レベル（水10%と発電機24時間、または **Base plans** で設定した独自のレベル）まで下がると、Discordボットがどの拠点に水や燃料が必要か、発電機がいつ止まる見込みかを1通のDMで知らせ、危険な状態になるともう1通送ります。拠点が補充されるまで繰り返しません。DMをオフにするには、ケア受信箱で **Send me a Discord DM when water or generator runtime gets low** のチェックを外します。
 - **DiscordのDMでマーケット価格アラート**: **Market planner** のウォッチリストの価格アラートは、出品を確認するまで待たなくなりました。ダッシュボードは約10分ごとに監視中の各アイテムの最安出品価格をチェックし、下限アラートまで下がるか上限アラートまで上がると、Discordボットがアイテム、価格、アラートを1通のDMで知らせます。境界を越えるごとに1通（次の前に価格が範囲内に戻る必要があります）で、ウォッチのクールダウンも引き続き適用されます。オフにするには、ウォッチリストで **Send me a Discord DM when a watched price crosses my alert** のチェックを外します。
 - **Game achievements**: the bot can show a member their dungeon runs and specialization levels.
 - **Your week**: one page with what you finished and what is coming up.
+- **Event gallery**: approved event pictures in one place.
 - **`/base` でDiscordから拠点を確認**: ボットの新しい `/base` コマンドは、**Base upkeep** と同じ値をもとに、各拠点の水、水が尽きる見込みの時刻、発電機の燃料が尽きる時刻を表示します。
 - **すっきりしたトップバー**: デスクトップでは、各ページ上部のバーが独立した Console パネルになり、下のページパネルと同じ枠線、角、塗りに、上端の短い琥珀色のアクセントが付きました。ページのサイドバーアイコンをタイルで表示し、サイドバーのセクションと現在のページ（例: **World / Base Marketplace**）を、全ページ共通の1行ではなくそのページ固有の1行説明とともに示し、下のページパネルではセクション名を繰り返さなくなりました。ホリデーのライトはバーの下端から吊り下がります。サウンド、カラー、⌘K、通知、アカウントのボタンは、サイドバーと同じ枠線と紫のホバーグローを持つ揃いのボタン1列になりました。ポータルでは Quick actions のリンクが下線付きリンクではなくシンプルな Console ボタンになり、小さなラベルはページの他の部分と同じ見出しスタイルを使い、**Save current settings as activity** はレイアウトバーの上に余白ができました。長いページでもサイドバーの背景と枠線がページの最後まで続くようになりました。
 - **新年の装い**: クリスマスのライトが片付くと、ダッシュボードは12月31日から1月2日（米国東部時間）まで自動で新年の装いになります。トップバーに沿った金とシャンパン色のオーナメント付きの金のガーランド、その下の銀・金・紫の紙吹雪のきらめき、バー内の温かい金色の輝き、サイドバーの金色のバージョンタグです。ライトと同様に純粋なCSSで、デバイスがアニメーションを許可している場合のみきらめきます。

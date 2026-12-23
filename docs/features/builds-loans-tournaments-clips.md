@@ -21,3 +21,7 @@ Administrators open signups on `/tournaments`, members join, and **Start** draws
 ## Your week
 
 `/week` shows your own tasks finished in the past seven days and due in the next seven, published events this week, jobs you are part of and loans still open.
+
+## Event gallery
+
+`/gallery` shows the staff-approved pictures members submitted to the newest 30 published events. Submissions are kept for 90 days, so older pictures leave the gallery.

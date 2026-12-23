@@ -2365,11 +2365,12 @@
       "project": "dashboard",
       "number": 269,
       "title": "Event gallery",
-      "status": "planned",
+      "status": "released",
       "target": "2027-09",
       "summary": "Pictures from community events.",
       "area": "community",
-      "kind": "feature"
+      "kind": "feature",
+      "version": "3.0.2"
     },
     {
       "id": "541ba0b5",

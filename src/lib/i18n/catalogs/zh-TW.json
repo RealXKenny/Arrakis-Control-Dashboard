@@ -448,6 +448,10 @@
     "week": {
       "label": "你的一週",
       "description": "已完成的事項和即將到來的安排。"
+    },
+    "gallery": {
+      "label": "活動相簿",
+      "description": "社群活動的圖片。"
     }
   },
   "phrases": {
@@ -5799,6 +5803,11 @@
     "Jobs in progress": "進行中的工作",
     "Loans outstanding": "未結清的借貸",
     "This could not be loaded.": "無法載入。",
-    "Nothing here.": "暫無內容。"
+    "Nothing here.": "暫無內容。",
+    "Event gallery": "活動相簿",
+    "Pictures from community events.": "社群活動的圖片。",
+    "The gallery is temporarily unavailable": "相簿暫時無法使用",
+    "Refresh the page to try again.": "請重新整理頁面再試一次。",
+    "No event pictures yet.": "暫無活動圖片。"
   }
 }

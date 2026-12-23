@@ -10246,4 +10246,13 @@ export const PAGE_ROWS: ReadonlyArray<readonly [en: string, de: string, fr: stri
   ['Loans outstanding', 'Offene Darlehen', 'Prêts en cours'],
   ['This could not be loaded.', 'Das konnte nicht geladen werden.', 'Impossible de charger ceci.'],
   ['Nothing here.', 'Nichts hier.', 'Rien ici.'],
+  ['Event gallery', 'Event-Galerie', 'Galerie des événements'],
+  ['Pictures from community events.', 'Bilder von Community-Events.', 'Images des événements de la communauté.'],
+  [
+    'The gallery is temporarily unavailable',
+    'Die Galerie ist vorübergehend nicht verfügbar',
+    'La galerie est temporairement indisponible',
+  ],
+  ['Refresh the page to try again.', 'Lade die Seite neu.', 'Actualisez la page pour réessayer.'],
+  ['No event pictures yet.', 'Noch keine Event-Bilder.', 'Aucune image d’événement pour le moment.'],
 ];

@@ -448,6 +448,10 @@
     "week": {
       "label": "Haftan",
       "description": "Bitirdiklerin ve sıradakiler."
+    },
+    "gallery": {
+      "label": "Etkinlik galerisi",
+      "description": "Topluluk etkinliklerinden görseller."
     }
   },
   "phrases": {
@@ -5799,6 +5803,11 @@
     "Jobs in progress": "Süren işler",
     "Loans outstanding": "Açık borçlar",
     "This could not be loaded.": "Yüklenemedi.",
-    "Nothing here.": "Bir şey yok."
+    "Nothing here.": "Bir şey yok.",
+    "Event gallery": "Etkinlik galerisi",
+    "Pictures from community events.": "Topluluk etkinliklerinden görseller.",
+    "The gallery is temporarily unavailable": "Galeri geçici olarak kullanılamıyor",
+    "Refresh the page to try again.": "Yeniden denemek için sayfayı yenileyin.",
+    "No event pictures yet.": "Henüz etkinlik görseli yok."
   }
 }
