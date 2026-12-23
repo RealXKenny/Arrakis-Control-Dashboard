@@ -6,32 +6,32 @@
 
 ### Added
 
-- Announcements sent from the dashboard can carry up to 4 pictures, GIFs or videos.
-- Welcome panel: set `WELCOME_PANEL_CHANNEL_ID` and the bot keeps it up to date, with a Translate button.
-- The bot has its own set of desert emoji and uses them in its panels and buttons. It uploads any that are missing when it starts.
-- Live bounty board: set `BOUNTY_BOARD_CHANNEL_ID` for one message that lists every active bounty with its target, reward and poster. Needs dashboard 3.0.3.
+- Ankündigungen aus dem Dashboard können bis zu 4 Bilder, GIFs oder Videos enthalten.
+- Willkommens-Panel: Setze `WELCOME_PANEL_CHANNEL_ID`, und der Bot hält es aktuell, mit einem Übersetzen-Knopf.
+- Der Bot hat eigene Wüsten-Emojis und verwendet sie in seinen Panels und Knöpfen. Fehlende lädt er beim Start hoch.
+- Live-Kopfgeldbrett: Setze `BOUNTY_BOARD_CHANNEL_ID` für eine Nachricht, die jedes aktive Kopfgeld mit Ziel, Belohnung und Auftraggeber auflistet. Benötigt Dashboard 3.0.3.
 
 ### Changed
 
-- Restarts no longer edit panels that already show the right information.
-- Updates now refresh the Pterodactyl egg when its description has no release number or an older one.
-- The Translate buttons use your Discord language when the bot language is set to English, instead of saying the post is already English.
-- **Before updating:** the RabbitMQ certificates no longer ship with the bot. If `RABBITMQ_CA_FILE` points into `certificates/`, upload your own copy (for example `rabbitmq-ca.pem`) and point the setting at it first.
-- Quieter console: a healthy `METRICS` line every 6 hours, single rate limits no longer warn, and repeated chat bridge and Console warnings print once.
-- Text messages from the bot, including command replies, notices and direct messages, now appear in one shared panel style.
-- Twitch live alerts are panels with a preview and a Watch button. `TWITCH_CHANNELS=all` or an empty list announces every Dune: Awakening stream; a list announces only those channels while they play it.
-- Panel artwork is redrawn as desert scenes with dunes, moons and drifting spice.
-- The FAQ's first step now points to the welcome channel.
+- Neustarts bearbeiten Panels nicht mehr, die bereits die richtigen Informationen zeigen.
+- Updates erneuern jetzt das Pterodactyl-Egg, wenn seine Beschreibung keine oder eine ältere Versionsnummer enthält.
+- Die Übersetzen-Knöpfe nutzen deine Discord-Sprache, wenn die Bot-Sprache auf Englisch steht, statt zu melden, der Beitrag sei bereits auf Englisch.
+- **Vor dem Update:** Die RabbitMQ-Zertifikate werden nicht mehr mit dem Bot ausgeliefert. Wenn `RABBITMQ_CA_FILE` auf `certificates/` zeigt, lade zuerst deine eigene Kopie hoch (zum Beispiel `rabbitmq-ca.pem`) und setze die Einstellung darauf.
+- Ruhigere Konsole: eine `METRICS`-Zeile bei gesundem Zustand alle 6 Stunden, einzelne Ratenbegrenzungen warnen nicht mehr, und wiederholte Warnungen der Chat-Brücke und der Console erscheinen nur einmal.
+- Textnachrichten des Bots, auch Befehlsantworten, Hinweise und Direktnachrichten, erscheinen jetzt in einem gemeinsamen Panel-Stil.
+- Twitch-Live-Meldungen sind Panels mit Vorschau und Ansehen-Knopf. `TWITCH_CHANNELS=all` oder eine leere Liste meldet jeden Dune: Awakening-Stream; eine Liste meldet nur diese Kanäle, während sie das Spiel spielen.
+- Die Panel-Grafiken wurden als Wüstenszenen mit Dünen, Monden und treibendem Spice neu gezeichnet.
+- Der erste Schritt der FAQ verweist jetzt auf den Willkommenskanal.
 
 ### Fixed
 
-- The "Players online" channel is no longer renamed by both the stat counters and the live player count, which made its icon flip and filled the audit log.
-- Accept and Decline on a `/duel` challenge could fail with "Unknown interaction", and other buttons could be answered twice.
-- Guild roster posts were not posted when the bot started.
-- Link reminders could not be sent.
-- A button press that Discord had already dropped was logged as an error.
-- The Discord invite link was replaced with the current one.
-- The dashboard changelog synchronization now includes the translation files, so its pull request can pass.
+- Der Kanal „Players online“ wird nicht mehr sowohl von den Statistikzählern als auch von der Live-Spielerzahl umbenannt, wodurch sein Symbol hin- und hersprang und das Audit-Log volllief.
+- Annehmen und Ablehnen bei einer `/duel`-Herausforderung konnten mit „Unknown interaction“ fehlschlagen, und andere Knöpfe konnten doppelt beantwortet werden.
+- Beiträge mit Gildenlisten wurden beim Start des Bots nicht veröffentlicht.
+- Erinnerungen zum Verknüpfen konnten nicht gesendet werden.
+- Ein Knopfdruck, den Discord bereits verworfen hatte, wurde als Fehler protokolliert.
+- Der Discord-Einladungslink wurde durch den aktuellen ersetzt.
+- Der Abgleich des Dashboard-Änderungsprotokolls enthält jetzt die Übersetzungsdateien, sodass sein Pull Request durchlaufen kann.
 
 ## [3.0.2] - 2026-12-23
 

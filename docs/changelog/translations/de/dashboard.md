@@ -6,29 +6,29 @@
 
 ### New Features
 
-- **Bounties on Discord**: the bot can keep a live board of active bounties, naming the target, the reward and who posted each one. The website still names posters only to themselves and staff.
+- **Kopfgelder auf Discord**: Der Bot kann ein Live-Brett aktiver Kopfgelder führen, mit Ziel, Belohnung und Auftraggeber. Die Website nennt Auftraggeber weiterhin nur ihnen selbst und dem Team.
 
 ### Improvements
 
-- **Quieter logs**: successful calls from the Discord bot and routine chat message counts are no longer printed at the default log level. Warnings, errors and chat outages still are.
-- **Live map sidebar**: it scrolls now, so the layer toggles stay reachable.
-- **Status history**: the daily server restart no longer colours a day as degraded or down, including days already recorded.
-- **Graphs**: the staff dashboards and the bot's last 24 hours use the same smooth chart as the portal.
-- **Casino**: the tables use the same cards and rounded corners as the rest of the site.
-- **Spacing and figures**: the season showcase no longer touches the cards below it, and service uptime on the admin dashboard reads 100% instead of 1.00%.
+- **Ruhigere Protokolle**: Erfolgreiche Aufrufe des Discord-Bots und routinemäßige Zählungen der Chatnachrichten werden auf der Standard-Protokollstufe nicht mehr ausgegeben. Warnungen, Fehler und Chat-Ausfälle weiterhin.
+- **Seitenleiste der Live-Karte**: Sie lässt sich jetzt scrollen, sodass die Ebenen-Schalter erreichbar bleiben.
+- **Statusverlauf**: Der tägliche Serverneustart färbt einen Tag nicht mehr als beeinträchtigt oder ausgefallen, auch bei bereits erfassten Tagen.
+- **Diagramme**: Die Team-Dashboards und die letzten 24 Stunden des Bots nutzen dasselbe geglättete Diagramm wie das Portal.
+- **Casino**: Die Tische verwenden dieselben Karten und abgerundeten Ecken wie der Rest der Seite.
+- **Abstände und Zahlen**: Die Saison-Übersicht berührt die Karten darunter nicht mehr, und die Dienst-Verfügbarkeit im Admin-Dashboard zeigt 100 % statt 1,00 %.
 
 ### Fixes
 
-- **Status page**: outages of five minutes or less are no longer counted against uptime or listed, since they are often one slow check. This covers days already recorded too.
-- **Layout**: space between the Plan and Compare buttons on the market, a footer that no longer presses against its edge on desktop, and an audit log that no longer scrolls sideways on phones.
-- **Pterodactyl egg**: updates now refresh the panel's egg when its description has no release number or an older one.
-- **Streaming now**: stream cards with a preview picture, title, channel description, viewers and time live, plus other Dune: Awakening streamers.
-- **Countdown**: the Christmas countdown is now a flip clock.
-- **Announcements**: attach up to 4 pictures, GIFs or videos (50 MB each), posted with the announcement. Needs bot 3.0.3.
-- **Announcements form**: the Channel and Ping a role boxes no longer overlap.
-- **Base backup converter**: what it learns from your bases is now kept. It was reading its saved library wrongly, so it stayed at the 61 placeables and 57 building pieces it shipped with. It relearns every base after the update.
-- The Discord invite link was replaced with the current one.
-- The translated release notes now include bot 3.0.2.
+- **Statusseite**: Ausfälle von fünf Minuten oder weniger zählen nicht mehr gegen die Verfügbarkeit und werden nicht aufgeführt, da es oft nur eine langsame Prüfung ist. Das gilt auch für bereits erfasste Tage.
+- **Layout**: Abstand zwischen den Knöpfen Planen und Vergleichen im Markt, eine Fußzeile, die auf dem Desktop nicht mehr am Rand klebt, und ein Audit-Log, das auf Handys nicht mehr seitwärts scrollt.
+- **Pterodactyl-Egg**: Updates erneuern jetzt das Egg des Panels, wenn seine Beschreibung keine oder eine ältere Versionsnummer enthält.
+- **Gerade im Stream**: Stream-Karten mit Vorschaubild, Titel, Kanalbeschreibung, Zuschauern und Live-Dauer, dazu weitere Dune: Awakening-Streamer.
+- **Countdown**: Der Weihnachts-Countdown ist jetzt eine Klappzahlen-Uhr.
+- **Ankündigungen**: Bis zu 4 Bilder, GIFs oder Videos (je 50 MB) anhängen, die mit der Ankündigung veröffentlicht werden. Benötigt Bot 3.0.3.
+- **Ankündigungsformular**: Die Felder Kanal und Rolle anpingen überlappen nicht mehr.
+- **Basis-Backup-Konverter**: Was er aus deinen Basen lernt, bleibt jetzt erhalten. Er las seine gespeicherte Bibliothek falsch und blieb deshalb bei den mitgelieferten 61 Platzierbaren und 57 Bauteilen. Nach dem Update lernt er jede Basis neu.
+- Der Discord-Einladungslink wurde durch den aktuellen ersetzt.
+- Die übersetzten Versionshinweise enthalten jetzt Bot 3.0.2.
 
 ## [3.0.2] - 2026-12-22
 
