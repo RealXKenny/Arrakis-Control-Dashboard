@@ -2244,11 +2244,12 @@
       "project": "dashboard",
       "number": 255,
       "title": "Group alerts",
-      "status": "planned",
+      "status": "released",
       "target": "2027-08",
       "summary": "Group related alerts together in the inbox.",
       "area": "dashboard",
-      "kind": "feature"
+      "kind": "feature",
+      "version": "3.0.2"
     },
     {
       "id": "1b4b92d4",
@@ -3032,11 +3033,12 @@
       "project": "dashboard",
       "number": 334,
       "title": "Accessibility report",
-      "status": "planned",
+      "status": "released",
       "target": "2027-12",
       "summary": "A written report of how accessible the dashboard is and what is left to fix.",
       "area": "accessibility",
-      "kind": "improvement"
+      "kind": "improvement",
+      "version": "3.0.2"
     },
     {
       "id": "dd8630ca",

@@ -9899,4 +9899,5 @@ export const PAGE_ROWS: ReadonlyArray<readonly [en: string, de: string, fr: stri
     'Plus de requêtes que d’habitude échouent.',
   ],
   ['Snoozed until', 'Pausiert bis', 'En pause jusqu’au'],
+  ['Group by category', 'Nach Kategorie gruppieren', 'Grouper par catégorie'],
 ];

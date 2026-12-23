@@ -35,6 +35,7 @@ the upstream source.
 - [Security](security/README.md): overview and known limitations, production hardening, secrets, Redis, release verification, incident response.
 - [API reference](api/README.md): authentication, administrator, player, guild, marketplace, server and map endpoints, errors and rate limits.
 - [Development](development/README.md): architecture, structure, workflow, testing, GitHub Actions, branch rulesets, debugging.
+- [Accessibility report](development/accessibility-report.md): what is checked, known findings and what is left.
 - [Deployment](deployment/README.md): checklist, GitHub Actions, staging, release, rollback, migration.
 - [Troubleshooting](troubleshooting/README.md): symptom-first fixes.
 - [Reference](reference/README.md): commands, platforms, configuration examples, glossary, FAQ.

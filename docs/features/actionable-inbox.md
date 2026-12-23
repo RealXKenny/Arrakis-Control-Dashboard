@@ -63,3 +63,5 @@ N091–N100 are kept together on `feature/personalization`. N091 widget layouts,
 ## App icon badge
 
 On an installed app that supports badges, the icon shows the number of unread, unmuted alerts after the inbox loads, and a dot when a device notification arrives.
+
+Tick **Group by category** to see related alerts together under one heading each, with a count. The order by urgency returns when you untick it.

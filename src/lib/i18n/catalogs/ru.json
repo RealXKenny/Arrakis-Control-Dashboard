@@ -5600,6 +5600,7 @@
     "Support tickets from Discord. Replies, claims and closing go through the bot.": "Тикеты поддержки из Discord. Ответы, назначение и закрытие идут через бота.",
     "Support tickets": "Тикеты поддержки",
     "More requests than usual are failing.": "Запросов с ошибками больше обычного.",
-    "Snoozed until": "Отключено до"
+    "Snoozed until": "Отключено до",
+    "Group by category": "Группировать по категориям"
   }
 }

@@ -5600,6 +5600,7 @@
     "Support tickets from Discord. Replies, claims and closing go through the bot.": "来自 Discord 的支持工单。回复、认领和关闭均通过机器人完成。",
     "Support tickets": "支持工单",
     "More requests than usual are failing.": "失败的请求比平时多。",
-    "Snoozed until": "暂停至"
+    "Snoozed until": "暂停至",
+    "Group by category": "按类别分组"
   }
 }

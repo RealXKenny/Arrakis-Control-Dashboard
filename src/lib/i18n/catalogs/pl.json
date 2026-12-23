@@ -5600,6 +5600,7 @@
     "Support tickets from Discord. Replies, claims and closing go through the bot.": "Zgłoszenia pomocy z Discorda. Odpowiedzi, przejęcia i zamykanie obsługuje bot.",
     "Support tickets": "Zgłoszenia pomocy",
     "More requests than usual are failing.": "Więcej żądań niż zwykle kończy się błędem.",
-    "Snoozed until": "Wyciszone do"
+    "Snoozed until": "Wyciszone do",
+    "Group by category": "Grupuj według kategorii"
   }
 }

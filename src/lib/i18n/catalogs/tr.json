@@ -5600,6 +5600,7 @@
     "Support tickets from Discord. Replies, claims and closing go through the bot.": "Discord destek talepleri. Yanıtlama, üstlenme ve kapatma bot üzerinden yapılır.",
     "Support tickets": "Destek talepleri",
     "More requests than usual are failing.": "Normalden fazla istek başarısız oluyor.",
-    "Snoozed until": "Ertelenme bitişi:"
+    "Snoozed until": "Ertelenme bitişi:",
+    "Group by category": "Kategoriye göre grupla"
   }
 }

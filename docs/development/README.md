@@ -6,6 +6,7 @@
 | [Project structure](project-structure.md)           | Where code lives and the import rules                                    |
 | [Development workflow](development-workflow.md)     | Setup, daily commands, conventions, releases, pull requests              |
 | [Testing](testing.md)                               | Vitest, Playwright, production smoke, Redis integration, installer tests |
+| [Accessibility report](accessibility-report.md)     | What is checked, known findings and what is left                         |
 | [Demo Mode](demo-mode.md)                           | Preview the dashboard with sample data and no real services              |
 | [Visual checks](visual-checks.md)                   | Screenshot comparison of the main pages and how to accept a change       |
 | [Shared UI helpers](shared-ui.md)                   | Buttons, menus, cards, focus, scroll locks and downloads                 |

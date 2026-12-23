@@ -16,6 +16,7 @@ All notable changes to Arrakis Control Dashboard are documented here.
 - **Tickets on the dashboard**: staff read and answer support tickets under Moderation → Tickets, claim, release, close and reopen them, and see new messages without refreshing. Closed transcripts now look like a Discord conversation.
 - **Failing-request alerts**: the owner gets a direct message and the status board shows a warning when the share of failing requests rises.
 - **Snooze a kind of DM**: hold one kind of bot DM back for a week from `/notify`.
+- **Group alerts**: the inbox can group related alerts by category.
 - **Season ranking on the races**: each month's weekly top tens add up to a season table.
 - **Your money records**: Personal data can now download your bank and casino records.
 - **Translation coverage**: `npm run translations:coverage` lists page text that no language can translate yet.
