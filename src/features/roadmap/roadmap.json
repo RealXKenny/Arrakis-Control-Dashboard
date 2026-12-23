@@ -1418,11 +1418,12 @@
       "project": "bot",
       "number": 250,
       "title": "Refresh game knowledge",
-      "status": "planned",
+      "status": "released",
       "target": "2027-12",
       "summary": "Update the chatbot's knowledge of the game, so answers match the current version.",
       "area": "ai",
-      "kind": "improvement"
+      "kind": "improvement",
+      "version": "3.0.2"
     },
     {
       "id": "ee7f2f14",
@@ -1543,11 +1544,12 @@
       "project": "dashboard",
       "number": 163,
       "title": "Framework upgrades",
-      "status": "planned",
+      "status": "released",
       "target": "2027-03",
       "summary": "Upgrade Next.js, React and other frameworks to current supported versions.",
       "area": "infrastructure",
-      "kind": "improvement"
+      "kind": "improvement",
+      "version": "3.0.2"
     },
     {
       "id": "771dfc5a",
@@ -1565,11 +1567,12 @@
       "project": "dashboard",
       "number": 182,
       "title": "Guild application questions",
-      "status": "planned",
+      "status": "released",
       "target": "2027-05",
       "summary": "Guild leaders set the questions applicants answer. Recruitment listings already support application questions, so the remaining scope needs to be confirmed.",
       "area": "community",
-      "kind": "feature"
+      "kind": "feature",
+      "version": "3.0.2"
     },
     {
       "id": "f8e618f1",
@@ -3096,11 +3099,12 @@
       "project": "dashboard",
       "number": 339,
       "title": "Game guides",
-      "status": "planned",
+      "status": "released",
       "target": "2027-12",
       "summary": "Guides about the game for players.",
       "area": "documentation",
-      "kind": "feature"
+      "kind": "feature",
+      "version": "3.0.2"
     },
     {
       "id": "3c764215",
