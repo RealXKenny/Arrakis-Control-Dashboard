@@ -870,11 +870,12 @@
       "project": "bot",
       "number": 203,
       "title": "Data retention set by owners",
-      "status": "planned",
+      "status": "released",
       "target": "2027-09",
       "summary": "Owners choose how long logs and other stored data are kept, after which they are deleted. Helps with privacy and keeps the database small.",
       "area": "database",
-      "kind": "feature"
+      "kind": "feature",
+      "version": "3.0.2"
     },
     {
       "id": "aa3e5a2e",
