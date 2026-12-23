@@ -14,6 +14,7 @@
 | [Player bank](bank.md)                                                                                                                                                   | Every member                    | `/bank`                                                |
 | [Poker Activity](poker-activity.md)                                                                                                                                      | Verified members                | Discord Activity (`/activity/poker`)                   |
 | [Guilds](guilds.md)                                                                                                                                                      | Members; leaders manage         | `/guilds`, `/guild`                                    |
+| [Jobs board](jobs-board.md)                                                                                                                                              | Every member                    | `/jobs`, `/job` in Discord                             |
 | [Guild recruitment and applications](guild-recruitment.md)                                                                                                               | Applicants, leaders             | `/guilds`, `/guild`                                    |
 | [Base marketplace](marketplace.md)                                                                                                                                       | Every member                    | `/bases`, `/bases/upload`, `/bases/[id]`               |
 | [Notifications](notifications.md)                                                                                                                                        | Every member                    | Top navigation                                         |
@@ -79,6 +80,7 @@ The [actionable inbox](actionable-inbox.md) combines authorized asset, supply an
 | [Player bank](bank.md)                                     | Every member                         | `/bank`                                                |
 | [Poker Activity](poker-activity.md)                        | Verified members                     | Discord Activity (`/activity/poker`)                   |
 | [Guilds](guilds.md)                                        | Members; leaders manage              | `/guilds`, `/guild`                                    |
+| [Jobs board](jobs-board.md)                                | Every member                         | `/jobs`, `/job` in Discord                             |
 | [Guild recruitment and applications](guild-recruitment.md) | Applicants, leaders                  | `/guilds`, `/guild`                                    |
 | [Base marketplace](marketplace.md)                         | Every member                         | `/bases`, `/bases/upload`, `/bases/[id]`               |
 | [Notifications](notifications.md)                          | Every member                         | Top navigation                                         |

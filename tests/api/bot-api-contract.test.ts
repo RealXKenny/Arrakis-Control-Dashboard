@@ -72,6 +72,8 @@ import { readRuleBook } from '../../src/features/rule-book/server/store';
 import staffRolesRoute from '../../src/pages/api/v1/bot/staff-roles';
 import statsRoute from '../../src/pages/api/v1/bot/stats';
 import weeklyRoute from '../../src/pages/api/v1/bot/weekly-leaderboards';
+import jobsRoute from '../../src/pages/api/v1/bot/jobs';
+import { changeJobs, readJobs } from '../../src/features/jobs/server/store';
 import upkeepAlertsRoute from '../../src/pages/api/v1/bot/upkeep-alerts';
 import marketHistoryRoute from '../../src/pages/api/v1/bot/market-history';
 import dmSettingsRoute from '../../src/pages/api/v1/bot/dm-settings';
@@ -156,6 +158,7 @@ import { weeklyEconomyView } from '../../src/features/bank/server/weekly-economy
 const TOKEN = 'independent-bot-credential-32-characters';
 const NOW = Date.parse('2026-12-08T20:00:00.000Z');
 
+vi.mock('../../src/features/jobs/server/store', () => ({ readJobs: vi.fn(), changeJobs: vi.fn() }));
 vi.mock('../../src/config/env', () => ({
   getServerEnv: () => ({
     NODE_ENV: 'test',
@@ -1508,6 +1511,30 @@ describe('POST /api/v1/bot/upkeep-alerts', () => {
     vi.mocked(getLinkedPlayer).mockResolvedValue({ linked: false } as never);
     await expectExample(upkeepAlertsRoute, 'upkeep-alerts.json', 'unlinked');
     expect(setDiscordUpkeepAlerts).not.toHaveBeenCalled();
+  });
+});
+
+describe('POST /api/v1/bot/jobs', () => {
+  it('lists running jobs without account IDs and passes on a refusal', async () => {
+    vi.mocked(readJobs).mockResolvedValue({
+      revision: 'r',
+      jobs: [
+        {
+          id: 'a1b2c3d4',
+          kind: 'order',
+          title: 'Ornithopter wing',
+          details: '',
+          reward: '5000 Solari',
+          poster: { id: '100000000000000002', name: 'stilgar' },
+          worker: null,
+          status: 'open',
+          updatedAt: 1,
+        },
+      ],
+    });
+    await expectExample(jobsRoute, 'jobs.json', 'list');
+    vi.mocked(changeJobs).mockRejectedValue(new AppError('That job is not open.', 409, 'JOB_REFUSED', true));
+    await expectExample(jobsRoute, 'jobs.json', 'refused');
   });
 });
 

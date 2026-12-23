@@ -402,25 +402,27 @@
       "project": "bot",
       "number": 162,
       "title": "Contracts board",
-      "status": "planned",
+      "status": "released",
       "target": "2027-07",
       "priority": "high",
       "summary": "A board where members post jobs, such as gathering or escort, and others take them on. Shares its data with the dashboard's contracts board.",
       "area": "community",
       "kind": "feature",
-      "related": ["0560899b"]
+      "related": ["0560899b"],
+      "version": "3.0.2"
     },
     {
       "id": "fd6e7f34",
       "project": "bot",
       "number": 163,
       "title": "Crafting orders",
-      "status": "planned",
+      "status": "released",
       "target": "2027-07",
       "summary": "Order an item from a crafter: members post what they need and crafters accept. Pairs with the dashboard's crafting orders.",
       "area": "community",
       "kind": "feature",
-      "related": ["6b81bb77"]
+      "related": ["6b81bb77"],
+      "version": "3.0.2"
     },
     {
       "id": "ca30374e",
@@ -1925,25 +1927,27 @@
       "project": "dashboard",
       "number": 222,
       "title": "Contracts board",
-      "status": "planned",
+      "status": "released",
       "target": "2027-07",
       "priority": "high",
       "summary": "A board for jobs members offer and take on, shared with the bot.",
       "area": "community",
       "kind": "feature",
-      "related": ["c2fbd8fe"]
+      "related": ["c2fbd8fe"],
+      "version": "3.0.2"
     },
     {
       "id": "6b81bb77",
       "project": "dashboard",
       "number": 223,
       "title": "Crafting orders",
-      "status": "planned",
+      "status": "released",
       "target": "2027-07",
       "summary": "Order items from crafters and track the order, shared with the bot.",
       "area": "economy",
       "kind": "feature",
-      "related": ["fd6e7f34"]
+      "related": ["fd6e7f34"],
+      "version": "3.0.2"
     },
     {
       "id": "ec342d92",

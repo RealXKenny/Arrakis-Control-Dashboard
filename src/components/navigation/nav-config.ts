@@ -369,6 +369,14 @@ export const NAVIGATION_ITEMS: readonly NavigationItem[] = [
             order: 10,
           },
           {
+            id: 'jobs',
+            label: 'Jobs board',
+            href: '/jobs',
+            icon: 'help',
+            description: 'Post contracts and crafting orders, or take one on.',
+            order: 15,
+          },
+          {
             id: 'community-assistance',
             label: 'Player assistance',
             href: '/help',

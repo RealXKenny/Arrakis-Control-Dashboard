@@ -84,10 +84,12 @@ edit this page by hand. What each route takes and returns is in the other pages 
 | `/api/v1/bot/streaks`                                                          | POST              | `src/pages/api/v1/bot/streaks.ts`                                                              |
 | `/api/v1/bot/ticket-transcripts`                                               | POST              | `src/pages/api/v1/bot/ticket-transcripts.ts`                                                   |
 | `/api/v1/bot/tickets`                                                          | POST              | `src/pages/api/v1/bot/tickets.ts`                                                              |
+| `/api/v1/bot/jobs`                                                             | POST              | `src/pages/api/v1/bot/jobs.ts`                                                                 |
 | `/api/v1/bot/upkeep-alerts`                                                    | POST              | `src/pages/api/v1/bot/upkeep-alerts.ts`                                                        |
 | `/api/v1/bot/weekly-leaderboards`                                              | GET               | `src/pages/api/v1/bot/weekly-leaderboards.ts`                                                  |
 | `/api/v1/bot/whereami`                                                         | GET               | `src/pages/api/v1/bot/whereami.ts`                                                             |
 | `/api/v1/bot/world`                                                            | GET               | `src/pages/api/v1/bot/world.ts`                                                                |
+| `/api/v2/jobs`                                                                 | GET, POST         | `src/app/api/v2/jobs/route.ts`                                                                 |
 | `/api/v2/achievements`                                                         | GET, POST         | `src/app/api/v2/achievements/route.ts`                                                         |
 | `/api/v2/activity-views`                                                       | GET, POST         | `src/app/api/v2/activity-views/route.ts`                                                       |
 | `/api/v2/admin/backups`                                                        | GET               | `src/app/api/v2/admin/backups/route.ts`                                                        |
