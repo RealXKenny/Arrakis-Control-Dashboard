@@ -13,6 +13,7 @@
 - **Neve**: os flocos agora parecem flocos de verdade, com seis braços.
 - **Páginas de transmissões**: todas as transmissões de Dune: Awakening podem ser vistas, 12 por página.
 - **Transmissões da comunidade**: um canal da lista só aparece enquanto joga Dune: Awakening.
+- **Logotipos de guilda**: quando um logotipo não carrega, as iniciais da guilda agora aparecem também no Safari.
 
 ## [3.0.3] - 2026-12-23
 

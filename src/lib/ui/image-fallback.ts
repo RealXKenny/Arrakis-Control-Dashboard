@@ -1,3 +1,5 @@
+const RECHECK_MS = [1_000, 2_500];
+
 /**
  * Ref callback that reports an image which failed to load, however its failure lines up with hydration.
  *
@@ -16,6 +18,7 @@
  *   and asks `HTMLImageElement.decode()`, which settles whatever the event order: it rejects for an image that will
  *   never have pixels, and the rejection is only trusted once the element reports complete with zero width (decode
  *   also rejects for an element that was removed or replaced, which is not a failure).
+ * - It still happened on 2026-12-23, so the element is also looked at again shortly after.
  */
 export function detectBrokenImage(onBroken: () => void) {
   return (image: HTMLImageElement | null) => {
@@ -28,5 +31,7 @@ export function detectBrokenImage(onBroken: () => void) {
     image.addEventListener('error', () => onBroken(), { once: true });
     image.addEventListener('load', () => broken() && onBroken(), { once: true });
     image.decode?.().catch(() => broken() && onBroken());
+    // Last resort for when every event above was missed: look again while the element is still on the page.
+    for (const delay of RECHECK_MS) setTimeout(() => image.isConnected && broken() && onBroken(), delay);
   };
 }

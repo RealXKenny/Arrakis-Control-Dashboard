@@ -13,6 +13,7 @@
 - **Neve**: i fiocchi ora sembrano veri fiocchi di neve a sei bracci.
 - **Pagine delle dirette**: tutte le dirette di Dune: Awakening si possono sfogliare, 12 per pagina.
 - **Dirette della community**: un canale in elenco appare solo mentre gioca a Dune: Awakening.
+- **Loghi di gilda**: se un logo non si carica, ora anche in Safari compaiono le iniziali della gilda.
 
 ## [3.0.3] - 2026-12-23
 

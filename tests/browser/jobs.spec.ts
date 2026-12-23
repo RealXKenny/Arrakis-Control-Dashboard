@@ -1,4 +1,4 @@
-import { expect, test } from '../helpers/browser-test';
+import { afterHydration, expect, test } from '../helpers/browser-test';
 import { fakeConsole } from '../helpers/fake-console-client';
 
 test.afterEach(async () => {
@@ -9,6 +9,7 @@ test('a member posts a job and another takes it (b162, d222)', async ({ page, co
   const poster = await fakeConsole.newMember('Job Poster');
   await context.setExtraHTTPHeaders({ Cookie: poster.cookie });
   await page.goto('/jobs');
+  await afterHydration(page.getByLabel('What you need'));
   await page.getByLabel('What you need').fill('Escort to the Deep Desert');
   await page.getByRole('button', { name: 'Post job', exact: true }).click();
   await expect(page.getByRole('heading', { name: 'Escort to the Deep Desert' })).toBeVisible();

@@ -13,6 +13,7 @@ All notable changes to Arrakis Control Dashboard are documented here.
 - **Falling snow**: the flakes now look like real six-armed snowflakes.
 - **Streaming pages**: every Dune: Awakening stream can be browsed, 12 to a page.
 - **Community streams**: a listed channel is shown only while it plays Dune: Awakening.
+- **Guild logos**: a logo that fails to load now gives way to the guild’s initials in Safari too.
 
 ## [3.0.3] - 2026-12-23
 

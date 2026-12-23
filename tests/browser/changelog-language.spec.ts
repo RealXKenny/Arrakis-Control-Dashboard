@@ -1,6 +1,6 @@
 import { test, expect } from '../helpers/browser-test';
 
-// Release notes in the reader's language (#112): translated releases switch over, the rest stay marked as English.
+// Release notes in the reader's language (#112). Every release is translated, so older ones switch over too.
 test('changelog shows translated release notes in the reader language', async ({ page, context }) => {
   await context.setExtraHTTPHeaders({ Cookie: 'arrakis_locale=de' });
   await page.goto('/changelog');
@@ -10,9 +10,7 @@ test('changelog shows translated release notes in the reader language', async ({
   await expect(translated.getByRole('heading', { name: 'Verbesserungen', exact: true })).toBeVisible();
   await expect(translated.getByRole('heading', { name: 'Hinweise zum Upgrade', exact: true })).toBeVisible();
   await expect(translated.getByText(/Schnellerer erster Aufruf/)).toBeVisible();
-  // 2.0.46 has no German translation yet, so it stays in English and says so to screen readers.
-  const english = main.locator('#v2\\.0\\.46');
-  await expect(english).toHaveAttribute('lang', 'en');
+  await expect(main.locator('#v2\\.0\\.46')).toHaveAttribute('lang', 'de');
 
   await page.goto('/changelog?project=bot');
   const bot = page.locator('#main').locator('#v2\\.1\\.1');

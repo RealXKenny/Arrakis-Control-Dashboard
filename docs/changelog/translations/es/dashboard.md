@@ -13,6 +13,7 @@
 - **Nieve**: los copos ahora parecen copos de verdad, con seis brazos.
 - **Páginas de directos**: se pueden ver todas las emisiones de Dune: Awakening, 12 por página.
 - **Directos de la comunidad**: un canal de la lista solo aparece mientras juega a Dune: Awakening.
+- **Logotipos de gremio**: si un logotipo no carga, ahora también en Safari aparecen las iniciales del gremio.
 
 ## [3.0.3] - 2026-12-23
 
