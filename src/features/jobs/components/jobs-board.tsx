@@ -40,7 +40,6 @@ export function JobsBoard() {
   }
   useEffect(() => {
     void load();
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- load once.
   }, []);
 
   async function post(event: FormEvent) {
