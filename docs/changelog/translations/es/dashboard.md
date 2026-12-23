@@ -12,6 +12,7 @@
 - **Gráficos**: pasa el cursor, toca o usa las flechas del teclado para elegir un punto y leer su valor.
 - **Nieve**: los copos ahora parecen copos de verdad, con seis brazos.
 - **Páginas de directos**: se pueden ver todas las emisiones de Dune: Awakening, 12 por página.
+- **Directos de la comunidad**: un canal de la lista solo aparece mientras juega a Dune: Awakening.
 
 ## [3.0.3] - 2026-12-23
 

@@ -1,12 +1,11 @@
 import '../../../lib/assert-server';
-import { channelLogins, liveStreams, withChannels, type LiveStream, type Streams } from '../model';
+import { channelLogins, GAME, liveStreams, playingGame, withChannels, type LiveStream, type Streams } from '../model';
 
 const FRESH_MS = 60_000;
 let token: { value: string; expiresAt: number } | null = null;
 let cached: { at: number; key: string; value: Promise<Streams> } | null = null;
 let gameId: string | null = null;
 
-const GAME = 'Dune: Awakening';
 /** Twitch lists 100 streams a request; this many requests covers far more than the game ever has live. */
 const MAX_REQUESTS = 5;
 
@@ -87,7 +86,7 @@ async function otherStreams(id: string, secret: string, community: Set<string>):
 
 async function fetchStreams(id: string, secret: string, channels: string[]): Promise<Streams> {
   const community = channels.length
-    ? liveStreams(await helix(id, secret, `streams?first=100&${logins('user_login', channels)}`))
+    ? playingGame(liveStreams(await helix(id, secret, `streams?first=100&${logins('user_login', channels)}`)))
     : [];
   const others = await otherStreams(id, secret, new Set(community.map((stream) => stream.login)));
   const everyone = [...community, ...others].map((stream) => stream.login);

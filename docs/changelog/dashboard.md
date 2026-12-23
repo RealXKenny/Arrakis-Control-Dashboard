@@ -12,6 +12,7 @@ All notable changes to Arrakis Control Dashboard are documented here.
 - **Graphs**: hover, tap or use the arrow keys to pick a point and read its value.
 - **Falling snow**: the flakes now look like real six-armed snowflakes.
 - **Streaming pages**: every Dune: Awakening stream can be browsed, 12 to a page.
+- **Community streams**: a listed channel is shown only while it plays Dune: Awakening.
 
 ## [3.0.3] - 2026-12-23
 

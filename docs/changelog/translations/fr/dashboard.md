@@ -12,6 +12,7 @@
 - **Graphiques** : survolez, touchez ou utilisez les flèches du clavier pour choisir un point et lire sa valeur.
 - **Neige** : les flocons ressemblent maintenant à de vrais flocons à six branches.
 - **Pages des diffusions** : toutes les diffusions Dune: Awakening sont consultables, 12 par page.
+- **Diffusions de la communauté** : une chaîne listée n’apparaît que lorsqu’elle joue à Dune: Awakening.
 
 ## [3.0.3] - 2026-12-23
 

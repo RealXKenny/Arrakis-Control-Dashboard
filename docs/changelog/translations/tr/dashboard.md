@@ -12,6 +12,7 @@
 - **Grafikler**: bir nokta seçip değerini okumak için üzerine gelin, dokunun veya ok tuşlarını kullanın.
 - **Kar**: kar taneleri artık altı kollu gerçek kar tanelerine benziyor.
 - **Yayın sayfaları**: tüm Dune: Awakening yayınlarına sayfa başına 12 olacak şekilde göz atılabilir.
+- **Topluluk yayınları**: listedeki bir kanal yalnızca Dune: Awakening oynarken gösterilir.
 
 ## [3.0.3] - 2026-12-23
 

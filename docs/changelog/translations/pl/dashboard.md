@@ -12,6 +12,7 @@
 - **Wykresy**: najedź kursorem, dotknij lub użyj strzałek, aby wybrać punkt i odczytać jego wartość.
 - **Śnieg**: płatki wyglądają teraz jak prawdziwe sześcioramienne płatki śniegu.
 - **Strony transmisji**: wszystkie transmisje Dune: Awakening można przeglądać po 12 na stronę.
+- **Transmisje społeczności**: kanał z listy jest pokazywany tylko wtedy, gdy gra w Dune: Awakening.
 
 ## [3.0.3] - 2026-12-23
 

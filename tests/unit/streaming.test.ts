@@ -1,5 +1,12 @@
 import { describe, expect, it } from 'vitest';
-import { channelLogins, liveFor, liveStreams, pageOf, withChannels } from '../../src/features/streaming/model';
+import {
+  channelLogins,
+  liveFor,
+  liveStreams,
+  pageOf,
+  playingGame,
+  withChannels,
+} from '../../src/features/streaming/model';
 import { readStreams } from '../../src/features/streaming/server/load';
 
 describe('streaming now', () => {
@@ -36,6 +43,17 @@ describe('streaming now', () => {
     expect(pageOf(list, '3').items).toEqual([24, 25, 26, 27, 28, 29]);
     expect([pageOf(list, '99').page, pageOf(list, '-4').page, pageOf(list, 'x').page]).toEqual([3, 1, 1]);
     expect(pageOf([], '2')).toEqual({ page: 1, pages: 1, items: [] });
+  });
+
+  it('shows a community channel only while it plays the game', () => {
+    const rows = liveStreams({
+      data: [
+        { user_login: 'paul', type: 'live', game_name: 'Dune: Awakening' },
+        { user_login: 'chani', type: 'live', game_name: 'The Isle' },
+        { user_login: 'jamis', type: 'live' },
+      ],
+    });
+    expect(playingGame(rows).map((stream) => stream.login)).toEqual(['paul']);
   });
 
   it('is off until credentials are set', async () => {

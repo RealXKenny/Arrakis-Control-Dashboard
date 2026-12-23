@@ -12,6 +12,7 @@
 - **Diagramme**: Mit Maus, Fingertipp oder Pfeiltasten einen Punkt wählen und seinen Wert ablesen.
 - **Schneefall**: Die Flocken sehen jetzt wie echte Schneeflocken mit sechs Armen aus.
 - **Streaming-Seiten**: Alle Dune: Awakening-Streams lassen sich durchblättern, 12 pro Seite.
+- **Community-Streams**: Ein gelisteter Kanal wird nur angezeigt, während er Dune: Awakening spielt.
 
 ## [3.0.3] - 2026-12-23
 

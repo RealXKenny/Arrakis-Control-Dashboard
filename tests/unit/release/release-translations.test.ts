@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import {
   TRANSLATION_LANGUAGES,
@@ -8,6 +9,20 @@ import {
 } from '../../../scripts/maintenance/check-release-translations.mjs';
 import { CHANGELOG_LANGUAGES, localizeReleases } from '../../../src/features/changelog/server/public-api';
 import type { ChangelogRelease } from '../../../src/features/changelog/schema';
+
+/** The published notes of one release, ready for the translation check. */
+function published(project: 'dashboard' | 'bot', version: string) {
+  const release = parseNotes(readFileSync(`docs/changelog/${project}.md`, 'utf8')).find(
+    (entry) => entry.version === version,
+  )!;
+  return {
+    project,
+    version,
+    english: shapeOf(release),
+    items: release.sections.flatMap((section) => section.items),
+    read: (language: string) => readFileSync(`docs/changelog/translations/${language}/${project}.md`, 'utf8'),
+  };
+}
 
 /**
  * Release note translations (#112). The repository checks are the release gate: a dashboard version bump or a bot
@@ -71,9 +86,31 @@ describe('release note translations', () => {
     ]);
   });
 
-  it('reports an old bot release that was never translated', () => {
-    const result = checkProject('bot', '2.0.32');
-    expect(result.problems.length).toBeGreaterThan(0);
+  it('keeps every past release translated too, not only the newest', () => {
+    for (const project of ['dashboard', 'bot'] as const) {
+      const source = project === 'bot' ? 'docs/changelog/bot.md' : 'docs/changelog/dashboard.md';
+      for (const { version } of parseNotes(readFileSync(source, 'utf8')).filter((entry) => shapeOf(entry).length))
+        expect({ project, version, problems: translationProblems(published(project, version)) }).toEqual({
+          project,
+          version,
+          problems: [],
+        });
+    }
+  });
+
+  it('refuses English text copied into a translation, but not a line of command names', () => {
+    const notes = '## [2.2.0]\n### A\n- The map loads faster now\n- `/trivia`, `/maintenance` and `/spotlight`.\n';
+    const problems = translationProblems({
+      project: 'bot',
+      version: '2.2.0',
+      english: [2],
+      items: parseNotes(notes)[0].sections[0].items,
+      read: () => notes,
+    });
+    expect(problems).toHaveLength(TRANSLATION_LANGUAGES.length);
+    expect(problems[0]).toBe(
+      'de: docs/changelog/translations/de/bot.md [2.2.0] leaves 1 items in English; translate them.',
+    );
   });
 });
 

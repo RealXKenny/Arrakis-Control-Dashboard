@@ -12,6 +12,7 @@
 - **Gráficos**: passe o mouse, toque ou use as setas do teclado para escolher um ponto e ler seu valor.
 - **Neve**: os flocos agora parecem flocos de verdade, com seis braços.
 - **Páginas de transmissões**: todas as transmissões de Dune: Awakening podem ser vistas, 12 por página.
+- **Transmissões da comunidade**: um canal da lista só aparece enquanto joga Dune: Awakening.
 
 ## [3.0.3] - 2026-12-23
 

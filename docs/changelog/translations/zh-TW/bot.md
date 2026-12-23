@@ -203,7 +203,14 @@
 
 ### 變更
 
-- 伺服器清檔後讓 Discord 聊天重新進入遊戲。當遊戲伺服器清檔或重新安裝把橋接的聊天角色從遊戲資料庫中刪除後，遊戲聊天仍會傳到 Discord，但 Discord 訊息不再出現在遊戲中，而 RabbitMQ 仍會確認每次傳送，因此機器人這邊看起來一切正常。RabbitMQ 指南新增了 **Persona missing after a server wipe** 一節，說明如何確認這種情況以及如何找到伺服器的新 ID。另外新增了 `guides/sql/restore-chat-persona.sql`，以原本的 ID 還原該角色，因此 RabbitMQ 使用者與機器人的設定都維持不變。此指令碼要不全部生效，要不完全不改，若最後遊戲本身的查詢找不到該角色，就會自動復原。機器人的程式碼和設定都沒有變更。請參閱 [guides/rabbitmq-discord.md](https://github.com/RealXKenny/Arrakis-Control-Bot/blob/main/guides/rabbitmq-discord.md#persona-missing-after-a-server-wipe)。
+- 聊天機器人優先依據伺服器規則回答 (#83)。關於本伺服器規則、設定與倍率的問題，會先依據伺服器自己的規則手冊（控制面板中的規則或內建規則）及其即時設定回答，之後才使用一般遊戲知識。規則會連同編號逐字引用，設定會顯示目前值與官方預設值，在控制面板上儲存的變更無須發布新版本即可在五分鐘內生效。請參閱 [guides/chatbot.md](https://github.com/RealXKenny/Arrakis-Control-Bot/blob/main/guides/chatbot.md#server-rules-and-settings-first)。
+- 機器人的每張圖片都有了描述 (#84)。機器人發布的每張圖片現在都附有供螢幕閱讀器使用的替代文字，圖表與地圖也包含其呈現的數字：線上玩家圖表包含峰值、平均值與最新人數，香料地圖包含香料田數量、大小與區域，`/server usage` 包含每項資源的最新值與峰值。原本沒有描述的版本橫幅與連結預覽中的圖片，現在也有了。請參閱 [guides/features.md](https://github.com/RealXKenny/Arrakis-Control-Bot/blob/main/guides/features.md#image-descriptions)。
+- 遊戲聊天中的 Discord 訊息更易讀 (#82)。從 Discord 轉發到遊戲的訊息不再顯示原始 ID 與標記：自訂表情符號顯示為 `:name:`，提及顯示暱稱、頻道名稱或身分組名稱，連結縮短為網站名稱，Discord 時間戳記轉換為 UTC 時間，格式符號會被移除。未附文字發布的圖片、檔案或貼圖現在會以 `[image]`、`[file]` 或 `[sticker: name]` 的形式傳到遊戲中，而不再被略過。請參閱 [guides/rabbitmq-discord.md](https://github.com/RealXKenny/Arrakis-Control-Bot/blob/main/guides/rabbitmq-discord.md)。
+- 伺服器清檔後讓 Discord 聊天重新進入遊戲。當遊戲伺服器清檔或重新安裝將橋接的聊天角色從遊戲資料庫中刪除時，遊戲聊天仍能傳到 Discord，但 Discord 訊息不再出現在遊戲中，而 RabbitMQ 仍會確認每次傳送，因此機器人這邊看起來一切正常。RabbitMQ 指南現在新增了 **Persona missing after a server wipe** 章節，說明如何確認此問題以及如何找到伺服器的新 ID。同時新增了 `guides/sql/restore-chat-persona.sql`，它會以原有的 ID 還原該角色，因此 RabbitMQ 使用者與機器人設定維持不變。該指令碼要麼全部變更，要麼完全不變更；如果最後遊戲本身的查詢找不到該角色，指令碼會自動復原。機器人的程式碼與設定皆未變動。請參閱 [guides/rabbitmq-discord.md](https://github.com/RealXKenny/Arrakis-Control-Bot/blob/main/guides/rabbitmq-discord.md#persona-missing-after-a-server-wipe)。
+- 每個指令與按鈕在發布前都會經過測試 (#62)。一項新測試會透過 Discord 替身，將每個斜線指令（包括每個子指令）、兩個 Apps 指令以及所有按鈕與選單傳送給真正的機器人，只要其中任何一個始終沒有回應、擲出錯誤或遭到拒絕，測試就會失敗。測試案例來自每個指令本身的註冊資訊，因此新指令會自動納入。可用 `npm run build && npm run smoke:interactions` 單獨執行。
+- 未設定玩家綁定或工單時顯示明確訊息。當未設定 Discord Adapter 時，綁定面板的 **Link**、**Unlink** 與 **切換角色** 按鈕（以及綁定、驗證碼與藍圖表單）過去會以通用錯誤卡片失敗，並在控制面板上計為機器人錯誤；現在它們會說明角色綁定無法使用，請告知管理團隊。當缺少工單儲存空間（`DATABASE_URL`）時，工單的 **Close** 按鈕也是如此。此問題由新的互動測試發現。
+- 啟動時占用的記憶體更少 (#61)。西班牙文、義大利文、日文、韓文、波蘭文、葡萄牙文、俄文、土耳其文與中文的翻譯現在於首次有人使用該語言時才讀取，內建的管理員遊戲目錄（物品、技能、載具、旅程等，約 2 MB）則在管理員指令或名稱查詢首次需要時才讀取。在載入全部指令的測試啟動中，機器人的 JavaScript 堆積從 42.1 MB 降至 36.1 MB（減少約 14%），常駐記憶體從約 154 MB 降至 145 MB（各執行六次取平均）；只使用英文、德文或法文的伺服器永遠不會載入其他目錄。回覆內容不變：全部 19,520 則測試語句在每種語言中的翻譯完全一致。Wiki 快照與論壇指南原本就只在首次需要時載入。
+- 重新啟動後的音樂播放 (#60)。更新或重新啟動後，音樂播放器原本就會重新加入頻道，並從儲存的位置繼續播放儲存的歌曲及佇列中的其餘歌曲。現在它會先檢查音樂頻道中有誰：機器人離線期間離開的成員所點的歌曲會被移除（與運作時離開的規則相同）；如果儲存歌曲的點歌者都不在，就不會恢復播放，並清空儲存的佇列。請參閱 [guides/music.md](https://github.com/RealXKenny/Arrakis-Control-Bot/blob/main/guides/music.md)。
 
 ## [2.0.34] - 2026-12-15
 

@@ -12,6 +12,7 @@
 - **Grafici**: passa il mouse, tocca o usa i tasti freccia per scegliere un punto e leggerne il valore.
 - **Neve**: i fiocchi ora sembrano veri fiocchi di neve a sei bracci.
 - **Pagine delle dirette**: tutte le dirette di Dune: Awakening si possono sfogliare, 12 per pagina.
+- **Dirette della community**: un canale in elenco appare solo mentre gioca a Dune: Awakening.
 
 ## [3.0.3] - 2026-12-23
 

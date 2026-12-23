@@ -10,6 +10,7 @@
 - **Graphs**: hover, tap or use the arrow keys to pick a point and read its value.
 - **Falling snow**: the flakes now look like real six-armed snowflakes.
 - **Streaming pages**: every Dune: Awakening stream can be browsed, 12 to a page.
+- **Community streams**: a listed channel is shown only while it plays Dune: Awakening.
 
 ## Patch Notes v3.0.3
 

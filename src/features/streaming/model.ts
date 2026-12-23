@@ -86,6 +86,11 @@ export function withChannels(streams: LiveStream[], body: unknown): LiveStream[]
   });
 }
 
+export const GAME = 'Dune: Awakening';
+
+/** A listed community channel is shown only while it plays the game, as the bot announces it. */
+export const playingGame = (streams: LiveStream[]) => streams.filter((stream) => stream.game === GAME);
+
 export const STREAMS_PER_PAGE = 12;
 
 /** One page of a list, with the asked page number (a query value) held inside what exists. */
