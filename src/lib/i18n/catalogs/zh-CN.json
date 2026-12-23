@@ -420,6 +420,14 @@
     "jobs": {
       "label": "任务板",
       "description": "发布委托和制作订单，或接下一个。"
+    },
+    "announcements": {
+      "label": "公告",
+      "description": "社区管理者发布的消息。"
+    },
+    "awards": {
+      "label": "社区评选",
+      "description": "为社区评选投票并查看获奖者。"
     }
   },
   "phrases": {
@@ -5634,6 +5642,31 @@
     "Thank you for another year on Arrakis. See your year in Unwrapped.": "感谢在厄拉科斯又一年。在 Unwrapped 中回顾你的一年。",
     "Unwrapped": "Unwrapped",
     "Send me Discord DMs for due tasks each morning and my goals each Monday": "每天早上私信到期任务，每周一私信我的目标",
-    "Task reminders are unavailable right now.": "任务提醒暂时不可用。"
+    "Task reminders are unavailable right now.": "任务提醒暂时不可用。",
+    "News from the people who run this community.": "社区管理者发布的消息。",
+    "Post announcement": "发布公告",
+    "Community awards": "社区评选",
+    "Vote for this year’s community awards, and see who won.": "为今年的社区评选投票，并查看获奖者。",
+    "New award": "新奖项",
+    "Award name": "奖项名称",
+    "Open voting": "开启投票",
+    "No awards to vote on yet.": "暂无可投票的奖项。",
+    "Voting is open.": "投票进行中。",
+    "Voting has closed.": "投票已结束。",
+    "Votes:": "票数：",
+    "Who should win?": "你认为谁应获奖？",
+    "Vote": "投票",
+    "Your vote:": "你的投票：",
+    "Close voting": "结束投票",
+    "The community board is unavailable.": "社区公告板不可用。",
+    "The community board is busy. Try again.": "公告板繁忙，请重试。",
+    "Unable to load the community board.": "无法加载社区公告板。",
+    "Voting has already closed for this award.": "该奖项投票已结束。",
+    "Only administrators can do that.": "仅管理员可执行此操作。",
+    "Remove an older award first.": "请先移除一个旧奖项。",
+    "That award no longer exists.": "该奖项已不存在。",
+    "This award has reached its vote limit.": "该奖项已达投票上限。",
+    "Loading announcements": "正在加载公告",
+    "Loading awards": "正在加载奖项"
   }
 }

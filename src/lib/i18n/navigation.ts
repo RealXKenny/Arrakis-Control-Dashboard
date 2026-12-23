@@ -85,6 +85,11 @@ export const NAVIGATION_DE: NavigationText = {
     label: 'Community-Kalender',
     description: 'Events, deine Zusagen und geplante Neustarts.',
   },
+  announcements: { label: 'Ankündigungen', description: 'Neuigkeiten von den Betreibern dieser Community.' },
+  awards: {
+    label: 'Community-Auszeichnungen',
+    description: 'Stimme für Community-Auszeichnungen ab und sieh die Gewinner.',
+  },
   jobs: { label: 'Auftragsbörse', description: 'Aufträge und Bestellungen einstellen oder annehmen.' },
   'community-assistance': {
     label: 'Spielerhilfe',
@@ -340,6 +345,11 @@ export const NAVIGATION_FR: NavigationText = {
   'community-calendar': {
     label: 'Calendrier communautaire',
     description: 'Événements, vos engagements et redémarrages prévus.',
+  },
+  announcements: { label: 'Annonces', description: 'Des nouvelles de l’équipe de cette communauté.' },
+  awards: {
+    label: 'Récompenses de la communauté',
+    description: 'Votez pour les récompenses et découvrez les gagnants.',
   },
   jobs: { label: 'Tableau des tâches', description: 'Publiez des contrats et des commandes, ou prenez-en un.' },
   'community-assistance': {

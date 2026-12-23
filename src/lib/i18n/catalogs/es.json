@@ -420,6 +420,14 @@
     "jobs": {
       "label": "Tablón de trabajos",
       "description": "Publica contratos y pedidos o acepta uno."
+    },
+    "announcements": {
+      "label": "Anuncios",
+      "description": "Noticias de quienes dirigen esta comunidad."
+    },
+    "awards": {
+      "label": "Premios de la comunidad",
+      "description": "Vota los premios de la comunidad y mira los ganadores."
     }
   },
   "phrases": {
@@ -5634,6 +5642,31 @@
     "Thank you for another year on Arrakis. See your year in Unwrapped.": "Gracias por otro año en Arrakis. Mira tu año en Unwrapped.",
     "Unwrapped": "Unwrapped",
     "Send me Discord DMs for due tasks each morning and my goals each Monday": "Envíame MD de Discord con las tareas pendientes cada mañana y mis metas cada lunes",
-    "Task reminders are unavailable right now.": "Los recordatorios de tareas no están disponibles ahora."
+    "Task reminders are unavailable right now.": "Los recordatorios de tareas no están disponibles ahora.",
+    "News from the people who run this community.": "Noticias de quienes dirigen esta comunidad.",
+    "Post announcement": "Publicar anuncio",
+    "Community awards": "Premios de la comunidad",
+    "Vote for this year’s community awards, and see who won.": "Vota los premios de la comunidad de este año y mira quién ganó.",
+    "New award": "Nuevo premio",
+    "Award name": "Nombre del premio",
+    "Open voting": "Abrir votación",
+    "No awards to vote on yet.": "Todavía no hay premios para votar.",
+    "Voting is open.": "La votación está abierta.",
+    "Voting has closed.": "La votación ha terminado.",
+    "Votes:": "Votos:",
+    "Who should win?": "¿Quién debería ganar?",
+    "Vote": "Votar",
+    "Your vote:": "Tu voto:",
+    "Close voting": "Cerrar votación",
+    "The community board is unavailable.": "El tablón de la comunidad no está disponible.",
+    "The community board is busy. Try again.": "El tablón está ocupado. Inténtalo de nuevo.",
+    "Unable to load the community board.": "No se pudo cargar el tablón de la comunidad.",
+    "Voting has already closed for this award.": "La votación de este premio ya terminó.",
+    "Only administrators can do that.": "Solo los administradores pueden hacerlo.",
+    "Remove an older award first.": "Quita primero un premio anterior.",
+    "That award no longer exists.": "Ese premio ya no existe.",
+    "This award has reached its vote limit.": "Este premio alcanzó su límite de votos.",
+    "Loading announcements": "Cargando anuncios",
+    "Loading awards": "Cargando premios"
   }
 }

@@ -420,6 +420,14 @@
     "jobs": {
       "label": "Bacheca dei lavori",
       "description": "Pubblica contratti e ordini o accettane uno."
+    },
+    "announcements": {
+      "label": "Annunci",
+      "description": "Notizie da chi gestisce questa community."
+    },
+    "awards": {
+      "label": "Premi della community",
+      "description": "Vota i premi della community e scopri i vincitori."
     }
   },
   "phrases": {
@@ -5634,6 +5642,31 @@
     "Thank you for another year on Arrakis. See your year in Unwrapped.": "Grazie per un altro anno su Arrakis. Rivivilo in Unwrapped.",
     "Unwrapped": "Unwrapped",
     "Send me Discord DMs for due tasks each morning and my goals each Monday": "Inviami MP su Discord: ogni mattina le attività in scadenza e ogni lunedì i miei obiettivi",
-    "Task reminders are unavailable right now.": "I promemoria delle attività non sono disponibili ora."
+    "Task reminders are unavailable right now.": "I promemoria delle attività non sono disponibili ora.",
+    "News from the people who run this community.": "Notizie da chi gestisce questa community.",
+    "Post announcement": "Pubblica annuncio",
+    "Community awards": "Premi della community",
+    "Vote for this year’s community awards, and see who won.": "Vota i premi della community di quest’anno e scopri chi ha vinto.",
+    "New award": "Nuovo premio",
+    "Award name": "Nome del premio",
+    "Open voting": "Apri la votazione",
+    "No awards to vote on yet.": "Ancora nessun premio da votare.",
+    "Voting is open.": "La votazione è aperta.",
+    "Voting has closed.": "La votazione è chiusa.",
+    "Votes:": "Voti:",
+    "Who should win?": "Chi dovrebbe vincere?",
+    "Vote": "Vota",
+    "Your vote:": "Il tuo voto:",
+    "Close voting": "Chiudi la votazione",
+    "The community board is unavailable.": "La bacheca della community non è disponibile.",
+    "The community board is busy. Try again.": "La bacheca è occupata. Riprova.",
+    "Unable to load the community board.": "Impossibile caricare la bacheca della community.",
+    "Voting has already closed for this award.": "La votazione per questo premio è già chiusa.",
+    "Only administrators can do that.": "Solo gli amministratori possono farlo.",
+    "Remove an older award first.": "Rimuovi prima un premio precedente.",
+    "That award no longer exists.": "Quel premio non esiste più.",
+    "This award has reached its vote limit.": "Questo premio ha raggiunto il limite di voti.",
+    "Loading announcements": "Caricamento annunci",
+    "Loading awards": "Caricamento premi"
   }
 }

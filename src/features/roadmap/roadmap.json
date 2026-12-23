@@ -1588,11 +1588,12 @@
       "project": "dashboard",
       "number": 183,
       "title": "Announcement board",
-      "status": "planned",
+      "status": "released",
       "target": "2027-05",
       "summary": "A board for community announcements on the dashboard.",
       "area": "community",
-      "kind": "feature"
+      "kind": "feature",
+      "version": "3.0.2"
     },
     {
       "id": "a8a9d13c",
@@ -2974,11 +2975,12 @@
       "project": "dashboard",
       "number": 327,
       "title": "Awards",
-      "status": "planned",
+      "status": "released",
       "target": "2027-12",
       "summary": "Community awards voting and results.",
       "area": "community",
-      "kind": "feature"
+      "kind": "feature",
+      "version": "3.0.2"
     },
     {
       "id": "3d920be9",

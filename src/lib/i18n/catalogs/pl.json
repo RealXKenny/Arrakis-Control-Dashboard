@@ -420,6 +420,14 @@
     "jobs": {
       "label": "Tablica zleceń",
       "description": "Dodawaj zlecenia i zamówienia albo je przyjmuj."
+    },
+    "announcements": {
+      "label": "Ogłoszenia",
+      "description": "Wiadomości od osób prowadzących tę społeczność."
+    },
+    "awards": {
+      "label": "Nagrody społeczności",
+      "description": "Głosuj na nagrody społeczności i zobacz zwycięzców."
     }
   },
   "phrases": {
@@ -5634,6 +5642,31 @@
     "Thank you for another year on Arrakis. See your year in Unwrapped.": "Dziękujemy za kolejny rok na Arrakis. Zobacz swój rok w Unwrapped.",
     "Unwrapped": "Unwrapped",
     "Send me Discord DMs for due tasks each morning and my goals each Monday": "Wysyłaj mi DM na Discordzie: rano zadania na dziś, w poniedziałki moje cele",
-    "Task reminders are unavailable right now.": "Przypomnienia o zadaniach są teraz niedostępne."
+    "Task reminders are unavailable right now.": "Przypomnienia o zadaniach są teraz niedostępne.",
+    "News from the people who run this community.": "Wiadomości od osób prowadzących tę społeczność.",
+    "Post announcement": "Opublikuj ogłoszenie",
+    "Community awards": "Nagrody społeczności",
+    "Vote for this year’s community awards, and see who won.": "Głosuj na tegoroczne nagrody społeczności i zobacz, kto wygrał.",
+    "New award": "Nowa nagroda",
+    "Award name": "Nazwa nagrody",
+    "Open voting": "Otwórz głosowanie",
+    "No awards to vote on yet.": "Nie ma jeszcze nagród do głosowania.",
+    "Voting is open.": "Głosowanie trwa.",
+    "Voting has closed.": "Głosowanie zakończone.",
+    "Votes:": "Głosy:",
+    "Who should win?": "Kto powinien wygrać?",
+    "Vote": "Głosuj",
+    "Your vote:": "Twój głos:",
+    "Close voting": "Zamknij głosowanie",
+    "The community board is unavailable.": "Tablica społeczności jest niedostępna.",
+    "The community board is busy. Try again.": "Tablica jest zajęta. Spróbuj ponownie.",
+    "Unable to load the community board.": "Nie udało się wczytać tablicy społeczności.",
+    "Voting has already closed for this award.": "Głosowanie na tę nagrodę już się zakończyło.",
+    "Only administrators can do that.": "Mogą to zrobić tylko administratorzy.",
+    "Remove an older award first.": "Najpierw usuń starszą nagrodę.",
+    "That award no longer exists.": "Ta nagroda już nie istnieje.",
+    "This award has reached its vote limit.": "Ta nagroda osiągnęła limit głosów.",
+    "Loading announcements": "Wczytywanie ogłoszeń",
+    "Loading awards": "Wczytywanie nagród"
   }
 }

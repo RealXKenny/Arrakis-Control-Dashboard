@@ -369,6 +369,22 @@ export const NAVIGATION_ITEMS: readonly NavigationItem[] = [
             order: 10,
           },
           {
+            id: 'announcements',
+            label: 'Announcements',
+            href: '/announcements',
+            icon: 'chat',
+            description: 'News from the people who run this community.',
+            order: 12,
+          },
+          {
+            id: 'awards',
+            label: 'Community awards',
+            href: '/awards',
+            icon: 'report',
+            description: 'Vote for community awards and see the winners.',
+            order: 17,
+          },
+          {
             id: 'jobs',
             label: 'Jobs board',
             href: '/jobs',

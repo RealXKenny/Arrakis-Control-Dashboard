@@ -420,6 +420,14 @@
     "jobs": {
       "label": "依頼掲示板",
       "description": "依頼や製作注文を投稿したり、引き受けたりします。"
+    },
+    "announcements": {
+      "label": "お知らせ",
+      "description": "このコミュニティの運営からのお知らせ。"
+    },
+    "awards": {
+      "label": "コミュニティ賞",
+      "description": "コミュニティ賞に投票して受賞者を確認します。"
     }
   },
   "phrases": {
@@ -5634,6 +5642,31 @@
     "Thank you for another year on Arrakis. See your year in Unwrapped.": "アラキスでの一年をありがとう。Unwrappedで振り返りましょう。",
     "Unwrapped": "Unwrapped",
     "Send me Discord DMs for due tasks each morning and my goals each Monday": "期限のタスクを毎朝、目標を毎週月曜にDiscordのDMで受け取る",
-    "Task reminders are unavailable right now.": "タスクのリマインダーは現在利用できません。"
+    "Task reminders are unavailable right now.": "タスクのリマインダーは現在利用できません。",
+    "News from the people who run this community.": "このコミュニティの運営からのお知らせ。",
+    "Post announcement": "お知らせを投稿",
+    "Community awards": "コミュニティ賞",
+    "Vote for this year’s community awards, and see who won.": "今年のコミュニティ賞に投票し、受賞者を確認しましょう。",
+    "New award": "新しい賞",
+    "Award name": "賞の名前",
+    "Open voting": "投票を開始",
+    "No awards to vote on yet.": "投票できる賞はまだありません。",
+    "Voting is open.": "投票受付中です。",
+    "Voting has closed.": "投票は終了しました。",
+    "Votes:": "票数：",
+    "Who should win?": "誰が受賞すべき？",
+    "Vote": "投票",
+    "Your vote:": "あなたの投票：",
+    "Close voting": "投票を締め切る",
+    "The community board is unavailable.": "コミュニティボードは利用できません。",
+    "The community board is busy. Try again.": "コミュニティボードが混み合っています。もう一度お試しください。",
+    "Unable to load the community board.": "コミュニティボードを読み込めませんでした。",
+    "Voting has already closed for this award.": "この賞の投票はすでに終了しています。",
+    "Only administrators can do that.": "この操作は管理者のみ可能です。",
+    "Remove an older award first.": "先に古い賞を削除してください。",
+    "That award no longer exists.": "その賞はもうありません。",
+    "This award has reached its vote limit.": "この賞は投票数の上限に達しました。",
+    "Loading announcements": "お知らせを読み込み中",
+    "Loading awards": "賞を読み込み中"
   }
 }

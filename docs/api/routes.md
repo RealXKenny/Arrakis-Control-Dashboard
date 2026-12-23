@@ -152,6 +152,7 @@ edit this page by hand. What each route takes and returns is in the other pages 
 | `/api/v2/chat/search`                                                          | GET               | `src/app/api/v2/chat/search/route.ts`                                                          |
 | `/api/v2/chat/stream`                                                          | GET               | `src/app/api/v2/chat/stream/route.ts`                                                          |
 | `/api/v2/commands/assets`                                                      | GET               | `src/app/api/v2/commands/assets/route.ts`                                                      |
+| `/api/v2/community`                                                            | GET, POST         | `src/app/api/v2/community/route.ts`                                                            |
 | `/api/v2/dungeons`                                                             | GET, POST         | `src/app/api/v2/dungeons/route.ts`                                                             |
 | `/api/v2/equipment`                                                            | GET, POST         | `src/app/api/v2/equipment/route.ts`                                                            |
 | `/api/v2/equipment/history`                                                    | GET, POST         | `src/app/api/v2/equipment/history/route.ts`                                                    |

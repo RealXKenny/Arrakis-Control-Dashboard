@@ -420,6 +420,14 @@
     "jobs": {
       "label": "İş panosu",
       "description": "Sözleşme ve sipariş ver ya da birini üstlen."
+    },
+    "announcements": {
+      "label": "Duyurular",
+      "description": "Bu topluluğu yönetenlerden haberler."
+    },
+    "awards": {
+      "label": "Topluluk ödülleri",
+      "description": "Topluluk ödüllerine oy ver ve kazananları gör."
     }
   },
   "phrases": {
@@ -5634,6 +5642,31 @@
     "Thank you for another year on Arrakis. See your year in Unwrapped.": "Arrakis’te bir yıl daha için teşekkürler. Yılını Unwrapped’da gör.",
     "Unwrapped": "Unwrapped",
     "Send me Discord DMs for due tasks each morning and my goals each Monday": "Vadesi gelen görevleri her sabah, hedeflerimi her pazartesi Discord DM ile gönder",
-    "Task reminders are unavailable right now.": "Görev hatırlatıcıları şu anda kullanılamıyor."
+    "Task reminders are unavailable right now.": "Görev hatırlatıcıları şu anda kullanılamıyor.",
+    "News from the people who run this community.": "Bu topluluğu yönetenlerden haberler.",
+    "Post announcement": "Duyuruyu yayınla",
+    "Community awards": "Topluluk ödülleri",
+    "Vote for this year’s community awards, and see who won.": "Bu yılın topluluk ödüllerine oy ver ve kimin kazandığını gör.",
+    "New award": "Yeni ödül",
+    "Award name": "Ödül adı",
+    "Open voting": "Oylamayı aç",
+    "No awards to vote on yet.": "Henüz oylanacak ödül yok.",
+    "Voting is open.": "Oylama açık.",
+    "Voting has closed.": "Oylama kapandı.",
+    "Votes:": "Oylar:",
+    "Who should win?": "Kim kazanmalı?",
+    "Vote": "Oy ver",
+    "Your vote:": "Oyun:",
+    "Close voting": "Oylamayı kapat",
+    "The community board is unavailable.": "Topluluk panosu kullanılamıyor.",
+    "The community board is busy. Try again.": "Topluluk panosu meşgul. Tekrar dene.",
+    "Unable to load the community board.": "Topluluk panosu yüklenemedi.",
+    "Voting has already closed for this award.": "Bu ödülün oylaması zaten kapandı.",
+    "Only administrators can do that.": "Bunu yalnızca yöneticiler yapabilir.",
+    "Remove an older award first.": "Önce eski bir ödülü kaldır.",
+    "That award no longer exists.": "O ödül artık yok.",
+    "This award has reached its vote limit.": "Bu ödül oy sınırına ulaştı.",
+    "Loading announcements": "Duyurular yükleniyor",
+    "Loading awards": "Ödüller yükleniyor"
   }
 }

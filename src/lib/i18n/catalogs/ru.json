@@ -420,6 +420,14 @@
     "jobs": {
       "label": "Доска заданий",
       "description": "Публикуйте контракты и заказы или берите их."
+    },
+    "announcements": {
+      "label": "Объявления",
+      "description": "Новости от тех, кто управляет этим сообществом."
+    },
+    "awards": {
+      "label": "Награды сообщества",
+      "description": "Голосуйте за награды сообщества и смотрите победителей."
     }
   },
   "phrases": {
@@ -5634,6 +5642,31 @@
     "Thank you for another year on Arrakis. See your year in Unwrapped.": "Спасибо за ещё один год на Арракисе. Посмотрите свой год в Unwrapped.",
     "Unwrapped": "Unwrapped",
     "Send me Discord DMs for due tasks each morning and my goals each Monday": "Присылать в ЛС Discord задачи на сегодня по утрам и мои цели по понедельникам",
-    "Task reminders are unavailable right now.": "Напоминания о задачах сейчас недоступны."
+    "Task reminders are unavailable right now.": "Напоминания о задачах сейчас недоступны.",
+    "News from the people who run this community.": "Новости от тех, кто управляет этим сообществом.",
+    "Post announcement": "Опубликовать объявление",
+    "Community awards": "Награды сообщества",
+    "Vote for this year’s community awards, and see who won.": "Голосуйте за награды сообщества этого года и узнайте победителей.",
+    "New award": "Новая награда",
+    "Award name": "Название награды",
+    "Open voting": "Открыть голосование",
+    "No awards to vote on yet.": "Пока не за что голосовать.",
+    "Voting is open.": "Голосование открыто.",
+    "Voting has closed.": "Голосование завершено.",
+    "Votes:": "Голоса:",
+    "Who should win?": "Кто должен победить?",
+    "Vote": "Голосовать",
+    "Your vote:": "Ваш голос:",
+    "Close voting": "Закрыть голосование",
+    "The community board is unavailable.": "Доска сообщества недоступна.",
+    "The community board is busy. Try again.": "Доска занята. Повторите попытку.",
+    "Unable to load the community board.": "Не удалось загрузить доску сообщества.",
+    "Voting has already closed for this award.": "Голосование за эту награду уже завершено.",
+    "Only administrators can do that.": "Это могут делать только администраторы.",
+    "Remove an older award first.": "Сначала удалите старую награду.",
+    "That award no longer exists.": "Этой награды больше нет.",
+    "This award has reached its vote limit.": "Достигнут лимит голосов.",
+    "Loading announcements": "Загрузка объявлений",
+    "Loading awards": "Загрузка наград"
   }
 }
