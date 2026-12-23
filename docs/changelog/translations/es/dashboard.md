@@ -15,6 +15,7 @@
 - **Directos de la comunidad**: un canal de la lista solo aparece mientras juega a Dune: Awakening.
 - **Logotipos de gremio**: si un logotipo no carga, ahora también en Safari aparecen las iniciales del gremio.
 - **Árboles de Navidad**: ahora están arriba a la derecha en lugar de tapar mensajes abajo.
+- **Notificaciones emergentes**: los avisos nuevos de la bandeja entran desde un lado, con un enlace a la bandeja.
 
 ## [3.0.3] - 2026-12-23
 

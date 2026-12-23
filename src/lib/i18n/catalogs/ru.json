@@ -5822,6 +5822,7 @@
     "Streaming is not set up": "Стримы не настроены",
     "The owner can list the community’s Twitch channels to show them here.": "Владелец может указать Twitch-каналы сообщества.",
     "Twitch could not be read": "Не удалось получить данные Twitch",
+    "Open inbox": "Открыть входящие",
     "Nobody is live right now.": "Сейчас никто не в эфире.",
     "Pictures and videos": "Картинки и видео",
     "Optional. Up to 4 files, 50 MB each: PNG, JPG, GIF, WebP, MP4, WebM or MOV.": "Необязательно. До 4 файлов по 50 МБ: PNG, JPG, GIF, WebP, MP4, WebM или MOV.",

@@ -15,6 +15,7 @@
 - **Topluluk yayınları**: listedeki bir kanal yalnızca Dune: Awakening oynarken gösterilir.
 - **Lonca logoları**: bir logo yüklenmezse artık Safari’de de loncanın baş harfleri görünür.
 - **Noel ağaçları**: artık alttaki mesajları kapatmak yerine sağ üst köşede duruyor.
+- **Açılır bildirimler**: gelen kutusundaki yeni uyarılar yandan kayarak gelir ve gelen kutusu bağlantısı içerir.
 
 ## [3.0.3] - 2026-12-23
 

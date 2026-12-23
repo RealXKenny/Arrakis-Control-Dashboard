@@ -15,6 +15,7 @@
 - **Dirette della community**: un canale in elenco appare solo mentre gioca a Dune: Awakening.
 - **Loghi di gilda**: se un logo non si carica, ora anche in Safari compaiono le iniziali della gilda.
 - **Alberi di Natale**: ora stanno in alto a destra invece di coprire i messaggi in basso.
+- **Notifiche a comparsa**: i nuovi avvisi della posta entrano di lato, con un collegamento alla posta.
 
 ## [3.0.3] - 2026-12-23
 

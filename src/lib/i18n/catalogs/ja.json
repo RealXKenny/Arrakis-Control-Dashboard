@@ -5822,6 +5822,7 @@
     "Streaming is not set up": "配信は設定されていません",
     "The owner can list the community’s Twitch channels to show them here.": "オーナーがコミュニティのTwitchチャンネルを登録すると表示されます。",
     "Twitch could not be read": "Twitchを読み込めませんでした",
+    "Open inbox": "受信トレイを開く",
     "Nobody is live right now.": "現在配信中の人はいません。",
     "Pictures and videos": "画像と動画",
     "Optional. Up to 4 files, 50 MB each: PNG, JPG, GIF, WebP, MP4, WebM or MOV.": "任意。最大 4 ファイル、各 50 MB：PNG、JPG、GIF、WebP、MP4、WebM、MOV。",

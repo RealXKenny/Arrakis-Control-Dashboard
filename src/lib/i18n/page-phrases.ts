@@ -10282,4 +10282,5 @@ export const PAGE_ROWS: ReadonlyArray<readonly [en: string, de: string, fr: stri
   ['Season points', 'Saisonpunkte', 'Points de saison'],
   ['Rewards unlocked', 'Freigeschaltete Belohnungen', 'Récompenses débloquées'],
   ['Rewards claimed', 'Abgeholte Belohnungen', 'Récompenses réclamées'],
+  ['Open inbox', 'Posteingang öffnen', 'Ouvrir la boîte de réception'],
 ];
