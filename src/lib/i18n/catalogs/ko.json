@@ -5783,6 +5783,9 @@
     "Dues amount": "회비 금액",
     "Save dues amount": "회비 저장",
     "Name on the dues list": "회비 명단 이름",
-    "Add to dues list": "회비 명단에 추가"
+    "Add to dues list": "회비 명단에 추가",
+    "Estimated from the game’s last low power warning in the past week.": "지난 일주일의 마지막 전력 부족 경고를 바탕으로 한 추정입니다.",
+    "No member base has reported low power.": "전력 부족을 알린 기지가 없습니다.",
+    "hours of power left": "시간 분량의 전력 남음"
   }
 }

@@ -5783,6 +5783,9 @@
     "Dues amount": "Importo della quota",
     "Save dues amount": "Salva la quota",
     "Name on the dues list": "Nome nell’elenco quote",
-    "Add to dues list": "Aggiungi alle quote"
+    "Add to dues list": "Aggiungi alle quote",
+    "Estimated from the game’s last low power warning in the past week.": "Stimato dall’ultimo avviso di energia del gioco nell’ultima settimana.",
+    "No member base has reported low power.": "Nessuna base ha segnalato poca energia.",
+    "hours of power left": "ore di energia rimaste"
   }
 }

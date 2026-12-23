@@ -1,6 +1,7 @@
 import '../../../lib/assert-server';
 import { getDuneClient } from '../../../server/integrations/dune';
 import { gameDbEnabled, readGameDb } from '../../../server/integrations/game-db';
+import type { PowerWarning } from '../../guilds/upkeep';
 import { hotSpots, rankExplorers, type Explorer, type HotSpot } from '../model';
 
 const FRESH_MS = 5 * 60_000;
@@ -77,3 +78,24 @@ export const readExplorers: () => Promise<Explorer[] | null> = shared(async () =
   { rank: 2, name: 'Desert Navigator', areas: 48 },
   { rank: 3, name: 'Chani Kynes', areas: 31 },
 ]);
+
+/** Low power warnings the game recorded in the last week. The base name is whatever its owner typed. */
+export const readPowerWarnings: () => Promise<PowerWarning[] | null> = shared(
+  async () =>
+    (
+      await readGameDb<{ player: string; base: string | null; seconds_left: string | null; at: string }>(
+        `select actor_id::text as player, custom_data->>'m_BaseName' as base,
+              custom_data->>'m_PowerTimeLeftSeconds' as seconds_left,
+              (extract(epoch from universe_time) * 1000)::bigint::text as at
+         from dune.game_events
+        where event_type = 95 and universe_time > now() - interval '7 days'
+        order by universe_time desc limit 5000`,
+      )
+    ).map((row) => ({
+      player: row.player,
+      base: (row.base || 'Base').slice(0, 64),
+      secondsLeft: Number(row.seconds_left) || 0,
+      at: Number(row.at),
+    })),
+  [],
+);

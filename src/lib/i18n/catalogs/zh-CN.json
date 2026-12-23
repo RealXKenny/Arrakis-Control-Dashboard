@@ -5783,6 +5783,9 @@
     "Dues amount": "会费金额",
     "Save dues amount": "保存会费",
     "Name on the dues list": "会费名单上的名称",
-    "Add to dues list": "添加到会费名单"
+    "Add to dues list": "添加到会费名单",
+    "Estimated from the game’s last low power warning in the past week.": "根据过去一周游戏最近一次电力不足警告估算。",
+    "No member base has reported low power.": "没有成员基地报告电力不足。",
+    "hours of power left": "小时电量"
   }
 }

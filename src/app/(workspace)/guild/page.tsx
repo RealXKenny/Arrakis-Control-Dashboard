@@ -21,6 +21,7 @@ import { GuildEmblem } from '../../../features/guilds/components/logo-uploader';
 import { Roster } from '../../../features/guilds/components/roster';
 import { ExportGuild } from '../../../features/guilds/components/export-guild';
 import { SettingsForm } from '../../../features/guilds/components/settings-form';
+import { GuildUpkeep } from '../../../features/guilds/components/upkeep';
 import { GuildActivity, GuildDues } from '../../../features/guilds/components/dues';
 import { GuildChecklists } from '../../../features/guilds/components/checklists';
 import { GuildNoticeboard } from '../../../features/guilds/components/noticeboard';
@@ -193,7 +194,10 @@ async function MyGuild({
           <GuildOnboarding key={guild.id} guildId={guild.id} />
         </div>
       ) : tab === 'bases' ? (
-        <GuildBaseDirectory key={guild.id} guildId={guild.id} />
+        <>
+          <GuildUpkeep key={`upkeep-${guild.id}`} guildId={guild.id} />
+          <GuildBaseDirectory key={guild.id} guildId={guild.id} />
+        </>
       ) : tab === 'projects' || tab === 'crafting' ? (
         <GuildProjectsWorkspace key={`${guild.id}-${tab}`} guildId={guild.id} section={tab} />
       ) : tab === 'resources' ? (

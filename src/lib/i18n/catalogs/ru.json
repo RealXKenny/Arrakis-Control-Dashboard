@@ -5783,6 +5783,9 @@
     "Dues amount": "Размер взноса",
     "Save dues amount": "Сохранить взнос",
     "Name on the dues list": "Имя в списке взносов",
-    "Add to dues list": "Добавить в список взносов"
+    "Add to dues list": "Добавить в список взносов",
+    "Estimated from the game’s last low power warning in the past week.": "Оценка по последнему предупреждению игры о питании за неделю.",
+    "No member base has reported low power.": "Ни одна база не сообщала о низком питании.",
+    "hours of power left": "ч. питания осталось"
   }
 }

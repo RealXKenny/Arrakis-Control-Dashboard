@@ -187,6 +187,7 @@ edit this page by hand. What each route takes and returns is in the other pages 
 | `/api/v2/guilds/[guildId]/projects`                                            | GET, POST         | `src/app/api/v2/guilds/[guildId]/projects/route.ts`                                            |
 | `/api/v2/guilds/[guildId]/ranks`                                               | GET, POST         | `src/app/api/v2/guilds/[guildId]/ranks/route.ts`                                               |
 | `/api/v2/guilds/[guildId]/resource-requests`                                   | GET, POST         | `src/app/api/v2/guilds/[guildId]/resource-requests/route.ts`                                   |
+| `/api/v2/guilds/[guildId]/upkeep`                                              | GET               | `src/app/api/v2/guilds/[guildId]/upkeep/route.ts`                                              |
 | `/api/v2/inbox`                                                                | GET               | `src/app/api/v2/inbox/route.ts`                                                                |
 | `/api/v2/inbox/discord-dms`                                                    | GET, POST         | `src/app/api/v2/inbox/discord-dms/route.ts`                                                    |
 | `/api/v2/inbox/preferences`                                                    | GET, POST         | `src/app/api/v2/inbox/preferences/route.ts`                                                    |

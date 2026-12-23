@@ -5783,6 +5783,9 @@
     "Dues amount": "會費金額",
     "Save dues amount": "儲存會費",
     "Name on the dues list": "會費名單上的名稱",
-    "Add to dues list": "加入會費名單"
+    "Add to dues list": "加入會費名單",
+    "Estimated from the game’s last low power warning in the past week.": "依據過去一週遊戲最近一次電力不足警告估算。",
+    "No member base has reported low power.": "沒有成員基地回報電力不足。",
+    "hours of power left": "小時電量"
   }
 }

@@ -5783,6 +5783,9 @@
     "Dues amount": "Kwota składki",
     "Save dues amount": "Zapisz składkę",
     "Name on the dues list": "Imię na liście składek",
-    "Add to dues list": "Dodaj do listy składek"
+    "Add to dues list": "Dodaj do listy składek",
+    "Estimated from the game’s last low power warning in the past week.": "Szacunek na podstawie ostatniego ostrzeżenia o energii z ostatniego tygodnia.",
+    "No member base has reported low power.": "Żadna baza nie zgłosiła niskiej energii.",
+    "hours of power left": "godz. energii"
   }
 }

@@ -2136,11 +2136,12 @@
       "project": "dashboard",
       "number": 238,
       "title": "Base upkeep for officers",
-      "status": "planned",
+      "status": "released",
       "target": "2027-08",
       "summary": "Let guild officers see which guild bases need water or fuel.",
       "area": "community",
-      "kind": "feature"
+      "kind": "feature",
+      "version": "3.0.2"
     },
     {
       "id": "64992784",

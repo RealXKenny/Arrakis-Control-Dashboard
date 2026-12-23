@@ -5783,6 +5783,9 @@
     "Dues amount": "会費の金額",
     "Save dues amount": "会費を保存",
     "Name on the dues list": "会費リストの名前",
-    "Add to dues list": "会費リストに追加"
+    "Add to dues list": "会費リストに追加",
+    "Estimated from the game’s last low power warning in the past week.": "過去1週間の最新の電力不足警告からの推定です。",
+    "No member base has reported low power.": "電力不足を報告した拠点はありません。",
+    "hours of power left": "時間分の電力"
   }
 }

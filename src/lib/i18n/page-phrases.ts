@@ -10222,4 +10222,15 @@ export const PAGE_ROWS: ReadonlyArray<readonly [en: string, de: string, fr: stri
   ['Save dues amount', 'Beitrag speichern', 'Enregistrer la cotisation'],
   ['Name on the dues list', 'Name in der Beitragsliste', 'Nom sur la liste des cotisations'],
   ['Add to dues list', 'Zur Beitragsliste hinzufügen', 'Ajouter à la liste'],
+  [
+    'Estimated from the game’s last low power warning in the past week.',
+    'Geschätzt aus der letzten Energiewarnung des Spiels in der vergangenen Woche.',
+    'Estimé d’après la dernière alerte d’énergie du jeu cette semaine.',
+  ],
+  [
+    'No member base has reported low power.',
+    'Keine Mitgliederbasis hat wenig Energie gemeldet.',
+    'Aucune base de membre n’a signalé une énergie faible.',
+  ],
+  ['hours of power left', 'Stunden Energie übrig', 'heures d’énergie restantes'],
 ];

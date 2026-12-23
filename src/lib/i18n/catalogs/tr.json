@@ -5783,6 +5783,9 @@
     "Dues amount": "Aidat tutarı",
     "Save dues amount": "Aidatı kaydet",
     "Name on the dues list": "Aidat listesindeki ad",
-    "Add to dues list": "Aidat listesine ekle"
+    "Add to dues list": "Aidat listesine ekle",
+    "Estimated from the game’s last low power warning in the past week.": "Son haftadaki son düşük güç uyarısından tahmin edildi.",
+    "No member base has reported low power.": "Düşük güç bildiren üye üssü yok.",
+    "hours of power left": "saat güç kaldı"
   }
 }
