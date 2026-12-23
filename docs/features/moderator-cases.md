@@ -54,3 +54,7 @@ Cases live in one bounded Redis hash at `arrakis:{moderation}:cases`, capped at 
 `GET/POST /api/v2/reports` provides session-owned intake/status. `GET /api/v2/moderation/cases` and `POST /api/v2/moderation/cases/[caseId]` require fresh moderator authorization, same-origin bounded JSON writes and 30 requests/account/minute. Responses are no-store and privileged errors do not include provider details.
 
 Unit/API tests cover view privacy, fail-closed authorization and origin checks. Browser coverage exercises private intake, persistence, cross-member isolation, denied evidence loading, 390px layout and axe accessibility. Templates are covered by `tests/unit/moderation/templates.test.ts`, `tests/api/moderation-templates.test.ts` and `tests/integration/redis-case-templates.test.ts`. Merging is covered by `tests/unit/moderation/merge.test.ts` and, on real Redis, `tests/integration/redis-moderation.test.ts`, which also covers real standalone/Cluster assignment, concurrent decisions, closure, history, retention and derived evidence snapshots with a disposable target.
+
+## Practice cases
+
+The moderator cases page has made-up practice cases for new moderators. Choosing an answer shows the recommended call. Nothing is saved and no member is affected.

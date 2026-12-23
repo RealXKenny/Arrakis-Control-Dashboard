@@ -37,4 +37,17 @@ describe('community board', () => {
       votes: 2,
     });
   });
+
+  it('spotlights members and keeps rivalry scores from going below zero', () => {
+    let board = run(emptyBoard(), { action: 'spotlight', name: 'Chani', reason: 'Helped newcomers' });
+    board = run(board, { action: 'add-rivalry', a: 'Atreides', b: 'Harkonnen' });
+    const id = board.rivalries[0]!.id;
+    board = run(board, { action: 'point', id, side: 'b', by: -1 });
+    board = run(board, { action: 'point', id, side: 'a', by: 1 });
+    expect(boardView(board, 'p', false)).toMatchObject({
+      spotlights: [{ name: 'Chani' }],
+      rivalries: [{ scoreA: 1, scoreB: 0 }],
+    });
+    expect(() => run(board, { action: 'point', id, side: 'a', by: 1 }, player)).toThrow('Only administrators');
+  });
 });

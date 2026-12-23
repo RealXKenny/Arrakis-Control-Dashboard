@@ -2229,11 +2229,12 @@
       "project": "dashboard",
       "number": 249,
       "title": "Rivalries",
-      "status": "planned",
+      "status": "released",
       "target": "2027-08",
       "summary": "Track friendly rivalries between players or guilds.",
       "area": "community",
-      "kind": "feature"
+      "kind": "feature",
+      "version": "3.0.2"
     },
     {
       "id": "8cdca010",
@@ -2369,12 +2370,13 @@
       "project": "dashboard",
       "number": 272,
       "title": "Spotlight",
-      "status": "planned",
+      "status": "released",
       "target": "2027-09",
       "summary": "Highlight community members, matching the bot's /spotlight.",
       "area": "community",
       "kind": "feature",
-      "related": ["5b97e10d"]
+      "related": ["5b97e10d"],
+      "version": "3.0.2"
     },
     {
       "id": "344f814c",
@@ -2634,11 +2636,12 @@
       "project": "dashboard",
       "number": 297,
       "title": "Moderator practice cases",
-      "status": "planned",
+      "status": "released",
       "target": "2027-10",
       "summary": "Practice cases for new moderators, so they can learn without affecting real members.",
       "area": "moderation",
-      "kind": "feature"
+      "kind": "feature",
+      "version": "3.0.2"
     },
     {
       "id": "eaf67415",

@@ -109,6 +109,131 @@ export function Announcements() {
   );
 }
 
+export function Highlights() {
+  const tr = usePhrase();
+  const { view, error, busy, send } = useBoard();
+  const [name, setName] = useState('');
+  const [reason, setReason] = useState('');
+  const [a, setA] = useState('');
+  const [b, setB] = useState('');
+
+  async function highlight(event: FormEvent) {
+    event.preventDefault();
+    if (await send({ action: 'spotlight', name, reason })) {
+      setName('');
+      setReason('');
+    }
+  }
+  async function rival(event: FormEvent) {
+    event.preventDefault();
+    if (await send({ action: 'add-rivalry', a, b })) {
+      setA('');
+      setB('');
+    }
+  }
+  const input = (label: string, value: string, set: (next: string) => void, max = 60) => (
+    <Field label={label}>
+      <input className={inputClass} required maxLength={max} value={value} onChange={(e) => set(e.target.value)} />
+    </Field>
+  );
+
+  return (
+    <div className="flex flex-col gap-4">
+      <FormMessage error={error && tr(error)} />
+      {view?.admin && (
+        <Card as="section" className="panel flex flex-col gap-4 p-5" aria-label={tr('Add a highlight')}>
+          <form className="flex flex-col gap-3" onSubmit={(event) => void highlight(event)}>
+            {input(tr('Member to spotlight'), name, setName)}
+            {input(tr('What they did'), reason, setReason, 500)}
+            <Button type="submit" className="btn btn-primary min-h-11 self-start" disabled={busy}>
+              <Phrase>{'Add spotlight'}</Phrase>
+            </Button>
+          </form>
+          <form className="flex flex-wrap items-end gap-2" onSubmit={(event) => void rival(event)}>
+            {input(tr('First rival'), a, setA)}
+            {input(tr('Second rival'), b, setB)}
+            <Button type="submit" className="btn btn-secondary min-h-11" disabled={busy}>
+              <Phrase>{'Start rivalry'}</Phrase>
+            </Button>
+          </form>
+        </Card>
+      )}
+      {view === null && !error && <SkeletonStatus>{tr('Loading highlights')}</SkeletonStatus>}
+      {view && view.spotlights.length === 0 && view.rivalries.length === 0 && (
+        <p className="text-sm text-sand-400">
+          <Phrase>{'No highlights yet.'}</Phrase>
+        </p>
+      )}
+      {view?.spotlights.map((entry) => (
+        <Card as="article" key={entry.id} className="panel flex flex-col gap-2 p-5">
+          <h2 className="text-lg break-words">🌟 {entry.name}</h2>
+          <p className="whitespace-pre-wrap break-words text-sm">{entry.reason}</p>
+          <p className="text-xs text-sand-400">
+            {entry.author} · <LocalTime value={new Date(entry.at).toISOString()} />
+          </p>
+          {view.admin && (
+            <Button
+              type="button"
+              className="btn btn-secondary min-h-11 self-start"
+              disabled={busy}
+              aria-label={`${tr('Remove')}: ${entry.name}`}
+              onClick={() => void send({ action: 'remove-spotlight', id: entry.id })}
+            >
+              <Phrase>{'Remove'}</Phrase>
+            </Button>
+          )}
+        </Card>
+      ))}
+      {view?.rivalries.map((entry) => (
+        <Card
+          as="section"
+          key={entry.id}
+          className="panel flex flex-col gap-3 p-5"
+          aria-label={`${entry.a} – ${entry.b}`}
+        >
+          <h2 className="text-lg break-words">
+            ⚔️ {entry.a} {entry.scoreA} – {entry.scoreB} {entry.b}
+          </h2>
+          {view.admin && (
+            <div className="flex flex-wrap gap-2">
+              {(['a', 'b'] as const).map((side) => (
+                <Button
+                  key={side}
+                  type="button"
+                  className="btn btn-secondary min-h-11"
+                  disabled={busy}
+                  onClick={() => void send({ action: 'point', id: entry.id, side, by: 1 })}
+                >
+                  +1 {entry[side]}
+                </Button>
+              ))}
+              {(['a', 'b'] as const).map((side) => (
+                <Button
+                  key={`minus-${side}`}
+                  type="button"
+                  className="btn btn-secondary min-h-11"
+                  disabled={busy}
+                  onClick={() => void send({ action: 'point', id: entry.id, side, by: -1 })}
+                >
+                  −1 {entry[side]}
+                </Button>
+              ))}
+              <Button
+                type="button"
+                className="btn btn-secondary min-h-11"
+                disabled={busy}
+                onClick={() => void send({ action: 'remove-rivalry', id: entry.id })}
+              >
+                <Phrase>{'Remove'}</Phrase>
+              </Button>
+            </div>
+          )}
+        </Card>
+      ))}
+    </div>
+  );
+}
+
 export function Awards() {
   const tr = usePhrase();
   const { view, error, busy, send } = useBoard();
