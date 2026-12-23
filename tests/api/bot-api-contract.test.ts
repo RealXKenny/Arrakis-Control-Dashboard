@@ -73,6 +73,7 @@ import staffRolesRoute from '../../src/pages/api/v1/bot/staff-roles';
 import statsRoute from '../../src/pages/api/v1/bot/stats';
 import weeklyRoute from '../../src/pages/api/v1/bot/weekly-leaderboards';
 import jobsRoute from '../../src/pages/api/v1/bot/jobs';
+import gameAchievementsRoute from '../../src/pages/api/v1/bot/game-achievements';
 import clubsRoute from '../../src/pages/api/v1/bot/clubs';
 import { runTool } from '../../src/features/clubs/server/store';
 import awardsRoute from '../../src/pages/api/v1/bot/awards';
@@ -1571,6 +1572,12 @@ describe('POST /api/v1/bot/clubs', () => {
     await expectExample(clubsRoute, 'clubs.json', 'list');
     vi.mocked(runTool).mockRejectedValue(new AppError('Only staff can run tournaments.', 409, 'CLUBS_REFUSED', true));
     await expectExample(clubsRoute, 'clubs.json', 'refused');
+  });
+});
+
+describe('POST /api/v1/bot/game-achievements', () => {
+  it('answers only for the community server', async () => {
+    await expectExample(gameAchievementsRoute, 'game-achievements.json', 'other-server');
   });
 });
 

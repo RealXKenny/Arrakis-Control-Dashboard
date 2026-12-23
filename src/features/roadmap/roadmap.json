@@ -17,11 +17,12 @@
       "project": "bot",
       "number": 87,
       "title": "Game achievements",
-      "status": "planned",
+      "status": "released",
       "target": "2027-03",
       "summary": "Achievements earned from what players do in the game, next to the community achievements /achievements shows today. It gives in-game play visible recognition in Discord and depends on the game data the server Console can provide.",
       "area": "community",
-      "kind": "feature"
+      "kind": "feature",
+      "version": "3.0.2"
     },
     {
       "id": "0d973eab",

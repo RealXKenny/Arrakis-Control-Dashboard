@@ -62,6 +62,7 @@ edit this page by hand. What each route takes and returns is in the other pages 
 | `/api/v1/bot/events/results`                                                   | GET               | `src/pages/api/v1/bot/events/results.ts`                                                       |
 | `/api/v1/bot/events/rsvp`                                                      | POST              | `src/pages/api/v1/bot/events/rsvp.ts`                                                          |
 | `/api/v1/bot/factions`                                                         | GET               | `src/pages/api/v1/bot/factions.ts`                                                             |
+| `/api/v1/bot/game-achievements`                                                | POST              | `src/pages/api/v1/bot/game-achievements.ts`                                                    |
 | `/api/v1/bot/guild`                                                            | POST              | `src/pages/api/v1/bot/guild.ts`                                                                |
 | `/api/v1/bot/guild-overview`                                                   | POST              | `src/pages/api/v1/bot/guild-overview.ts`                                                       |
 | `/api/v1/bot/guild-wars-report`                                                | GET               | `src/pages/api/v1/bot/guild-wars-report.ts`                                                    |

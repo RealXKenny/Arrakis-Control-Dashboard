@@ -24,6 +24,7 @@
 - **Case evidence**: moderators can add evidence to an open case.
 - **Guild dues and activity**: record who paid this month, and see operation sign-ups per member.
 - **Builds, loans, tournaments and clips**: four new community pages, shared with Discord.
+- **Game achievements**: the bot can show a member their dungeon runs and specialization levels.
 - **Base upkeep**: guild officers see which member bases are running low on power.
 - **Task reminders**: opt in on the Tasks page to get due tasks and your goal progress as Discord messages.
 - **Season ranking on the races**: each month's weekly top tens add up to a season table.

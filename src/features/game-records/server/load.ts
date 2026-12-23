@@ -2,6 +2,7 @@ import '../../../lib/assert-server';
 import { getDuneClient } from '../../../server/integrations/dune';
 import { gameDbEnabled, readGameDb } from '../../../server/integrations/game-db';
 import type { PowerWarning } from '../../guilds/upkeep';
+import type { GameStats } from '../achievements';
 import { hotSpots, rankExplorers, type Explorer, type HotSpot } from '../model';
 
 const FRESH_MS = 5 * 60_000;
@@ -99,3 +100,29 @@ export const readPowerWarnings: () => Promise<PowerWarning[] | null> = shared(
     })),
   [],
 );
+
+/** One member's own figures. Null when the game database is off or cannot be read. */
+export async function readGameStats(controllerId: string): Promise<GameStats | null> {
+  if (process.env.DEMO_MODE === 'true') return { dungeons: 4, tracks: [{ track: 'Exploration', level: 22 }] };
+  // Only digits ever reach the query text.
+  if (!gameDbEnabled() || !/^[1-9]\d{0,18}$/.test(controllerId)) return null;
+  try {
+    const [dungeons, tracks] = await Promise.all([
+      readGameDb<{ count: string }>(
+        `select count(*)::text as count from dune.dungeon_completion_players where player_id = ${controllerId}`,
+      ),
+      readGameDb<{ track: string; level: string }>(
+        `select track_type::text as track, level::text as level from dune.specialization_tracks
+          where player_id = ${controllerId}`,
+      ),
+    ]);
+    return {
+      dungeons: Number(dungeons[0]?.count) || 0,
+      tracks: tracks
+        .slice(0, 12)
+        .map((row) => ({ track: row.track.slice(0, 40), level: Math.floor(Number(row.level)) || 0 })),
+    };
+  } catch {
+    return null;
+  }
+}
