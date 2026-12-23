@@ -111,6 +111,7 @@ import { readRestriction } from '../../src/features/staff/server/store';
 import {
   cancelBountyFor,
   claimAllBountiesFor,
+  loadActiveBountyList,
   loadBountyBoard,
   postBountyFor,
   searchBountyTargets,
@@ -240,6 +241,7 @@ vi.mock('../../src/features/bank/server/trade-service', () => ({
 }));
 // bounties
 vi.mock('../../src/features/bounties/server/service', () => ({
+  loadActiveBountyList: vi.fn(),
   loadBountyBoard: vi.fn(),
   searchBountyTargets: vi.fn(),
   postBountyFor: vi.fn(),
@@ -1247,6 +1249,17 @@ describe('POST /api/v1/bot/bounties', () => {
       refused: collected.refused,
     } as never);
     await expectExample(bountiesRoute, 'bounties.json', 'collected');
+  });
+
+  it('lists every running bounty with its poster for the public board, naming no member', async () => {
+    const rows = [{ targetName: 'Feyd', amount: '10000', posterName: 'Paul', state: 'open', expiresAt: 1 }];
+    vi.mocked(loadActiveBountyList).mockResolvedValue(rows as never);
+    const example = botApiExample('bounties.json', 'view');
+    const { guildId } = example.request as { guildId: string };
+    const answer = await send(bountiesRoute, 'bounties.json', { ...example, request: { guildId, action: 'board' } });
+    expect(answer.status).toBe(200);
+    expect(answer.body).toMatchObject({ status: 'ok', board: rows, total: 1 });
+    expect(loadBountyBoard).not.toHaveBeenCalled();
   });
 
   it('passes a bounty refusal through', async () => {
