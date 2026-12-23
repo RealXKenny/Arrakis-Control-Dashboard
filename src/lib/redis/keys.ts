@@ -442,3 +442,11 @@ export const tourKeys = {
 export const ticketTranscriptKeys = {
   transcript: (ticketId: number) => `arrakis:{ticket-transcripts}:v1:${ticketId}`,
 };
+
+/** The ticket desk: the bot's latest ticket list, jobs staff asked for and their outcomes. All short-lived. */
+export const ticketDeskKeys = {
+  snapshot: 'arrakis:{ticket-desk}:v1:snapshot',
+  jobs: 'arrakis:{ticket-desk}:v1:jobs',
+  watched: 'arrakis:{ticket-desk}:v1:watched',
+  outcome: (jobId: string) => `arrakis:{ticket-desk}:v1:outcome:${jobId}`,
+};

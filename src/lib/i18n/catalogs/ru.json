@@ -412,6 +412,10 @@
     "staff-admin-rules": {
       "label": "Свод правил",
       "description": "Редактируйте правила сообщества, которые публикует бот Discord, с историей и уведомлениями об изменениях."
+    },
+    "staff-mod-tickets": {
+      "label": "Тикеты",
+      "description": "Читать тикеты и отвечать, брать в работу и закрывать."
     }
   },
   "phrases": {
@@ -5569,6 +5573,31 @@
     "New item": "Новый пункт",
     "Delete checklist": "Удалить список",
     "New checklist name": "Название нового списка",
-    "Add checklist": "Добавить список"
+    "Add checklist": "Добавить список",
+    "Tickets": "Тикеты",
+    "Closed tickets": "Закрытые тикеты",
+    "Search tickets": "Поиск тикетов",
+    "The bot is not connected, so this list may be out of date and nothing can be sent.": "Бот не подключён: список может быть устаревшим, и отправить ничего нельзя.",
+    "Loading tickets…": "Загрузка тикетов…",
+    "No tickets to show.": "Тикетов нет.",
+    "Unclaimed": "Не назначен",
+    "System": "Система",
+    "Plain text transcript": "Текстовая расшифровка",
+    "Conversation": "Переписка",
+    "Set DISCORD_BOT_TOKEN on the dashboard to show open ticket conversations.": "Задайте DISCORD_BOT_TOKEN на панели, чтобы видеть переписку открытых тикетов.",
+    "This conversation could not be loaded right now.": "Сейчас не удаётся загрузить переписку.",
+    "Reply to this ticket": "Ответить в тикет",
+    "Ticket details": "Сведения о тикете",
+    "Opened by": "Открыл",
+    "Assigned staff": "Ответственный",
+    "Created": "Создан",
+    "Release": "Освободить",
+    "Close ticket": "Закрыть тикет",
+    "Confirm close": "Подтвердить закрытие",
+    "Reopen ticket": "Открыть снова",
+    "Closing saves the transcript and deletes the Discord channel.": "При закрытии расшифровка сохраняется, а канал Discord удаляется.",
+    "All tickets": "Все тикеты",
+    "Support tickets from Discord. Replies, claims and closing go through the bot.": "Тикеты поддержки из Discord. Ответы, назначение и закрытие идут через бота.",
+    "Support tickets": "Тикеты поддержки"
   }
 }

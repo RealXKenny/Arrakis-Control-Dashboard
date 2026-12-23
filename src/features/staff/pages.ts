@@ -24,6 +24,7 @@ export type StaffPageDefinition = {
 export const STAFF_PAGES = [
   { id: 'mod', path: '/mod', label: 'Moderation dashboard', section: 'moderation', defaultTier: 'moderator' },
   { id: 'mod-members', path: '/mod/members', label: 'Members', section: 'moderation', defaultTier: 'moderator' },
+  { id: 'mod-tickets', path: '/mod/tickets', label: 'Tickets', section: 'moderation', defaultTier: 'moderator' },
   { id: 'admin', path: '/admin', label: 'Admin dashboard', section: 'administration', defaultTier: 'admin' },
   { id: 'admin-site', path: '/admin/site', label: 'Site controls', section: 'administration', defaultTier: 'admin' },
   { id: 'admin-audit', path: '/admin/audit', label: 'Audit log', section: 'administration', defaultTier: 'admin' },

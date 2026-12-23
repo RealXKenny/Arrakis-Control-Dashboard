@@ -412,6 +412,10 @@
     "staff-admin-rules": {
       "label": "Kural kitabı",
       "description": "Discord botunun paylaştığı topluluk kurallarını geçmiş ve değişiklik duyurularıyla düzenleyin."
+    },
+    "staff-mod-tickets": {
+      "label": "Destek talepleri",
+      "description": "Destek taleplerini okuyun, yanıtlayın, üstlenin ve kapatın."
     }
   },
   "phrases": {
@@ -5569,6 +5573,31 @@
     "New item": "Yeni madde",
     "Delete checklist": "Listeyi sil",
     "New checklist name": "Yeni liste adı",
-    "Add checklist": "Liste ekle"
+    "Add checklist": "Liste ekle",
+    "Tickets": "Destek talepleri",
+    "Closed tickets": "Kapalı talepler",
+    "Search tickets": "Taleplerde ara",
+    "The bot is not connected, so this list may be out of date and nothing can be sent.": "Bot bağlı değil; liste güncel olmayabilir ve hiçbir şey gönderilemez.",
+    "Loading tickets…": "Talepler yükleniyor…",
+    "No tickets to show.": "Gösterilecek talep yok.",
+    "Unclaimed": "Üstlenilmedi",
+    "System": "Sistem",
+    "Plain text transcript": "Düz metin dökümü",
+    "Conversation": "Konuşma",
+    "Set DISCORD_BOT_TOKEN on the dashboard to show open ticket conversations.": "Açık talep konuşmalarını görmek için panelde DISCORD_BOT_TOKEN ayarlayın.",
+    "This conversation could not be loaded right now.": "Bu konuşma şu anda yüklenemedi.",
+    "Reply to this ticket": "Bu talebi yanıtla",
+    "Ticket details": "Talep ayrıntıları",
+    "Opened by": "Açan",
+    "Assigned staff": "Sorumlu",
+    "Created": "Oluşturulma",
+    "Release": "Bırak",
+    "Close ticket": "Talebi kapat",
+    "Confirm close": "Kapatmayı onayla",
+    "Reopen ticket": "Talebi yeniden aç",
+    "Closing saves the transcript and deletes the Discord channel.": "Kapatınca döküm kaydedilir ve Discord kanalı silinir.",
+    "All tickets": "Tüm talepler",
+    "Support tickets from Discord. Replies, claims and closing go through the bot.": "Discord destek talepleri. Yanıtlama, üstlenme ve kapatma bot üzerinden yapılır.",
+    "Support tickets": "Destek talepleri"
   }
 }

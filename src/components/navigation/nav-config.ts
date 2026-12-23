@@ -712,6 +712,15 @@ export const NAVIGATION_ITEMS: readonly NavigationItem[] = [
             description: 'Hide, remove or restore base listings that break the rules.',
           },
           {
+            id: 'staff-mod-tickets',
+            label: 'Tickets',
+            href: '/mod/tickets',
+            featureFlag: 'staff-page:/mod/tickets',
+            icon: 'chat',
+            order: 35,
+            description: 'Read and answer support tickets, claim them and close them.',
+          },
+          {
             id: 'staff-mod-members',
             label: 'Members',
             href: '/mod/members',
@@ -934,6 +943,7 @@ export const NOTIFICATION_ITEMS: readonly NavigationItem[] = [
 const STAFF_PAGE_LINKS = [
   '/mod',
   '/mod/members',
+  '/mod/tickets',
   '/admin',
   '/admin/site',
   '/admin/audit',

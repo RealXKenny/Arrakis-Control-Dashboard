@@ -2,6 +2,8 @@ import { easternStamp } from '../../../../../lib/time/eastern';
 import { Phrase } from '../../../../../lib/i18n/context';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
+import { MessageList } from '../../../../../features/ticket-desk/components/message-list';
+import { parseTextTranscript } from '../../../../../features/ticket-desk/messages';
 import { PageHeader, Notice } from '../../../../../components/ui/page-header';
 import { requireSession } from '../../../../../features/auth/server/session';
 import { isModerator } from '../../../../../features/moderation/server/authorization';
@@ -53,6 +55,12 @@ export default async function TicketTranscriptPage({ params }: { params: Promise
       data: { ticketId: record.ticketId, target: record.openerId },
     }).catch(() => undefined);
   }
+  const messages =
+    record.messages ??
+    parseTextTranscript(record.transcript, {
+      openerId: record.openerId,
+      staffIds: [record.claimedBy, record.closedBy],
+    });
   return (
     <>
       <PageHeader eyebrow="Support" title={`Ticket #${record.ticketId} transcript`}>
@@ -80,9 +88,19 @@ export default async function TicketTranscriptPage({ params }: { params: Promise
           <dd>{record.expiresAt.slice(0, 10)}</dd>
         </div>
       </dl>
-      <pre className="max-h-[70vh] overflow-auto whitespace-pre-wrap break-words rounded-lg border border-sand-800 bg-sand-950/60 p-4 text-xs text-sand-200">
-        {record.transcript}
-      </pre>
+      {messages.length > 0 && (
+        <div className="max-h-[70vh] overflow-auto rounded-lg border border-sand-800 bg-sand-950/60 p-2 sm:p-4">
+          <MessageList messages={messages} />
+        </div>
+      )}
+      <details className="mt-3" open={messages.length === 0}>
+        <summary className="cursor-pointer text-sm text-sand-400">
+          <Phrase>{'Plain text transcript'}</Phrase>
+        </summary>
+        <pre className="mt-2 max-h-[70vh] overflow-auto whitespace-pre-wrap break-words rounded-lg border border-sand-800 bg-sand-950/60 p-4 text-xs text-sand-200">
+          {record.transcript}
+        </pre>
+      </details>
     </>
   );
 }

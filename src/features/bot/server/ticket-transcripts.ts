@@ -4,10 +4,27 @@ import { getServerEnv } from '../../../config/env';
 import { NextResponse } from '../../../server/pages-api';
 import { MAX_TRANSCRIPT_BYTES, transcriptPath } from '../../ticket-transcripts/model';
 import { saveTicketTranscript, TranscriptStorageUnavailableError } from '../../ticket-transcripts/server/store';
+import { discordFileUrl, fromDashboard } from '../../ticket-desk/messages';
 import { refuseBotRequest } from './auth';
 
 const snowflake = z.string().regex(/^\d{15,25}$/);
 const iso = z.iso.datetime({ offset: true });
+
+const file = z.string().refine((value) => discordFileUrl(value) !== null);
+const deskMessage = z
+  .object({
+    id: snowflake,
+    authorId: snowflake,
+    name: z.string().max(100),
+    avatarUrl: file.nullable(),
+    bot: z.boolean(),
+    staff: z.boolean(),
+    at: iso,
+    content: z.string().max(4000),
+    embeds: z.array(z.object({ title: z.string().max(256).nullable(), text: z.string().max(4000) }).strip()).max(10),
+    attachments: z.array(z.object({ name: z.string().max(200), url: file, image: z.boolean() }).strip()).max(10),
+  })
+  .strip();
 
 export const ticketTranscriptSchema = z
   .object({
@@ -24,6 +41,7 @@ export const ticketTranscriptSchema = z
       .string()
       .min(1)
       .refine((text) => Buffer.byteLength(text, 'utf8') <= MAX_TRANSCRIPT_BYTES, 'Transcript is too large.'),
+    messages: z.array(deskMessage).max(500).optional(),
   })
   .strip();
 
@@ -43,6 +61,7 @@ export async function POST(req) {
       ...input.data,
       closedBy: input.data.closedBy ?? null,
       claimedBy: input.data.claimedBy ?? null,
+      messages: input.data.messages?.map(fromDashboard),
     });
     const appUrl = getServerEnv().APP_URL;
     const path = transcriptPath(stored.ticketId);

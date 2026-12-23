@@ -190,6 +190,10 @@ export const NAVIGATION_DE: NavigationText = {
     label: 'Marktplatz',
     description: 'Basenangebote, die gegen Regeln verstoßen, ausblenden, entfernen oder wiederherstellen.',
   },
+  'staff-mod-tickets': {
+    label: 'Tickets',
+    description: 'Support-Tickets lesen und beantworten, übernehmen und schließen.',
+  },
   'staff-mod-members': {
     label: 'Mitglieder',
     description: 'Mitglied nachschlagen, Notizen führen und vom Dashboard sperren.',
@@ -452,6 +456,10 @@ export const NAVIGATION_FR: NavigationText = {
   'staff-mod-marketplace': {
     label: 'Place de marché',
     description: 'Masquer, retirer ou rétablir les annonces de bases qui enfreignent les règles.',
+  },
+  'staff-mod-tickets': {
+    label: 'Tickets',
+    description: 'Lire et répondre aux tickets, les prendre en charge et les fermer.',
   },
   'staff-mod-members': {
     label: 'Membres',

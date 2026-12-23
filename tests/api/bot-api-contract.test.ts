@@ -47,6 +47,7 @@ import { bountyClaimFeed } from '../../src/features/bounties/server/claims';
 import { donationFeed } from '../../src/features/support/server/kofi-donations';
 import hallOfFameRoute from '../../src/pages/api/v1/bot/hall-of-fame';
 import heartbeatRoute from '../../src/pages/api/v1/bot/heartbeat';
+import ticketDeskRoute from '../../src/pages/api/v1/bot/tickets';
 import ticketTranscriptsRoute from '../../src/pages/api/v1/bot/ticket-transcripts';
 import { getRedisClient } from '../../src/lib/redis/client';
 import controlRoute from '../../src/pages/api/v1/bot/control';
@@ -1851,6 +1852,26 @@ describe('POST /api/v1/bot/player-reports', () => {
       request: { ...(example.request as object), outcome: 'banned' },
     });
     expect(bad.status).toBe(400);
+  });
+});
+
+describe('POST /api/v1/bot/tickets', () => {
+  it('stores the ticket list and outcomes, and hands out the waiting jobs', async () => {
+    const example = botApiExample('tickets.json', 'ok');
+    const jobs = (example.response as { actions: unknown[] }).actions;
+    const set = vi.fn();
+    const redis = {
+      set,
+      get: vi.fn().mockResolvedValue(1),
+      eval: vi.fn().mockResolvedValue(jobs.map((job) => JSON.stringify(job))),
+    };
+    vi.mocked(getRedisClient).mockReturnValue(redis as never);
+    await expectExample(ticketDeskRoute, 'tickets.json', 'ok');
+    expect(set.mock.calls.map(([key]) => key)).toEqual([
+      'arrakis:{ticket-desk}:v1:outcome:0b9e7c1a-2f3d-4e5f-8a6b-7c8d9e0f1a2b',
+      'arrakis:{ticket-desk}:v1:snapshot',
+    ]);
+    vi.mocked(getRedisClient).mockReturnValue(null);
   });
 });
 

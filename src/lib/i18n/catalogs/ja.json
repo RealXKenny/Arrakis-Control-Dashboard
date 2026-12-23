@@ -412,6 +412,10 @@
     "staff-admin-rules": {
       "label": "ルールブック",
       "description": "Discordボットが投稿するコミュニティのルールを、履歴と変更のお知らせ付きで編集します。"
+    },
+    "staff-mod-tickets": {
+      "label": "チケット",
+      "description": "サポートチケットの確認、返信、担当、終了。"
     }
   },
   "phrases": {
@@ -5569,6 +5573,31 @@
     "New item": "新しい項目",
     "Delete checklist": "チェックリストを削除",
     "New checklist name": "新しいチェックリスト名",
-    "Add checklist": "チェックリストを追加"
+    "Add checklist": "チェックリストを追加",
+    "Tickets": "チケット",
+    "Closed tickets": "終了したチケット",
+    "Search tickets": "チケットを検索",
+    "The bot is not connected, so this list may be out of date and nothing can be sent.": "ボットが接続されていないため、一覧が古い可能性があり、送信もできません。",
+    "Loading tickets…": "チケットを読み込み中…",
+    "No tickets to show.": "表示するチケットはありません。",
+    "Unclaimed": "未担当",
+    "System": "システム",
+    "Plain text transcript": "テキスト形式の記録",
+    "Conversation": "会話",
+    "Set DISCORD_BOT_TOKEN on the dashboard to show open ticket conversations.": "対応中のチケットの会話を表示するには、ダッシュボードで DISCORD_BOT_TOKEN を設定してください。",
+    "This conversation could not be loaded right now.": "この会話は現在読み込めません。",
+    "Reply to this ticket": "このチケットに返信",
+    "Ticket details": "チケットの詳細",
+    "Opened by": "作成者",
+    "Assigned staff": "担当者",
+    "Created": "作成日時",
+    "Release": "担当を外れる",
+    "Close ticket": "チケットを終了",
+    "Confirm close": "終了を確定",
+    "Reopen ticket": "チケットを再開",
+    "Closing saves the transcript and deletes the Discord channel.": "終了すると記録が保存され、Discord のチャンネルは削除されます。",
+    "All tickets": "すべてのチケット",
+    "Support tickets from Discord. Replies, claims and closing go through the bot.": "Discord のサポートチケットです。返信、担当、終了はボットを通じて行います。",
+    "Support tickets": "サポートチケット"
   }
 }

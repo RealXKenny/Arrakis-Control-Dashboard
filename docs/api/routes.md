@@ -83,6 +83,7 @@ edit this page by hand. What each route takes and returns is in the other pages 
 | `/api/v1/bot/stats`                                                            | POST              | `src/pages/api/v1/bot/stats.ts`                                                                |
 | `/api/v1/bot/streaks`                                                          | POST              | `src/pages/api/v1/bot/streaks.ts`                                                              |
 | `/api/v1/bot/ticket-transcripts`                                               | POST              | `src/pages/api/v1/bot/ticket-transcripts.ts`                                                   |
+| `/api/v1/bot/tickets`                                                          | POST              | `src/pages/api/v1/bot/tickets.ts`                                                              |
 | `/api/v1/bot/upkeep-alerts`                                                    | POST              | `src/pages/api/v1/bot/upkeep-alerts.ts`                                                        |
 | `/api/v1/bot/weekly-leaderboards`                                              | GET               | `src/pages/api/v1/bot/weekly-leaderboards.ts`                                                  |
 | `/api/v1/bot/whereami`                                                         | GET               | `src/pages/api/v1/bot/whereami.ts`                                                             |
@@ -253,6 +254,9 @@ edit this page by hand. What each route takes and returns is in the other pages 
 | `/api/v2/status/outage`                                                        | GET               | `src/app/api/v2/status/outage/route.ts`                                                        |
 | `/api/v2/support/kofi`                                                         | POST              | `src/app/api/v2/support/kofi/route.ts`                                                         |
 | `/api/v2/tasks`                                                                | GET, POST         | `src/app/api/v2/tasks/route.ts`                                                                |
+| `/api/v2/tickets`                                                              | GET               | `src/app/api/v2/tickets/route.ts`                                                              |
+| `/api/v2/tickets/[ticketId]`                                                   | GET, POST         | `src/app/api/v2/tickets/[ticketId]/route.ts`                                                   |
+| `/api/v2/tickets/image`                                                        | GET               | `src/app/api/v2/tickets/image/route.ts`                                                        |
 | `/api/v2/tour`                                                                 | GET, POST         | `src/app/api/v2/tour/route.ts`                                                                 |
 | `/api/v2/translations/export`                                                  | GET               | `src/app/api/v2/translations/export/route.ts`                                                  |
 | `/api/v2/translations/phrases`                                                 | GET               | `src/app/api/v2/translations/phrases/route.ts`                                                 |

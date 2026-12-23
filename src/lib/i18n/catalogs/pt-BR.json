@@ -412,6 +412,10 @@
     "staff-admin-rules": {
       "label": "Livro de regras",
       "description": "Edite as regras da comunidade que o bot do Discord publica, com histórico e avisos de mudança."
+    },
+    "staff-mod-tickets": {
+      "label": "Tickets",
+      "description": "Ler e responder tickets, assumi-los e fechá-los."
     }
   },
   "phrases": {
@@ -5569,6 +5573,31 @@
     "New item": "Novo item",
     "Delete checklist": "Excluir lista",
     "New checklist name": "Nome da nova lista",
-    "Add checklist": "Adicionar lista"
+    "Add checklist": "Adicionar lista",
+    "Tickets": "Tickets",
+    "Closed tickets": "Tickets fechados",
+    "Search tickets": "Pesquisar tickets",
+    "The bot is not connected, so this list may be out of date and nothing can be sent.": "O bot não está conectado, então a lista pode estar desatualizada e nada pode ser enviado.",
+    "Loading tickets…": "Carregando tickets…",
+    "No tickets to show.": "Nenhum ticket para mostrar.",
+    "Unclaimed": "Sem responsável",
+    "System": "Sistema",
+    "Plain text transcript": "Transcrição em texto simples",
+    "Conversation": "Conversa",
+    "Set DISCORD_BOT_TOKEN on the dashboard to show open ticket conversations.": "Defina DISCORD_BOT_TOKEN no painel para mostrar as conversas dos tickets abertos.",
+    "This conversation could not be loaded right now.": "Não foi possível carregar esta conversa agora.",
+    "Reply to this ticket": "Responder a este ticket",
+    "Ticket details": "Detalhes do ticket",
+    "Opened by": "Aberto por",
+    "Assigned staff": "Responsável",
+    "Created": "Criado",
+    "Release": "Liberar",
+    "Close ticket": "Fechar ticket",
+    "Confirm close": "Confirmar fechamento",
+    "Reopen ticket": "Reabrir ticket",
+    "Closing saves the transcript and deletes the Discord channel.": "Ao fechar, a transcrição é salva e o canal do Discord é excluído.",
+    "All tickets": "Todos os tickets",
+    "Support tickets from Discord. Replies, claims and closing go through the bot.": "Tickets de suporte do Discord. Respostas, atribuições e fechamentos passam pelo bot.",
+    "Support tickets": "Tickets de suporte"
   }
 }

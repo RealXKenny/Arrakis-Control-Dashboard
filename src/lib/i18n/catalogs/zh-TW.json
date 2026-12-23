@@ -412,6 +412,10 @@
     "staff-admin-rules": {
       "label": "規則手冊",
       "description": "編輯 Discord 機器人發布的社群規則，含歷史紀錄和變更通知。"
+    },
+    "staff-mod-tickets": {
+      "label": "工單",
+      "description": "查看並回覆支援工單、認領和關閉。"
     }
   },
   "phrases": {
@@ -5569,6 +5573,31 @@
     "New item": "新項目",
     "Delete checklist": "刪除清單",
     "New checklist name": "新清單名稱",
-    "Add checklist": "新增清單"
+    "Add checklist": "新增清單",
+    "Tickets": "工單",
+    "Closed tickets": "已關閉的工單",
+    "Search tickets": "搜尋工單",
+    "The bot is not connected, so this list may be out of date and nothing can be sent.": "機器人未連線，清單可能已過時，且無法傳送任何內容。",
+    "Loading tickets…": "正在載入工單…",
+    "No tickets to show.": "沒有可顯示的工單。",
+    "Unclaimed": "未認領",
+    "System": "系統",
+    "Plain text transcript": "純文字紀錄",
+    "Conversation": "對話",
+    "Set DISCORD_BOT_TOKEN on the dashboard to show open ticket conversations.": "請在控制面板中設定 DISCORD_BOT_TOKEN 以顯示處理中工單的對話。",
+    "This conversation could not be loaded right now.": "暫時無法載入此對話。",
+    "Reply to this ticket": "回覆此工單",
+    "Ticket details": "工單詳情",
+    "Opened by": "建立者",
+    "Assigned staff": "負責人",
+    "Created": "建立時間",
+    "Release": "釋出",
+    "Close ticket": "關閉工單",
+    "Confirm close": "確認關閉",
+    "Reopen ticket": "重新開啟工單",
+    "Closing saves the transcript and deletes the Discord channel.": "關閉後會儲存紀錄並刪除 Discord 頻道。",
+    "All tickets": "所有工單",
+    "Support tickets from Discord. Replies, claims and closing go through the bot.": "來自 Discord 的支援工單。回覆、認領和關閉皆透過機器人完成。",
+    "Support tickets": "支援工單"
   }
 }

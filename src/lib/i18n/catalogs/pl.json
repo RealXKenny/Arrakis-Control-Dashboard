@@ -412,6 +412,10 @@
     "staff-admin-rules": {
       "label": "Regulamin",
       "description": "Edytuj zasady społeczności publikowane przez bota Discord, z historią i powiadomieniami o zmianach."
+    },
+    "staff-mod-tickets": {
+      "label": "Zgłoszenia",
+      "description": "Czytaj i odpowiadaj na zgłoszenia, przejmuj je i zamykaj."
     }
   },
   "phrases": {
@@ -5569,6 +5573,31 @@
     "New item": "Nowa pozycja",
     "Delete checklist": "Usuń listę",
     "New checklist name": "Nazwa nowej listy",
-    "Add checklist": "Dodaj listę"
+    "Add checklist": "Dodaj listę",
+    "Tickets": "Zgłoszenia",
+    "Closed tickets": "Zamknięte zgłoszenia",
+    "Search tickets": "Szukaj zgłoszeń",
+    "The bot is not connected, so this list may be out of date and nothing can be sent.": "Bot nie jest połączony, więc lista może być nieaktualna i nic nie można wysłać.",
+    "Loading tickets…": "Wczytywanie zgłoszeń…",
+    "No tickets to show.": "Brak zgłoszeń.",
+    "Unclaimed": "Nieprzypisane",
+    "System": "System",
+    "Plain text transcript": "Zapis w zwykłym tekście",
+    "Conversation": "Rozmowa",
+    "Set DISCORD_BOT_TOKEN on the dashboard to show open ticket conversations.": "Ustaw DISCORD_BOT_TOKEN w panelu, aby wyświetlać rozmowy z otwartych zgłoszeń.",
+    "This conversation could not be loaded right now.": "Nie można teraz wczytać tej rozmowy.",
+    "Reply to this ticket": "Odpowiedz na to zgłoszenie",
+    "Ticket details": "Szczegóły zgłoszenia",
+    "Opened by": "Otworzył",
+    "Assigned staff": "Przypisana osoba",
+    "Created": "Utworzono",
+    "Release": "Zwolnij",
+    "Close ticket": "Zamknij zgłoszenie",
+    "Confirm close": "Potwierdź zamknięcie",
+    "Reopen ticket": "Otwórz ponownie",
+    "Closing saves the transcript and deletes the Discord channel.": "Zamknięcie zapisuje transkrypcję i usuwa kanał Discord.",
+    "All tickets": "Wszystkie zgłoszenia",
+    "Support tickets from Discord. Replies, claims and closing go through the bot.": "Zgłoszenia pomocy z Discorda. Odpowiedzi, przejęcia i zamykanie obsługuje bot.",
+    "Support tickets": "Zgłoszenia pomocy"
   }
 }

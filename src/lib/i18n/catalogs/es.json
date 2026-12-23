@@ -412,6 +412,10 @@
     "staff-admin-rules": {
       "label": "Reglamento",
       "description": "Edita las normas de la comunidad que publica el bot de Discord, con historial y avisos de cambios."
+    },
+    "staff-mod-tickets": {
+      "label": "Tickets",
+      "description": "Leer y responder tickets, asignárselos y cerrarlos."
     }
   },
   "phrases": {
@@ -5569,6 +5573,31 @@
     "New item": "Nuevo elemento",
     "Delete checklist": "Eliminar lista",
     "New checklist name": "Nombre de la nueva lista",
-    "Add checklist": "Añadir lista"
+    "Add checklist": "Añadir lista",
+    "Tickets": "Tickets",
+    "Closed tickets": "Tickets cerrados",
+    "Search tickets": "Buscar tickets",
+    "The bot is not connected, so this list may be out of date and nothing can be sent.": "El bot no está conectado, así que la lista puede estar desactualizada y no se puede enviar nada.",
+    "Loading tickets…": "Cargando tickets…",
+    "No tickets to show.": "No hay tickets.",
+    "Unclaimed": "Sin asignar",
+    "System": "Sistema",
+    "Plain text transcript": "Transcripción en texto sin formato",
+    "Conversation": "Conversación",
+    "Set DISCORD_BOT_TOKEN on the dashboard to show open ticket conversations.": "Configura DISCORD_BOT_TOKEN en el panel para mostrar las conversaciones de los tickets abiertos.",
+    "This conversation could not be loaded right now.": "No se pudo cargar esta conversación ahora.",
+    "Reply to this ticket": "Responder a este ticket",
+    "Ticket details": "Detalles del ticket",
+    "Opened by": "Abierto por",
+    "Assigned staff": "Responsable",
+    "Created": "Creado",
+    "Release": "Liberar",
+    "Close ticket": "Cerrar ticket",
+    "Confirm close": "Confirmar cierre",
+    "Reopen ticket": "Reabrir ticket",
+    "Closing saves the transcript and deletes the Discord channel.": "Al cerrar se guarda la transcripción y se elimina el canal de Discord.",
+    "All tickets": "Todos los tickets",
+    "Support tickets from Discord. Replies, claims and closing go through the bot.": "Tickets de soporte de Discord. Las respuestas, asignaciones y cierres pasan por el bot.",
+    "Support tickets": "Tickets de soporte"
   }
 }

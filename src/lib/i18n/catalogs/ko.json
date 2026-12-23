@@ -412,6 +412,10 @@
     "staff-admin-rules": {
       "label": "규칙집",
       "description": "Discord 봇이 게시하는 커뮤니티 규칙을 기록과 변경 알림과 함께 편집합니다."
+    },
+    "staff-mod-tickets": {
+      "label": "티켓",
+      "description": "지원 티켓을 읽고 답장하고, 담당하고, 닫습니다."
     }
   },
   "phrases": {
@@ -5569,6 +5573,31 @@
     "New item": "새 항목",
     "Delete checklist": "체크리스트 삭제",
     "New checklist name": "새 체크리스트 이름",
-    "Add checklist": "체크리스트 추가"
+    "Add checklist": "체크리스트 추가",
+    "Tickets": "티켓",
+    "Closed tickets": "닫힌 티켓",
+    "Search tickets": "티켓 검색",
+    "The bot is not connected, so this list may be out of date and nothing can be sent.": "봇이 연결되어 있지 않아 목록이 오래되었을 수 있으며 아무것도 보낼 수 없습니다.",
+    "Loading tickets…": "티켓 불러오는 중…",
+    "No tickets to show.": "표시할 티켓이 없습니다.",
+    "Unclaimed": "담당자 없음",
+    "System": "시스템",
+    "Plain text transcript": "일반 텍스트 기록",
+    "Conversation": "대화",
+    "Set DISCORD_BOT_TOKEN on the dashboard to show open ticket conversations.": "열린 티켓 대화를 보려면 대시보드에 DISCORD_BOT_TOKEN을 설정하세요.",
+    "This conversation could not be loaded right now.": "지금은 이 대화를 불러올 수 없습니다.",
+    "Reply to this ticket": "이 티켓에 답장",
+    "Ticket details": "티켓 정보",
+    "Opened by": "작성자",
+    "Assigned staff": "담당자",
+    "Created": "생성일",
+    "Release": "담당 해제",
+    "Close ticket": "티켓 닫기",
+    "Confirm close": "닫기 확인",
+    "Reopen ticket": "티켓 다시 열기",
+    "Closing saves the transcript and deletes the Discord channel.": "닫으면 기록이 저장되고 Discord 채널이 삭제됩니다.",
+    "All tickets": "모든 티켓",
+    "Support tickets from Discord. Replies, claims and closing go through the bot.": "Discord의 지원 티켓입니다. 답장, 담당, 닫기는 봇을 통해 처리됩니다.",
+    "Support tickets": "지원 티켓"
   }
 }

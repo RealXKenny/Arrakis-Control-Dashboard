@@ -412,6 +412,10 @@
     "staff-admin-rules": {
       "label": "规则手册",
       "description": "编辑 Discord 机器人发布的社区规则，含历史记录和变更通知。"
+    },
+    "staff-mod-tickets": {
+      "label": "工单",
+      "description": "查看并回复支持工单、认领和关闭。"
     }
   },
   "phrases": {
@@ -5569,6 +5573,31 @@
     "New item": "新项目",
     "Delete checklist": "删除清单",
     "New checklist name": "新清单名称",
-    "Add checklist": "添加清单"
+    "Add checklist": "添加清单",
+    "Tickets": "工单",
+    "Closed tickets": "已关闭的工单",
+    "Search tickets": "搜索工单",
+    "The bot is not connected, so this list may be out of date and nothing can be sent.": "机器人未连接，列表可能已过时，且无法发送任何内容。",
+    "Loading tickets…": "正在加载工单…",
+    "No tickets to show.": "没有可显示的工单。",
+    "Unclaimed": "未认领",
+    "System": "系统",
+    "Plain text transcript": "纯文本记录",
+    "Conversation": "对话",
+    "Set DISCORD_BOT_TOKEN on the dashboard to show open ticket conversations.": "请在控制面板中设置 DISCORD_BOT_TOKEN 以显示处理中工单的对话。",
+    "This conversation could not be loaded right now.": "暂时无法加载此对话。",
+    "Reply to this ticket": "回复此工单",
+    "Ticket details": "工单详情",
+    "Opened by": "创建者",
+    "Assigned staff": "负责人",
+    "Created": "创建时间",
+    "Release": "释放",
+    "Close ticket": "关闭工单",
+    "Confirm close": "确认关闭",
+    "Reopen ticket": "重新打开工单",
+    "Closing saves the transcript and deletes the Discord channel.": "关闭后会保存记录并删除 Discord 频道。",
+    "All tickets": "所有工单",
+    "Support tickets from Discord. Replies, claims and closing go through the bot.": "来自 Discord 的支持工单。回复、认领和关闭均通过机器人完成。",
+    "Support tickets": "支持工单"
   }
 }
