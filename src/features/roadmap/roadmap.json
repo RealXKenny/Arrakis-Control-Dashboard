@@ -1504,11 +1504,12 @@
       "project": "dashboard",
       "number": 154,
       "title": "Your week",
-      "status": "planned",
+      "status": "released",
       "target": "2027-03",
       "summary": "A personal weekly summary of what you did and what is coming up.",
       "area": "dashboard",
-      "kind": "feature"
+      "kind": "feature",
+      "version": "3.0.2"
     },
     {
       "id": "a3bc7b66",

@@ -27,6 +27,7 @@
 - **Guild dues and activity**: record who paid this month, and see operation sign-ups per member.
 - **Builds, loans, tournaments and clips**: four new community pages, shared with Discord.
 - **Game achievements**: the bot can show a member their dungeon runs and specialization levels.
+- **Your week**: one page with what you finished and what is coming up.
 - **Base upkeep**: guild officers see which member bases are running low on power.
 - **Task reminders**: opt in on the Tasks page to get due tasks and your goal progress as Discord messages.
 - **Season ranking on the races**: each month's weekly top tens add up to a season table.
@@ -391,9 +392,11 @@
 - **員工儀表板**：Moderation、Administration 和 Owner 頁面開啟時是完整的 Console 風格儀表板。**版主儀表板**顯示未結、未分配和最早的案件、本週新案件、受限成員、隱藏的掛單、案件佇列（最早的在前）、按型別的未結案件、14 天新案件和員工活動圖表以及近期員工操作。**管理員儀表板**增加當前線上玩家及今日和本週峰值和 24 小時圖表、每項服務狀態檢查及其 30 天可用率、近期狀態變化、機器人是否在報到、每小時登入和拒絕次數、審計事件構成、儀表板記憶體、事件迴圈延遲、上游錯誤和後臺任務、流通中的 Solaris 及最富有的角色，以及有多少轉賬和每週獎勵在等待管理員。**所有者儀表板**增加滿分 100 的安全評分及待修復清單、員工名單（以及每人是否仍在 Discord 伺服器中）、各級員工角色、按天和按人的員工活動、被拒絕的員工操作，以及哪些可選功能已開啟（從不顯示其值）。每個儀表板末尾都有通往你級別所有工具的快捷入口，其側邊欄標籤現在叫 **Dashboard**。緩慢或不可用的資料來源會顯示提示，而不會拖慢頁面。
 - **員工儀表板上的機器人資料**：配合機器人 2.0.24，**版主儀表板**顯示未關閉和未認領的 Discord 工單、每天及按類別的工單、關閉工單的中位時間、蜜罐捕獲數和等待處理的員工申請。**管理員儀表板**顯示 Discord 成員數及線上人數、每天歸檔的訊息、未關閉的工單、建議、進行中的抽獎、有等級的成員、待傳送的提醒和私人語音房間。機器人只傳送數字，每 5 分鐘一次，傳送到新的機器人 API 路由 `POST /api/v1/bot/stats`（與其報到使用相同的 `BOT_API_TOKEN`）。機器人尚未傳送或停止傳送時，會有面板提示。
 - **Game achievements**: the bot can show a member their dungeon runs and specialization levels.
+- **Your week**: one page with what you finished and what is coming up.
 - **基地照料自動檢查**：你不再需要開啟 **Base upkeep** 來保持它最新。儀表板每隔約 30 分鐘自動檢查每位已登入成員基地的水量和發電機剩餘時間，因此照料收件箱一開啟就已就緒（按 **Refresh readings** 立即讀取），用水歷史圖表在你訪問之間也會補全。如果某個基地的水量或發電機剩餘時間降到你的提醒線（10% 水量和 24 小時發電機時間，或你在 **Base plans** 中設定的數值），Discord 機器人會發一條私信，說明哪個基地需要水或燃料以及發電機預計何時耗盡，變得危急時再發一條。在基地補充之前不會重複。在照料收件箱中取消勾選 **Send me a Discord DM when water or generator runtime gets low** 即可關閉這些私信。
 - **透過 Discord 私信接收市場價格提醒**：**Market planner** 關注列表上的價格提醒不再等你檢視掛單。儀表板每隔約 10 分鐘檢查每個關注物品的最低掛單價，當價格跌到你的低價提醒或漲到你的高價提醒時，Discord 機器人會發一條私信，包含物品、價格和你的提醒。每次越過傳送一條私信（下次之前價格必須先回到你的區間內），關注的冷卻時間依然適用。在關注列表中取消勾選 **Send me a Discord DM when a watched price crosses my alert** 即可關閉。
 - **Game achievements**: the bot can show a member their dungeon runs and specialization levels.
+- **Your week**: one page with what you finished and what is coming up.
 - **用 `/base` 在 Discord 檢視你的基地**：機器人新的 `/base` 命令根據與 **Base upkeep** 相同的讀數，顯示你每個基地的水量、預計何時用完以及發電機燃料何時耗盡。
 - **更整潔的頂欄**：在桌面端，每個頁面上方的欄現在是一個獨立的 Console 面板，與下方頁面面板有相同的邊框、圓角和填充，頂邊還有一小段琥珀色點綴。它在圖塊中顯示頁面的側邊欄圖示，標明側邊欄分割槽和當前頁面（例如 **World / Base Marketplace**）以及該頁面自己的一行說明，而不是每頁都一樣的那行字，下方的頁面面板也不再重複分割槽名稱。節日彩燈掛在欄的下邊緣。聲音、顏色、⌘K、通知和賬號按鈕現在是一排風格統一的按鈕，帶有側邊欄的邊框和紫色懸停光暈。在門戶頁面，Quick actions 連結變成了簡潔的 Console 按鈕而不是帶下劃線的連結，小標籤使用與頁面其他部分相同的標題樣式，**Save current settings as activity** 在佈局欄上方也有了更多空間。在長頁面上，側邊欄的背景和邊框現在也會一直延伸到頁面底部。
 - **新年裝飾**：聖誕彩燈撤下後，儀表板會在 12 月 31 日至 1 月 2 日（美國東部時間）自動換上新年裝飾：沿頂欄的金色花環配金色和香檳色彩球、其下的銀色、金色和紫色閃光彩屑、欄內溫暖的金色光暈，以及側邊欄中的金色版本標籤。與彩燈一樣，它是純 CSS，只有在你的裝置允許動畫時才會閃爍。

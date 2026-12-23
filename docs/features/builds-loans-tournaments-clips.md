@@ -17,3 +17,7 @@ Administrators open signups on `/tournaments`, members join, and **Start** draws
 ## Clips
 
 `/clips` lists video links from YouTube, Twitch, Medal and Streamable. Each member has one vote per clip and can take it back. In Discord use `/clip`.
+
+## Your week
+
+`/week` shows your own tasks finished in the past seven days and due in the next seven, published events this week, jobs you are part of and loans still open.

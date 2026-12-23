@@ -114,6 +114,7 @@ describe('unified navigation configuration', () => {
       '/awards',
       '/help',
       '/reports',
+      '/week',
       '/builds',
       '/loans',
       '/tournaments',

@@ -444,6 +444,10 @@
     "clips": {
       "label": "Clipes",
       "description": "Compartilhe clipes e vote."
+    },
+    "week": {
+      "label": "Sua semana",
+      "description": "O que você concluiu e o que vem por aí."
     }
   },
   "phrases": {
@@ -5786,6 +5790,15 @@
     "Add to dues list": "Adicionar à lista",
     "Estimated from the game’s last low power warning in the past week.": "Estimado pelo último aviso de energia do jogo na última semana.",
     "No member base has reported low power.": "Nenhuma base relatou pouca energia.",
-    "hours of power left": "horas de energia restantes"
+    "hours of power left": "horas de energia restantes",
+    "Your week": "Sua semana",
+    "What you finished and what is coming up.": "O que você concluiu e o que vem por aí.",
+    "Finished in the past week": "Concluído na última semana",
+    "Tasks due soon": "Tarefas a vencer",
+    "Events this week": "Eventos da semana",
+    "Jobs in progress": "Trabalhos em andamento",
+    "Loans outstanding": "Empréstimos em aberto",
+    "This could not be loaded.": "Não foi possível carregar.",
+    "Nothing here.": "Nada aqui."
   }
 }

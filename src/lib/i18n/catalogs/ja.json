@@ -444,6 +444,10 @@
     "clips": {
       "label": "クリップ",
       "description": "プレイ動画を共有して投票します。"
+    },
+    "week": {
+      "label": "あなたの1週間",
+      "description": "完了したことと今後の予定。"
     }
   },
   "phrases": {
@@ -5786,6 +5790,15 @@
     "Add to dues list": "会費リストに追加",
     "Estimated from the game’s last low power warning in the past week.": "過去1週間の最新の電力不足警告からの推定です。",
     "No member base has reported low power.": "電力不足を報告した拠点はありません。",
-    "hours of power left": "時間分の電力"
+    "hours of power left": "時間分の電力",
+    "Your week": "あなたの1週間",
+    "What you finished and what is coming up.": "完了したことと今後の予定。",
+    "Finished in the past week": "過去1週間の完了",
+    "Tasks due soon": "期限が近いタスク",
+    "Events this week": "今週のイベント",
+    "Jobs in progress": "進行中の仕事",
+    "Loans outstanding": "未返済のローン",
+    "This could not be loaded.": "読み込めませんでした。",
+    "Nothing here.": "ありません。"
   }
 }

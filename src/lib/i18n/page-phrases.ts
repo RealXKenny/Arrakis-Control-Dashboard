@@ -10233,4 +10233,17 @@ export const PAGE_ROWS: ReadonlyArray<readonly [en: string, de: string, fr: stri
     'Aucune base de membre n’a signalé une énergie faible.',
   ],
   ['hours of power left', 'Stunden Energie übrig', 'heures d’énergie restantes'],
+  ['Your week', 'Deine Woche', 'Votre semaine'],
+  [
+    'What you finished and what is coming up.',
+    'Was du geschafft hast und was ansteht.',
+    'Ce que vous avez fini et ce qui arrive.',
+  ],
+  ['Finished in the past week', 'In der letzten Woche erledigt', 'Terminé cette semaine'],
+  ['Tasks due soon', 'Bald fällige Aufgaben', 'Tâches bientôt dues'],
+  ['Events this week', 'Events diese Woche', 'Événements de la semaine'],
+  ['Jobs in progress', 'Laufende Aufträge', 'Contrats en cours'],
+  ['Loans outstanding', 'Offene Darlehen', 'Prêts en cours'],
+  ['This could not be loaded.', 'Das konnte nicht geladen werden.', 'Impossible de charger ceci.'],
+  ['Nothing here.', 'Nichts hier.', 'Rien ici.'],
 ];

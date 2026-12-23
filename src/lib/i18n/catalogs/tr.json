@@ -444,6 +444,10 @@
     "clips": {
       "label": "Klipler",
       "description": "Oyun kliplerini paylaş ve oy ver."
+    },
+    "week": {
+      "label": "Haftan",
+      "description": "Bitirdiklerin ve sıradakiler."
     }
   },
   "phrases": {
@@ -5786,6 +5790,15 @@
     "Add to dues list": "Aidat listesine ekle",
     "Estimated from the game’s last low power warning in the past week.": "Son haftadaki son düşük güç uyarısından tahmin edildi.",
     "No member base has reported low power.": "Düşük güç bildiren üye üssü yok.",
-    "hours of power left": "saat güç kaldı"
+    "hours of power left": "saat güç kaldı",
+    "Your week": "Haftan",
+    "What you finished and what is coming up.": "Bitirdiklerin ve sıradakiler.",
+    "Finished in the past week": "Geçen hafta biten",
+    "Tasks due soon": "Yaklaşan görevler",
+    "Events this week": "Bu haftanın etkinlikleri",
+    "Jobs in progress": "Süren işler",
+    "Loans outstanding": "Açık borçlar",
+    "This could not be loaded.": "Yüklenemedi.",
+    "Nothing here.": "Bir şey yok."
   }
 }

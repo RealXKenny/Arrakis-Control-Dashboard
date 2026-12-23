@@ -444,6 +444,10 @@
     "clips": {
       "label": "精彩片段",
       "description": "分享遊戲片段並投票。"
+    },
+    "week": {
+      "label": "你的一週",
+      "description": "已完成的事項和即將到來的安排。"
     }
   },
   "phrases": {
@@ -5786,6 +5790,15 @@
     "Add to dues list": "加入會費名單",
     "Estimated from the game’s last low power warning in the past week.": "依據過去一週遊戲最近一次電力不足警告估算。",
     "No member base has reported low power.": "沒有成員基地回報電力不足。",
-    "hours of power left": "小時電量"
+    "hours of power left": "小時電量",
+    "Your week": "你的一週",
+    "What you finished and what is coming up.": "已完成的事項和即將到來的安排。",
+    "Finished in the past week": "過去一週完成",
+    "Tasks due soon": "即將到期的任務",
+    "Events this week": "本週活動",
+    "Jobs in progress": "進行中的工作",
+    "Loans outstanding": "未結清的借貸",
+    "This could not be loaded.": "無法載入。",
+    "Nothing here.": "暫無內容。"
   }
 }

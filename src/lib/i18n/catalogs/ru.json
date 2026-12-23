@@ -444,6 +444,10 @@
     "clips": {
       "label": "Клипы",
       "description": "Делитесь клипами и голосуйте."
+    },
+    "week": {
+      "label": "Ваша неделя",
+      "description": "Что сделано и что впереди."
     }
   },
   "phrases": {
@@ -5786,6 +5790,15 @@
     "Add to dues list": "Добавить в список взносов",
     "Estimated from the game’s last low power warning in the past week.": "Оценка по последнему предупреждению игры о питании за неделю.",
     "No member base has reported low power.": "Ни одна база не сообщала о низком питании.",
-    "hours of power left": "ч. питания осталось"
+    "hours of power left": "ч. питания осталось",
+    "Your week": "Ваша неделя",
+    "What you finished and what is coming up.": "Что сделано и что впереди.",
+    "Finished in the past week": "Сделано за неделю",
+    "Tasks due soon": "Скоро срок",
+    "Events this week": "События на неделе",
+    "Jobs in progress": "Заказы в работе",
+    "Loans outstanding": "Непогашенные займы",
+    "This could not be loaded.": "Не удалось загрузить.",
+    "Nothing here.": "Пусто."
   }
 }

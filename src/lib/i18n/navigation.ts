@@ -94,6 +94,7 @@ export const NAVIGATION_DE: NavigationText = {
   loans: { label: 'Darlehen', description: 'Darlehen zwischen Mitgliedern festhalten.' },
   tournaments: { label: 'Turniere', description: 'Anmelden und den Turnierbaum verfolgen.' },
   clips: { label: 'Clips', description: 'Spielclips teilen und abstimmen.' },
+  week: { label: 'Deine Woche', description: 'Was du geschafft hast und was ansteht.' },
   jobs: { label: 'Auftragsbörse', description: 'Aufträge und Bestellungen einstellen oder annehmen.' },
   'community-assistance': {
     label: 'Spielerhilfe',
@@ -359,6 +360,7 @@ export const NAVIGATION_FR: NavigationText = {
   loans: { label: 'Prêts entre membres', description: 'Noter les prêts entre membres.' },
   tournaments: { label: 'Tournois', description: 'Inscrivez-vous et suivez les tableaux.' },
   clips: { label: 'Clips', description: 'Partagez des clips et votez.' },
+  week: { label: 'Votre semaine', description: 'Ce que vous avez fini et ce qui arrive.' },
   jobs: { label: 'Tableau des tâches', description: 'Publiez des contrats et des commandes, ou prenez-en un.' },
   'community-assistance': {
     label: 'Aide aux joueurs',

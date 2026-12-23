@@ -440,6 +440,14 @@ export const NAVIGATION_ITEMS: readonly NavigationItem[] = [
             description: 'Share gameplay clips and vote.',
             order: 53,
           },
+          {
+            id: 'week',
+            label: 'Your week',
+            href: '/week',
+            icon: 'calendar',
+            description: 'What you finished and what is coming up.',
+            order: 49,
+          },
         ],
       },
       {
