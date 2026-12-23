@@ -11,6 +11,8 @@ import {
   lastDays,
   overallState,
   uptimeOver,
+  withoutRestart,
+  RESTART_ALLOWANCE_MINUTES,
 } from '../../../src/features/server-status/model';
 import { botComponents, gameComponents, liveMapComponent } from '../../../src/features/server-status/server/checks';
 
@@ -108,4 +110,11 @@ it('builds daily bars and weighted uptime', () => {
   expect(bars.map((bar) => bar.state)).toEqual(['none', 'down', 'degraded']);
   expect(uptimeOver(bars, 3)).toBeCloseTo(1 - 10 / 2160);
   expect(uptimeOver([bars[0]], 1)).toBeNull();
+});
+
+it('the daily restart does not count against a game service day', () => {
+  const restart = dayBar('2026-12-23', withoutRestart({ operational: 1430, down: 5, degraded: 8 }));
+  expect(restart).toMatchObject({ state: 'operational', uptime: 1, down: 0, degraded: 0 });
+  const outage = dayBar('2026-12-23', withoutRestart({ operational: 1380, down: 60 }));
+  expect(outage).toMatchObject({ state: 'down', down: 60 - RESTART_ALLOWANCE_MINUTES });
 });

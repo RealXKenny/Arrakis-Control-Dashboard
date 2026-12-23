@@ -213,6 +213,29 @@ export function lastDays(now: number, count: number): string[] {
 }
 
 /**
+ * Minutes a game service may be down or starting each day for the daily restart before it counts against the day.
+ * The restart takes a few minutes and everything behind it comes back a little later.
+ */
+export const RESTART_ALLOWANCE_MINUTES = 15;
+
+/**
+ * A day's counts without the daily restart. Applied when the board is drawn, so days already recorded change too.
+ * Down minutes use the allowance first; what is left covers degraded minutes.
+ */
+export function withoutRestart(counts: DayCounts | undefined, allowance = RESTART_ALLOWANCE_MINUTES): DayCounts {
+  const down = counts?.down ?? 0;
+  const degraded = counts?.degraded ?? 0;
+  const forgivenDown = Math.min(down, allowance);
+  const forgivenDegraded = Math.min(degraded, allowance - forgivenDown);
+  return {
+    ...counts,
+    operational: (counts?.operational ?? 0) + forgivenDown + forgivenDegraded,
+    down: down - forgivenDown,
+    degraded: degraded - forgivenDegraded,
+  };
+}
+
+/**
  * One day of one-minute checks as a bar. Degraded minutes count as up (the service answered); "off" and "unknown"
  * minutes count as no data. A day turns red after five minutes down, amber after any down minute or five degraded.
  */
