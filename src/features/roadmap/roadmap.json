@@ -1320,11 +1320,12 @@
       "project": "bot",
       "number": 241,
       "title": "12 days of giveaways",
-      "status": "planned",
+      "status": "released",
       "target": "2027-12",
       "summary": "Twelve days of giveaways over the holidays, scheduled ahead with the existing giveaway tools.",
       "area": "community",
-      "kind": "feature"
+      "kind": "feature",
+      "version": "3.0.2"
     },
     {
       "id": "1b120f37",
