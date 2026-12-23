@@ -858,11 +858,12 @@
       "project": "bot",
       "number": 202,
       "title": "Translation coverage report",
-      "status": "planned",
+      "status": "released",
       "target": "2027-09",
       "summary": "A report of which texts are still missing in each language, so translators know what is left.",
       "area": "localization",
-      "kind": "improvement"
+      "kind": "improvement",
+      "version": "3.0.2"
     },
     {
       "id": "5442a41c",
@@ -1392,12 +1393,13 @@
       "project": "bot",
       "number": 248,
       "title": "Test run under 20 min",
-      "status": "planned",
+      "status": "released",
       "target": "2027-12",
       "summary": "Keep the full automated test run under twenty minutes so changes are checked quickly.",
       "area": "infrastructure",
       "kind": "improvement",
-      "related": ["26cce425"]
+      "related": ["26cce425"],
+      "version": "3.0.2"
     },
     {
       "id": "f476e790",
@@ -3077,12 +3079,13 @@
       "project": "dashboard",
       "number": 338,
       "title": "Tests under 30 min",
-      "status": "planned",
+      "status": "released",
       "target": "2027-12",
       "summary": "Keep the full test run under thirty minutes.",
       "area": "infrastructure",
       "kind": "improvement",
-      "related": ["ec9be302"]
+      "related": ["ec9be302"],
+      "version": "3.0.2"
     },
     {
       "id": "e2b5c932",
