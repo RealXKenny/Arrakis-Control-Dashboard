@@ -10,6 +10,7 @@
 - **Economy overview**: space between the figures and the two tables below them.
 - **Santa's sleigh**: redrawn with Santa, a sack of presents and three galloping reindeer.
 - **Graphs**: hover, tap or use the arrow keys to pick a point and read its value.
+- **눈**: 눈송이가 이제 여섯 갈래의 진짜 눈 결정처럼 보입니다.
 
 ## [3.0.3] - 2026-12-23
 

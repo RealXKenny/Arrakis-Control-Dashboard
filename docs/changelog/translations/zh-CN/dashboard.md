@@ -10,6 +10,7 @@
 - **Economy overview**: space between the figures and the two tables below them.
 - **Santa's sleigh**: redrawn with Santa, a sack of presents and three galloping reindeer.
 - **Graphs**: hover, tap or use the arrow keys to pick a point and read its value.
+- **雪花**：飘落的雪花现在是真正的六角雪花形状。
 
 ## [3.0.3] - 2026-12-23
 

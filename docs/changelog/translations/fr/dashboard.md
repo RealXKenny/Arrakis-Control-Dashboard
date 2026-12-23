@@ -10,6 +10,7 @@
 - **Economy overview**: space between the figures and the two tables below them.
 - **Santa's sleigh**: redrawn with Santa, a sack of presents and three galloping reindeer.
 - **Graphs**: hover, tap or use the arrow keys to pick a point and read its value.
+- **Neige** : les flocons ressemblent maintenant à de vrais flocons à six branches.
 
 ## [3.0.3] - 2026-12-23
 

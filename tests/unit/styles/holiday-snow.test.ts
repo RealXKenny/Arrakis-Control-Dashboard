@@ -82,7 +82,7 @@ describe('Christmas falling snow', () => {
   });
 
   it('falls lightly: a few flakes per tile', () => {
-    const flakes = (selector: string) => (rule(selector).match(/radial-gradient\(/g) ?? []).length;
+    const flakes = (selector: string) => (rule(selector).match(/%3Cuse /g) ?? []).length;
     expect(flakes("html[data-holiday='christmas'] body::before")).toBeLessThanOrEqual(3);
     expect(flakes("html[data-holiday='christmas'] body::after")).toBeLessThanOrEqual(2);
   });

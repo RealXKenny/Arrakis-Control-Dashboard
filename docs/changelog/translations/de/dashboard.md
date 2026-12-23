@@ -10,6 +10,7 @@
 - **Wirtschaftsübersicht**: Abstand zwischen den Kennzahlen und den zwei Tabellen darunter.
 - **Weihnachtsschlitten**: neu gezeichnet, mit dem Weihnachtsmann, einem Geschenkesack und drei galoppierenden Rentieren.
 - **Diagramme**: Mit Maus, Fingertipp oder Pfeiltasten einen Punkt wählen und seinen Wert ablesen.
+- **Schneefall**: Die Flocken sehen jetzt wie echte Schneeflocken mit sechs Armen aus.
 
 ## [3.0.3] - 2026-12-23
 

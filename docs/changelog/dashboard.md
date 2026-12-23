@@ -10,6 +10,7 @@ All notable changes to Arrakis Control Dashboard are documented here.
 - **Economy overview**: space between the figures and the two tables below them.
 - **Santa's sleigh**: redrawn with Santa, a sack of presents and three galloping reindeer.
 - **Graphs**: hover, tap or use the arrow keys to pick a point and read its value.
+- **Falling snow**: the flakes now look like real six-armed snowflakes.
 
 ## [3.0.3] - 2026-12-23
 
