@@ -231,6 +231,9 @@
 .area {
   fill: color-mix(in srgb, var(--color-spice-500) 22%, transparent);
 }
+.areaStop {
+  stop-color: var(--color-spice-500);
+}
 .line {
   fill: none;
   stroke: var(--color-spice-400);

@@ -448,3 +448,39 @@
     animation: none;
   }
 }
+
+/*
+ * The tables share the website's surfaces: charcoal cards, rounded corners, a soft spice edge and soft shadows. The
+ * games keep their own chips, cards and wheel.
+ */
+.table {
+  border: 1px solid var(--ui-line, #302b25);
+  border-radius: var(--radius-card);
+  background: radial-gradient(ellipse at 50% 0, rgb(217 160 91 / 0.08), transparent 60%), var(--ui-surface, #14171a);
+  box-shadow: var(--shadow-card);
+}
+.blackjackFelt {
+  border: 1px solid var(--ui-line-strong, #4d4032);
+  border-radius: var(--radius-card);
+  background:
+    radial-gradient(ellipse at 50% 0, rgb(217 160 91 / 0.12), transparent 65%), var(--ui-surface-sunken, #101214);
+  box-shadow: inset 0 0 40px #0006;
+}
+.tableInscription strong {
+  font-family: var(--font-display, var(--font-sans));
+}
+.rollInstrument,
+.flightScene {
+  border-color: var(--ui-line-strong, #4d4032);
+  border-radius: var(--radius-card);
+}
+.rollInstrument {
+  background: var(--ui-surface-sunken, #101214);
+  box-shadow: inset 0 0 40px #0006;
+}
+.tile {
+  border-radius: var(--radius-control);
+}
+.coin {
+  box-shadow: var(--shadow-card);
+}

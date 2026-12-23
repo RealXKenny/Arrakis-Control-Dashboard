@@ -1,5 +1,6 @@
 import Link from 'next/link';
-import type { ReactNode } from 'react';
+import { useId, type ReactNode } from 'react';
+import { monotonePath } from '../../portal/population';
 import type { Series } from '../server/dashboard';
 import styles from './staff-dashboard.module.css';
 import { INTL_TAGS, type Locale } from '../../../lib/i18n/locales';
@@ -192,16 +193,14 @@ export function AreaChart({
   label: string;
   legend?: [string, string?];
 }) {
+  const gradientId = `area-fill-${useId().replace(/:/g, '')}`;
   if (series.length === 0) return <Empty>No data yet.</Empty>;
   const max = Math.max(1, ...series.map((row) => row.value), ...(alt ?? []).map((row) => row.value));
   const main = points(series, max);
-  const line = main.map(([x, y], index) => `${index ? 'L' : 'M'}${x.toFixed(1)},${y.toFixed(1)}`).join(' ');
+  // The portal's chart look: a smooth curve that never invents peaks, over a fading fill.
+  const line = monotonePath(main.map(([x, y]) => [x, y]));
   const area = `${line} L${W},${H} L0,${H} Z`;
-  const altLine = alt
-    ? points(alt, max)
-        .map(([x, y], index) => `${index ? 'L' : 'M'}${x.toFixed(1)},${y.toFixed(1)}`)
-        .join(' ')
-    : null;
+  const altLine = alt ? monotonePath(points(alt, max).map(([x, y]) => [x, y])) : null;
   const peak = series.reduce((best, row) => (row.value > best.value ? row : best), series[0]!);
   return (
     <figure className={styles.chart} style={{ margin: 0 }}>
@@ -223,7 +222,13 @@ export function AreaChart({
             vectorEffect="non-scaling-stroke"
           />
         ))}
-        <path className={styles.area} d={area} />
+        <defs>
+          <linearGradient id={gradientId} x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" className={styles.areaStop} stopOpacity={0.35} />
+            <stop offset="100%" className={styles.areaStop} stopOpacity={0} />
+          </linearGradient>
+        </defs>
+        <path className={styles.area} d={area} style={{ fill: `url(#${gradientId})` }} />
         <path className={styles.line} d={line} />
         {altLine ? <path className={styles.lineAlt} d={altLine} /> : null}
       </svg>
