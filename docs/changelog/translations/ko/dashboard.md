@@ -2,6 +2,17 @@
 
 <!-- docs/changelog/dashboard.md 번역입니다. 원문과 같은 섹션, 같은 항목 수여야 하며, 다르면 이 번역은 쓰이지 않습니다. -->
 
+## [3.0.3] - 2026-12-23
+
+### Improvements
+
+- **Quieter logs**: successful calls from the Discord bot and routine chat message counts are no longer printed at the default log level. Warnings, errors and chat outages still are.
+
+### Fixes
+
+- The Discord invite link was replaced with the current one.
+- The translated release notes now include bot 3.0.2.
+
 ## [3.0.2] - 2026-12-22
 
 ### New Features

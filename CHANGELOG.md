@@ -1,5 +1,16 @@
 # Changelog
 
+## Patch Notes v3.0.3
+
+### Improvements
+
+- **Quieter logs**: successful calls from the Discord bot and routine chat message counts are no longer printed at the default log level. Warnings, errors and chat outages still are.
+
+### Fixes
+
+- The Discord invite link was replaced with the current one.
+- The translated release notes now include bot 3.0.2.
+
 ## Patch Notes v3.0.2
 
 ### New Features
