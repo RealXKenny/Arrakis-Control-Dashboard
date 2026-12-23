@@ -1145,11 +1145,12 @@
       "project": "bot",
       "number": 227,
       "title": "Snooze DM type",
-      "status": "planned",
+      "status": "released",
       "target": "2027-11",
       "summary": "Snooze one type of direct message for a while, without switching every alert off.",
       "area": "community",
-      "kind": "feature"
+      "kind": "feature",
+      "version": "3.0.2"
     },
     {
       "id": "c098d9c0",

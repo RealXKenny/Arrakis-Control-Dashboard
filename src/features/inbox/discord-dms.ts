@@ -66,6 +66,22 @@ export function normalizeDmOff(value: unknown): DiscordDmKind[] | null {
   return DISCORD_DM_KINDS.filter((kind) => off.has(kind));
 }
 
+/** How long a snoozed DM kind stays quiet. */
+export const DM_SNOOZE_DAYS = 7;
+
+/** Kinds snoozed until a later time (roadmap b227): `{ kind: ISO time }`. Past and malformed entries are dropped. */
+export type DmSnoozes = Partial<Record<DiscordDmKind, string>>;
+
+export function activeSnoozes(value: unknown, now = Date.now()): DmSnoozes {
+  const out: DmSnoozes = {};
+  if (!value || typeof value !== 'object') return out;
+  for (const kind of DISCORD_DM_KINDS) {
+    const until = (value as Record<string, unknown>)[kind];
+    if (typeof until === 'string' && Date.parse(until) > now) out[kind] = until;
+  }
+  return out;
+}
+
 /**
  * Daily digest (#114): instead of one DM per alert, a member can get one DM a day at an hour they pick, in their own
  * time zone, that sums up every optional DM held back since the last one. `null` means instant DMs (the default).

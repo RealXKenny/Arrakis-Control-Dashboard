@@ -95,7 +95,7 @@ import {
   proposeTradeAs,
   publicTrade,
 } from '../../src/features/bank/server/trade-service';
-import { readDmSettings, saveDmSettings } from '../../src/features/inbox/server/discord-dms-store';
+import { readDmSettings, saveDmSettings, snoozeDmKind } from '../../src/features/inbox/server/discord-dms-store';
 import { checkRateLimit } from '../../src/lib/security/rate-limit';
 import { AppError } from '../../src/lib/errors';
 import { loadBankFor, loadBankHistoryFor, startMemberBankTransfer } from '../../src/features/bank/server/service';
@@ -310,6 +310,7 @@ vi.mock('../../src/features/events/server/community-polls-store', () => ({ saveC
 vi.mock('../../src/features/inbox/server/discord-dms-store', () => ({
   readDmSettings: vi.fn(),
   saveDmSettings: vi.fn(),
+  snoozeDmKind: vi.fn(),
   // The feed filter is covered by its own unit test; here every recipient keeps every DM.
   applyDmSettings: vi.fn(async (items: unknown[]) => ({ items, held: false })),
 }));
@@ -1467,6 +1468,16 @@ describe('POST /api/v1/bot/dm-settings (#85)', () => {
     vi.mocked(saveDmSettings).mockResolvedValue({ off: ['market', 'weekly'], updatedAt: '2026-12-16T00:00:00.000Z' });
     await expectExample(dmSettingsRoute, 'dm-settings.json', 'set');
     expect(saveDmSettings).toHaveBeenCalledWith('100000000000000001', ['market', 'weekly']);
+  });
+
+  it('snoozes one kind for a week', async () => {
+    vi.mocked(snoozeDmKind).mockResolvedValue({
+      off: ['weekly'],
+      updatedAt: '2026-12-30T00:00:00.000Z',
+      snoozed: { storm: '2027-01-06T00:00:00.000Z' },
+    });
+    await expectExample(dmSettingsRoute, 'dm-settings.json', 'snooze');
+    expect(snoozeDmKind).toHaveBeenCalledWith('100000000000000001', 'storm', 7);
   });
 
   it('answers unavailable when the settings cannot be read', async () => {

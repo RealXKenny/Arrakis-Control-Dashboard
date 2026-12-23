@@ -5599,6 +5599,7 @@
     "All tickets": "모든 티켓",
     "Support tickets from Discord. Replies, claims and closing go through the bot.": "Discord의 지원 티켓입니다. 답장, 담당, 닫기는 봇을 통해 처리됩니다.",
     "Support tickets": "지원 티켓",
-    "More requests than usual are failing.": "평소보다 많은 요청이 실패하고 있습니다."
+    "More requests than usual are failing.": "평소보다 많은 요청이 실패하고 있습니다.",
+    "Snoozed until": "다시 받는 날:"
   }
 }

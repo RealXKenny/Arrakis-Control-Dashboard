@@ -5599,6 +5599,7 @@
     "All tickets": "Tutti i ticket",
     "Support tickets from Discord. Replies, claims and closing go through the bot.": "Ticket di assistenza da Discord. Risposte, prese in carico e chiusure passano dal bot.",
     "Support tickets": "Ticket di assistenza",
-    "More requests than usual are failing.": "Stanno fallendo più richieste del solito."
+    "More requests than usual are failing.": "Stanno fallendo più richieste del solito.",
+    "Snoozed until": "In pausa fino al"
   }
 }

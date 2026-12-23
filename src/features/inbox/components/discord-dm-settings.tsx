@@ -2,7 +2,9 @@
 import { Phrase } from '../../../lib/i18n/context';
 import { useEffect, useState } from 'react';
 import { Button } from '../../../components/ui/button';
+import { LocalTime } from '../../../components/ui/local-time';
 import {
+  activeSnoozes,
   DISCORD_DM_KINDS,
   discordDmDescriptions,
   discordDmLabels,
@@ -10,10 +12,11 @@ import {
   normalizeDmOff,
   type DiscordDmKind,
   type DmDigest,
+  type DmSnoozes,
 } from '../discord-dms';
 import styles from './inbox.module.css';
 
-type Loaded = { off: DiscordDmKind[]; digest: DmDigest | null };
+type Loaded = { off: DiscordDmKind[]; digest: DmDigest | null; snoozed?: DmSnoozes };
 
 const HOURS = Array.from({ length: 24 }, (_, hour) => hour);
 const DEFAULT_DIGEST_HOUR = 8;
@@ -44,11 +47,12 @@ async function request(init?: RequestInit): Promise<Loaded | null> {
   try {
     const response = await fetch('/api/v2/inbox/discord-dms', { cache: 'no-store', ...init });
     if (!response.ok) return null;
-    const data = (await response.json()) as { settings?: { off?: unknown; digest?: unknown } };
+    const data = (await response.json()) as { settings?: { off?: unknown; digest?: unknown; snoozed?: unknown } };
     const off = normalizeDmOff(data.settings?.off);
     // Older answers have no digest field: that is instant DMs.
     const digest = normalizeDigest(data.settings?.digest ?? null);
-    return off && digest !== undefined ? { off, digest } : null;
+    const snoozed = activeSnoozes(data.settings?.snoozed);
+    return off && digest !== undefined ? { off, digest, snoozed } : null;
   } catch {
     return null;
   }
@@ -139,6 +143,12 @@ export function DiscordDmSettings() {
                 <Phrase>{discordDmLabels[kind]}</Phrase>
                 {' · '}
                 <Phrase>{discordDmDescriptions[kind]}</Phrase>
+                {saved.snoozed?.[kind] && (
+                  <>
+                    {' · 💤 '}
+                    <Phrase>{'Snoozed until'}</Phrase> <LocalTime value={saved.snoozed[kind]} />
+                  </>
+                )}
               </span>
             </label>
           ))}

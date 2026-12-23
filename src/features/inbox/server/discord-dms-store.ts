@@ -1,7 +1,7 @@
 import '../../../lib/assert-server';
 import { getRedisClient } from '../../../lib/redis/client';
 import { AppError } from '../../../lib/errors';
-import { normalizeDmOff, type DiscordDmKind } from '../discord-dms';
+import { activeSnoozes, DM_SNOOZE_DAYS, normalizeDmOff, type DiscordDmKind, type DmSnoozes } from '../discord-dms';
 
 /**
  * Discord DM settings (#85), one hash field per Discord user ID: `{ off, updatedAt }`. A member with every kind on
@@ -17,6 +17,8 @@ const MAX_BATCH = 1000;
 interface DmSettings {
   off: DiscordDmKind[];
   updatedAt: string | null;
+  /** Present only while something is snoozed. */
+  snoozed?: DmSnoozes;
 }
 
 const unavailable = () =>
@@ -31,10 +33,15 @@ function redis() {
 function parse(value: unknown): DmSettings {
   if (typeof value !== 'string' || value === '') return { off: [], updatedAt: null };
   try {
-    const raw = JSON.parse(value) as { off?: unknown; updatedAt?: unknown };
+    const raw = JSON.parse(value) as { off?: unknown; updatedAt?: unknown; snoozed?: unknown };
     const off = normalizeDmOff(raw.off);
     if (!off) throw new Error('not a list');
-    return { off, updatedAt: typeof raw.updatedAt === 'string' ? raw.updatedAt : null };
+    const snoozed = activeSnoozes(raw.snoozed);
+    return {
+      off,
+      updatedAt: typeof raw.updatedAt === 'string' ? raw.updatedAt : null,
+      ...(Object.keys(snoozed).length ? { snoozed } : {}),
+    };
   } catch {
     // A damaged field must not silently turn every DM back on: treat it as unreadable.
     throw unavailable();
@@ -56,18 +63,33 @@ export async function readDmSettings(userId: string): Promise<DmSettings> {
 /**
  * Saves the kinds a member turned off. Last write wins: the setting is a small set of switches that the member
  * changes from one place at a time, and both writers send the complete list, so there is nothing to merge.
+ * A running snooze is kept.
  */
 export async function saveDmSettings(userId: string, off: readonly DiscordDmKind[]): Promise<DmSettings> {
-  if (!SNOWFLAKE.test(userId)) throw unavailable();
-  const normalized = normalizeDmOff(off) ?? [];
+  const { snoozed } = await readDmSettings(userId);
+  return write(userId, normalizeDmOff(off) ?? [], snoozed);
+}
+
+/** Holds one kind of DM back for a week, or wakes it again. */
+export async function snoozeDmKind(userId: string, kind: DiscordDmKind, days: 0 | typeof DM_SNOOZE_DAYS) {
+  const current = await readDmSettings(userId);
+  const snoozed: DmSnoozes = { ...current.snoozed };
+  if (days === 0) delete snoozed[kind];
+  else snoozed[kind] = new Date(Date.now() + days * 86_400_000).toISOString();
+  return write(userId, current.off, Object.keys(snoozed).length ? snoozed : undefined);
+}
+
+async function write(userId: string, off: DiscordDmKind[], snoozed?: DmSnoozes): Promise<DmSettings> {
   const updatedAt = new Date().toISOString();
+  const keep = off.length > 0 || Boolean(snoozed);
+  const value = { off, updatedAt, ...(snoozed ? { snoozed } : {}) };
   try {
-    if (normalized.length === 0) await redis().command(['HDEL', DMS, userId]);
-    else await redis().command(['HSET', DMS, userId, JSON.stringify({ off: normalized, updatedAt })]);
+    if (keep) await redis().command(['HSET', DMS, userId, JSON.stringify(value)]);
+    else await redis().command(['HDEL', DMS, userId]);
   } catch {
     throw unavailable();
   }
-  return { off: normalized, updatedAt: normalized.length ? updatedAt : null };
+  return { off, updatedAt: keep ? updatedAt : null, ...(snoozed ? { snoozed } : {}) };
 }
 
 /**
@@ -87,8 +109,9 @@ export async function readDmOffMany(userIds: readonly string[]): Promise<Map<str
   }
   if (!Array.isArray(values)) throw unavailable();
   values.forEach((value, index) => {
-    const { off } = parse(value);
-    if (off.length) out.set(ids[index]!, new Set(off));
+    const { off, snoozed } = parse(value);
+    const held = [...off, ...(Object.keys(snoozed ?? {}) as DiscordDmKind[])];
+    if (held.length) out.set(ids[index]!, new Set(held));
   });
   return out;
 }

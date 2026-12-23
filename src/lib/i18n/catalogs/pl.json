@@ -5599,6 +5599,7 @@
     "All tickets": "Wszystkie zgłoszenia",
     "Support tickets from Discord. Replies, claims and closing go through the bot.": "Zgłoszenia pomocy z Discorda. Odpowiedzi, przejęcia i zamykanie obsługuje bot.",
     "Support tickets": "Zgłoszenia pomocy",
-    "More requests than usual are failing.": "Więcej żądań niż zwykle kończy się błędem."
+    "More requests than usual are failing.": "Więcej żądań niż zwykle kończy się błędem.",
+    "Snoozed until": "Wyciszone do"
   }
 }
