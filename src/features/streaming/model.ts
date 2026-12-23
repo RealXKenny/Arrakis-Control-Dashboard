@@ -86,6 +86,15 @@ export function withChannels(streams: LiveStream[], body: unknown): LiveStream[]
   });
 }
 
+export const STREAMS_PER_PAGE = 12;
+
+/** One page of a list, with the asked page number (a query value) held inside what exists. */
+export function pageOf<T>(items: T[], asked: unknown, size = STREAMS_PER_PAGE) {
+  const pages = Math.max(1, Math.ceil(items.length / size));
+  const page = Math.min(pages, Math.max(1, Math.floor(Number(asked)) || 1));
+  return { page, pages, items: items.slice((page - 1) * size, page * size) };
+}
+
 /** `2h 5m` since the stream started; empty when the start is unknown. */
 export function liveFor(startedAt: string, now = Date.now()): string {
   const minutes = Math.floor((now - Date.parse(startedAt)) / 60_000);

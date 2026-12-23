@@ -11,6 +11,7 @@ All notable changes to Arrakis Control Dashboard are documented here.
 - **Santa's sleigh**: redrawn with Santa, a sack of presents and three galloping reindeer.
 - **Graphs**: hover, tap or use the arrow keys to pick a point and read its value.
 - **Falling snow**: the flakes now look like real six-armed snowflakes.
+- **Streaming pages**: every Dune: Awakening stream can be browsed, 12 to a page.
 
 ## [3.0.3] - 2026-12-23
 

@@ -6,114 +6,115 @@
 
 ### Fixes
 
-- **German release notes**: the 3.0.3 notes are now written in German. They showed the English text.
-- **Economy overview**: space between the figures and the two tables below them.
-- **Santa's sleigh**: redrawn with Santa, a sack of presents and three galloping reindeer.
-- **Graphs**: hover, tap or use the arrow keys to pick a point and read its value.
+- **ドイツ語のリリースノート**：3.0.3のノートがドイツ語で書かれるようになりました。以前は英語の本文が表示されていました。
+- **経済の概要**：数値とその下の2つの表の間に余白を追加しました。
+- **サンタのそり**：サンタ、プレゼントの袋、駆ける3頭のトナカイで描き直しました。
+- **グラフ**：ホバー、タップ、または矢印キーで点を選ぶと、その値を読めます。
 - **雪**: 雪の粒が、6本の枝を持つ本物の雪の結晶の形になりました。
+- **配信ページ**: Dune: Awakeningの全配信を1ページ12件ずつ閲覧できます。
 
 ## [3.0.3] - 2026-12-23
 
 ### New Features
 
-- **Bounties on Discord**: the bot can keep a live board of active bounties, naming the target, the reward and who posted each one. The website still names posters only to themselves and staff.
+- **Discordの賞金首**：ボットが、対象、報酬、依頼者を示す有効な賞金首のライブボードを維持できるようになりました。ウェブサイトでは引き続き、依頼者名は本人とスタッフにのみ表示されます。
 
 ### Improvements
 
-- **Quieter logs**: successful calls from the Discord bot and routine chat message counts are no longer printed at the default log level. Warnings, errors and chat outages still are.
-- **Live map sidebar**: it scrolls now, so the layer toggles stay reachable.
-- **Status history**: the daily server restart no longer colours a day as degraded or down, including days already recorded.
-- **Graphs**: the staff dashboards and the bot's last 24 hours use the same smooth chart as the portal.
-- **Casino**: the tables use the same cards and rounded corners as the rest of the site.
-- **Spacing and figures**: the season showcase no longer touches the cards below it, and service uptime on the admin dashboard reads 100% instead of 1.00%.
+- **静かなログ**：Discordボットからの成功した呼び出しと定期的なチャットメッセージ件数は、既定のログレベルでは出力されなくなりました。警告、エラー、チャットの停止は引き続き出力されます。
+- **ライブマップのサイドバー**：スクロールできるようになり、レイヤー切り替えに常に手が届きます。
+- **ステータス履歴**：毎日のサーバー再起動で、その日が低下や停止として色分けされることがなくなりました。記録済みの日も同様です。
+- **グラフ**：スタッフ向けダッシュボードとボットの直近24時間が、ポータルと同じ滑らかなグラフになりました。
+- **カジノ**：テーブルはサイトの他の部分と同じカードと角丸を使います。
+- **余白と数値**：シーズンのショーケースが下のカードに接しなくなり、管理ダッシュボードのサービス稼働率が1.00%ではなく100%と表示されます。
 
 ### Fixes
 
-- **Status page**: outages of five minutes or less are no longer counted against uptime or listed, since they are often one slow check. This covers days already recorded too.
-- **Layout**: space between the Plan and Compare buttons on the market, a footer that no longer presses against its edge on desktop, and an audit log that no longer scrolls sideways on phones.
-- **Pterodactyl egg**: updates now refresh the panel's egg when its description has no release number or an older one.
-- **Streaming now**: stream cards with a preview picture, title, channel description, viewers and time live, plus other Dune: Awakening streamers.
-- **Countdown**: the Christmas countdown is now a flip clock.
-- **Announcements**: attach up to 4 pictures, GIFs or videos (50 MB each), posted with the announcement. Needs bot 3.0.3.
-- **Announcements form**: the Channel and Ping a role boxes no longer overlap.
-- **Base backup converter**: what it learns from your bases is now kept. It was reading its saved library wrongly, so it stayed at the 61 placeables and 57 building pieces it shipped with. It relearns every base after the update.
-- The Discord invite link was replaced with the current one.
-- The translated release notes now include bot 3.0.2.
+- **ステータスページ**：5分以下の停止は、遅いチェック1回であることが多いため、稼働率に数えず一覧にも表示しなくなりました。記録済みの日にも適用されます。
+- **レイアウト**：マーケットのPlanとCompareボタンの間に余白を追加し、デスクトップでフッターが端に押し付けられないようにし、監査ログがスマートフォンで横スクロールしないようにしました。
+- **Pterodactylのegg**：パネルのeggの説明にリリース番号がない、または古い番号の場合、アップデート時に更新されるようになりました。
+- **配信中**：プレビュー画像、タイトル、チャンネル説明、視聴者数、配信時間を表示する配信カードと、他のDune: Awakening配信者。
+- **カウントダウン**：クリスマスのカウントダウンがフリップ時計になりました。
+- **お知らせ**：画像、GIF、動画を最大4件（各50 MB）添付して、お知らせと一緒に投稿できます。ボット3.0.3が必要です。
+- **お知らせフォーム**：ChannelとPing a roleの欄が重ならなくなりました。
+- **拠点バックアップ変換ツール**：あなたの拠点から学習した内容が保持されるようになりました。保存済みライブラリの読み込みに誤りがあり、同梱の設置物61個と建築パーツ57個のままになっていました。アップデート後はすべての拠点を再学習します。
+- Discordの招待リンクを現在のものに差し替えました。
+- 翻訳版リリースノートにボット3.0.2が含まれるようになりました。
 
 ## [3.0.2] - 2026-12-22
 
 ### New Features
 
-- **A clearer roadmap**: progress by status at a glance, grouping by quarter, status or app, simpler filters and a detail panel for every item with its description and linked items.
-- **Every roadmap item explained**: all items now have a description and a stable eight-character ID. Votes and follows carry over, and work shipped in 3.0.1 shows as Released.
-- **Christmas countdown**: from December 1 a banner counts down to midnight Eastern Time on December 25. It can be made smaller and links to the advent calendar.
-- **A Christmas Day surprise**: on December 25 the banner offers a gift to unwrap, with a thank-you message and a keepsake card. It gives no in-game reward.
-- **Santa takes new routes**: the sleigh now appears on phones too, comes in from different places on different paths, flies above everything without blocking clicks, and sometimes has an elf peeking out.
-- **Lights that flicker one by one**: every light on the corner pines now flickers on its own.
-- **Guild checklists**: the guild leader makes shared lists, and any member can tick items off.
-- **Tickets on the dashboard**: staff read and answer support tickets under Moderation → Tickets, claim, release, close and reopen them, and see new messages without refreshing. Closed transcripts now look like a Discord conversation.
-- **Failing-request alerts**: the owner gets a direct message and the status board shows a warning when the share of failing requests rises.
-- **Snooze a kind of DM**: hold one kind of bot DM back for a week from `/notify`.
-- **Group alerts**: the inbox can group related alerts by category.
-- **Guild export**: download your guild's roster and records as a JSON file from My Guild.
-- **Jobs board**: post contracts and crafting orders, or take one on, from the new Jobs page or `/job` in Discord.
-- **Weekly owner report**: owners get a Monday message about the dashboard's health and resource use.
-- **Records and anniversaries**: the hall of fame shows weekly records, and each anniversary is marked.
-- **Announcements and community awards**: a news board, and member voting for end-of-year awards.
-- **Spotlight, rivalries and practice cases**: highlight members, score friendly rivalries, and train new moderators on made-up reports.
-- **Case evidence**: moderators can add evidence to an open case.
-- **Guild dues and activity**: record who paid this month, and see operation sign-ups per member.
-- **Builds, loans, tournaments and clips**: four new community pages, shared with Discord.
-- **Game achievements**: the bot can show a member their dungeon runs and specialization levels.
-- **Your week**: one page with what you finished and what is coming up.
-- **Guild roster posts**: the bot can keep each guild’s member list posted in a Discord channel.
-- **Resource report**: the bot can record its memory, processor and disk use to plan hosting.
-- **Season recap**: your level, points and rewards once a season ends.
-- **`/unwrapped`**: the bot can show a member their own year.
-- **Streaming now**: see which community members are live on Twitch.
-- **Base ratings**: members rate shared bases from one to five stars.
-- **Event gallery**: approved event pictures in one place.
-- **Base upkeep**: guild officers see which member bases are running low on power.
-- **Task reminders**: opt in on the Tasks page to get due tasks and your goal progress as Discord messages.
-- **Season ranking on the races**: each month's weekly top tens add up to a season table.
-- **Your money records**: Personal data can now download your bank and casino records.
-- **Translation coverage**: `npm run translations:coverage` lists page text that no language can translate yet.
-- **Unread badge**: the installed app's icon shows that you have unread notifications.
-- **New Year countdown**: from December 26 a countdown to midnight New York time sits under the top bar.
-- **Savings goal**: set your own Solari goal on the Bank page and follow the progress.
-- **What changed**: the Changelog page names the releases that came out since your last visit.
-- **Players in town**: the Service status page shows how many players are in Arrakeen and Harko Village.
-- **Journey progress**: the Journey tab shows how much of the story, contracts, codex and tutorials you have done.
-- **PvP hot spots and explorers**: see where players fight most and who has discovered the most, when a read-only game database login is set.
-- **Spice spawn estimate**: the spice panel shows about how often new Deep Desert fields have appeared, marked as an estimate.
-- **Demo Mode**: `npm run demo` opens the dashboard with sample data, cut off from every real service.
-- **Suggested goals**: the Achievements page shows the milestones you are closest to.
-- **Your race records**: the Achievements page shows your best score, best place and weeks placed.
-- **Casino statistics**: rounds, wins, amount staked and biggest win, per game, on the casino history page.
-- **Solari price index**: the Market page charts how prices move as a whole.
-- **Most wanted items**: the Market page shows which items the most members are watching.
-- **Achievement badges** can be added to your player card.
-- **Weekly guild wars report** in Discord on Mondays. Needs bot 3.0.2.
-- **Export and import the bot's settings** on the Bot page.
-- **Quicker on phones**: Market and Bank shortcuts for the installed app and larger map controls on touch screens.
-- **New guides**: setting up a new community, an owner guide and a generated list of API routes.
+- **より分かりやすいロードマップ**：ステータス別の進捗をひと目で確認でき、四半期・ステータス・アプリでのグループ化、簡単になったフィルター、各項目の説明と関連項目を表示する詳細パネルがあります。
+- **すべてのロードマップ項目に説明を追加**：全項目に説明と8文字の固定IDが付きました。投票とフォローは引き継がれ、3.0.1で提供した作業はReleasedと表示されます。
+- **クリスマスカウントダウン**：12月1日から、12月25日の東部時間午前0時までのカウントダウンがバナーに表示されます。小さくすることもでき、アドベントカレンダーにリンクします。
+- **クリスマス当日のサプライズ**：12月25日には、開けられるプレゼントがバナーに現れ、感謝のメッセージと記念カードが入っています。ゲーム内報酬はありません。
+- **サンタが新しいルートで飛びます**：そりがスマートフォンにも現れるようになり、さまざまな場所から違う経路でやって来て、クリックを妨げずにすべての上を飛び、時々エルフが顔をのぞかせます。
+- **ひとつずつ瞬く明かり**：隅の松の木の明かりがそれぞれ独立して瞬くようになりました。
+- **ギルドのチェックリスト**：ギルドリーダーが共有リストを作成し、どのメンバーも項目にチェックを付けられます。
+- **ダッシュボードのチケット**：スタッフはModeration → Ticketsでサポートチケットを読んで返信し、担当、解放、クローズ、再オープンができ、更新せずに新しいメッセージが表示されます。閉じた会話記録はDiscordの会話のような見た目になりました。
+- **失敗リクエストの通知**：失敗するリクエストの割合が上がると、オーナーにダイレクトメッセージが届き、ステータスボードに警告が表示されます。
+- **DMの種類ごとのスヌーズ**：`/notify`からボットのDMの1種類を1週間保留できます。
+- **通知のグループ化**：受信箱で関連する通知をカテゴリ別にまとめられます。
+- **ギルドのエクスポート**：My Guildから、ギルドの名簿と記録をJSONファイルとしてダウンロードできます。
+- **ジョブボード**：新しいJobsページやDiscordの`/job`から、依頼や製作注文を投稿したり引き受けたりできます。
+- **オーナー向け週間レポート**：オーナーには毎週月曜日に、ダッシュボードの状態とリソース使用量のメッセージが届きます。
+- **記録と記念日**：殿堂に週間記録が表示され、毎年の記念日が示されます。
+- **お知らせとコミュニティ表彰**：ニュースボードと、年末の表彰に向けたメンバー投票。
+- **スポットライト、ライバル、練習ケース**：メンバーを紹介し、友好的なライバル関係を採点し、架空の通報で新人モデレーターを訓練できます。
+- **ケースの証拠**：モデレーターは進行中のケースに証拠を追加できます。
+- **ギルド会費と活動**：今月誰が支払ったかを記録し、メンバーごとの作戦参加登録を確認できます。
+- **ビルド、貸付、トーナメント、クリップ**：Discordと共有する4つの新しいコミュニティページ。
+- **ゲーム内実績**：ボットがメンバーにダンジョン挑戦と専門化レベルを表示できます。
+- **あなたの1週間**：完了したことと今後の予定を1ページにまとめます。
+- **ギルド名簿の投稿**：ボットが各ギルドのメンバー一覧をDiscordチャンネルに投稿し、維持できます。
+- **リソースレポート**：ボットがメモリ、プロセッサ、ディスクの使用状況を記録し、ホスティングの計画に役立てられます。
+- **シーズン総括**：シーズン終了後に、レベル、ポイント、報酬を確認できます。
+- **`/unwrapped`**：ボットがメンバーに自分の1年を表示できます。
+- **配信中**：どのコミュニティメンバーがTwitchで配信しているかを確認できます。
+- **拠点の評価**：メンバーは共有された拠点を1～5つ星で評価します。
+- **イベントギャラリー**：承認されたイベント画像を1か所にまとめます。
+- **拠点の維持**：ギルドの役員は、どのメンバーの拠点の電力が少なくなっているかを確認できます。
+- **タスクリマインダー**：Tasksページで有効にすると、期限のタスクと目標の進捗がDiscordメッセージで届きます。
+- **レースのシーズンランキング**：各月の週間トップ10がシーズン順位表に合算されます。
+- **お金の記録**：Personal dataから、銀行とカジノの記録をダウンロードできるようになりました。
+- **翻訳カバレッジ**：`npm run translations:coverage`で、まだどの言語にも翻訳できないページの文言を一覧表示します。
+- **未読バッジ**：インストールしたアプリのアイコンに、未読の通知があることが表示されます。
+- **新年カウントダウン**：12月26日から、ニューヨーク時間の午前0時までのカウントダウンが上部バーの下に表示されます。
+- **貯金目標**：Bankページで自分のSolari目標を設定し、進捗を追えます。
+- **変更点**：Changelogページに、前回の訪問以降に公開されたリリースが表示されます。
+- **街にいるプレイヤー**：Service statusページに、ArrakeenとHarko Villageにいるプレイヤー数が表示されます。
+- **旅の進捗**：Journeyタブに、ストーリー、契約、コーデックス、チュートリアルの達成度が表示されます。
+- **PvPの激戦地と探索者**：読み取り専用のゲームデータベースのログインが設定されている場合、プレイヤーが最も戦っている場所と最も多く発見した人を確認できます。
+- **スパイス出現の推定**：スパイスパネルに、新しいDeep Desertのフィールドがおおよそどのくらいの頻度で現れたかを、推定として表示します。
+- **デモモード**：`npm run demo`で、実際のサービスから切り離されたサンプルデータのダッシュボードを開きます。
+- **おすすめの目標**：Achievementsページに、達成に最も近いマイルストーンが表示されます。
+- **レースの記録**：Achievementsページに、最高スコア、最高順位、ランクインした週数が表示されます。
+- **カジノの統計**：カジノ履歴ページに、ゲームごとのラウンド数、勝利数、賭け金、最大勝利額が表示されます。
+- **Solari価格指数**：Marketページで、価格全体の動きをグラフで表示します。
+- **欲しいアイテムランキング**：Marketページに、最も多くのメンバーが監視しているアイテムが表示されます。
+- **実績バッジ**をプレイヤーカードに追加できます。
+- **週間ギルド戦レポート**が毎週月曜日にDiscordに届きます。ボット3.0.2が必要です。
+- Botページで**ボットの設定をエクスポート・インポート**できます。
+- **スマートフォンでより素早く**：インストールしたアプリ用のMarketとBankのショートカットと、タッチ画面での大きな地図操作ボタン。
+- **新しいガイド**：新しいコミュニティの立ち上げ、オーナーガイド、自動生成されたAPIルート一覧。
 
 ## [3.0.1] - 2026-12-21
 
 ### 新機能
 
-- **Unwrapped as a video**: your year plays as a video in your own browser, with your time played, vehicles, bank months, records and player type.
-- **Unwrapped sound and sharing**: a soundtrack you can switch off, and a share link you can stop at any time.
-- **Christmas scenery**: the lit trees stand in front of the page with the snow in front of them, and the Santa hat sits on the logo.
-- Easier to read cards: Portal and base cards no longer cut text off, the journey card shows progress bars and the season showcase is compact.
-- Fixed season rewards failing with "Discord adapter request failed": the claim now sends your Discord roles to the game server.
-- Unwrapped is a story now: unwrap a sealed card, then cards play on their own with a pause button and tap to move, with new playtime, standing and summary cards.
-- Processed Ice, builder and playtime leaderboards show the top ten as bars, and the bank page charts Solaris moved in the last 14 days.
-- The floating Ko-fi button is gone (the top bar button replaces it), Plan and Compare are no longer cut off on the phone market, and the calendar works in New York days.
-- The roadmap is now kept in a data file in the dashboard instead of GitHub issues.
-- The desktop top bar is now a solid bar across the page that stays at the top while you scroll.
-- Christmas: the snow that builds up along the bottom of the screen now lies in front of the cards.
-- All times on the site are now New York time (ET), including daily economy, price and uptime totals, audit date filters and repeating events.
+- **動画版Unwrapped**：プレイ時間、乗り物、銀行の月別記録、各種記録、プレイヤータイプを含むあなたの1年が、ブラウザ内で動画として再生されます。
+- **Unwrappedのサウンドと共有**：オフにできるサウンドトラックと、いつでも停止できる共有リンク。
+- **クリスマスの景色**：ライトアップされた木がページの手前に、雪がその手前に表示され、サンタ帽がロゴに乗ります。
+- 読みやすいカード：ポータルと拠点のカードで文字が切れなくなり、旅カードに進捗バーが表示され、シーズンのショーケースがコンパクトになりました。
+- シーズン報酬が「Discord adapter request failed」で失敗する問題を修正しました：受け取り時にDiscordのロールがゲームサーバーに送られます。
+- Unwrappedがストーリー形式になりました：封印されたカードを開けると、カードが自動で進み、一時停止ボタンとタップ移動が使えます。プレイ時間、順位、まとめの新しいカードもあります。
+- Processed Ice、建築、プレイ時間のリーダーボードは上位10人をバーで表示し、銀行ページは直近14日間に動いたSolarisをグラフ化します。
+- フローティングのKo-fiボタンを廃止し（上部バーのボタンに置き換え）、スマートフォンのマーケットでPlanとCompareが切れないようにし、カレンダーはニューヨークの日付で動作します。
+- ロードマップは、GitHubのissueではなくダッシュボード内のデータファイルで管理するようになりました。
+- デスクトップの上部バーは、ページ全幅の単色のバーになり、スクロールしても上部に固定されます。
+- クリスマス：画面下部に積もる雪がカードの手前に表示されるようになりました。
+- サイト上のすべての時刻は、日次の経済・価格・稼働率の集計、監査の日付フィルター、繰り返しイベントを含め、ニューヨーク時間（ET）になりました。
 - **Discordで銀行履歴**: `/bank history` で過去の入金と出金を10件ずつ表示します。ボット3.0.1が必要です。
 - **Discordで自分の懸賞金**: `/bounty mine` で自分が出した懸賞金と、終了したものの結果を表示します。ボット3.0.1が必要です。
 - **Discordで決闘**: `/duel` は2人のメンバーがプレイヤー銀行から同額を賭けて、コイントスかサイコロで勝負します。手数料はありません。ボット3.0.1、銀行、ソラリスプレイが必要です。
@@ -122,7 +123,7 @@
 
 ### 修正
 
-- **Pterodactyl egg updates**: the panel egg now updates to the installed release after an automatic update, like the bot's. Restart the server once after updating to 3.0.1.
+- **Pterodactylのeggの更新**：ボットと同様に、自動更新後にパネルのeggがインストール済みのリリースに更新されるようになりました。3.0.1への更新後にサーバーを一度再起動してください。
 - **翻訳版3.0.0ノートのボットバージョンを修正**: 公開されていないバージョンを指定していました。現在はボット3.0.0と記載しています。
 - **報酬の受け取りでゲームサーバーの無応答を説明**: 「Internal server error」ではなく、より長く待ってから何も送信されていないことを伝えます。
 - **シーズンページの正確性**: 受け取り数が受け取り可能な報酬と一致し、説明文が正しくなり、日付が読みやすくなり、履歴に未開始のシーズンを表示しません。
@@ -196,6 +197,65 @@
 ### アップグレードの注意
 
 - ダッシュボードは `package.json` で Node.js 22 以降を要求するようになり、Pterodactyl の egg と CI に合わせました。自動アップデーターは古い Node.js にはリリースをインストールしません。egg の標準 Node.js 22 イメージには影響ありません。
+
+## [2.0.46] - 2026-12-15
+
+### Improvements
+
+- **シーズンパスをバトルパス風に再設計**：**Season pass**ページが本格的な報酬トラックのようになりました。レベルバッジ、太くなったXPバー、次の報酬のプレビューがシーズンバナーの横に並びます。報酬トラックには全レベルの番号付きノードを持つ進行レールがあり、現在地まで塗られ、最初の受取待ち報酬（または現在のレベル）の位置で開き、そこに戻る**Jump to your level**ボタンがあります。報酬カードは大きくなり、受取済み（緑のチェック）、受取可能（金色の光）、ロック中（鍵と薄い画像）の状態が明確になり、10レベルごとに幅の広い**Milestone reward**カードがあります。レベルの章（レベル1～10など）には各章の進み具合が表示されます。**Claim All Available**は下の全幅バーではなく報酬トラック内に配置され、自動進行の注記は細い帯になり、目標カテゴリが1つだけのシーズンは、空の行に1枚だけ置くのではなく幅広のカード1枚で表示します。シーズンのページはすべてのテーマで暗い外観を保ちます。
+
+### Fixes
+
+- **Claim Allの後も報酬が受取可能と表示され続けなくなりました**：**Claim All Available**ですべて配達された後も、シーズンパスが「1 reward ready to claim」と表示することがありました。ページはシーズン一覧を開きますが、そこには各報酬の配達状況が含まれていなかったため、ゲーム内アイテムのある解除済み報酬がすべて永久に未受取と数えられていました。一覧に配達状況が含まれるようになり、報酬が配達されるとすぐに件数が減ります。報酬カードはゲーム内への配達が確認されて初めて**Claimed**と表示します。Claim Allが途中で止まった場合（ゲームにまだログインしている、ゲームサーバーが応答しなかったなど）は、「Claim All finished」ではなくその理由を表示します。
+
+## [2.0.45] - 2026-12-15
+
+### Fixes
+
+- **プロキシのページでシーズン進捗の同期が停止しなくなりました**：CloudflareやNginxの背後では、自動のシーズン進捗同期が「The dashboard answered with a web page instead of season data (HTTP 502)」で停止することがありました。ダッシュボードはアイドル接続を5秒後に閉じていましたが、Cloudflareは最大15分間再利用し続けるため、同期リクエストが閉じかけの接続に当たることがあり、Cloudflareはこの種のリクエストを再試行しません。ダッシュボードはCloudflareやNginxの再利用期間より長くアイドル接続を保持するようになり、シーズンページは失敗した同期を3秒後に一度再試行してから一時停止のメッセージを表示します。
+- **ベテランキャラクターでもシーズン進捗の同期が動作します**：同期はキャラクターがこれまでに確認したすべての旅ノードを保存していたため、完了したコーデックス、契約、ストーリーの項目が数千あるキャラクターはシーズン追跡レコードがサイズ上限を超え、すべての同期が失敗していました。今は、まだ対象になり得るノード（新たに完了したものと未完了のもの）だけを保存します。ゲームが報告しない旅グループやダッシュボードが読めないノードは、同期全体を失敗させずにスキップします。
+- **シーズンのエラーが本当の理由を表示します**：ゲームデータの問題にはHTTP 502を返していましたが、Cloudflareが独自のエラーページに置き換えるため、シーズンページは「a web page instead of season data」が返ったとしか表示できませんでした。Cloudflareがそのまま通すステータス（422と424）を使うようになったため、実際の理由が表示され、ページは通常の間隔で再試行を続けます。
+- **eggの更新でPterodactylにサインインできない場合の理由を明確化**：パネルの管理画面経由の自動egg更新では、何が起きても「the panel refused the admin sign-in (500); check the admin user and password」と記録されていました。500はパスワードの誤りではなくパネル側の失敗です。Pterodactyl 1.xはreCAPTCHAが有効なとき（既定で有効）にこの応答を返します。アップデーターはサインインページを読み取り、reCAPTCHAが有効な場合はパスワードを送る前に停止して、**Admin → Settings → Advanced**で無効にするよう案内します。その他の失敗も実際の原因で示されます：ユーザー名またはパスワードの誤り、セッションの拒否、レート制限、パネルのサーバーエラー（パネルのエラー種別付き。これはパスワードとは無関係です）。
+
+## [2.0.44] - 2026-12-15
+
+### Improvements
+
+- **角丸の進捗バー**：ダッシュボードのすべての進捗バーは、バー本体も塗りも両端が完全な丸になりました。CharacterページのSurvivalバー（Health、Hydration、Spice addiction、Heat exhaustion、Cold）、実績の進捗、コリオリの嵐の段階、シーズンのレベルと目標のバー、拠点ページの建築パーツ、Unwrappedのストーリーバーが対象です。Health 260 / 205のように最大値を超える値のバーは満タンで止まり、数値はゲームの報告どおりに表示されます。
+- **角丸のライブマップ操作部**：ライブマップのボタン、ズーム操作、サイドパネル、凡例、検索ボックス、マーカー詳細、オーバーレイが、ダッシュボードの他の部分と同じ柔らかい角になりました。全画面の地図表示は端まで広がったままです。
+- **読み込み中の文字の代わりに読み込み用の形を表示**：ギルドの各タブ（掲示板、艦隊、プロジェクト、投票、申請、空き状況、作戦、テンプレート、資源リクエスト、オンボーディング、拠点一覧、Landsraadキャンペーン）、ギルド銀行、プレイヤーカード設定、管理者とオーナーのページは、1行の「Loading…」の代わりにプレースホルダーカードを表示し、ページの形が保たれます。スクリーンリーダーには同じ読み込みメッセージが読み上げられます。ライブチャット、拠点、マーケットの読み込み画面も同じきらめき効果を使います。
+- **統計グリッドに空白がなくなりました**：Characterページや拠点ページの統計が奇数個の場合、最後の項目が行全体に広がり、空の灰色のマスが残らなくなりました。
+- **角の小さな修正**：プレイヤーカードのアクセントラインがカードの角丸の内側に収まり、活動ヒートマップのマスと凡例の角が柔らかくなりました。
+- **カード、ボタン、メニューの柔らかな奥行き**：カードとパネルには重なる影とほのかに光る上端が付き、ボタンとタブは少し浮き、メニューとポップアップフォームはさらに一段高く浮かび、進捗バーと入力欄はそっと押し込まれたように見えます。影はテーマの色合いを帯びるため、明るいテーマでは灰色ではなく暖かく柔らかい影になります。サイトのフッターもテーマに従うようになり、明るいテーマでもロゴとリンクが読みやすくなりました。
+- **最新のドキュメント**：ドキュメントのギャラリーとREADMEのすべてのスクリーンショットをこのリリースから撮り直し、銀行と実績ページの新しい画像を追加し、殿堂、公開プレイヤーカード、サーバー設定の各ページには専用のドキュメントページができました。
+- **完了したロードマップ項目はリリース済みと表示されます**：GitHubで完了として閉じられた項目は、古い**Planned**や**Testing**のラベルが残っていても、ロードマップページで常に**Released**と表示されます。
+- **プレイヤー銀行の公開記録**：銀行の公開チェックリストに、本番サーバーで銀行を開いた日が記録されるようになり、新しいサーバー向けのチェックリストとして残ります。
+
+## [2.0.43] - 2026-12-14
+
+### New Features
+
+- **ダッシュボードでコミュニティルールを編集**：管理者はAdminの下の新しい**Rule book**ページを使えます。序文、番号付きの各節とルール、処分の手順、即時永久BANとなる違反、締めの言葉を含み、現在Discordボットが投稿しているルールから始まります。保存すると変更点がルール番号で表示され（**Changed rule 3.2**や**Added rule 8.6**など）、ルールの番号が変わる前に確認を求め、管理者の追加認証が必要で、監査ログに記録されます。Discordボットは保存された各版からルール投稿を作り直します（通常15秒以内）。Discordボット2.0.32が必要です。
+- **ルールブックの履歴**：保存のたびに、誰がいつ保存し、どのルールが変わったかを含む版が残ります。最新30件がページに一覧表示され、どれでもエディターに読み込めます。
+- **ルール変更のお知らせ**：**Post a change notice in the Discord rules channel**にチェックを入れ、メンバーに知らせたい内容を書きます。ボットはルールの下に、変更されたルール番号を含むお知らせを一度だけ投稿し、以前のお知らせは削除します。
+- **ボットのお知らせのリンクボタン**：**Discord bot**ページの**Announcements**タブに新しい**Link buttons**セクションがあります。それぞれ独自の文字と`https://`リンクを持つボタンを最大5つ追加でき、ボットはお知らせの下に1列のクリック可能なボタンとして投稿するため、本文に生のリンクを貼る必要がなくなります。ボタンのないお知らせは従来どおりです。Discordボット2.0.32が必要です。古いボットはボタンなしでお知らせを投稿します。
+- **ボットのお知らせの翻訳ボタン**：**Announcements**タブから送るお知らせの末尾に**Translate**ボタンが付くようになりました。押したメンバーには、DiscordボットのAIモデルが自分のDiscordの言語に翻訳したお知らせが非公開で届き、何人が押しても翻訳は言語ごとに一度だけです。フォームの**Add a Translate button**のチェックを外すと付けません。ボタンがある間、そのラベルはメッセージの3,500文字のうち33文字を使います。Discordボット2.0.32が必要です。
+
+### Improvements
+
+- **ボットAPIの契約がすべてのプルリクエストで検証されます**：新しいBot API Contractワークフローは、すべてのプルリクエストと`main`へのプッシュで、ダッシュボードのボットAPI契約テストとDiscordボット側の契約テストを、`tests/fixtures/bot-api/`の共有サンプルに対して実行します。ボットは`main`ブランチ、または同じサンプルを含むオープン中のボットのプルリクエストの先頭でテストされるため、ボットが対応できないボットのルートのリクエストや応答の変更は、ボットだけでなくダッシュボード側でも失敗するようになりました。両テストは約1分で終わります。このチェックは必須のマージゲートに含まれないため、ボットのリポジトリで保留中の変更が無関係なプルリクエストを止めることはありません。
+
+### Upgrade Notes
+
+- 管理者が初めてルールブックを保存するまで、Discordには何も変化がありません。それまでボットは内蔵ルールを投稿し続けます。古いボットも内蔵ルールのままです。どちらにも新しい設定はありません。
+
+## [2.0.42] - 2026-12-14
+
+### New Features
+
+- **月ごとのロードマップ計画**：ロードマップの項目に予定月を設定できるようになり、各カードに表示されます（**Jan 2027**など）。新しい**Target month**フィルターで1か月または四半期全体を表示でき、予定項目は月順に並ぶため、2027年第1四半期の計画は1月から順に読めます。予定月は計画であり、約束ではありません。
+- **ロードマップページの再設計**：1年分の計画に対応する作りになりました。上部のタイルには各四半期（および四半期計画以前に公開した作業）の項目数と進捗バーが表示され、クリックするとその四半期が月別に開きます。各四半期は折りたためるセクションで、最初の項目と**Show more**を表示するため、ページがカードの長い壁になりません。既定はコンパクトな**List**表示で、ワンクリックで**Cards**表示にできます。ステータス（件数付きのクイックボタンに）、優先度、対象月に加え、アプリ、分野、種類の新しいフィルター、計画順・投票数順・更新日順の並べ替え、**Clear filters**ボタンがあります。フィルターはページのリンクに保持されるため、**Copy link to this view**で見ているとおりに共有できます。文字は大きく高コントラストになり、スマートフォンのレイアウトは3列を詰め込まなくなりました。フォローと投票は従来どおりです。
+- **より大きなロードマップ**：ロードマップは、最近更新された100件ではなく、リポジトリごとに最大500件を読み込むようになり、長期の計画から古い項目が消えなくなりました。
 
 ## [2.0.40] - 2026-12-14
 
@@ -436,26 +496,26 @@
 - **オーナーのバックエンド**: オーナーは管理者のすべてに加え、スタッフの顔ぶれとセキュリティスコアを示すダッシュボード、Discordロールのないメンバーにダッシュボードのモデレーター・管理者権限を付与・剥奪する **Staff** ページ、そしてすべてのスタッフ操作に認証アプリを必須にしたり、スタッフツールを**緊急ロックダウン**（解除するまでオーナーだけがアクセス可能）にしたり、ダッシュボードで付与したスタッフ全員をサインアウトさせたり、監査ログをダウンロードしたりできる **Security** ページを使えます。
 - **スタッフダッシュボード**: Moderation、Administration、Owner の各ページは Console 風の本格的なダッシュボードで開きます。**モデレーターダッシュボード**には、未解決・未割り当て・最も古いケース、今週の新規ケース、制限中のメンバー、非表示の出品、ケースの待ち行列（古い順）、種類別の未解決ケース、新規ケースとスタッフ活動の14日間グラフ、最近のスタッフ操作が表示されます。**管理者ダッシュボード**には、現在のオンラインプレイヤー数と今日・今週のピーク、24時間グラフ、各サービス状態チェックと30日間の稼働率、最近の状態変化、ボットが応答しているか、1時間あたりのサインインと拒否、監査イベントの内訳、ダッシュボードのメモリ、イベントループの遅延、外部サービスのエラーとバックグラウンドワーカー、最も裕福なキャラクターと流通中の Solaris、管理者待ちの送金と週間賞品の数が加わります。**オーナーダッシュボード**には、修正すべき点のチェックリスト付きの100点満点のセキュリティスコア、スタッフ名簿（各人がまだDiscordサーバーにいるか）、段階ごとのスタッフロール、日別・人別のスタッフ活動、拒否されたスタッフ操作、有効になっている任意機能（値は表示しません）が加わります。各ダッシュボードの最後には自分の段階のすべてのツールへのランチャーがあり、サイドバーのタブ名は **Dashboard** になりました。遅いまたは利用できないデータ元はページを止めずにメモを表示します。
 - **スタッフダッシュボードにボットの数値**: ボット2.0.24では、**モデレーターダッシュボード**に未解決・未担当のDiscordチケット、1日あたり・カテゴリ別のチケット、クローズまでの時間の中央値、ハニーポットの検出数、保留中のスタッフ応募が表示されます。**管理者ダッシュボード**には、Discordメンバー数とオンライン数、1日あたりのアーカイブされたメッセージ、未解決のチケット、提案、開催中のギブアウェイ、レベルを持つメンバー、保留中のリマインダー、プライベートボイスルームが表示されます。ボットは数値だけを5分ごとに新しいボットAPIルート `POST /api/v1/bot/stats`（チェックインと同じ `BOT_API_TOKEN`）に送ります。ボットがまだ送っていない、または送信が止まった場合はパネルに表示されます。
-- **Game achievements**: the bot can show a member their dungeon runs and specialization levels.
-- **Your week**: one page with what you finished and what is coming up.
-- **Guild roster posts**: the bot can keep each guild’s member list posted in a Discord channel.
-- **Resource report**: the bot can record its memory, processor and disk use to plan hosting.
-- **Season recap**: your level, points and rewards once a season ends.
-- **`/unwrapped`**: the bot can show a member their own year.
-- **Streaming now**: see which community members are live on Twitch.
-- **Base ratings**: members rate shared bases from one to five stars.
-- **Event gallery**: approved event pictures in one place.
+- **ゲーム内実績**：ボットがメンバーにダンジョン挑戦と専門化レベルを表示できます。
+- **あなたの1週間**：完了したことと今後の予定を1ページにまとめます。
+- **ギルド名簿の投稿**：ボットが各ギルドのメンバー一覧をDiscordチャンネルに投稿し、維持できます。
+- **リソースレポート**：ボットがメモリ、プロセッサ、ディスクの使用状況を記録し、ホスティングの計画に役立てられます。
+- **シーズン総括**：シーズン終了後に、レベル、ポイント、報酬を確認できます。
+- **`/unwrapped`**：ボットがメンバーに自分の1年を表示できます。
+- **配信中**：どのコミュニティメンバーがTwitchで配信しているかを確認できます。
+- **拠点の評価**：メンバーは共有された拠点を1～5つ星で評価します。
+- **イベントギャラリー**：承認されたイベント画像を1か所にまとめます。
 - **拠点の手入れが自動でチェックされるように**: 最新の状態にするために **Base upkeep** を開く必要はもうありません。ダッシュボードはサインインしている全メンバーの拠点の水と発電機の残り稼働時間を約30分ごとに自動でチェックするので、ケア受信箱は開いた瞬間に準備ができています（今すぐ測るには **Refresh readings** を押します）。水の履歴グラフも訪問の合間に埋まっていきます。拠点の水や発電機の残り時間が警告レベル（水10%と発電機24時間、または **Base plans** で設定した独自のレベル）まで下がると、Discordボットがどの拠点に水や燃料が必要か、発電機がいつ止まる見込みかを1通のDMで知らせ、危険な状態になるともう1通送ります。拠点が補充されるまで繰り返しません。DMをオフにするには、ケア受信箱で **Send me a Discord DM when water or generator runtime gets low** のチェックを外します。
 - **DiscordのDMでマーケット価格アラート**: **Market planner** のウォッチリストの価格アラートは、出品を確認するまで待たなくなりました。ダッシュボードは約10分ごとに監視中の各アイテムの最安出品価格をチェックし、下限アラートまで下がるか上限アラートまで上がると、Discordボットがアイテム、価格、アラートを1通のDMで知らせます。境界を越えるごとに1通（次の前に価格が範囲内に戻る必要があります）で、ウォッチのクールダウンも引き続き適用されます。オフにするには、ウォッチリストで **Send me a Discord DM when a watched price crosses my alert** のチェックを外します。
-- **Game achievements**: the bot can show a member their dungeon runs and specialization levels.
-- **Your week**: one page with what you finished and what is coming up.
-- **Guild roster posts**: the bot can keep each guild’s member list posted in a Discord channel.
-- **Resource report**: the bot can record its memory, processor and disk use to plan hosting.
-- **Season recap**: your level, points and rewards once a season ends.
-- **`/unwrapped`**: the bot can show a member their own year.
-- **Streaming now**: see which community members are live on Twitch.
-- **Base ratings**: members rate shared bases from one to five stars.
-- **Event gallery**: approved event pictures in one place.
+- **ゲーム内実績**：ボットがメンバーにダンジョン挑戦と専門化レベルを表示できます。
+- **あなたの1週間**：完了したことと今後の予定を1ページにまとめます。
+- **ギルド名簿の投稿**：ボットが各ギルドのメンバー一覧をDiscordチャンネルに投稿し、維持できます。
+- **リソースレポート**：ボットがメモリ、プロセッサ、ディスクの使用状況を記録し、ホスティングの計画に役立てられます。
+- **シーズン総括**：シーズン終了後に、レベル、ポイント、報酬を確認できます。
+- **`/unwrapped`**：ボットがメンバーに自分の1年を表示できます。
+- **配信中**：どのコミュニティメンバーがTwitchで配信しているかを確認できます。
+- **拠点の評価**：メンバーは共有された拠点を1～5つ星で評価します。
+- **イベントギャラリー**：承認されたイベント画像を1か所にまとめます。
 - **`/base` でDiscordから拠点を確認**: ボットの新しい `/base` コマンドは、**Base upkeep** と同じ値をもとに、各拠点の水、水が尽きる見込みの時刻、発電機の燃料が尽きる時刻を表示します。
 - **すっきりしたトップバー**: デスクトップでは、各ページ上部のバーが独立した Console パネルになり、下のページパネルと同じ枠線、角、塗りに、上端の短い琥珀色のアクセントが付きました。ページのサイドバーアイコンをタイルで表示し、サイドバーのセクションと現在のページ（例: **World / Base Marketplace**）を、全ページ共通の1行ではなくそのページ固有の1行説明とともに示し、下のページパネルではセクション名を繰り返さなくなりました。ホリデーのライトはバーの下端から吊り下がります。サウンド、カラー、⌘K、通知、アカウントのボタンは、サイドバーと同じ枠線と紫のホバーグローを持つ揃いのボタン1列になりました。ポータルでは Quick actions のリンクが下線付きリンクではなくシンプルな Console ボタンになり、小さなラベルはページの他の部分と同じ見出しスタイルを使い、**Save current settings as activity** はレイアウトバーの上に余白ができました。長いページでもサイドバーの背景と枠線がページの最後まで続くようになりました。
 - **新年の装い**: クリスマスのライトが片付くと、ダッシュボードは12月31日から1月2日（米国東部時間）まで自動で新年の装いになります。トップバーに沿った金とシャンパン色のオーナメント付きの金のガーランド、その下の銀・金・紫の紙吹雪のきらめき、バー内の温かい金色の輝き、サイドバーの金色のバージョンタグです。ライトと同様に純粋なCSSで、デバイスがアニメーションを許可している場合のみきらめきます。
@@ -654,3 +714,449 @@
 - 過去の週で受け取られなかった賞品（最大8週前まで）は、アップデート後、各勝者がオフラインになりしだい自動で支払われます。支払いには、これまでどおりプレイヤーへの書き込み権限がある `DUNE_API_KEY` が必要です。
 - `DUNGEON_WEEKLY_PRIZES` は新しい設定で、既定では空（ランキングのみ）です。アップデート後の最初のダンジョン読み取りは集計の開始点を記録するだけなので、アップデート前の周回は数えられません。
 - Solaris ランキングは各キャラクターの所有拠点を読み取るようになったため、アップデート後の最初の更新に少し時間がかかります。拠点の保管分が数えられ始めても、誰の週間の増加額も変わりません。
+
+## [2.0.12] - 2026-12-02
+
+### New Features
+
+- **ダッシュボード全体がドイツ語とフランス語に対応**：ページのタイトルだけでなく、すべての機能ページ内の文章（表、フォーム、カード、フィルター、ボタン、メッセージ）がフッターで選んだ言語に従います。ブラウザは表示中の言語のみをダウンロードします。
+- **ロードマップのタグ**：各項目に、機能、改善、バグ修正のどれかと、リリースされるまでの優先度（高、中、低）が表示されます。ステータスとカテゴリのフィルターの隣に新しい**Priority**フィルターがあり、作業中の項目には**In progress**と表示されます。
+
+### Fixes
+
+- **より滑らかなプレイヤー活動グラフ**：OverviewのServer rhythmの線は、数分間の計測漏れがあっても突起や継ぎ目に分かれなくなりました。短い欠落は補完して線を軽く平滑化し、キャプションには引き続き実際のピークを表示します。
+- **曜日・時間帯別の活動**：「Activity by hour」の枠は、あなたの現地の曜日と時間ごとのオンライン平均人数を示す1週間のグリッドになり、空いている時間から混雑する時間まで濃淡で表示し、最も混雑する時間と空いている時間を示します。計測のない時間は「No data, 0 samples」ではなく印で示します。
+- **短くなったService statusページ**：再起動は「4 min 11 s」のような分かりやすい長さ付きで1行ずつ表示し、再起動・失敗・通常の所要時間の要約を表示して、古い再起動は折りたたみます。状態と再起動のタイムラインもコンパクトになり、10件ずつ**Show more**で表示します。
+
+### Upgrade Notes
+
+- 設定は不要です。新しいロードマップのタグはGitHubのラベル`priority: high|medium|low`と`type: feature|improvement|bug`から取得し、アップデート直後に表示されます。
+
+## [2.0.11] - 2026-12-02
+
+### Security
+
+- **独自のサインイン**：ダッシュボードはAuth.jsのベータ版に依存しなくなりました。Discordでのサインインは、一度限りでブラウザに紐付いたstateとPKCEを使うダッシュボード独自のコードになり、サインインリンクを再利用したり別のブラウザから開始したりできません。サインインのたびに新しいセッションが作られ、サインアウトはダッシュボード自体からのみ可能です。アップデート後もサインイン状態は維持され、既存のセッションはそのまま使えます。
+
+### Upgrade Notes
+
+- 変更は不要です：Discordのリダイレクト先は`<APP_URL>/api/auth/callback/discord`のままで、`AUTH_SECRET`は従来どおり使われます。アップデート中にDiscordの画面の途中だったサインインは、もう一度最初からやり直してください。
+
+## [2.0.10] - 2026-12-02
+
+### New Features
+
+- **ダッシュボードのドイツ語・フランス語対応を拡大**：すべてのページのタイトルと説明、ホームページ、サインインページ、エラーと「ページが見つかりません」のページ、**Try again**などの共通メッセージがフッターで選んだ言語に従います。機能ページ内の文章（表、フォーム、カード）は、現時点ではまだ英語です。
+- **マップでキャラクターをライブ追跡**：`CONSOLE_REALTIME_STREAM=true`にすると、マップは3秒ごとの確認の代わりに、Consoleのリアルタイムストリームから自分のキャラクターを毎秒約5回追跡します。ダッシュボードは全員分でConsoleへの接続を1本だけ持ち、各メンバーには本人の位置のみを送り、30秒ごとにセッションとキャラクター連携を再確認し、ストリームが使えないときは通常の3秒更新に戻ります。Realtime DataとPlayersの読み取り権限を持つConsoleキーが必要です。
+- **派閥評判のシーズン目標**：`SEASON_REPUTATION_OBJECTIVES=true`にすると、自動シーズン計画にFactionカテゴリの「Earn new faction reputation」を含められます。Consoleがその評判があなたの連携キャラクターのものだと確認した場合にのみ提示され、追跡開始後に獲得した評判だけが数えられます。
+- **ギルドとパーティーのチャット調査**：`npm run chat:survey`は、ゲームのチャットフィードを数分間受信し、ギルドとパーティーのメッセージの経路と構成を、本文、名前、IDを一切記録せずに報告します。その報告を共有することが、Live Chatでギルドとパーティーのチャットを表示するための次の一歩です。
+
+### Upgrade Notes
+
+- 新機能はすべて、有効にするまでオフです：`CONSOLE_REALTIME_STREAM`と`SEASON_REPUTATION_OBJECTIVES`はどちらも既定で`false`です。言語の変更に設定は不要です。
+
+## [2.0.9] - 2026-12-01
+
+### New Features
+
+- **管理者エリア**：`ADMINISTRATOR_DISCORD_ROLE_IDS`で1つ以上のDiscordロールに管理者アクセスを付与すると、そのメンバーは`/admin`を開けます（アドレスを直接指定します。メニューにはありません）。アクセスはすべてのページと操作でDiscordに再確認されるため、ロールを外すとすぐに失効します。データを変更する操作には、まず直近のサインイン、または管理者が有効にした後は認証アプリのコード（1回限りの復旧コード10個付き）が必要です。アプリのコードを必須にするには`ADMIN_REQUIRE_TWO_STEP=true`を設定します。すべての操作は監査ログに記録されます。
+- **止まったSolaris送金の修正**：管理者は`/admin/transfers`で未完了のカジノ入出金をすべて確認し、結果が不明なものは、Consoleでプレイヤーのsolarisを確認したうえで、理由の入力を必須として**completed**または**failed**に確定できます。失敗した引き出しのSolarisはウォレットに戻ります。ゲームには何も送られず、送金が二重に確定されることはありません。
+- **状態の概要と詳しい指標**：`/admin/health`で、ページごとのリクエスト率とエラー、ConsoleとRedisの応答時間、バックグラウンドジョブ、キャッシュをひと目で確認できます。`/api/metrics`は、ルートごとのリクエストと遅延、Consoleへの呼び出し、Redisのコマンド時間、ジョブの実行も報告するようになりました。
+- **Redisの定期バックアップ**：`REDIS_BACKUP_DIR`を設定すると、ダッシュボードは毎日、圧縮されたチェックサム付きのRedisバックアップを書き出します（`REDIS_BACKUP_INTERVAL_HOURS`、保持数は`REDIS_BACKUP_RETENTION`で既定14）。セッション、キャッシュなどの短期データは含まれません。`npm run redis:backup`でバックアップの作成、一覧、検証、復元ができます（まず試行実行し、`--replace`を指定しない限り不足しているキーのみを追加します）。状態とファイルは`/admin/backups`にあります。
+- **拠点の出品の期限切れ、報告、モデレーション**：`MARKETPLACE_LISTING_DAYS`を設定すると、出品は公開または更新からその日数でカタログから外れます。所有者には1週間前に受信箱でリマインダーが届き、**Renew listing**で元に戻せます。どのメンバーも**Report listing**で報告でき、モデレーターのケースが開かれます。モデレーターと管理者は`/moderation/marketplace`で、所有者に表示される理由を付けて出品を**Hide**、**Remove**、**Restore**できます。
+- **ロードマップ項目のフォロー**：`/roadmap`の項目を**Follow**すると、ステータスが変わったとき（TestingやReleasedなど）に受信箱に通知が届きます。
+- **Solarisウォレットが全デバイスでリアルタイム更新**：賭け、払い戻し、送金、チャージは、サインイン中のどのデバイスでも、開いているすべてのカジノタブの残高をすぐに更新します。送られるのは「何かが変わった」という信号だけで、各タブが自分の残高を再読み込みします。
+- **デバイス通知**：受信箱の設定で**Device notifications**をオンにすると、ダッシュボードを開いていなくても、新しい受信箱の通知がそのスマートフォンやパソコンのシステム通知として表示されます。ミュートしたカテゴリ、クールダウン、おやすみ時間に従い、どのカテゴリに新着があるかだけを伝え（詳細は伝えません）、そのデバイスがサインアウトすると停止します。サーバー運営者が`npm run push:keys`で一度だけ有効にします。
+- **Live Chat全体の検索とブラウザをまたぐミュート**：**Search all history**は、そのマップについてダッシュボードが保存しているすべての内容から、名前や本文でメッセージを50件ずつ遡って検索します。ミュートした送信者はアカウントに保存されるようになり、一覧はどのブラウザでも適用され、サーバーが履歴、検索、ライブフィードから除外します。
+- **ギルド作戦、投票、イベントのDiscordリマインダー**：ギルドリーダーは**Operations → Discord reminders**で有効にします：各作戦の前に最大3回のリマインダー（参加登録者全員へのDM、またはメンション付きのチャンネル投稿）、作戦の時刻や集合場所の変更・中止の通知、投票の開始と締め切り。コミュニティイベントに登録したメンバーには開始前にDMが届きます（`EVENT_REMINDER_MINUTES`、既定は60分前と10分前）。送信はArrakisボットが行い、ダッシュボード自体がDiscordに接続することはありません。
+- **より多彩なシーズン計画**：自動シーズン目標は直近3シーズンを記憶するため、同じ種類が出にくくなり、前のシーズンの計画の大半を達成した場合は目標が少し増え、ほとんど達成しなかった場合は減ります。
+- **マップのマーカーが滑らかに移動**：ライブマップのキャラクターのマーカーは、位置の計測の間を飛ばずに滑らかに移動するようになりました。テレポート後、ワールド変更後、動きを減らす設定の場合は、従来どおりその場に直接移動します。
+- **リリースはインストール前に検証されます**：インストーラーと自動アップデーターは、チェックサム確認に加えて、GitHubの署名付きビルド来歴記録により、リリースアーカイブがこのリポジトリのリリースワークフローで`main`上でビルドされたことをインストール前に確認するようになりました。一致する署名付き記録のないリリースは拒否されます。サーバーがGitHub APIに接続できない場合にのみ`AUTO_UPDATE_ATTESTATION=off`を設定してください。
+- **ドイツ語とフランス語**：フッターの新しい**Language**メニューから**Deutsch**または**Français**を選べます。ナビゲーション、メニュー、フッターが翻訳され、ダッシュボードは選択をアカウントに記憶します。選択しない場合はブラウザの言語に従います。機能ページは現時点ではまだ英語です。
+
+### Fixes
+
+- **プレイヤー活動グラフが滑らかになりました**：ポータルの「Server rhythm」グラフは、とがったバーコードのようではなくなりました。計測値は15分ごとに平均化し、薄い塗りと淡い補助線を付けた柔らかい曲線で描きます。曲線は通過する計測値より上や下に膨らまず、収集の欠落は引き続き途切れとして表示し、**Peak**は引き続き単一の最高値を示します。
+
+### Upgrade Notes
+
+- 新機能はすべて、設定するまでオフか無害です。任意の設定：管理者エリア用の`ADMINISTRATOR_DISCORD_ROLE_IDS`と`ADMIN_REQUIRE_TWO_STEP`、バックアップ用の`REDIS_BACKUP_DIR`（および`REDIS_BACKUP_INTERVAL_HOURS`と`REDIS_BACKUP_RETENTION`）、出品期限用の`MARKETPLACE_LISTING_DAYS`、イベントリマインダー用の`EVENT_REMINDER_MINUTES`（`0`で無効）。
+- デバイス通知：`npm run push:keys`を一度実行し、表示された`WEB_PUSH_PUBLIC_KEY`、`WEB_PUSH_PRIVATE_KEY`（秘密にしてください）、`WEB_PUSH_SUBJECT`（`mailto:`または`https:`の連絡先）を設定してください。`APP_URL`は公開HTTPSアドレスである必要があります。
+- Discordリマインダーには、`DASHBOARD_URL`と`DASHBOARD_API_TOKEN`（ダッシュボードの`BOT_API_TOKEN`）を設定したボット2.0.9以降が必要です。
+- このリリースからビルド来歴が確認されます（`AUTO_UPDATE_ATTESTATION=check`、既定）。アップデーターとインストーラーは`api.github.com`に接続できる必要がありますが、リリースを探すためにすでに接続しています。
+
+## [2.0.7] - 2026-11-28
+
+### New Features
+
+- **Discordでのダッシュボードリンクの見栄えが向上**：ダッシュボードのリンクをDiscordに投稿すると、素のプレビューの代わりにきちんとしたカードが表示されます：Arrakis Controlのタイトルとロゴ、短い説明、できること（3Dライブマップ、あなたの拠点、1つのワークスペース）、**Sign in**、**Open the map**、**What's new**のボタン。Discordの新しいコンポーネントリンクプレビューを使い、表示できない環境では通常のプレビューになります。
+- **サーバー運営者向けの指標**：`METRICS_TOKEN`を設定し、Prometheus（または任意の収集ツール）を`/api/metrics`に向けると、ダッシュボードのメモリ、稼働時間、イベントループの遅延、共有キャッシュの効き具合を追跡できます。トークンを設定するまでオフで、すべてのリクエストにそのトークンが必要で、メンバーのデータは含まれません。詳しくは`docs/administration/monitoring.md`をご覧ください。
+- **ロードマップへの投票**：サインインしたメンバーは、`/roadmap`の予定中と作業中の項目に投票できます（1人1票、もう一度クリックで取り消し）。全員が各項目の票数を確認できるため、コミュニティが最も望むものが分かります。誰が投票したかは表示されません。
+- **ダッシュボードをアプリとしてインストール**：Chrome、Edge、Androidはアドレスバーやメニューから（**Install app** / **Add to Home Screen**）、iPhoneのSafariは**Share → Add to Home Screen**でArrakis Controlをインストールできます。Arrakisアイコン付きの専用ウィンドウで開き、ライブマップ、受信箱、新着情報へのショートカットがあります。オフライン用には何も保存しないため、ウェブサイトと同様に接続が必要です。
+- **Live Chatの検索とミュート**：読み込み済みのメッセージを名前や本文で検索でき、送信者をミュートしてこのブラウザでそのメッセージを非表示にできます（**Muted**からいつでも解除）。ミュートはあなたの表示を変えるだけで、何も削除されず、他のメンバーにはすべて表示されます。
+- **Solarisウォレットがタブ間で同期**：あるタブでの賭け、払い戻し、送金、チャージは、切り替えるまで待たずに、同じブラウザで開いている他のタブの残高もすぐに更新します。タブ間でやり取りされるのは「何かが変わった」という信号だけで、各タブがサーバーから自分の残高を再読み込みします。他のデバイスは開いたときに更新されます。
+- **確認できる署名付きリリース**：2.0.7以降のすべてのリリースには、アーカイブ、マニフェスト、eggに対する署名付きビルド来歴証明があり、`gh attestation verify <file> --repo RealXKenny/Arrakis-Control-Dashboard`で、ダウンロードしたものがこのリポジトリのリリースワークフローによるものか確認できます。インストーラーと自動アップデーターは、今のところ引き続きチェックサム確認を使います。
+- **Redis Clusterを変更のたびにテスト**：Redis統合テスト一式は、すべてのプルリクエストで6ノードのRedis Clusterに対しても実行され、リリース前に合格する必要があります。Redisイメージは正確なバージョンに固定しています。クラスター構成も単一のRedisサーバーと同じ範囲がカバーされます。
+
+### Fixes
+
+- **起動時のコンソール消去が復活し、ボットと同じ見た目に**：ダッシュボードはボットとまったく同じように、まずコンソールを消去してArrakis Controlのバナーを表示するため、再起動はきれいな画面から始まります。各行にはタイムスタンプ、レベル、色付きのカテゴリが1つずつあります：ダッシュボード自身の行が2つ目の`NEXT`接頭辞で包まれなくなり（タイムスタンプが二重になり詳細行が分離していました）、Next.jsの起動バナーは1行の`STARTUP`（「Next.js 16.4.6 ready in 312ms」）にまとめられます。Next.jsのその他の出力は、独自の`NEXT`カテゴリで引き続き表示されます。
+
+### Upgrade Notes
+
+- Discordのカードには、`APP_URL`にダッシュボードの公開アドレスが設定されている必要があります（サインインが動作していれば設定済みです）。未設定の場合、Discordは通常のプレビューを表示します。Discordはプレビューを約30分保持するため、アップデート前に投稿したリンクは、それまで古いプレビューが表示されることがあります。
+- 任意：`METRICS_TOKEN`（32文字以上のランダムな文字列）を設定すると`/api/metrics`が有効になります。
+- 設定は不要です。ボットと同様、コンソールはターミナルまたはPterodactylコンテナでのみ消去され、出力をリダイレクトしている場合や`NO_COLOR` / `LOG_COLOR=never`を設定している場合は消去されません。再起動前に出力されたアップデートの行も一緒に消去されます。
+
+## [2.0.6] - 2026-11-28
+
+### New Features
+
+- **サインイン中の場所を確認**：新しい**Signed-in devices**ページ（Personal → Privacy、およびアカウントメニュー）に、アカウントにサインインしているすべてのブラウザとアプリが、「Firefox on Windows」のような大まかな名前、サインイン日時、最終使用日時とともに一覧表示されます。**Sign out**は心当たりのない1台を終了し、**Sign out everywhere**（確認のため`SIGN OUT EVERYWHERE`と入力）は、今使っているものを含むすべてのサインインを一度に終了します。保持されるのは大まかなデバイス名と日時だけで、IPアドレスや位置情報は保持しません。
+- **個人データに進行状況を追加**：**Personal data**ページに、進行プランナー（目標、研究とレシピの一覧、スキルビルド、旅のピン、チェックリスト、ノート）と観察日誌が含まれるようになり、他のデータと一緒にエクスポートや消去ができます。どちらも現在連携しているキャラクターのものです。キャラクターが連携されていないか、今は連携を確認できない場合は利用不可と表示され、何も読み取られず変更もされません。
+
+### Upgrade Notes
+
+- 設定は不要です。2.0.6より前のサインインは、次に使われたときにデバイス一覧に表示され、**Sign out everywhere**で終了できます。
+
+## [2.0.5] - 2026-11-27
+
+### New Features
+
+- **賞金付きの週間Solarisリーダーボード**：`/solaris`の新しい**This week**タブは、月曜UTC 00:00以降に獲得したSolarisの量でキャラクターを順位付けするため、毎週全員に新しいチャンスがあります。自動で動作します：順位は数分ごとに記録され、週は自動で締め切られ、先週の勝者が表示されます。`SOLARIS_WEEKLY_PRIZES`（例：`500000,250000,100000`）を設定すると上位に賞金が支払われます。勝者はゲームからログアウトした状態でページの**Collect prize**から受け取り、カジノと同じ確認付きのSolaris支払いを使います（二重払いはせず、ゲームが確認しない場合も再送しません）。金額を設定するまで賞金はオフです。
+- **Solarisリーダーボードに銀行のSolariを反映**：キャラクターの合計は、銀行のSolari Credit（Characterページの「Personal reserves」）と所持しているSolarisコインの和になり、表には銀行、コイン、合計を表示します。
+
+### Fixes
+
+- **近接チャットをゲームが送る方法で取得**：ゲームは近接チャットを`chat.proximity`にリダイレクトしており、Chat Bridgeは、`chat.proximity`宛てのコピーだけを通す非公開のheaders exchange経由でブローカーの`chat.intercept`フィードを受信するようになったため、ウィスパー、ギルド、パーティーチャットがダッシュボードに届くことはありません。近接チャットはLive Chatの新しい受信専用の宛先**Proximity (nearby)**に表示され、各メッセージは一度だけ保存し、発言者はブローカーで認証されたユーザーから判定します。`CHAT_PROXIMITY_ENABLED=true`で有効にします。
+- **Solarisリーダーボードが0キャラクターと表示されました**：Consoleのプレイヤー一覧で`player_id`を探していましたが、ConsoleはキャラクターIDを`actor_id`という名前にしているため、全キャラクターが除外され、空の順位表がキャッシュされていました。正しいIDを読むようになり、使えるIDがないプレイヤー一覧は、空の順位表としてキャッシュせず拒否します。
+- **古いSolaris順位表はページを開くと更新されます**。古い値のまま止まらず、新しい数値が届くまでページが1分ごとに確認します。
+
+### Upgrade Notes
+
+- **近接チャットには新しいRabbitMQ権限が必要です**：チャットユーザーには、`arrakis-chat-filter-.*`に対する設定・書き込み・読み取りと、`chat.intercept`に対する読み取りが必要です。コマンドは`docs/features/live-chat.md`の「Proximity chat」にあります。権限がなくてもマップチャットは動作し、ブリッジはどの段階が拒否されたかを記録します。
+- 任意：`SOLARIS_WEEKLY_PRIZES`を設定すると週間賞金が有効になります。賞金の支払いには、シーズン報酬の配達と同様に、プレイヤーへの書き込み権限を持つConsole APIキーとHTTPSのConsoleアドレスが必要です。最初の週は2.0.5の起動直後から集計されます。
+
+## [2.0.4] - 2026-11-27
+
+### New Features
+
+- **Live Chatの近接チャット**：`CHAT_PROXIMITY_ENABLED=true`を設定すると、チャットサーバーで聞こえる周囲のゲーム内チャットが、Proximityバッジ付きでLive Chatに表示されます。読み取り専用で既定ではオフです。ウィスパー、ギルド、パーティーチャットは表示されません。お使いのゲームが近接チャットをRabbitMQ経由で送るかは、実環境での確認がまだ必要です（ボットのチャットブリッジは確認したチャット種別を記録します）。
+
+### Fixes
+
+- **ダッシュボード2.0.3の変更履歴がDiscordに投稿されませんでした**：ボットはダッシュボードの公開変更履歴（`docs/changelog/dashboard.md`）からダッシュボードのリリースを投稿しますが、2.0.3が抜けていました。追加したため、このバージョンが稼働するとボットが2.0.3のノートを投稿します。また、すべてのリリースに独自のノートがあることをテストで確認します。
+- **アップデートが準備完了の行を待ったまま止まらなくなりました**：更新スーパーバイザーは新しいバージョンの準備完了の行を永久に待っていました。2.0.1から2.0.2（この行を出力しませんでした）に更新したダッシュボードは、稼働は続けるものの更新の確認をやめていました。`AUTO_UPDATE_HEALTH_SECONDS`の2倍が経過しても準備完了の行を出力しないバージョンは、ロールバックされます。アップデーターはボットと共有しています。
+
+### Upgrade Notes
+
+- 2.0.1から2.0.2に更新したダッシュボードは、まだ準備完了の行を待ったまま更新していない可能性があります。ダッシュボードサーバーを一度再起動してください。2.0.1に戻ってから最新リリースをインストールします。
+
+## [2.0.3] - 2026-11-27
+
+### New Features
+
+- **Solarisリーダーボード**（`/solaris`、Communityのダンジョンリーダーボードの隣）：所持Solaris順のキャラクター順位で、主要な数値（順位対象キャラクター数、手持ちSolaris、最も裕福な人、中央値）、名前検索、あなたの順位を表示します。残高は閲覧者ごとではなく、Redisキャッシュで共有する10分ごとの1回の更新でConsoleのプレイヤールートから取得し、ブラウザに届くのはキャラクター名と残高だけです。読み取れなかった残高はゼロと表示せず、除外して件数を数えます。
+- **Unwrapped**（`/unwrapped`、Community内）：スワイプできるカードでの1年の振り返りです。サーバー全体のセット（公開したリリース、最大のリリース、ダンジョン挑戦と最速クリア、保有Solaris、リリースしたロードマップ項目）と、あなたのセット（ダンジョン記録とサーバー記録、Solaris順位、進行日誌で追跡している場合は獲得したレベルと経験値）があります。ダッシュボードがすでに保持しているデータのみを使います。裏付けのないカードはゼロを表示せず省き、全期間や現時点の数値はカードにその旨を示します。
+
+### Fixes
+
+- **`package-lock.json`でアップデートが止まらなくなりました**：npmは自動でlockfileを書き換えるため（eggの再インストール時など）、アップデーターがそれをローカル変更と見なして更新を拒否していました。ボットと共有するアップデーターは、常に`package-lock.json`と`npm-shrinkwrap.json`をリリース版に置き換えるようになりました。あなたが編集したファイルは引き続き保護されます。
+- **起動が検出されるようになりました**：ダッシュボードが、更新スーパーバイザーのヘルスチェックとPterodactylのeggが待つ`Arrakis Control Dashboard is listening`の行を出力していなかったため、パネルが「Starting」のままになり、インストールした更新が正常と確認されないことがありました。ランチャーの準備完了の行は、まさにこの内容を出力するようになりました。
+- **すべてのコンソール行が共通のレイアウトを保ちます**：Next.js自身の起動行とランチャーのメッセージ（`.env`の移行メモを含む）は`NEXT`と`STARTUP`の下に同じスタイルで出力され、コンソール幅（Pterodactyl内では120桁）より長いメッセージはタイムスタンプの下に折り返さず、自身のスコープの下のインデントされた行に続き、12文字の列より長いスコープは短い名前で表示します。
+
+### Upgrade Notes
+
+- `Conflict: package-lock.json`で2.0.1から進めないサーバーは、まだ古いアップデーターで動いています。パネルのFile Managerで`package-lock.json`を削除して一度再起動してください。その後、更新により最新リリースがインストールされます。
+
+## [2.0.2] - 2026-11-27
+
+### New Features
+
+- **即時更新**：ダッシュボードとボットは、次の定期確認を待たず、公開から約30秒以内に新しいリリースをインストールできるようになりました。両方のリポジトリにリリースイベント用のGitHub Webhookを追加し、`/api/v2/updates/github`を指定して`UPDATE_WEBHOOK_SECRET`で署名します。ダッシュボードは署名を確認して新バージョンを記録し、ダッシュボードとボットの更新スーパーバイザー（`AUTO_UPDATE_SIGNAL_URL`）が`AUTO_UPDATE_SIGNAL_SECONDS`ごとに参照します。この記録は確認を早めるだけで、リリースは引き続きGitHubから取得してファイルごとに検証し、チャンネル、バージョン固定、メンテナンス時間帯、スキップしたバージョン、ロールバックもすべて適用されます。定期確認は予備として有効のままです。
+- **ダンジョンリーダーボードのハイライト**：主要な数値の行（記録のあるダンジョン、集計した挑戦回数、最速クリア、最も挑戦されたもの）と、サーバー記録を最も多く持つキャラクター。
+- 記録タブと個人タブに**パーティー人数フィルター**：ソロ、デュオ、グループ（3人以上）。
+- **サーバー記録との差**：最近の挑戦と自己ベストに「Server record」バッジ、または記録からどれだけ遅いかを表示し、個人タブには保持しているサーバー記録の数を表示します。
+
+### Fixes
+
+- **2.0.0のサーバーを自動更新へ移行**：2.0.0の環境にはアップデーターがなく、`package.json`にアップデーターが読み取るリリース設定がないため、自身を更新できませんでした。このようなサーバーをパネルから再インストールすると、検証済みのアップデーターファイルと`.arrakis/bootstrap.json`（リリース設定）のみが追加され、既存のファイルは変更されず、設定すべき起動コマンドが表示されます。その後、アップデーターは次回起動時に最新リリースをインストールし、`.env`、証明書、あなた自身のファイルは保持されます。
+
+### Upgrade Notes
+
+- 2.0.0のまま稼働しているサーバーの場合：Redisをバックアップし、新しいeggをインポートして**Reinstall Server**を選び、**Admin → Servers → Startup**で起動コマンドを`cd /home/container && exec node scripts/deployment/updater/supervisor.mjs`に設定して再起動してください。eggをインポートしても既存サーバーの起動コマンドは変わりません。手順は`docs/deployment/automatic-updates.md`にあります。
+- すでにアップデーター付きの2.0.1を使っているサーバーは、自動で更新されます。
+- 即時更新を有効にするには、ダッシュボードに`UPDATE_WEBHOOK_SECRET`（32文字以上）を設定し、両方のGitHubリポジトリに、ペイロードURL `https://<your dashboard>/api/v2/updates/github`、コンテンツタイプ`application/json`、同じシークレット、**Releases**イベントのみのWebhookを追加してから、ボットに`AUTO_UPDATE_SIGNAL_URL=https://<your dashboard>/api/v2/updates/signal`を設定します。設定しない場合は、通常の間隔で更新します。手順は`docs/deployment/automatic-updates.md`にあります。
+
+## [2.0.1] - 2026-11-26
+
+### New Features
+
+- **ダンジョンリーダーボード**（`/dungeons`、Community内）：ダンジョンと難易度ごとの最速記録、ダンジョンと難易度のフィルターとページ送り付きの最近の挑戦、連携キャラクターの自己ベスト。Consoleの文書化されたエンドポイント`/api/dungeons/leaderboard`と`/api/dungeons/runs`のみを読み取り、データの最終更新時刻を表示し、ページ表示中は自動更新し、Consoleに接続できないときは「Cached」と明示して直近の正常な値を保持します。キャラクターを削除したパーティーメンバーは名前が表示されません。
+- **公開ロードマップ**（`/roadmap`）：Arrakis Controlの両リポジトリの予定、作業中、テスト中、リリース済みの作業を表示します。`roadmap`ラベルが付いたissueのみが表示され、security、private、internal、confidential、embargoedのラベルが付いたものは表示されず、プルリクエストは除外し、目標バージョンや期日はメンテナーがissueのマイルストーンに設定した場合にのみ表示します。
+- **Pterodactylの自動更新**：eggは更新スーパーバイザーを起動し、起動時と定期的に検証済みリリースをインストールします（安定版またはプレリリースチャンネル、バージョン固定、間隔、任意のUTCメンテナンス時間帯、任意の読み取り専用トークン）。すべてのファイルをリリースのチェックサム、GitHubのダイジェスト、新しいファイル単位のマニフェストで照合し、ダッシュボードを停止する前にステージングフォルダーでビルドし、あなたが変更・追加したファイルは上書きせず、起動しないバージョンはロールバックしてスキップします。
+
+### Improvements
+
+- 全閲覧者で共有するConsoleの読み取り（マップレイヤー、オンライン人数、プレイヤー合計、再起動履歴、アイテムカタログ、ハブの地点情報、ダンジョン記録、ロードマップ）を、中央のRedisキャッシュで処理するようになりました：何人が見ていても更新ごとに外部リクエストは1回、古いデータのバックグラウンド更新、停止中は直近の正常な値、インスタンス間の分散更新ロック、バージョン付きで検証されたエントリ、Redis Cluster対応。セキュリティに関わる操作はキャッシュしたデータを使いません。詳しくは`docs/architecture/caching.md`をご覧ください。
+- Dune Consoleの読み取りに、設定可能なタイムアウト（`DUNE_API_TIMEOUT_MS`、既定20秒。ステータス確認は引き続き最大10秒）、`Retry-After`に従うジッター付きの最大2回の再試行、停止中に即座に失敗させるサーキットブレーカーを追加しました。書き込みは再試行しません。
+- `Provider network failure … /api/server/status duration ms=5001`の警告はなくなりました：回復可能な個々の失敗はDEBUGで記録し、停止が続く場合は警告1件（要約は最大10分に1回）、復旧は情報行1件を出力します。書き込みの失敗は引き続き警告します。
+- バックグラウンドで更新するページは、タブが非表示の間は一時停止し、サーバーがすでに描画したデータを再取得しなくなりました。
+- Pterodactylのeggがすべてのアプリ設定（ライブチャット、RabbitMQ TLS、カジノ、Poker Activity、イベントレビュー担当、Consoleのタイムアウト、ダンジョンとロードマップの設定）を提供するようになり、RabbitMQとGitHubの認証情報をパネルユーザーから隠します。テストでegg、`.env.example`、環境スキーマの同期を保ちます。
+
+- Redisの接続の問題は、`ECONNREFUSED`、`ETIMEDOUT`、`WRONGPASS`などの理由付きで記録されるようになりました：接続が切れると警告1件、復旧すると情報行1件で、無言ではなくなりました。「Community event announcements are temporarily unavailable」や「Population sample unavailable」などの警告にもその理由が含まれます。これらのメッセージから接続文字列は除去されます。
+- 本番ビルドがない状態でダッシュボードを起動すると、Next.jsのエラーではなく、`npm run build`の実行（またはPterodactylサーバーの再構築）を促す明確なメッセージで停止するようになりました。
+- 依存関係の更新：Next.js 16.4.6、React 19.3.1、amqplib 2.4.2、およびVitest、Playwright、Tailwind CSS、Prettier、Next.js ESLint設定のパッチリリース。
+- 動作を変えないコード整理：未使用コード（古いDiscordサインイン交換処理、未使用の乗り物・マーケット・拠点の補助関数、どこからも呼ばれないテスト専用フック）を削除し、自身のファイル内だけで使う値のエクスポートをやめ、未使用の2つのパッケージ`@fontsource/jetbrains-mono`（フォントはローカルに同梱）と`@types/amqplib`（amqplibは型を同梱）を削除しました。
+- バックグラウンドタイマーとイベントリスナーは、promiseを無視するコールバックにpromiseを渡さなくなり、リリースワークフローは`main`のCI実行に対してのみ開始するため、プルリクエストやリリースブランチへのプッシュでスキップされたリリース実行が作られなくなりました。
+
+### Fixes
+
+- 自動シーズンは、各メンバー向けに生成した目標を、ゲームが追跡するカテゴリに分類するようになりました：XPとレベルの目標はLevels、ストーリーはStory、契約はSide quests、コーデックス項目はExploration、その他の旅の目標はAchievements。以前は100件すべてがAchievementsに入り、他のカードは「0/0 No objectives configured」と表示されていました。シーズンで使わないカテゴリは非表示になります。派閥評判は検証済みのゲーム証拠ではないため、Factionは非表示のままです。
+- プロキシや再起動中のサーバーがウェブページ、タイムアウト、レート制限を返しても、シーズン進捗の同期が`Unexpected token '<'`のJSONエラーで停止したままにならなくなりました。何が起きたかを説明し、HTTPステータスを表示して、30秒後、次に1分、2分、最大5分後に自動で再試行します。連携キャラクターがないなどの明確な拒否は、理由を示して停止します。
+- ギルドのロゴがない、または読み込みに失敗した場合、ページの読み込み完了前に画像が失敗していても、ギルドページとギルド一覧で壊れた画像ではなくギルドの頭文字を表示するようになりました。
+
+### Upgrade Notes
+
+- 古いeggで作成したPterodactylサーバーは、引き続きダッシュボードを直接起動します。自動更新を利用するには、`docs/deployment/automatic-updates.md`の説明に従い、新しいeggをインポートする（または起動コマンドを`node scripts/deployment/updater/supervisor.mjs`に変更する）必要があります。**Reinstall**は既存の環境を上書きしなくなりました。
+- 新しい任意の設定：`DUNE_API_TIMEOUT_MS`、`DUNGEON_LEADERBOARD_REFRESH_SECONDS`、`ROADMAP_REPOSITORIES`、`ROADMAP_LABEL`、`ROADMAP_REFRESH_SECONDS`、`ROADMAP_GITHUB_TOKEN`、および`AUTO_UPDATE_*`の各設定。すべて安全な既定値があります。
+
+## [2.0.0] - 2026-11-25
+
+### New Features
+
+- Arrakis Hold'em：メンバーがDiscord Activityとして開く、任意のプレイマネー式テキサスホールデムで、Discordまたはボットの`/poker`コマンドから起動します。ロビーごとに最大4人で、2人目が見つからない人向けに任意のAIプレイヤーがいます。チップはSolarisではありません。`POKER_ACTIVITY_ENABLED=true`でない限りオフです。
+- ArrakeenとHarko Villageの個別ページに、ゲームのマップ画像と連携キャラクターのおおよその位置マーカーを表示します。
+- Arrakeenに、絞り込み可能で位置をおおよそ合わせたコミュニティの場所・サービス・契約のマーカーと、キーボードで操作できる一覧を追加しました。
+- Arrakeenは、提供されたアトラスのカテゴリ別マップマーカーアイコンを使います。
+- ArrakeenとHarko Villageのマップは、Hagga Basinと同様に、ドラッグでの移動と、ボタンやマウスホイールでの拡大縮小ができます。
+
+- Harko Villageに、Consoleの地点情報（商人、CHOAM Exchange、Bank、Imperial Consulate、各家門の代表）がマップマーカーとして表示され、連携キャラクターの位置も表示できます。
+- Arrakeenのコミュニティマーカーを、ゲーム内のマップアイコンと実測位置に合わせて再調整し、典型的なずれを約8 mから約4 mに減らしました。
+- ライブマップは、連携キャラクターについて新しく曖昧さのない推定エージェント位置を使えるようになり、リアルタイムデータがない場合はConsoleの位置を使います。
+- ポータルのサーバーリズムパネルは、現地の曜日と時間ごとの観測された総人口を7日分表示でき、サンプル数とデータ欠落の状態も示します。
+- Service statusは、サーバー時刻で補正したカウントダウンと明示的な利用不可状態とともに、有効なConsoleの再起動キューを表示します。毎日およびIP変更による再起動スケジュールはこのキューに含まれません。
+- Service statusは、利用できる場合に直近のConsole再起動記録を表示します。再起動を確認済みの障害として扱ったり、原因を推測したりはしません。
+- 別途設定したバックアップ閲覧ロールを持つメンバーは、サニタイズされた定期システムバックアップの状況と、データベース・システムの一覧を確認できます。アーカイブの存在は成功や復元訓練の証明ではなく、アーカイブごとの結果や復元訓練の証拠はまだ利用できません。
+- Service statusに、サーバー、再起動、人口、バックアップの13の機能にわたる任意の読み取り専用レポートを追加しました。権限、非対応、停止、レート制限の状態と、プロセス内の古い最終成功時刻を示します。
+- コミュニティカレンダーは、予定された公開イベント、認証済みの個人のギルド参加登録、キュー内の再起動を、現地時間の予定一覧・週・月の表示にまとめます。取得できない情報源は引き続き示されます。
+- Service statusは7日分のサニタイズされた状態観測を記録し、観測された低下、停止、復旧を、確認済みの再起動履歴と区別します。対応可能な受信箱には、予定イベントとキュー内の再起動のカテゴリと、アカウントごとの通知設定が追加されます。
+- コミュニティイベントは、参加者の定員と順番待ちリストを持つ非公開の登録とキャンセルに対応し、最後の席のアトミックな保護と自動繰り上げ、自分の状況をカレンダーと受信箱で確認できます。
+- イベントギャラリーは、所有者が管理する証拠の提出を受け付け、画像の検証、権限に応じた審査、専用のイベントレビュー担当Discordロールによる別途確認された審査結果に対応します。
+- プレイヤー支援に、カテゴリ分けされた支援リクエスト、ボランティアの空き状況とアトミックなマッチング、担当の全ライフサイクル、参加者の非公開チャット、不正報告、進行中の担当の受信箱通知を追加しました。
+- 最小権限のモデレーター用ワークスペースで、プレイヤーからの直接の通報と支援の不正の証拠スナップショットを審査できます。担当割り当て、絞り込み・検索、判断、クローズ、上限付き履歴、モデレーターロールの再確認に対応します。
+- ナビゲーションを再構成しました：Moreメニューは廃止しました。すべてが上部の行にカテゴリ（Assets、Bases、Guilds、Casino、Community、Personal）として並び、各ドロップダウンは紹介カードと見出し付きグループを持つ同じBases風パネルを使います。デスクトップの幅が狭い場合は、項目を隠さず行を別の段に配置します。
+- Vehiclesの艦隊ツール：燃料と最も弱い部品で順位付けした整備受信箱、非公開のニックネームとタグ、部品の並列比較、移動用の貨物プランナー、最後に観測した乗り物の位置検索。すべて権限を確認した読み取り値を使い、不明な値は明示します。
+- Expeditionsページ：非公開のマップブックマーク、直線距離で見積もる保存ルート、偵察日誌、報告されたコリオリ周期を使うDeep Desert出発チェックリスト、非公開のメンバーリンクで共有する任意の期限付き救助要請カード。
+- `/upkeep`の拠点維持ツール：独自の水と発電機の警告レベルを持つ拠点管理受信箱、欠落を表示する観測した水使用量グラフ、拠点ごとの備蓄の最低量、非公開のコンテナ別名とゾーン、点検チェックリスト、定期整備リマインダー、比較機能付きの非公開の設計図改訂ライブラリ、引っ越しチェックリスト。不明な値は不明のままで、ゲーム内操作は一切行いません。
+- ユニバーサルアイテム検索は、権限を確認しながら、許可されたバックパック、拠点のコンテナ、乗り物の貨物を検索し、ピン留めした非公開のアイテムカウンターで気になるスタックを追跡します。
+- Storageに非公開の装備プランナーを追加：採取、戦闘、建築、探索の装備構成を保存し、準備状況の確認と補給チェックリスト、装備の並列比較、独自のしきい値を持つ摩耗ウォッチリスト、再利用できる持ち物フィルター、コンテナのラベルと確認済みの空きスロットからの保管提案、記録したスナップショットから観測した持ち物の変化履歴を利用できます。
+- 非公開のマーケットプランナーを追加：価格アラートとクールダウン付きのグレード別ウォッチリスト、観測した価格グラフ、出品価格と不足分の見積もり付きの買い物かご、保管品と比較するプロジェクトの買い物リスト、読み取り専用のSolaris残高との予算確認、保存フィルターと最近の検索、プレイヤー対ブローカー価格、Consoleが記録する場合の完了注文の状況と所有確認済みの販売。
+- コンパクトな個人ビューを持つカスタマイズ可能なポータルウィジェット、活動ごとに保存する活動ビュー、66の追加テーマを持つConsole既定テーマ、カスタムカラースタジオ。
+- 資産の必要事項、補給のフォローアップ、作戦の説明をまとめた統合受信箱。機能ごとの通知設定、おやすみ時間、クールダウン、スヌーズに対応します。
+- 連携キャラクター向けの非公開の進行プランナー：ポータルにピン留めする目標、派閥とSolariの貯蓄目標、確認済みランクと比較するスキルビルド、研究とレシピのチェックリスト、ピン留めした旅の目標、任意の観察日誌、ノート、ゲーム復帰時の説明。
+- アイテム、乗り物、拠点、プロジェクトに紐付く非公開の個人タスクと目標、および取り消し可能なリンクで、プロフィール、位置、クラフト、補給の任意共有を管理するプライバシーセンター。
+- モバイル向けの現場クイックアクション、権限に応じたキーボードコマンドパレット（CtrlまたはCommand + K）、監視パネルの鮮度と停止の表示（最終成功時刻を明示）。
+- ダッシュボードが保持するメモ、計画、保存スナップショットの個人データのエクスポートと消去。
+- ギルドのプロジェクトとクラフト：リーダーが定義するマイルストーンと担当者付きの建設予算、重複なしのワンクリック不足資源リクエスト、計画用の予約のみの任意の共有備蓄、調達の担当割り当て、修正履歴付きの審査済み貢献日誌、観測推定・手動・納品済みコストの個別まとめ、任意のクラフト名簿、依頼者が受け渡しを確認する受注キュー。
+- 非公開のギルド共同作業ツール：掲示板、役割ごとの参加登録を持つ作戦プランナー、納品を追跡する資源リクエスト、共有拠点一覧、新人のオンボーディング、認証キャラクターで投票するギルド投票。
+- ギルド作戦に、明示的な席の招待がある順番待ち、自己申告の準備カード、役割別の説明、ライブマップに紐付く非公開のウェイポイント、車列計画、スクリーンショットと確認済みの後続タスク付きの事後報告を追加しました。新しいLogisticsタブには、繰り返し作戦テンプレート、タイムゾーン対応の空き状況ボード、所有者が公開した乗り物の競合チェック付き艦隊配車予約、サーバーが報告する目標に紐付くLandsraadキャンペーン目標を追加しました。
+- コミュニティシーズンは、100レベルの報酬トラック、サーバーで検証される進行、永続するプロフィール装飾を提供します。
+- 自動シーズンは、固定された登録時の基準値から作る決定的な個人計画を使うようになりました。目標は検証済みのゲームデータのみに基づき、繰り返しや再抽選はなく、既存の進行で即座に完了することもなく、不可能な達成を約束せず制限を報告します。レベル200のキャラクターには旅の目標のみが与えられます。
+- 8つのローテーションするシーズンテーマが、シーズン名、サブタイトル、説明、報酬の傾向を決め、1周期内で繰り返しません。
+- カタログに基づく報酬経済：100の各レベルに、Consoleのアイテムカタログから、レベル別・シーズン別・通貨の予算内で生成したアイテム、Solaris、House Creditsの報酬セットがあります。開発者用、クエスト用、権利制御付き、未分類のアイテムは除外し、安全でない計画は公開前に拒否します。
+- 手動の**Claim Reward**と**Claim All Available**は、管理者の承認なしで報酬を直接配達します：サーバー側でのレベル、所有権、キャラクター紐付け、オフラインの確認、部品単位の永続的な受取記録、ゲーム呼び出し前に保存する送信マーカー、残高と受領の正確な検証を行い、不確実または中断した配達は再送しません。受け取りはシーズン終了後も可能です。
+
+- Consoleの設定を簡素化：`DUNE_API_URL`と`DUNE_API_KEY`が`CONSOLE_URL`、`CONSOLE_API_KEY`、`ADMIN_CONSOLE_API_KEY`を置き換え、`ADAPTER_TOKEN`はConsoleのDiscordアダプター用に`DUNE_ADAPTER_TOKEN`へ名称変更しました。アダプターは自身のトークンのみを受け付けます。ダッシュボードの認可、特権HTTPS/ループバック通信、廃止設定の起動エラーの意図は変わりません。シーズンの自動化と配達の切り替え設定は削除しました。
+
+- Icehunter/dune-adminに着想を得た、イラスト付きの目標カテゴリ、完了のまとめ、絞り込みを追加しました。MITの帰属表示を維持し、独自のベクターアートを使っています。
+
+- 非公開のギルド投票：リーダーが公開する単一選択の質問、現地時間の締め切り、現在のキャラクターでの投票、投票の変更・取り消し、集計結果、早期締め切り。公開後に変更できない選択肢、アトミックな改訂、確定時の締め切り、上限付きの保持、解散時の削除により投票を保護し、メンバー向け表示で投票者は明かしません。
+
+- 新人のオンボーディング：非公開のギルド歓迎ガイド、ルールの同意、便利な場所、メンター割り当て、キャラクターごとのチェックリスト進捗。認証済みのリーダーが進捗を確認し、ルールや項目が変更されると再度の同意・完了が必要です。上限付きの保存、改訂の保護、下書きの保持、解散時の削除に対応します。
+
+- ギルドの共有拠点一覧：メンバーは非公開の場所を検索し、マップ、用途、アーカイブ状態で絞り込めます。認証済みのリーダーが連絡先、立ち入り方法、メモを管理します。上限付きの保存、改訂の競合対策、下書きの保持、解散時の削除により、ゲーム内の権限を変えたり設計図を公開したりせずに連携を保護します。
+
+- ギルドの資源リクエスト：メンバーは資材を依頼し、正確な数量を約束し、納品を報告できます。依頼者またはリーダーが受け取りを別途確認します。非公開表示、部分納品の追跡、上限、改訂の競合対策、下書きの保持により、アイテムや通貨を自動で動かさずに連携を保護します。
+
+- ギルド作戦プランナー：リーダーは集合場所と役割ごとの定員を指定して作戦を予定でき、メンバーは開始前に参加、役割変更、辞退ができます。現地時間の予定、非公開のチーム一覧、競合対策、下書きの保持、リーダーによる中止・完了の操作で、ギルドの計画を整理します。
+
+- ギルドの掲示板：現役メンバーはMy guildで、非公開の今日のメッセージ、優先事項、ピン留めしたお知らせを読めます。再認証されたリーダーは投稿の作成、編集、削除ができ、競合対策と保存失敗後の下書き保持に対応します。
+
+- 新しいService statusページは、HetrixToolsのホスティング稼働レポートを自動サイズ調整で埋め込み、直接レポートへの代替も用意します。サインインが必要です。
+- 新しいCommunity eventsページは、大会、賞金プール、日程、参加方法、ルールをまとめます。メンバーは開催予定、開催中、過去のイベントで絞り込め、日付は自分のタイムゾーンで表示されます。
+- 第1回拠点建築コンテストでは、500,000 Solarisコインと新しいゲーム内アイテム数点が贈られます。日程、具体的なアイテム賞品、参加方法や審査の詳細は未発表です。賞品の掲載によって通貨やアイテムが自動的に付与されることはありません。
+- Arrakis Controlは、バージョン2として一から作り直され、新しい「Modern Dune」デザインになりました：深い黒曜石色の背景、落ち着いた砂漠の砂色のパネル、操作やアクティブ状態にはSpice Melangeの琥珀色、鋭い角とフラットで硬い影。
+- 独自の砂丘の稜線デザイン、レスポンシブなヒーロー、機能のイラスト、プレイヤー・コミュニティ・サーバー運営者向けの専用セクションを持つ新しいランディングページ。ヘッダーには円形のV2バッジがあり、簡素化したフッターはバージョンバッジなしでブランドとFuncomの免責事項を表示します。
+- 新しいMarketグリッド：厳密な5×5のボードで1ページ25件、検索、並べ替え、My listingsフィルターがあります。古い情報機能と買い戻しモジュールは削除しました。
+- 新しいVehiclesページ：Owned / Sharedの切り替えは両方ある場合にのみ表示し、アクセス権がまったくない場合は完全に非表示になります。コンテナ車両（BP_ContainerVehicle）は貨物容量を表示し、燃料バーは表示しなくなりました。
+- 新しいBase Marketplace：タイトル、説明、必須の正面画像を付けて自分の拠点レイアウト（最大2 MiBのJSON）をアップロードし、コミュニティが共有したものをマップ別に閲覧、検索、絞り込みできます。各拠点の詳細ページには、建築パーツ、レイアウトのダウンロード、Import to my characterがあります。所有者は出品の順位を変えずに画像を変更したり、出品を削除したりできます。
+- 新しいHoldingsページ：所有・共有されているすべての拠点の稼働時間、水、保管量のゲージ、設計図のダウンロード、全画面の3Dプレビューがあります。
+- 新しいStorageページ：持ち物を検索し、コンテナで絞り込み、グリッドと一覧を切り替えられます。
+- 新しいOverviewページ：Hagga BasinとDeep Desertの現地状況、コリオリのカウントダウン、取引の合計、24時間のサーバー人口グラフ、Landsraadの勢力バランスを表示します。
+- 新しいCharacterページ：バイタル、派閥の評判、専門化、旅の進捗、装備中のギアを表示します。
+- GuildsとMy Guildを作り直しました：募集中のギルドを閲覧し、ギルド独自の質問で申請し、審査担当と非公開でチャットし、名簿と階級を管理し、加入条件を編集し、ロゴをアップロードし、申請を審査できます。申請の質問は、短文、段落、ドロップダウン、タイムゾーン、チェックボックス、小数の回答に対応します。
+- Live Mapに、Hagga BasinとDeep Desert用の専用ページができ、2D・3D表示、検索できるマーカー、拠点、乗り物、オンラインプレイヤーとワールドオブジェクトの任意のリアルタイムレイヤーがあります。WebGL2が使えない場合は2D表示を利用できます。
+- 新しくデプロイされた各リリースの任意の自動告知。複数のサーバーが同時に起動しても一度だけ送ります。
+- 告知ボタンのリンク先となる新しい公開Changelogページと、`/api/v2/changelog`および最新リリースのエンドポイントで提供する機械可読のリリーススナップショット。ダッシュボードの告知は、その公開リリース履歴に直接リンクします。
+- Discordに加え、メールとパスワードでもサインインできるようになりました。初めてDiscordでサインインした後にパスワードを設定してください。セッションは30日間有効です。
+- 時刻は`Nov 7, 2026, 11:19 PM EST`のように、あなたのタイムゾーンと言語で、夏時間も考慮して表示されるようになりました。時刻にカーソルを合わせると、現地とUTCの完全な値が表示されます。Overviewの「Last reading」、拠点の公開日、ギルドチャット、申請の時刻が対象です。コリオリ周期やLandsraadの任期などのカウントダウンは、引き続き残り時間で表示します。
+- Changelogページとリリース告知は、グループ化されたPatch Notes形式（New Features、Improvements、Fixesなど）に対応しました。
+- 任意のLive Chatは、既存のボット互換のゲームチャットプロトコルでダッシュボードをDune: Awakeningに接続します。設定済みの宛先を選び、プレイヤーの受信メッセージを読み、認証済みのダッシュボードアカウントから、ページを更新せずにメッセージを送れます。
+- Live Chatは、ゲーム、ダッシュボード、認証済みDiscord中継のメッセージを1つの時系列の会話にまとめます。Discord中継は中継された送信者名とDiscordブルーのバッジを表示し、本物のプレイヤーのメッセージは、本文がDiscordの接頭辞を真似ていてもGameバッジのままです。
+- チャット履歴はRedis Streamsに保存し、最初のページは50件、古いメッセージはページ送りで読み込みます。宛先ごとの保持は既定で7日間・10,000件で、設定できます。Redis Pub/Subと認証済みのServer-Sent Eventsで、ライブ更新と取りこぼしたメッセージの回復を行います。
+- 標準のNode.js/Pterodactylランチャーは、チャットが有効な場合にChat Bridgeを自動で起動・監視します。ゲームからの受信メッセージは、誰もLive Chatを開く前から取り込まれ、ワーカーはローカルのヘルス、準備完了、本文を含まない指標のエンドポイントを提供します。
+- RabbitMQ TLSは、複数行の値やエスケープした改行を含む完全なPEM証明書を`.env`に直接指定できます。任意のクライアント証明書と秘密鍵で相互TLSに対応し、既存の証明書ファイルの設定も引き続き使えます。
+- Discordのプロフィール画像は、画像データとしてRedisに保存し、ナビゲーション、プロフィール、チャットで認証済みのダッシュボードURLから配信するようになりました。ブラウザはDiscordのCDNから画像を読み込まなくなり、不足する画像はサーバーが取得して保存してから配信します。
+- Solaris Exchangeに、Dune風のカジノロビー、ウォレット、ラウンド履歴、公平性ツール、ルールを追加しました。6つのゲームは、The Emperor's Hand（ブラックジャック）、The Spice Wheel（ルーレット）、Fate of Arrakis（ダイス）、Spice Harvest（マインズ）、Ornithopter Run（クラッシュ）、The Great Houses（コイントス）です。
+- カジノの賭けには、Redisを使ったウォレットを通じて実際のゲーム内Solarisを使います。正確な整数の残高、予約された賭け金、冪等な清算、コミット済みのサーバーシード、設定可能な賭け金と払い戻しの上限があります。入金、引き出し、賭けは既定で無効のままです。実際の資金移動は、有効にする前に環境ごとの検証が必要です。
+
+### Community Contributions
+
+- 外観スタジオには、PR #298の66種類のテーマがあり、元のMITクレジットと個別の配色データの条件を維持しています。
+- イラスト付きのシーズン目標カテゴリとベクターアートはIcehunter/dune-adminに着想を得ており、元のMIT帰属表示を維持しています。
+- 再起動、稼働状況、バックアップの連携は、Red-BlinkのDune Console APIドキュメントと構造化された応答仕様を使います。対応していない証拠は、引き続き利用不可と明示します。
+
+### Improvements
+
+- ライブマップは個別のナビゲーション先と、各読み取りに含まれるレイヤーに従う凡例を持ちます。
+- `npm run env:migrate`は既存の`.env`を自動で更新します：置き換えられた変数の名前を変更し、廃止されたものを削除し、新しいものをコメントのプレースホルダーとして追加し、タイムスタンプ付きのバックアップを残して、値は出力しません。`npm run dev`と`npm start`の前にも実行されます。
+- Consoleの設定を`DUNE_API_URL`、`DUNE_API_KEY`、`DUNE_ADAPTER_TOKEN`に簡素化し、`CONSOLE_URL`、`CONSOLE_API_KEY`、`ADMIN_CONSOLE_API_KEY`、`ADAPTER_TOKEN`を置き換えました。本番環境では、代わりの設定なしに廃止名があると起動を拒否します。Pterodactylのeggは新しい変数を非表示のシークレットとして公開します。
+- シーズンとパーソナライズ全体で使う共通のボタン、カード、メニュー、操作部の部品により、Console風のデスクトップとモバイルの仕上げを行いました。
+- Redisの統合テストとClusterの復旧カバレッジを拡大し、実際の単体環境と6ノードのCluster環境で、基準値、受取、配達の記録を含めました。
+- コーディングエージェント向けの指針はすべて1つの`AGENTS.md`にまとめ、ツールごとのルールフォルダーと付随ファイルを削除しました。
+- Chromium、Safari、iPhone、Androidの各プロジェクトで、コンポーネント、アクセシビリティ、レスポンシブのカバレッジを拡大しました。
+
+- V2へのプッシュで、3つのマスターと3つのレプリカを使うRedis Clusterの検証を実行し、テストログと最終構成を保持します。実Redisのカバレッジを拡大し、送金の同時実行、不確実性と照合、複数ページの復旧、再接続後の中断ラウンドの清算を検証します。Clusterのプール接続は単体環境のデータベース選択を引き継がなくなり、プールの終了時はすべての接続を閉じます。
+
+- 最終リリース監査のカバレッジで、25のメンバー用ルートを6種類のデスクトップ・タブレット・モバイル幅で確認し、WCAG 2.0/2.1/2.2 AAの自動テスト、キーボード操作、動きの軽減も確認します。小画面の拠点アップロードと公平性フォーム、補助テキストの可読性、読み込みの読み上げ、利用不可ゲージの意味付けを改善しました。ランディングページ、概要、カジノ、ブラックジャック、サウンド設定、ナビゲーションの、サニタイズした本番ビルドのスクリーンショットを追加しました。
+
+- サインイン済みの訪問者には、DiscordサインインではなくOpen dashboardの操作が表示されるようになりました。サインアウト中の上部バーは、モバイルを含めブランドとSign inのみを表示します。
+- Discordのリリースと進捗の告知は、Webhookではなくメインボットのトークンと、Components V2のコンテナを使うようになりました。公開されたコミュニティイベントは自動で告知し、既存の投稿を更新し、保留中や不確実な結果を正確に報告します。
+- 大きな変更履歴の告知は、リリースを黙って切り詰めず、完全なノートとカテゴリを番号付きのDiscordメッセージに分割します。大きすぎる個別のノートは複数の部分に続き、50件の上限を超える告知は送信前に拒否します。
+- イベント告知は、重複しないバックグラウンドスキャンで既知の失敗から回復します。公開を取りやめると、非公開の下書きの変更を明かさずに、既存の告知を取り下げの通知に置き換えます。イベントの保存はDiscordへの配信結果とは独立しています。
+- 共有のDiscord告知追跡は、Redisのリースと永続化した送信意図を使います。変更のないメッセージは再投稿せず、レート制限では間隔を空け、最初の作成が不確実な場合はタイムアウトや再起動後に無条件で再試行しません。
+- コンソールログは、整列した重要度とサービスの列、RedisとChat Bridgeの区別できる色、インラインJSONの代わりの読みやすいメタデータ行を使うようになりました。監査のコンソール出力も同じスタイルで、分かりやすいサインイン・サインアウトのメッセージ、色分けされた結果、相関IDがあります。秘密情報の除去と構造化されたRedis監査記録は維持されます。コンソールログの転送ツールは読みやすい形式に対応する必要があります。
+- Chat Bridgeの状態は簡潔な1行になりました：アイドル接続はメッセージ待ちと表示し、稼働中の要約は受信と保存の合計を示し、例外的なカウンターは該当する場合のみ表示します。同一の要約は出力せず、停止やバックプレッシャーは警告し、詳しい診断はDEBUGと指標エンドポイントで引き続き確認できます。
+- Redisのプール接続の繰り返しの設定はDEBUGのみになり、通常の起動出力が短くなりました。`NO_COLOR`を設定するとANSIカラーが無効になり、リダイレクトした起動出力は対話型ターミナルのように消去されなくなりました。
+- 公開Changelogに、幅の広いリリース日誌、カテゴリカード、件数、全ノートの検索、カテゴリフィルター、展開できるプレビューを追加しました。インラインコードと強調は、引き続きテキストベースのReact要素として安全に描画します。
+- サインイン済みの既存セッションは、サインアウトせずに、不足しているDiscordサーバーのニックネームを自動で取得するようになりました。任意のプロフィール更新が失敗した場合は5分間待ちます。通常の認可確認とセッションの失効は引き続き適用されます。
+- ランディングページは、サンプルのテレメトリをライブデータのように見せる代わりに、ダッシュボード、マップ、ギルドのローカルのイラストを使うようになりました。機能の説明はそれぞれのダッシュボードページにリンクし、ヒーローと末尾の操作は現在のセッションに応じて変わります。
+- ページはサーバーで描画し、共有データは短時間キャッシュするようになり、多くのメンバーが同じページを開いても、ゲームサーバーへのリクエストは多数ではなく1回になります。
+- 読み取り制限でダッシュボードを保護します：接続ごとに毎分120回、全体で毎分2,400回（`API_GLOBAL_READ_LIMIT`で調整可能）。
+- 価格、在庫などの非常に大きな数値は正確なまま保持し、表示するときにのみ整形します。
+- Market、Base Marketplace、Storageの各ページの検索、並べ替え、フィルター、ページ送りはアドレスバーに反映されるため、すべての表示をブックマークして共有できます。
+- アクセシビリティの向上：本文へのスキップリンク、キーボードで使いやすいナビゲーション、スクリーンリーダー向けの読み取れるゲージ値、システムで動きの軽減を求めている場合のすべてのアニメーションの無効化。
+- Redisはioredisを使うようになり、`REDIS_CLUSTER_NODES`を設定するとRedis Clusterで動作します。複数キーの保存操作はすべてハッシュタグ付きのキーを使うため、クラスターで機能します。
+- ダッシュボードのリンクプレビューは、公開`APP_URL`を使って、ページのメタデータから生成するようになりました。
+- リリースノートは新しいPatch Notes形式を使い、リリースワークフローはパッケージのバージョンに一致するセクションを公開します。
+- サインイン後のページは、狭い中央の列ではなく最大1,600ピクセルの幅を使い、Overviewはレスポンシブなグリッドになりました：スパイスの状況とあなたのキャラクター、4つの概要カード、続いてサーバー人口とLandsraad。概要の数値は列に揃え、可読性のため小さなラベルを大きくしました。
+- スパイス状況カードは、コリオリのカウントダウンと最後の計測値を2つの明確な数値で示し、Server rhythmカードは誰もオンラインでないときに平らな線を描く代わりに言葉で伝えます。
+- フッターは、Arrakis Controlのマークと「Fan-made. Not affiliated with Funcom.」のみになり、リンクはありません。
+- コードは機能別（`src/features/…`）に整理し、共有部分は`src/components`、`src/server`、`src/lib`にまとめ、自動テストがレイアウト、ブラウザとサーバーの境界、ルートファイル一覧を検証します。ガイドは`docs/architecture/`にあります。
+- マーケット、乗り物、サインイン、クライアントアドレス、Redis Clusterの動作、セッション再確認を、より多くの自動テストがカバーするようになりました。
+- Live Chatは、自分のメッセージを左、他の送信者を右に配置するレスポンシブなメッセージレイアウトを使います。投稿者がダッシュボードの本人かどうかはダッシュボードのアカウントIDで判定します。ゲーム、Discord中継、旧形式のメッセージは、連携キャラクター名とDiscordのユーザー名、表示名、サーバーのニックネームで見た目上まとめます。名前の一致は表示にのみ影響し、アカウント操作の認可には使いません。プロフィール写真、送信元バッジ、日付の区切り、タイムスタンプ、分かりやすい入力欄により、デスクトップでもモバイルでも会話を追いやすくなりました。
+- 古い履歴を読み込んでもチャットの表示位置は保たれ、上にスクロールしているときは新着メッセージへのジャンプを表示し、長時間開いたブラウザタブが保持するメッセージ数を制限します。宛先を切り替えると、以前の宛先の古い履歴、送信、購読は破棄します。
+- 公開チャットの送信状態は`Sent`、`Sending`、`Not sent`、`Unconfirmed`で表示し、インフラの名称はページに出しません。Sentは送信が受け付けられたという意味で、ゲームに表示されたことを保証するものではありません。
+- 確認されたチャット送信の失敗は、短い間隔と1つの安定したメッセージIDで合計3回まで試行します。最後の失敗後、メッセージは共有の会話から外れ、送信者にのみ`Dismiss message`ボタン付きの非公開の`Not sent`通知として表示されます。
+- RabbitMQのパブリッシャー接続とチャンネルは再利用します。ブローカーとワーカーの復旧は上限付きのバックオフを使い、再接続後にコンシューマーのバインディングを復元し、SIGINTまたはSIGTERMでダッシュボードとともに終了します。
+- ダッシュボードのコンシューマーは、ブローカーが生成する独自の排他キューを使い、Discordボットと競合せず、名前付きのデッドレター交換も必要とせずに、既存のゲームブローカーの権限に合わせます。キュー数、メッセージの経過時間、プリフェッチ、処理の再試行には上限があります。
+- Discordアバターの保存は、Cluster対応の最大512画像の上限付きキャッシュを使い、最も長く使われていないものから削除し、30日間使われないと期限切れになります。保持している画像はDiscordの停止中も表示でき、アバターのハッシュが変わるとアカウント再認証後に自動で新しい画像になります。
+- マーケットプレイスの所有権はHMACベースの所有者キーに対応し、古い出品向けの移行ツールがあります。公開、削除、容量の集計、上限の確認はRedisでアトミックに行います。
+- 全画面の拠点プレビューと地図モデルは、素材レイヤーやペンタシールドの範囲を含め、建築カタログ、地形、ネイティブの変換を共有します。描画は近くのモデルに限定し、表示や選択が変わると破棄します。
+- ドキュメントは`docs/`にまとめ、セットアップ、設定、機能、API、連携、セキュリティ、運用、移行、トラブルシューティングを扱います。リポジトリの一覧、配置ルール、AIツール向けアダプターは、1つの正式なプロジェクト規約を共有します。
+- GitHub Actionsは、品質、ドキュメント、アシスタント設定、ワークフローのセキュリティ、依存関係を検証するようになりました。ブラウザ検証は4つのCIシャードで実行し、本番のスモークテストも並行して行い、使い捨てのRedisテストで単体とClusterの動作を別々にカバーします。
+- リリース自動化には、すでに`main`にある安定版のCI成功が必要です。正確なソースアーカイブ、SHA-256チェックサム、Pterodactylのeggを公開し、インストーラーはアーカイブを検証して、整合性情報がない・無効な場合は既定で失敗にします。
+- Solarisの送金には、連携キャラクターの再確認と、キャラクターがオフラインであることが必要です。Consoleでの調整は、ウォレットの清算前に、正確な通貨、金額、オフライン状態、想定される結果の残高を確認する必要があります。結果が不明な場合は自動で再試行せず隔離します。復旧処理は、中断した予約とラウンドの清算を、残高を二重に付与せずに処理します。
+
+### Fixes
+
+- シーズン合計の参加者数は、追跡が空の記録を作成した時点ではなく、メンバーの最初の活動が記録された時点から数えるようになりました。
+- 既存のキャラクターレベルと完了済みの旅で、新しいシーズンがすぐに達成されることはなくなりました。
+- アカウントの状況が変わると持ち物の読み取り値がリセットされ、タブレットの操作は折り返し、閲覧したチャットの受領は検証され、コマンドナビゲーションはデスクトップのブレークポイント内に収まります。
+- 拠点アップロードのグリッドとラベルは狭い画面ではみ出さなくなり、保管グリッドはスマートフォンの画面に収まります。
+- 7タブのギルドナビゲーションは幅に収まり、シーズンのブラウザテスト用データはCIのシャードと再試行の間で分離されます。
+
+- 変更履歴の件数は、リリースの更新と個々の変更を区別するため、バージョン2は1件の更新として表示されます。選択した文字はコピーしやすい青いハイライトで表示します。
+- 共有のObsidian、Sand、SpiceのCSSカラー変数を復元し、主要ボタン、フォーカスリング、機能のスタイルが意図した色になるようにしました。
+- ヘッダーの操作部とブランド表示が、使いやすいタッチ領域を保ちつつ狭い画面に対応します。ナビゲーションは横にはみ出さず狭い画面に対応します。
+- IPv6アドレスで書かれたRedis Clusterのノード一覧が、誤ったホストとポートで読み取られる問題を修正しました。
+- パスワードログインの再確認中のDiscordの停止やレート制限を、Discord接続の取り消しとして扱わなくなりました。
+- マーケットの読み込みグリッドは、ページ全体を画面より広げず、モバイルの作業領域内でスクロールするようになりました。
+- チャットの配信更新は、既存のRedis StreamのIDを追加しようとしなくなりました。期限付きの別の配信状態レコードを履歴に重ねるため、状態の変化が保存済みメッセージと衝突したり、永久に保留になったりしません。
+- ブラウザのネットワーク障害や送信確認の喪失は、確定した失敗として報告せず、`Unconfirmed`のままになります。不確実な送信は自動で再試行せず、意図的な状態確認では元の冪等キーを再利用します。
+- 同じチャットメッセージへの再試行や同時リクエストで、別の送信処理が始まらなくなりました。再配信された受信イベントは、ライブ通知の前にアトミックに重複を除去します。
+- SSEの整合処理は、未確定の配信状態を更新し、古いイベントが新しい状態を上書きするのを防ぎ、履歴の読み込み前に購読し、クライアントが離れるとリスナーを解除します。Pub/Subの通知を取りこぼした場合も、Streamが永続的な復旧元です。
+- 無効、期限切れ、宛先違いのStreamレコードは、履歴と整合処理の読み取りで拒否し、ページ送りのカーソルはそれらを越えて進みます。以前の宛先の遅れたイベントが、新しく選んだ会話に混入することはありません。
+- 受信ワーカーは、既存のゲームブローカーが許可しない独自のデッドレター交換を宣言しようとして失敗しなくなりました。送信エンベロープ、大文字小文字を区別する正確なルーティングキー、AMQPプロパティは、参照ボットと互換のままです。
+- 認証済みのプロフィール画像は、Redisの保存や画像の読み込みが使えない場合、ナビゲーション、プロフィール、チャットで壊れた画像ではなく一貫した頭文字表示になります。
+
+### Security
+
+- フレーム内表示が許可されるのはポーカーのActivityページのみで、Discordからのみです。その他のページはすべてフレーム化できません。Activityのサインインは、メンバーロールとActivityインスタンスをDiscordで検証します。
+- シーズンの進捗、受取、配達は正規のポーンとコントローラーのIDに紐付け、アトミックなCASレコードを使い、クライアントが提供する証拠、金額、受取人は一切受け付けません。
+- Discordアダプターのトークンは、ConsoleのAPIキーとは別で、特権のConsole通信にはHTTPSかループバックが必要です。
+- モデレーター、イベントレビュー担当、バックアップ閲覧のロールは、現在のDiscordギルドの所属に対して個別に検証し、確認できなければ拒否します。ケースの証拠、イベントの審査、バックアップの証拠は、ギルドリーダー、管理者、互いの権限を引き継ぎません。
+
+- Discordサーバーを退出した、または必要なロールを失ったメンバーは、30分以内にサインアウトされるようになりました。Discordに接続できない場合、セッションは最後の確認成功から最大6時間有効です。
+- パスワードでのサインインは、毎回Discordのギルドとロールを再確認します。パスワードはscryptでハッシュ化し、Discordのリフレッシュトークンは保存前に暗号化し、Discordで認証されたメールのみをアカウントに紐付けられます。
+- パスワードでのサインインは、メールごと、接続ごと、メールと接続の組ごとに制限されます。
+- レート制限は、リバースプロキシが`X-Forwarded-For`に追加したアドレスのみを信頼するため、偽造ヘッダーで別の制限枠を選べなくなりました。`TRUSTED_PROXY_COUNT`にダッシュボードの手前のプロキシ数を設定してください（既定1、直接公開している場合は0）。
+- アップロードは受信中にサイズを数え、画像はファイル名ではなく内容で判別し、新しい変更リクエストはすべてダッシュボード自体からのものかを確認します。
+- Discordの告知リクエストは、自動メンションを無効にし、固定のHTTPSのDiscord APIオリジンを使い、リダイレクトを拒否し、設定されたチャンネルがダッシュボードのDiscordギルドに属することを確認します。ボットトークンや提供元の生のエラーは、ブラウザや告知プレビューに入りません。
+- ギルド設定、名簿の変更、申請の判断には、再認証された連携キャラクターのリーダー権限が必要です。審査のリース、世代の確認、冪等性により、同時の判断や再申請を保護し、非公開の会話は対象の参加者に限定されます。
+- チャットの履歴、送信、SSEの各エンドポイントは、それぞれセッションと設定済みの宛先を必要とします。送信は同一オリジンの確認、本文の上限、メンバーごと・宛先ごとのレート制限を適用し、チャット内容はテキストとして描画します。
+- RabbitMQの証明書チェーンとホスト名の検証は有効のままです。インラインのPEMはファイルパスより優先し、不正な証明書、不完全なクライアントID、互換性のない鍵は、証明書の内容、秘密鍵、パスワード、認証情報を含む接続URLを記録せずに安全に失敗します。
+- アバターのダウンロードは、固定のHTTPSのDiscordエンドポイントを使い、リダイレクトなし、セッション認証情報の転送なし、5秒のタイムアウト、厳格なPNG確認、画像サイズの上限を適用します。認証済みのキャッシュミスにはメンバーごとと環境全体の制限があり、同時ダウンロード数にも上限があります。
+- ブラウザのContent Security Policyは、DiscordのCDNを画像の読み込み元として許可しなくなりました。プロフィール画像の応答は非公開、保存なしで、`nosniff`で保護し、同一オリジンでの利用に限定します。
+- セキュリティ監査イベントは秘匿化して上限を設け、セッションの索引は生のセッショントークンを公開せずに失効に対応します。ワークフローの権限、アクションのバージョン固定、リリース元の確認により、特権の自動化を信頼できるリリース経路に限定します。
+- カジノのルートは、ウォレットの所有者をセッションから判定し、未公開のゲーム状態はサーバーに保持します。不確実な通貨の調整は自動で繰り返さず、不確実な送金は隔離します。
+- 公開ホストで`DUNE_API_URL`が素のHTTPを使う場合、ConsoleのAPIキーが暗号化されずに送られるため、起動時に警告します。Poker Activityのサインインは、アドレスだけでなくActivityごとにも制限するため、Discordのプロキシの背後のプレイヤーが小さな枠を共有することはありません。2026-11-26の公開前監査は`docs/security/audit-2026-11-26.md`にあります。
+
+### Privacy
+
+- マーケットプレイスの所有権は、アカウントIDを出品の所有者キーとして公開せず、不透明な公開者キーを使います。
+- メールアドレスはサーバーに保持され、ブラウザに送られることはありません。
+- プロフィール画像の読み込みで、メンバーのブラウザがDiscordのCDNに直接接続することはなくなりました。ダッシュボードのサーバーが不足する画像をキャッシュ用に一度だけダウンロードし、保持している間は以降のリクエストをRedisから配信します。
+- 保留中、失敗、不確実なダッシュボードのチャット内容は、共有の履歴とSSEから除外します。最終的な失敗は送信者の開いている会話内にのみ残り、通知を閉じても削除や再試行のリクエストは送られません。冪等性と整合のため、上限付きの内部記録が残ります。
+- チャットの運用ログ、ヘルスチェック、指標には、メッセージ本文やブローカーの認証情報は含まれません。インラインのTLS秘密鍵が一時的な証明書ファイルに書き出されることはありません。
+- コミュニティイベントの下書きは、メンバー向けページと読み取りAPIから除外されます。Discordボットのトークンはサーバー側に保持されます。
+
+### Removed
+
+- ダッシュボードはDiscordに変更履歴を投稿しなくなりました。Arrakis Controlボットが唯一の変更履歴の投稿者で、`/api/v2/changelog`を読み取ります。`CHANGELOG_CHANNEL_ID`と`CHANGELOG_AUTO_ANNOUNCE`は削除しました。コミュニティイベントの告知は変わりません。
+- Overlandマップのページ、ナビゲーション項目、画像：Consoleはその地点情報もライブ位置も報告しないためです。
+- 管理者ワークスペース、管理者API、関連する設定、手動の照合インターフェース。復旧と不確実な結果の隔離は、範囲を限定したサーバー側ワーカーが行います。
+- ツール固有のプロジェクトガイドとその検証。コーディングエージェント向けの共有の指示は`AGENTS.md`にあります。
+- Moreナビゲーションメニュー、ツールごとのエージェントルールフォルダー（Cursor、Windsurf、Cline、Roo、Continue、Codex、Copilot）、Codex、Kimi、Geminiの付随ファイル、廃止された`CONSOLE_*`、`ADMIN_CONSOLE_API_KEY`、`ADAPTER_TOKEN`の各変数。
+
+- ルートのDockerビルド、Compose、ignoreファイル、コンテナのエントリポイントスクリプト、独自のアプリケーションイメージ。リリースは標準のPterodactyl Node.jsランタイムを使い、任意のチャットは、追加の必須プロセスマネージャーなしで既存のNode.jsランチャーから起動します。
+- 上部バーの下にあった2段目のナビゲーション行。
+- 季節のカレンダーテーマと、Announcifyのお知らせウィジェット。
+- Discordのリンクプレビューカードのモジュール。標準のページメタデータに置き換えました。
+- `?view=`で切り替える単一ページのポータル。独自のアドレスを持つ個別のページに置き換えました。
+- 公開チャット画面から、技術的なブローカー名とルーティングキーを削除しました。失敗した送信は共有の会話項目として残らず、自動再送の操作も提示しません。
+- 変更履歴のWebhook配信とそのURL設定は、共有のDiscordボットトークンと設定済みのチャンネルIDに置き換えました。既存のWebhookによる投稿を、ボットが引き継いだり編集したりはしません。
+- カジノのデモクレジットと補充の機能を削除しました。Exchangeは実際のSolarisと、サーバー側の明示的な有効化ゲートを使います。
+
+### Upgrade Notes
+
+- `MODERATOR_DISCORD_ROLE_IDS`はモデレーターのケースワークスペース専用に、`EVENT_REVIEWER_DISCORD_ROLE_IDS`はイベント提出の審査と判定用に、別々に設定してください。どちらも現在のDiscordギルドロールの検証が必要で、他の権限は付与しません。
+- `BACKUP_VIEWER_DISCORD_ROLE_IDS`に、バックアップ状況の閲覧を許可する別のDiscordロールを設定し、Consoleキーに`backups:read`スコープを付与してください。設定したDiscordボットがギルドメンバーを読み取れる必要があります。
+- `AUTH_SECRET`に32文字以上のランダムな文字列を設定してください。本番環境では必須です。
+- Discordの開発者ポータルで、OAuth2のリダイレクトURIを`<APP_URL>/api/auth/callback/discord`に変更してください。
+- ダッシュボードを停止した状態で、`npm run redis:rekey`で試行実行し、`npm run redis:rekey -- --apply`で既存のRedisキーの名前を変更してから、バージョン2を起動してください。データのクラスターへの移行はその後に行ってください。
+- アップグレード後、全員が一度だけ再度サインインを求められます。
+- Discordの告知を有効にするには、サーバー専用の`DISCORD_BOT_TOKEN`、`CHANGELOG_CHANNEL_ID`、`COMMUNITY_EVENTS_CHANNEL_ID`を設定してください。既存のメインボットを再利用でき、追加のボットプロセスやGatewayセッションは不要です。廃止された`CHANGELOG_WEBHOOK_URL`設定は削除してください。任意で`CHANGELOG_AUTO_ANNOUNCE=true`を設定できます。最初の実行では、古いリリースを再送せず、現在のリリースを基準として記録します。
+- 設定したテキストまたはアナウンスチャンネルで、ボットにView Channel、Send Messages、Read Message Historyの権限を与えてください。両チャンネルは`DISCORD_GUILD_ID`に属している必要があり、公開HTTPSの`APP_URL`が告知のリンクに使われます。トークンはGitやログに含めず、Pterodactylのeggを使う場合は非表示のシークレット設定から入力してください。
+- すべての安定版リリースは、すぐに使えるPterodactylのegg（`egg-arrakis-control-dashboard.json`）をGitHub Releaseに添付するようになりました。eggは最新リリースをダウンロードして`/home/container`でビルドし、ホストが`SERVER_PORT`を指定します。
+- Node.js 22以降を使用してください。`npm run build`でビルドし、`npm start`で起動します。`npm run dev`は引き続き開発用ランチャーです。Dockerは不要です。
+- 公開済みのマーケットプレイス出品を保持する前に、`OWNER_KEY_SECRET`を他の認証情報とは別の固定値にしてください。既存の所有者キーを変更する前に`npm run marketplace:rekey`と移行ガイドを確認してください。旧キーは移行するまで引き続き受け付けます。
+- Live Chatを有効にするには、`CHAT_ENABLED=true`、`RABBITMQ_URL`、`CHAT_BRIDGE_FUNCOM_ID`と、大文字小文字を区別する正確なマップキーの`CHAT_SERVERS`を設定してください。ランチャーがワーカーを自動で起動します。`npm run chat:bridge`は単独の診断コマンドで、監視下のワーカーと同時に実行しないでください。
+- チャット用のブローカーアカウントには、既存の`chat.map`交換と、ブローカーが生成する`amq.gen-*`キュー、バインディング、送信の権限が必要です。`CHAT_BRIDGE_QUEUE`は互換性のためだけに残され無視されます。ダッシュボード用の名前付きデッドレターリソースを作成する必要はありません。
+- RabbitMQのTLSでは、`amqps://`と、インラインの`RABBITMQ_TLS_CA`、任意の組の`RABBITMQ_TLS_CERT`と`RABBITMQ_TLS_KEY`、またはそれらの`_PATH`版を使ってください。`RABBITMQ_CA_FILE`は旧式のCAファイルの代替として残っています。発行元CA、または明示的に信頼した自己署名のサーバー証明書を信頼してください。サーバー証明書はクライアントIDではありません。証明書に一致するホスト名を使い、検証は有効にしたままにしてください。
+- Discordの帰属表示を有効にするには、`CHAT_DISCORD_BOT_FUNCOM_ID`に信頼できる中継ボットの正確なFuncom IDのみを設定してください。`#`を含む環境変数の値は引用符で囲んでください。Redisが既存のアバターキャッシュを自動で提供するため、画像ディレクトリや新しいアバターの環境設定は不要です。
+- 既存のRedisのチャット履歴は、保持されている間はダッシュボードを再起動しても残りますが、RabbitMQの排他的な受信キューはオフライン中の未処理分を蓄積しません。ダッシュボードのコンシューマーが接続していない間に送られたメッセージは、事前に保存されていない限りRedisから復元できません。パブリッシャー確認はゲーム内に配信された証明ではありません。
+- コミュニティイベントは、Redisストアごとに最初の大会を一度だけ初期化し、編集内容は再起動後も保持します。公開イベントは、起動時と保存後にDiscordの自動告知の対象になります。本番でこの動作を有効にする前に、ボットとチャンネルを設定してください。
+- お使いの環境で送金と照合の流れが独自に検証されるまで、`CASINO_SOLARIS_ENABLED=false`のままにしてください。実際の賭けを有効にする前に`CASINO_MAX_WAGER`と`CASINO_MAX_PAYOUT`を確認してください。デモ通貨への切り替えはありません。
+- これらのノートは実装されたコードを説明するもので、すべての連携が本番で検証済みであるという主張ではありません。ゲームへの実際の配信、使い捨ての単体・Cluster Redisスクリプト、Discordチャンネルの権限、実際のSolaris送金には、それぞれの環境での確認が必要です。残る制限については、`docs/`の機能ガイドと進行ガイドをご覧ください。
