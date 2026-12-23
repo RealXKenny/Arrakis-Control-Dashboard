@@ -9,6 +9,7 @@
 - **Deutsche Versionshinweise**: Die Hinweise zu 3.0.3 sind jetzt auf Deutsch. Vorher zeigten sie den englischen Text.
 - **Wirtschaftsübersicht**: Abstand zwischen den Kennzahlen und den zwei Tabellen darunter.
 - **Weihnachtsschlitten**: neu gezeichnet, mit dem Weihnachtsmann, einem Geschenkesack und drei galoppierenden Rentieren.
+- **Diagramme**: Mit Maus, Fingertipp oder Pfeiltasten einen Punkt wählen und seinen Wert ablesen.
 
 ## [3.0.3] - 2026-12-23
 

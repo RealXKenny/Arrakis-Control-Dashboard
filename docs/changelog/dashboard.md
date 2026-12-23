@@ -9,6 +9,7 @@ All notable changes to Arrakis Control Dashboard are documented here.
 - **German release notes**: the 3.0.3 notes are now written in German. They showed the English text.
 - **Economy overview**: space between the figures and the two tables below them.
 - **Santa's sleigh**: redrawn with Santa, a sack of presents and three galloping reindeer.
+- **Graphs**: hover, tap or use the arrow keys to pick a point and read its value.
 
 ## [3.0.3] - 2026-12-23
 
