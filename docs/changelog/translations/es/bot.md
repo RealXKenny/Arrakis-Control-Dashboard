@@ -2,6 +2,37 @@
 
 <!-- Traducción de docs/changelog/bot.md. Mismas secciones y mismo número de puntos que el original; si no, la traducción no se usa. -->
 
+## [3.0.3] - 2026-12-23
+
+### Added
+
+- Announcements sent from the dashboard can carry up to 4 pictures, GIFs or videos.
+- Welcome panel: set `WELCOME_PANEL_CHANNEL_ID` and the bot keeps it up to date, with a Translate button.
+- The bot has its own set of desert emoji and uses them in its panels and buttons. It uploads any that are missing when it starts.
+- Live bounty board: set `BOUNTY_BOARD_CHANNEL_ID` for one message that lists every active bounty with its target, reward and poster. Needs dashboard 3.0.3.
+
+### Changed
+
+- Restarts no longer edit panels that already show the right information.
+- Updates now refresh the Pterodactyl egg when its description has no release number or an older one.
+- The Translate buttons use your Discord language when the bot language is set to English, instead of saying the post is already English.
+- **Before updating:** the RabbitMQ certificates no longer ship with the bot. If `RABBITMQ_CA_FILE` points into `certificates/`, upload your own copy (for example `rabbitmq-ca.pem`) and point the setting at it first.
+- Quieter console: a healthy `METRICS` line every 6 hours, single rate limits no longer warn, and repeated chat bridge and Console warnings print once.
+- Text messages from the bot, including command replies, notices and direct messages, now appear in one shared panel style.
+- Twitch live alerts are panels with a preview and a Watch button. `TWITCH_CHANNELS=all` or an empty list announces every Dune: Awakening stream; a list announces only those channels while they play it.
+- Panel artwork is redrawn as desert scenes with dunes, moons and drifting spice.
+- The FAQ's first step now points to the welcome channel.
+
+### Fixed
+
+- The "Players online" channel is no longer renamed by both the stat counters and the live player count, which made its icon flip and filled the audit log.
+- Accept and Decline on a `/duel` challenge could fail with "Unknown interaction", and other buttons could be answered twice.
+- Guild roster posts were not posted when the bot started.
+- Link reminders could not be sent.
+- A button press that Discord had already dropped was logged as an error.
+- The Discord invite link was replaced with the current one.
+- The dashboard changelog synchronization now includes the translation files, so its pull request can pass.
+
 ## [3.0.2] - 2026-12-23
 
 ### Changed
