@@ -6,6 +6,7 @@
 
 - **German release notes**: the 3.0.3 notes are now written in German. They showed the English text.
 - **Economy overview**: space between the figures and the two tables below them.
+- **Santa's sleigh**: redrawn with Santa, a sack of presents and three galloping reindeer.
 
 ## Patch Notes v3.0.3
 
