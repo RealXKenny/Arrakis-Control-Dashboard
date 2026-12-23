@@ -1740,3 +1740,19 @@
     min-height: 44px;
   }
 }
+
+/*
+ * The sidebar holds more cards than its height when a short window or staff tools add up: it scrolls, no card is
+ * squeezed, and the layer card keeps enough room to toggle layers.
+ */
+.mapSidebar {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+}
+.mapSidebar > * {
+  flex: none;
+}
+.mapSidebar > .layersCard {
+  flex: 1 0 420px;
+}
