@@ -28,6 +28,7 @@
 - **Builds, loans, tournaments and clips**: four new community pages, shared with Discord.
 - **Game achievements**: the bot can show a member their dungeon runs and specialization levels.
 - **Your week**: one page with what you finished and what is coming up.
+- **Resource report**: the bot can record its memory, processor and disk use to plan hosting.
 - **Season recap**: your level, points and rewards once a season ends.
 - **`/unwrapped`**: the bot can show a member their own year.
 - **Streaming now**: see which community members are live on Twitch.
@@ -398,6 +399,7 @@
 - **Números do bot nos painéis da staff**: com o bot 2.0.24, o **painel de Moderador** mostra tickets do Discord abertos e não assumidos, tickets por dia e por categoria, o tempo mediano para fechar um, capturas do honeypot e candidaturas à staff aguardando. O **painel de Admin** mostra membros do Discord e quantos estão online, mensagens arquivadas por dia, tickets abertos, sugestões, sorteios em andamento, membros com níveis, lembretes pendentes e salas de voz privadas. O bot envia só números, a cada 5 minutos, para a nova rota da API do bot `POST /api/v1/bot/stats` (o mesmo `BOT_API_TOKEN` do seu check-in). Um painel avisa quando o bot ainda não os enviou ou parou.
 - **Game achievements**: the bot can show a member their dungeon runs and specialization levels.
 - **Your week**: one page with what you finished and what is coming up.
+- **Resource report**: the bot can record its memory, processor and disk use to plan hosting.
 - **Season recap**: your level, points and rewards once a season ends.
 - **`/unwrapped`**: the bot can show a member their own year.
 - **Streaming now**: see which community members are live on Twitch.
@@ -407,6 +409,7 @@
 - **Alertas de preço do mercado por DM no Discord**: os alertas de preço da lista de observação do **Market planner** não esperam mais você conferir os anúncios. O painel verifica a cada 10 minutos, mais ou menos, o menor preço pedido de cada item observado, e quando ele cai até seu alerta baixo ou sobe até seu alerta alto, o bot do Discord manda uma DM com o item, o preço e seu alerta. Cada cruzamento envia uma DM (o preço precisa voltar para dentro da sua faixa antes do próximo) e o tempo de espera da observação continua valendo. Desmarque **Send me a Discord DM when a watched price crosses my alert** na lista de observação para desligá-los.
 - **Game achievements**: the bot can show a member their dungeon runs and specialization levels.
 - **Your week**: one page with what you finished and what is coming up.
+- **Resource report**: the bot can record its memory, processor and disk use to plan hosting.
 - **Season recap**: your level, points and rewards once a season ends.
 - **`/unwrapped`**: the bot can show a member their own year.
 - **Streaming now**: see which community members are live on Twitch.

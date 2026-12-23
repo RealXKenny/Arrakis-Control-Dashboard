@@ -26,6 +26,7 @@
 - **Builds, loans, tournaments and clips**: four new community pages, shared with Discord.
 - **Game achievements**: the bot can show a member their dungeon runs and specialization levels.
 - **Your week**: one page with what you finished and what is coming up.
+- **Resource report**: the bot can record its memory, processor and disk use to plan hosting.
 - **Season recap**: your level, points and rewards once a season ends.
 - **`/unwrapped`**: the bot can show a member their own year.
 - **Streaming now**: see which community members are live on Twitch.

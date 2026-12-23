@@ -28,6 +28,7 @@
 - **Builds, loans, tournaments and clips**: four new community pages, shared with Discord.
 - **Game achievements**: the bot can show a member their dungeon runs and specialization levels.
 - **Your week**: one page with what you finished and what is coming up.
+- **Resource report**: the bot can record its memory, processor and disk use to plan hosting.
 - **Season recap**: your level, points and rewards once a season ends.
 - **`/unwrapped`**: the bot can show a member their own year.
 - **Streaming now**: see which community members are live on Twitch.
@@ -398,6 +399,7 @@
 - **スタッフダッシュボードにボットの数値**: ボット2.0.24では、**モデレーターダッシュボード**に未解決・未担当のDiscordチケット、1日あたり・カテゴリ別のチケット、クローズまでの時間の中央値、ハニーポットの検出数、保留中のスタッフ応募が表示されます。**管理者ダッシュボード**には、Discordメンバー数とオンライン数、1日あたりのアーカイブされたメッセージ、未解決のチケット、提案、開催中のギブアウェイ、レベルを持つメンバー、保留中のリマインダー、プライベートボイスルームが表示されます。ボットは数値だけを5分ごとに新しいボットAPIルート `POST /api/v1/bot/stats`（チェックインと同じ `BOT_API_TOKEN`）に送ります。ボットがまだ送っていない、または送信が止まった場合はパネルに表示されます。
 - **Game achievements**: the bot can show a member their dungeon runs and specialization levels.
 - **Your week**: one page with what you finished and what is coming up.
+- **Resource report**: the bot can record its memory, processor and disk use to plan hosting.
 - **Season recap**: your level, points and rewards once a season ends.
 - **`/unwrapped`**: the bot can show a member their own year.
 - **Streaming now**: see which community members are live on Twitch.
@@ -407,6 +409,7 @@
 - **DiscordのDMでマーケット価格アラート**: **Market planner** のウォッチリストの価格アラートは、出品を確認するまで待たなくなりました。ダッシュボードは約10分ごとに監視中の各アイテムの最安出品価格をチェックし、下限アラートまで下がるか上限アラートまで上がると、Discordボットがアイテム、価格、アラートを1通のDMで知らせます。境界を越えるごとに1通（次の前に価格が範囲内に戻る必要があります）で、ウォッチのクールダウンも引き続き適用されます。オフにするには、ウォッチリストで **Send me a Discord DM when a watched price crosses my alert** のチェックを外します。
 - **Game achievements**: the bot can show a member their dungeon runs and specialization levels.
 - **Your week**: one page with what you finished and what is coming up.
+- **Resource report**: the bot can record its memory, processor and disk use to plan hosting.
 - **Season recap**: your level, points and rewards once a season ends.
 - **`/unwrapped`**: the bot can show a member their own year.
 - **Streaming now**: see which community members are live on Twitch.

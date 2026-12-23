@@ -1245,11 +1245,12 @@
       "project": "bot",
       "number": 234,
       "title": "Resource report",
-      "status": "planned",
+      "status": "released",
       "target": "2027-11",
       "summary": "A report of the memory, processor and storage the bot uses over time, to plan hosting.",
       "area": "infrastructure",
-      "kind": "feature"
+      "kind": "feature",
+      "version": "3.0.2"
     },
     {
       "id": "89191c0a",
