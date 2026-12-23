@@ -5626,6 +5626,12 @@
     "Take job": "引き受ける",
     "Release job": "手放す",
     "Cancel job": "依頼を取り消す",
-    "Unable to load the jobs board.": "依頼掲示板を読み込めません。"
+    "Unable to load the jobs board.": "依頼掲示板を読み込めません。",
+    "Records": "記録",
+    "Biggest Solaris gain in a week": "1週間の最大Solaris獲得",
+    "Most dungeon runs in a week": "1週間の最多ダンジョン周回",
+    "Arrakis Control anniversary": "Arrakis Control 記念日",
+    "Thank you for another year on Arrakis. See your year in Unwrapped.": "アラキスでの一年をありがとう。Unwrappedで振り返りましょう。",
+    "Unwrapped": "Unwrapped"
   }
 }

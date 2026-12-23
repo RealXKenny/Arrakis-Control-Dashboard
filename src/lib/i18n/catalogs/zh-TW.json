@@ -5626,6 +5626,12 @@
     "Take job": "接取",
     "Release job": "放棄",
     "Cancel job": "取消任務",
-    "Unable to load the jobs board.": "無法載入任務板。"
+    "Unable to load the jobs board.": "無法載入任務板。",
+    "Records": "紀錄",
+    "Biggest Solaris gain in a week": "單週最多 Solaris 收益",
+    "Most dungeon runs in a week": "單週最多地城次數",
+    "Arrakis Control anniversary": "Arrakis Control 週年",
+    "Thank you for another year on Arrakis. See your year in Unwrapped.": "感謝在厄拉科斯又一年。在 Unwrapped 中回顧你的一年。",
+    "Unwrapped": "Unwrapped"
   }
 }

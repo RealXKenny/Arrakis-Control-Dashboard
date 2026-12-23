@@ -185,6 +185,10 @@ const serverEnvSchema = z.object({
    * The site's Christmas look (lights along the top bar, falling snow, festive accents). `auto` shows it from December 1 to January 1
    * (Eastern Time); `on` and `off` force it.
    */
+  ANNIVERSARY_DATE: z
+    .string()
+    .regex(/^\d{4}-\d{2}-\d{2}$/)
+    .optional(),
   HOLIDAY_THEME: z.enum(['auto', 'on', 'off', 'christmas', 'new-year']).default('auto'),
   /**
    * First-visit tour (#121): `on` opens the dashboard tour once for every signed-in member who has not finished or

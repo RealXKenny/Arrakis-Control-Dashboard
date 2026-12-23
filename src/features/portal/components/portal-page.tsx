@@ -15,6 +15,9 @@ import { requestLocale } from '../../language/server/locale';
 import { PortalQuickActions } from './quick-actions';
 import { PortalLiveRefresh } from './portal-live-refresh';
 import { NewYearFireworks } from './new-year-fireworks';
+import { anniversaryYears } from '../../holiday/anniversary';
+import { Notice } from '../../../components/ui/page-header';
+import { Phrase } from '../../../lib/i18n/context';
 import { resolveActivity, type ResolvedActivity } from '../../activity-views/server/resolve';
 import { ActivityBar } from '../../activity-views/components/activity-bar';
 import { PinnedGoals } from '../../progression/components/pinned-goals';
@@ -43,6 +46,14 @@ export default async function PortalPage({
   const reads = startPortalReads(session, map);
   return (
     <>
+      {anniversaryYears(process.env.ANNIVERSARY_DATE) > 0 && (
+        <Notice title="Arrakis Control anniversary" tone="info">
+          <Phrase>{'Thank you for another year on Arrakis. See your year in Unwrapped.'}</Phrase>{' '}
+          <Link href="/unwrapped" className="underline">
+            <Phrase>{'Unwrapped'}</Phrase>
+          </Link>
+        </Notice>
+      )}
       <Suspense fallback={<HeroOutline />}>
         <PortalHeader reads={reads} session={session} activity={activity} map={map} />
       </Suspense>

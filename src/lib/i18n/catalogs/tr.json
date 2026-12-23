@@ -5626,6 +5626,12 @@
     "Take job": "İşi al",
     "Release job": "Bırak",
     "Cancel job": "İşi iptal et",
-    "Unable to load the jobs board.": "İş panosu yüklenemedi."
+    "Unable to load the jobs board.": "İş panosu yüklenemedi.",
+    "Records": "Rekorlar",
+    "Biggest Solaris gain in a week": "Bir haftada en büyük Solaris kazancı",
+    "Most dungeon runs in a week": "Bir haftada en çok zindan turu",
+    "Arrakis Control anniversary": "Arrakis Control yıl dönümü",
+    "Thank you for another year on Arrakis. See your year in Unwrapped.": "Arrakis’te bir yıl daha için teşekkürler. Yılını Unwrapped’da gör.",
+    "Unwrapped": "Unwrapped"
   }
 }

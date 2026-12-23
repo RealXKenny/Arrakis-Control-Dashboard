@@ -9949,4 +9949,18 @@ export const PAGE_ROWS: ReadonlyArray<readonly [en: string, de: string, fr: stri
     'Die Auftragsbörse konnte nicht geladen werden.',
     'Impossible de charger le tableau des tâches.',
   ],
+  ['Records', 'Rekorde', 'Records'],
+  [
+    'Biggest Solaris gain in a week',
+    'Größter Solaris-Zuwachs in einer Woche',
+    'Plus gros gain de Solaris en une semaine',
+  ],
+  ['Most dungeon runs in a week', 'Die meisten Dungeon-Läufe in einer Woche', 'Plus de donjons en une semaine'],
+  ['Arrakis Control anniversary', 'Arrakis-Control-Jubiläum', 'Anniversaire d’Arrakis Control'],
+  [
+    'Thank you for another year on Arrakis. See your year in Unwrapped.',
+    'Danke für ein weiteres Jahr auf Arrakis. Sieh dein Jahr in Unwrapped.',
+    'Merci pour une année de plus sur Arrakis. Revivez-la dans Unwrapped.',
+  ],
+  ['Unwrapped', 'Unwrapped', 'Unwrapped'],
 ];

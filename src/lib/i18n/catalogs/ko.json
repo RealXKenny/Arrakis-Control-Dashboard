@@ -5626,6 +5626,12 @@
     "Take job": "맡기",
     "Release job": "내려놓기",
     "Cancel job": "일 취소",
-    "Unable to load the jobs board.": "일감 게시판을 불러올 수 없습니다."
+    "Unable to load the jobs board.": "일감 게시판을 불러올 수 없습니다.",
+    "Records": "기록",
+    "Biggest Solaris gain in a week": "한 주 최대 Solaris 획득",
+    "Most dungeon runs in a week": "한 주 최다 던전 완주",
+    "Arrakis Control anniversary": "Arrakis Control 기념일",
+    "Thank you for another year on Arrakis. See your year in Unwrapped.": "아라키스에서의 한 해에 감사합니다. Unwrapped에서 돌아보세요.",
+    "Unwrapped": "Unwrapped"
   }
 }

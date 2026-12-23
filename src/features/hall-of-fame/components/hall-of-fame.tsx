@@ -2,7 +2,7 @@
 import { Phrase, usePhrase } from '../../../lib/i18n/context';
 import { Card } from '../../../components/ui/card';
 import { StatePanel } from '../../../components/ui/state-panel';
-import type { HallChampion, HallOfFame as HallOfFameData, HallWinner } from '../model';
+import { weekRecords, type HallChampion, HallOfFame as HallOfFameData, HallWinner } from '../model';
 
 const label = 'font-mono text-[0.6875rem] uppercase tracking-widest text-sand-400';
 const MEDALS = ['🥇', '🥈', '🥉'];
@@ -110,6 +110,7 @@ export function HallOfFame({ hall }: { hall: HallOfFameData | null }) {
         <Phrase>{'Weekly winners appear here once a weekly race closes with at least one entry.'}</Phrase>
       </StatePanel>
     );
+  const records = weekRecords(hall.weeks);
   return (
     <>
       <section aria-label={trPhrase('Most weekly wins')} className="mb-6">
@@ -120,6 +121,33 @@ export function HallOfFame({ hall }: { hall: HallOfFameData | null }) {
           <Champions title="Solaris race" champions={hall.champions.solaris} />
           <Champions title="Dungeon runs race" champions={hall.champions.dungeons} />
         </div>
+      </section>
+      <section aria-label={trPhrase('Records')} className="mb-6">
+        <h2 className="mb-3 text-lg font-semibold text-sand-50">
+          <Phrase>{'Records'}</Phrase>
+        </h2>
+        <dl className="grid gap-3 md:grid-cols-2">
+          {records.gain && (
+            <Card as="div" className="ui-card p-4">
+              <dt className={label}>
+                <Phrase>{'Biggest Solaris gain in a week'}</Phrase>
+              </dt>
+              <dd className="mt-2 text-sm text-sand-50">
+                <Name name={records.gain.name} /> · +{digits(records.gain.value)} Solaris
+              </dd>
+            </Card>
+          )}
+          {records.runs && (
+            <Card as="div" className="ui-card p-4">
+              <dt className={label}>
+                <Phrase>{'Most dungeon runs in a week'}</Phrase>
+              </dt>
+              <dd className="mt-2 text-sm text-sand-50">
+                <Name name={records.runs.name} /> · {records.runs.value} <Phrase>{'runs'}</Phrase>
+              </dd>
+            </Card>
+          )}
+        </dl>
       </section>
       <section aria-label={trPhrase('Past weeks')}>
         <h2 className="mb-3 text-lg font-semibold text-sand-50">

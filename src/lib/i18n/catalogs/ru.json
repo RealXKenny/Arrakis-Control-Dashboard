@@ -5626,6 +5626,12 @@
     "Take job": "Взять",
     "Release job": "Освободить",
     "Cancel job": "Отменить задание",
-    "Unable to load the jobs board.": "Не удалось загрузить доску заданий."
+    "Unable to load the jobs board.": "Не удалось загрузить доску заданий.",
+    "Records": "Рекорды",
+    "Biggest Solaris gain in a week": "Самый большой прирост Solaris за неделю",
+    "Most dungeon runs in a week": "Больше всего подземелий за неделю",
+    "Arrakis Control anniversary": "Годовщина Arrakis Control",
+    "Thank you for another year on Arrakis. See your year in Unwrapped.": "Спасибо за ещё один год на Арракисе. Посмотрите свой год в Unwrapped.",
+    "Unwrapped": "Unwrapped"
   }
 }

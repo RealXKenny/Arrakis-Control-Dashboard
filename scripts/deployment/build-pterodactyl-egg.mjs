@@ -913,6 +913,13 @@ function buildEgg() {
         { rules: 'required|string|in:auto,on,off,christmas,new-year' },
       ),
       variable(
+        'Anniversary Date',
+        'Your community start date (YYYY-MM-DD). The portal marks each anniversary for two weeks. Leave empty for no anniversary.',
+        'ANNIVERSARY_DATE',
+        '',
+        { rules: 'nullable|string|max:10' },
+      ),
+      variable(
         'First-visit Tour',
         'Open the dashboard tour once for every member who has not seen it, including members who signed up before it existed. off only stops it opening by itself; the account menu still starts it.',
         'FIRST_VISIT_TOUR',

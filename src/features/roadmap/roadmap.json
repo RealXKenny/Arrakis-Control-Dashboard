@@ -1088,12 +1088,13 @@
       "project": "bot",
       "number": 222,
       "title": "One year",
-      "status": "planned",
+      "status": "released",
       "target": "2027-11",
       "summary": "Mark one year of Arrakis Control with a celebration in Discord that looks back at the community's year.",
       "area": "community",
       "kind": "feature",
-      "related": ["34632f59"]
+      "related": ["34632f59"],
+      "version": "3.0.2"
     },
     {
       "id": "038b0115",
@@ -1125,12 +1126,13 @@
       "project": "bot",
       "number": 225,
       "title": "Records post",
-      "status": "planned",
+      "status": "released",
       "target": "2027-11",
       "summary": "A post of community records, such as the best results on the leaderboards, so achievements are celebrated.",
       "area": "community",
       "kind": "feature",
-      "related": ["f50fde14"]
+      "related": ["f50fde14"],
+      "version": "3.0.2"
     },
     {
       "id": "6833affa",
@@ -2730,12 +2732,13 @@
       "project": "dashboard",
       "number": 306,
       "title": "One year",
-      "status": "planned",
+      "status": "released",
       "target": "2027-11",
       "summary": "Mark one year of Arrakis Control on the dashboard.",
       "area": "community",
       "kind": "feature",
-      "related": ["f4be019e"]
+      "related": ["f4be019e"],
+      "version": "3.0.2"
     },
     {
       "id": "7ca4ec2b",
@@ -2779,12 +2782,13 @@
       "project": "dashboard",
       "number": 310,
       "title": "Records",
-      "status": "planned",
+      "status": "released",
       "target": "2027-11",
       "summary": "Community records on one page.",
       "area": "community",
       "kind": "feature",
-      "related": ["5050b391"]
+      "related": ["5050b391"],
+      "version": "3.0.2"
     },
     {
       "id": "3027c705",

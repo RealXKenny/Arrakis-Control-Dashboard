@@ -5626,6 +5626,12 @@
     "Take job": "Przyjmij",
     "Release job": "Zwolnij",
     "Cancel job": "Anuluj zlecenie",
-    "Unable to load the jobs board.": "Nie można wczytać tablicy zleceń."
+    "Unable to load the jobs board.": "Nie można wczytać tablicy zleceń.",
+    "Records": "Rekordy",
+    "Biggest Solaris gain in a week": "Największy zysk Solaris w tydzień",
+    "Most dungeon runs in a week": "Najwięcej lochów w tydzień",
+    "Arrakis Control anniversary": "Rocznica Arrakis Control",
+    "Thank you for another year on Arrakis. See your year in Unwrapped.": "Dziękujemy za kolejny rok na Arrakis. Zobacz swój rok w Unwrapped.",
+    "Unwrapped": "Unwrapped"
   }
 }

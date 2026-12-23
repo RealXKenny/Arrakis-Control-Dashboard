@@ -18,6 +18,7 @@
 - **Guild export**: download your guild's roster and records as a JSON file from My Guild.
 - **Jobs board**: post contracts and crafting orders, or take one on, from the new Jobs page or `/job` in Discord.
 - **Weekly owner report**: owners get a Monday message about the dashboard's health and resource use.
+- **Records and anniversaries**: the hall of fame shows weekly records, and each anniversary is marked.
 - **Season ranking on the races**: each month's weekly top tens add up to a season table.
 - **Translation coverage**: `npm run translations:coverage` lists page text that no language can translate yet.
 - **Your money records**: Personal data can now download your bank and casino records.

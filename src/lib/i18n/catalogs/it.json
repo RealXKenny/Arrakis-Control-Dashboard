@@ -5626,6 +5626,12 @@
     "Take job": "Accetta lavoro",
     "Release job": "Rilascia lavoro",
     "Cancel job": "Annulla lavoro",
-    "Unable to load the jobs board.": "Impossibile caricare la bacheca."
+    "Unable to load the jobs board.": "Impossibile caricare la bacheca.",
+    "Records": "Record",
+    "Biggest Solaris gain in a week": "Maggior guadagno di Solaris in una settimana",
+    "Most dungeon runs in a week": "Più dungeon in una settimana",
+    "Arrakis Control anniversary": "Anniversario di Arrakis Control",
+    "Thank you for another year on Arrakis. See your year in Unwrapped.": "Grazie per un altro anno su Arrakis. Rivivilo in Unwrapped.",
+    "Unwrapped": "Unwrapped"
   }
 }
