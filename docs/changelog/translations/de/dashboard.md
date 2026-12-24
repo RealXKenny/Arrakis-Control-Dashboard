@@ -2,6 +2,16 @@
 
 <!-- Übersetzung von docs/changelog/dashboard.md. Gleiche Abschnitte und gleich viele Punkte wie das Original, sonst wird die Übersetzung nicht genutzt. -->
 
+## [3.0.5] - 2026-12-24
+
+### Verbesserungen
+
+- **Weihnachtsbäume**: neu gezeichnet als vollere Tannen, die auf dem Schnee stehen.
+
+### Fehlerbehebungen
+
+- **Position der Bäume**: Die Weihnachtsbäume stehen wieder unten rechts.
+
 ## [3.0.4] - 2026-12-23
 
 ### Fixes

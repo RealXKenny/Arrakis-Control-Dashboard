@@ -1,5 +1,15 @@
 # Changelog
 
+## Patch Notes v3.0.5
+
+### Improvements
+
+- **Christmas trees**: redrawn as fuller fir trees that sit on the snow.
+
+### Fixes
+
+- **Tree position**: the Christmas trees are back in the bottom right corner.
+
 ## Patch Notes v3.0.4
 
 ### Fixes

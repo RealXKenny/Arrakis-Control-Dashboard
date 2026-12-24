@@ -2,6 +2,16 @@
 
 <!-- Traducción de docs/changelog/dashboard.md. Mismas secciones y mismo número de puntos que el original; si no, la traducción no se usa. -->
 
+## [3.0.5] - 2026-12-24
+
+### Mejoras
+
+- **Árboles de Navidad**: redibujados como abetos más frondosos asentados sobre la nieve.
+
+### Correcciones
+
+- **Posición de los árboles**: los árboles de Navidad vuelven a la esquina inferior derecha.
+
 ## [3.0.4] - 2026-12-23
 
 ### Fixes

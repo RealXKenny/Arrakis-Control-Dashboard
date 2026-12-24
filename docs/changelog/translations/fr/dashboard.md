@@ -2,6 +2,16 @@
 
 <!-- Traduction de docs/changelog/dashboard.md. Mêmes sections et même nombre de points que l'original, sinon la traduction n'est pas utilisée. -->
 
+## [3.0.5] - 2026-12-24
+
+### Améliorations
+
+- **Sapins de Noël** : redessinés, plus touffus et posés sur la neige.
+
+### Corrections
+
+- **Position des sapins** : ils reviennent dans le coin inférieur droit.
+
 ## [3.0.4] - 2026-12-23
 
 ### Fixes

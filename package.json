@@ -1,6 +1,6 @@
 {
   "name": "arrakis-control-dashboard-v2",
-  "version": "3.0.4",
+  "version": "3.0.5",
   "type": "module",
   "scripts": {
     "demo": "node scripts/demo.mjs",
