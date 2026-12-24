@@ -1,4 +1,4 @@
-.stack {
+.toasts {
   position: fixed;
   z-index: 60;
   top: 84px;
@@ -87,7 +87,7 @@
 }
 
 @media print {
-  .stack {
+  .toasts {
     display: none;
   }
 }

@@ -89,7 +89,7 @@ export function InboxToasts() {
 
   return (
     <div
-      className={styles.stack}
+      className={styles.toasts}
       aria-live="polite"
       onPointerEnter={() => setHeld(true)}
       onPointerLeave={() => setHeld(false)}

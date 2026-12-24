@@ -227,9 +227,11 @@ test('synchronizes other tabs and supports blocked storage without making server
   const api: string[] = [];
   page.on('request', (request) => {
     // The outage banner (#177) polls its own public status route on a timer and when the tab becomes visible again,
-    // which switching back from the other tab can trigger. That poll is not part of changing the appearance.
+    // which switching back from the other tab can trigger. That poll is not part of changing the appearance, and
+    // neither is the inbox look behind the pop-up notifications, which runs eight seconds after a page opens.
     const { pathname } = new URL(request.url());
-    if (pathname.startsWith('/api/') && pathname !== '/api/v2/status/outage') api.push(request.url());
+    const background = pathname === '/api/v2/status/outage' || pathname === '/api/v2/inbox';
+    if (pathname.startsWith('/api/') && !background) api.push(request.url());
   });
   dialog = await open(page);
   await dialog.locator('[data-palette-option="dd-rosewood"]').click();
