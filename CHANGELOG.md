@@ -1,5 +1,16 @@
 # Changelog
 
+## Patch Notes v3.0.5
+
+### Improvements
+
+- **Christmas trees**: redrawn as fuller fir trees that sit on the snow.
+- **Game database log**: the dashboard now says in its log when it connects to the Dune game database.
+
+### Fixes
+
+- **Tree position**: the Christmas trees are back in the bottom right corner.
+
 ## Patch Notes v3.0.4
 
 ### Fixes

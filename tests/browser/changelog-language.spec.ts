@@ -10,7 +10,7 @@ test('changelog shows translated release notes in the reader language', async ({
   await expect(translated.getByRole('heading', { name: 'Verbesserungen', exact: true })).toBeVisible();
   await expect(translated.getByRole('heading', { name: 'Hinweise zum Upgrade', exact: true })).toBeVisible();
   await expect(translated.getByText(/Schnellerer erster Aufruf/)).toBeVisible();
-  await expect(main.locator('#v2\\.0\\.46')).toHaveAttribute('lang', 'de');
+  await expect(main.locator('#v2\\.1\\.0')).toHaveAttribute('lang', 'de');
 
   await page.goto('/changelog?project=bot');
   const bot = page.locator('#main').locator('#v2\\.1\\.1');

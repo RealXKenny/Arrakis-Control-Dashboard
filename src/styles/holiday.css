@@ -242,9 +242,9 @@ html[data-holiday='christmas'] a[href='/advent']::after {
 }
 
 /*
- * Christmas scenery: a little stand of lit pines in the top corner, Santa's sleigh crossing the sky now and then, and
- * a hat on the sidebar's name. Drawn with inline SVG, so still no files and no network. The pines stand under the
- * lights in the top right corner (Kenny, 2026-12-23: at the bottom they covered messages) and stay off phones. Santa flies in
+ * Christmas scenery: a little stand of lit pines in the bottom corner, Santa's sleigh crossing the sky now and then, and
+ * a hat on the sidebar's name. Drawn with inline SVG, so still no files and no network. The pines stand in front of the
+ * cards, on top of the snow bank, and stay off phones, where the bottom bar owns that corner. Santa flies in
  * the top layer, above everything (Kenny, 2026-12-22). Nothing takes a click.
  */
 .holiday-pines {
@@ -255,12 +255,18 @@ html[data-holiday='christmas'] a[href='/advent']::after {
   html[data-holiday='christmas'] .holiday-pines {
     display: block;
     position: fixed;
-    z-index: 2;
-    top: 76px;
-    right: 14px;
-    width: 120px;
-    height: 85px;
+    z-index: 4;
+    right: 8px;
+    /* Standing on top of the snow drift, which lies along the bottom edge. */
+    bottom: 36px;
+    width: 240px;
+    height: 190px;
     pointer-events: none;
+  }
+
+  /* The pines stand in front of the page, so the footer keeps its links and language picker clear of them. */
+  html[data-holiday='christmas'] footer {
+    padding-right: 250px;
   }
 }
 

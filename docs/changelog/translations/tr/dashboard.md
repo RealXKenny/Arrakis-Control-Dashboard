@@ -2,6 +2,17 @@
 
 <!-- docs/changelog/dashboard.md çevirisi. Orijinalle aynı bölümler ve aynı sayıda madde olmalı; yoksa çeviri kullanılmaz. -->
 
+## [3.0.5] - 2026-12-24
+
+### İyileştirmeler
+
+- **Noel ağaçları**: karın üzerinde duran daha gür köknarlar olarak yeniden çizildi.
+- **Oyun veritabanı günlüğü**: panel artık Dune oyun veritabanına bağlandığında bunu günlüğe yazıyor.
+
+### Düzeltmeler
+
+- **Ağaçların yeri**: Noel ağaçları sağ alt köşeye geri döndü.
+
 ## [3.0.4] - 2026-12-23
 
 ### Fixes

@@ -2,6 +2,17 @@
 
 All notable changes to Arrakis Control Dashboard are documented here.
 
+## [3.0.5] - 2026-12-24
+
+### Improvements
+
+- **Christmas trees**: redrawn as fuller fir trees that sit on the snow.
+- **Game database log**: the dashboard now says in its log when it connects to the Dune game database.
+
+### Fixes
+
+- **Tree position**: the Christmas trees are back in the bottom right corner.
+
 ## [3.0.4] - 2026-12-23
 
 ### Fixes

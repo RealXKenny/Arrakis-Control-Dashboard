@@ -2,6 +2,17 @@
 
 <!-- Tradução de docs/changelog/dashboard.md. Mesmas seções e mesmo número de itens do original; caso contrário, a tradução não é usada. -->
 
+## [3.0.5] - 2026-12-24
+
+### Melhorias
+
+- **Árvores de Natal**: redesenhadas como pinheiros mais cheios apoiados na neve.
+- **Log do banco de dados do jogo**: o painel agora informa no log quando se conecta ao banco de dados do Dune.
+
+### Correções
+
+- **Posição das árvores**: as árvores de Natal voltaram ao canto inferior direito.
+
 ## [3.0.4] - 2026-12-23
 
 ### Fixes

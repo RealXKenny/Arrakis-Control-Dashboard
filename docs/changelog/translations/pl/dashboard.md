@@ -2,6 +2,17 @@
 
 <!-- Tłumaczenie docs/changelog/dashboard.md. Te same sekcje i tyle samo punktów co w oryginale, inaczej tłumaczenie nie jest używane. -->
 
+## [3.0.5] - 2026-12-24
+
+### Ulepszenia
+
+- **Choinki**: narysowane od nowa jako gęstsze jodły stojące na śniegu.
+- **Log bazy danych gry**: panel zapisuje teraz w logu, kiedy łączy się z bazą danych Dune.
+
+### Poprawki
+
+- **Położenie choinek**: choinki wróciły do prawego dolnego rogu.
+
 ## [3.0.4] - 2026-12-23
 
 ### Fixes

@@ -2,6 +2,17 @@
 
 <!-- Traduzione di docs/changelog/dashboard.md. Stesse sezioni e stesso numero di punti dell'originale, altrimenti la traduzione non viene usata. -->
 
+## [3.0.5] - 2026-12-24
+
+### Miglioramenti
+
+- **Alberi di Natale**: ridisegnati come abeti più folti che poggiano sulla neve.
+- **Log del database di gioco**: la dashboard ora segnala nel log quando si collega al database di Dune.
+
+### Correzioni
+
+- **Posizione degli alberi**: gli alberi di Natale tornano nell’angolo in basso a destra.
+
 ## [3.0.4] - 2026-12-23
 
 ### Fixes
