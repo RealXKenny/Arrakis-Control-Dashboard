@@ -10,7 +10,7 @@
 - **Ekonomi genel bakışı**: rakamlar ile altlarındaki iki tablo arasına boşluk eklendi.
 - **Noel Baba'nın kızağı**: Noel Baba, bir hediye çuvalı ve dörtnala koşan üç ren geyiğiyle yeniden çizildi.
 - **Grafikler**: bir nokta seçip değerini okumak için üzerine gelin, dokunun veya ok tuşlarını kullanın.
-- **Yağan kar**: farklı boyutlarda yumuşak taneler derinlik hissi verir.
+- **Kar**: kar taneleri artık altı kollu gerçek kar tanelerine benziyor.
 - **Yayın sayfaları**: tüm Dune: Awakening yayınlarına sayfa başına 12 olacak şekilde göz atılabilir.
 - **Topluluk yayınları**: listedeki bir kanal yalnızca Dune: Awakening oynarken gösterilir.
 - **Lonca logoları**: bir logo yüklenmezse artık Safari’de de loncanın baş harfleri görünür.

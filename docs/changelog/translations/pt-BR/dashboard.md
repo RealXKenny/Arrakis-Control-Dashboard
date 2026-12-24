@@ -10,7 +10,7 @@
 - **Visão geral da economia**: espaço entre os números e as duas tabelas abaixo deles.
 - **Trenó do Papai Noel**: redesenhado com o Papai Noel, um saco de presentes e três renas galopando.
 - **Gráficos**: passe o mouse, toque ou use as setas do teclado para escolher um ponto e ler seu valor.
-- **Neve caindo**: flocos suaves de vários tamanhos, com sensação de profundidade.
+- **Neve**: os flocos agora parecem flocos de verdade, com seis braços.
 - **Páginas de transmissões**: todas as transmissões de Dune: Awakening podem ser vistas, 12 por página.
 - **Transmissões da comunidade**: um canal da lista só aparece enquanto joga Dune: Awakening.
 - **Logotipos de guilda**: quando um logotipo não carrega, as iniciais da guilda agora aparecem também no Safari.

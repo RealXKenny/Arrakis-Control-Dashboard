@@ -10,7 +10,7 @@ All notable changes to Arrakis Control Dashboard are documented here.
 - **Economy overview**: space between the figures and the two tables below them.
 - **Santa's sleigh**: redrawn with Santa, a sack of presents and three galloping reindeer.
 - **Graphs**: hover, tap or use the arrow keys to pick a point and read its value.
-- **Falling snow**: soft flakes of different sizes, for a sense of depth.
+- **Falling snow**: the flakes now look like real six-armed snowflakes.
 - **Streaming pages**: every Dune: Awakening stream can be browsed, 12 to a page.
 - **Community streams**: a listed channel is shown only while it plays Dune: Awakening.
 - **Guild logos**: a logo that fails to load now gives way to the guild’s initials in Safari too.

@@ -10,7 +10,7 @@
 - **Wirtschaftsübersicht**: Abstand zwischen den Kennzahlen und den zwei Tabellen darunter.
 - **Weihnachtsschlitten**: neu gezeichnet, mit dem Weihnachtsmann, einem Geschenkesack und drei galoppierenden Rentieren.
 - **Diagramme**: Mit Maus, Fingertipp oder Pfeiltasten einen Punkt wählen und seinen Wert ablesen.
-- **Schneefall**: weiche Flocken in verschiedenen Größen, mit räumlicher Tiefe.
+- **Schneefall**: Die Flocken sehen jetzt wie echte Schneeflocken mit sechs Armen aus.
 - **Streaming-Seiten**: Alle Dune: Awakening-Streams lassen sich durchblättern, 12 pro Seite.
 - **Community-Streams**: Ein gelisteter Kanal wird nur angezeigt, während er Dune: Awakening spielt.
 - **Gildenlogos**: Lädt ein Logo nicht, erscheinen jetzt auch in Safari die Initialen der Gilde.
