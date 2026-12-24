@@ -2,6 +2,17 @@
 
 <!-- Übersetzung von docs/changelog/bot.md. Gleiche Abschnitte und gleich viele Punkte wie das Original, sonst wird die Übersetzung nicht genutzt. -->
 
+## [3.0.5] - 2026-12-24
+
+### Hinzugefügt
+
+- Ankauf von verarbeitetem Eis: Spieler bieten Processed Ice auf der Börse im Spiel an und der Bot kauft es. Die Solari holen sie dort ab. Ausgeschaltet, bis `ICE_BUYBACK_PRICE` und `GAME_DATABASE_URL` gesetzt sind.
+- Eine Log-Zeile, wenn der Bot sich mit der Dune-Spieldatenbank verbindet.
+
+### Geändert
+
+- Jedes Panel hat jetzt sein eigenes Bild.
+
 ## [3.0.4] - 2026-12-23
 
 ### Geändert

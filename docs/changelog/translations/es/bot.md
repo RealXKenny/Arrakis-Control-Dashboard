@@ -2,6 +2,17 @@
 
 <!-- Traducción de docs/changelog/bot.md. Mismas secciones y mismo número de puntos que el original; si no, la traducción no se usa. -->
 
+## [3.0.5] - 2026-12-24
+
+### Añadido
+
+- Recompra de hielo procesado: los jugadores ponen Processed Ice a la venta en el mercado del juego y el bot lo compra. Los Solari se cobran allí. Está desactivada hasta que se configuren `ICE_BUYBACK_PRICE` y `GAME_DATABASE_URL`.
+- Una línea de registro cuando el bot se conecta a la base de datos del juego Dune.
+
+### Cambiado
+
+- Cada panel tiene ahora su propia imagen.
+
 ## [3.0.4] - 2026-12-23
 
 ### Cambios
