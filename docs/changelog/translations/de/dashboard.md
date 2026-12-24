@@ -17,6 +17,7 @@
 - **Weihnachtsbäume**: Sie stehen jetzt oben rechts, statt unten Meldungen zu verdecken.
 - **Pop-up-Benachrichtigungen**: Neue Hinweise aus dem Posteingang gleiten von der Seite herein, mit Link zum Posteingang.
 - **Warnungen zu Gildengebieten**: Die Konsole nennt jetzt den Grund, warum die Gebiete noch nicht bereit sind, höchstens alle zehn Minuten, und bleibt still, während die erste Auswertung noch läuft.
+- **Nutzungsbedingungen und Datenschutz**: aktualisiert für Antwortbewertungen des Chatbots, Fragen im Spielchat, Twitch-Streams, Ankündigungsdateien und Pop-up-Benachrichtigungen.
 
 ## [3.0.3] - 2026-12-23
 

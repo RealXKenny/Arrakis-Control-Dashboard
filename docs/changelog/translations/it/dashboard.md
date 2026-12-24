@@ -17,6 +17,7 @@
 - **Alberi di Natale**: ora stanno in alto a destra invece di coprire i messaggi in basso.
 - **Notifiche a comparsa**: i nuovi avvisi della posta entrano di lato, con un collegamento alla posta.
 - **Avvisi sui territori di gilda**: la console ora spiega perché i territori non sono pronti, al massimo ogni dieci minuti, e tace mentre la prima lettura è ancora in preparazione.
+- **Termini e privacy**: aggiornati per le valutazioni del chatbot, le domande nella chat di gioco, le dirette Twitch, i file degli annunci e le notifiche a comparsa.
 
 ## [3.0.3] - 2026-12-23
 

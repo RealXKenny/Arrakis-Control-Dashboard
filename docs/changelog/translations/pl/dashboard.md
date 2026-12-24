@@ -17,6 +17,7 @@
 - **Choinki**: stoją teraz w prawym górnym rogu, zamiast zasłaniać komunikaty na dole.
 - **Wyskakujące powiadomienia**: nowe alerty ze skrzynki wsuwają się z boku, z odnośnikiem do skrzynki.
 - **Ostrzeżenia o terytoriach gildii**: konsola podaje teraz, dlaczego terytoria nie są gotowe, najwyżej co dziesięć minut, i milczy, gdy pierwszy odczyt jeszcze powstaje.
+- **Regulamin i polityka prywatności**: zaktualizowane o oceny odpowiedzi chatbota, pytania na czacie gry, transmisje Twitch, pliki ogłoszeń i wyskakujące powiadomienia.
 
 ## [3.0.3] - 2026-12-23
 

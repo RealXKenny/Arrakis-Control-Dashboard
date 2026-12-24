@@ -17,6 +17,7 @@
 - **Árvores de Natal**: agora ficam no canto superior direito em vez de cobrir mensagens embaixo.
 - **Notificações pop-up**: os novos avisos da caixa de entrada deslizam pela lateral, com um link para ela.
 - **Avisos de territórios de guilda**: o console agora diz por que os territórios não estão prontos, no máximo a cada dez minutos, e fica em silêncio enquanto a primeira leitura é preparada.
+- **Termos e privacidade**: atualizados para as avaliações do chatbot, perguntas no chat do jogo, transmissões da Twitch, arquivos de anúncios e notificações pop-up.
 
 ## [3.0.3] - 2026-12-23
 
