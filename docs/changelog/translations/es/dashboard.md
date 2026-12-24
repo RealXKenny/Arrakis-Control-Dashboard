@@ -16,6 +16,7 @@
 - **Logotipos de gremio**: si un logotipo no carga, ahora también en Safari aparecen las iniciales del gremio.
 - **Árboles de Navidad**: ahora están arriba a la derecha en lugar de tapar mensajes abajo.
 - **Notificaciones emergentes**: los avisos nuevos de la bandeja entran desde un lado, con un enlace a la bandeja.
+- **Avisos de territorios de gremio**: la consola explica ahora por qué los territorios no están listos, como máximo cada diez minutos, y no avisa mientras se prepara la primera lectura.
 
 ## [3.0.3] - 2026-12-23
 

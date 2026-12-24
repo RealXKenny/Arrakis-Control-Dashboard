@@ -16,6 +16,7 @@
 - **Logos de guilde** : si un logo ne se charge pas, les initiales de la guilde s’affichent désormais aussi dans Safari.
 - **Sapins de Noël** : ils sont désormais en haut à droite au lieu de masquer les messages en bas.
 - **Notifications surgissantes** : les nouvelles alertes de la boîte de réception glissent depuis le côté, avec un lien vers la boîte.
+- **Alertes de territoires de guilde** : la console indique désormais pourquoi les territoires ne sont pas prêts, au plus toutes les dix minutes, et reste silencieuse pendant la préparation du premier relevé.
 
 ## [3.0.3] - 2026-12-23
 

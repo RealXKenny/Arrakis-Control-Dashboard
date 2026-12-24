@@ -14,6 +14,7 @@
 - **Guild logos**: a logo that fails to load now gives way to the guild’s initials in Safari too.
 - **Christmas trees**: they now stand in the top right corner instead of covering messages at the bottom.
 - **Pop-up notifications**: new inbox alerts slide in from the side, with a link to the inbox.
+- **Guild territory warnings**: the console now says why territory is not ready, at most every ten minutes, and stays quiet while the first reading is still being built.
 
 ## Patch Notes v3.0.3
 
