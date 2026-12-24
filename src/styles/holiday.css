@@ -244,7 +244,7 @@ html[data-holiday='christmas'] a[href='/advent']::after {
 /*
  * Christmas scenery: a little stand of lit pines in the bottom corner, Santa's sleigh crossing the sky now and then, and
  * a hat on the sidebar's name. Drawn with inline SVG, so still no files and no network. The pines stand in front of the
- * cards, with the snow bank in front of them, and stay off phones, where the bottom bar owns that corner. Santa flies in
+ * cards, on top of the snow bank, and stay off phones, where the bottom bar owns that corner. Santa flies in
  * the top layer, above everything (Kenny, 2026-12-22). Nothing takes a click.
  */
 .holiday-pines {
@@ -255,11 +255,12 @@ html[data-holiday='christmas'] a[href='/advent']::after {
   html[data-holiday='christmas'] .holiday-pines {
     display: block;
     position: fixed;
-    z-index: 2;
+    z-index: 4;
     right: 8px;
-    bottom: 4px;
+    /* Standing on top of the snow drift, which lies along the bottom edge. */
+    bottom: 36px;
     width: 240px;
-    height: 170px;
+    height: 190px;
     pointer-events: none;
   }
 
