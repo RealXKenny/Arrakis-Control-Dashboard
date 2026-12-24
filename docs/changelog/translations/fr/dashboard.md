@@ -10,7 +10,7 @@
 - **Aperçu de l'économie** : de l'espace entre les chiffres et les deux tableaux en dessous.
 - **Le traîneau du Père Noël** : redessiné avec le Père Noël, un sac de cadeaux et trois rennes au galop.
 - **Graphiques** : survolez, touchez ou utilisez les flèches du clavier pour choisir un point et lire sa valeur.
-- **Neige** : les flocons ressemblent maintenant à de vrais flocons à six branches.
+- **Chute de neige** : des flocons doux de tailles variées, avec une impression de profondeur.
 - **Pages des diffusions** : toutes les diffusions Dune: Awakening sont consultables, 12 par page.
 - **Diffusions de la communauté** : une chaîne listée n’apparaît que lorsqu’elle joue à Dune: Awakening.
 - **Logos de guilde** : si un logo ne se charge pas, les initiales de la guilde s’affichent désormais aussi dans Safari.

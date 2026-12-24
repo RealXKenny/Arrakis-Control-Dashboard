@@ -10,7 +10,7 @@
 - **Resumen de la economía**: espacio entre las cifras y las dos tablas que hay debajo.
 - **El trineo de Papá Noel**: redibujado con Papá Noel, un saco de regalos y tres renos al galope.
 - **Gráficos**: pasa el cursor, toca o usa las flechas del teclado para elegir un punto y leer su valor.
-- **Nieve**: los copos ahora parecen copos de verdad, con seis brazos.
+- **Nieve que cae**: copos suaves de distintos tamaños, con sensación de profundidad.
 - **Páginas de directos**: se pueden ver todas las emisiones de Dune: Awakening, 12 por página.
 - **Directos de la comunidad**: un canal de la lista solo aparece mientras juega a Dune: Awakening.
 - **Logotipos de gremio**: si un logotipo no carga, ahora también en Safari aparecen las iniciales del gremio.

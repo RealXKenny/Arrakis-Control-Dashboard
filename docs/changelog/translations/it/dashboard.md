@@ -10,7 +10,7 @@
 - **Panoramica economica**: spazio tra i valori e le due tabelle sottostanti.
 - **La slitta di Babbo Natale**: ridisegnata con Babbo Natale, un sacco di regali e tre renne al galoppo.
 - **Grafici**: passa il mouse, tocca o usa i tasti freccia per scegliere un punto e leggerne il valore.
-- **Neve**: i fiocchi ora sembrano veri fiocchi di neve a sei bracci.
+- **Neve che cade**: fiocchi morbidi di varie dimensioni, con un senso di profondità.
 - **Pagine delle dirette**: tutte le dirette di Dune: Awakening si possono sfogliare, 12 per pagina.
 - **Dirette della community**: un canale in elenco appare solo mentre gioca a Dune: Awakening.
 - **Loghi di gilda**: se un logo non si carica, ora anche in Safari compaiono le iniziali della gilda.

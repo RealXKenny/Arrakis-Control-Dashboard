@@ -10,7 +10,7 @@
 - **Przegląd ekonomii**: dodano odstęp między liczbami a dwiema tabelami pod nimi.
 - **Sanie Świętego Mikołaja**: narysowane na nowo z Mikołajem, workiem prezentów i trzema galopującymi reniferami.
 - **Wykresy**: najedź kursorem, dotknij lub użyj strzałek, aby wybrać punkt i odczytać jego wartość.
-- **Śnieg**: płatki wyglądają teraz jak prawdziwe sześcioramienne płatki śniegu.
+- **Padający śnieg**: miękkie płatki różnej wielkości dają wrażenie głębi.
 - **Strony transmisji**: wszystkie transmisje Dune: Awakening można przeglądać po 12 na stronę.
 - **Transmisje społeczności**: kanał z listy jest pokazywany tylko wtedy, gdy gra w Dune: Awakening.
 - **Loga gildii**: gdy logo się nie wczyta, także w Safari pojawiają się teraz inicjały gildii.
