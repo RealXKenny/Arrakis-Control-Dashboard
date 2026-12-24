@@ -7,6 +7,7 @@
 ### Améliorations
 
 - **Sapins de Noël** : redessinés, plus touffus et posés sur la neige.
+- **Journal de la base de données du jeu** : le tableau de bord indique désormais dans son journal quand il se connecte à la base de données de Dune.
 
 ### Corrections
 

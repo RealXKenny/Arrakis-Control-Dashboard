@@ -70,6 +70,12 @@ export async function register() {
         });
       }
 
+      if (env.GAME_DATABASE_URL) {
+        // Never awaited: a slow or unreachable database must not hold up startup.
+        const { connectGameDb } = await import('./server/integrations/game-db');
+        void connectGameDb();
+      }
+
       const { startPopulationRecorder } = await import('./features/portal/server/population');
       startPopulationRecorder();
       startup.info('Population recorder started');

@@ -7,6 +7,7 @@
 ### Mejoras
 
 - **Árboles de Navidad**: redibujados como abetos más frondosos asentados sobre la nieve.
+- **Registro de la base de datos del juego**: el panel ahora indica en su registro cuándo se conecta a la base de datos de Dune.
 
 ### Correcciones
 

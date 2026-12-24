@@ -7,6 +7,7 @@
 ### Miglioramenti
 
 - **Alberi di Natale**: ridisegnati come abeti più folti che poggiano sulla neve.
+- **Log del database di gioco**: la dashboard ora segnala nel log quando si collega al database di Dune.
 
 ### Correzioni
 

@@ -7,6 +7,7 @@
 ### Verbesserungen
 
 - **Weihnachtsbäume**: neu gezeichnet als vollere Tannen, die auf dem Schnee stehen.
+- **Protokoll zur Spieldatenbank**: Das Dashboard meldet jetzt im Log, wenn es sich mit der Dune-Spieldatenbank verbindet.
 
 ### Fehlerbehebungen
 

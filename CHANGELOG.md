@@ -5,6 +5,7 @@
 ### Improvements
 
 - **Christmas trees**: redrawn as fuller fir trees that sit on the snow.
+- **Game database log**: the dashboard now says in its log when it connects to the Dune game database.
 
 ### Fixes
 

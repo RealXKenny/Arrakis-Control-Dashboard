@@ -7,6 +7,7 @@
 ### Melhorias
 
 - **Árvores de Natal**: redesenhadas como pinheiros mais cheios apoiados na neve.
+- **Log do banco de dados do jogo**: o painel agora informa no log quando se conecta ao banco de dados do Dune.
 
 ### Correções
 

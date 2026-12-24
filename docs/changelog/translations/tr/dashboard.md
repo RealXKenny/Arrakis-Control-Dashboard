@@ -7,6 +7,7 @@
 ### İyileştirmeler
 
 - **Noel ağaçları**: karın üzerinde duran daha gür köknarlar olarak yeniden çizildi.
+- **Oyun veritabanı günlüğü**: panel artık Dune oyun veritabanına bağlandığında bunu günlüğe yazıyor.
 
 ### Düzeltmeler
 

@@ -7,6 +7,7 @@
 ### Ulepszenia
 
 - **Choinki**: narysowane od nowa jako gęstsze jodły stojące na śniegu.
+- **Log bazy danych gry**: panel zapisuje teraz w logu, kiedy łączy się z bazą danych Dune.
 
 ### Poprawki
 
