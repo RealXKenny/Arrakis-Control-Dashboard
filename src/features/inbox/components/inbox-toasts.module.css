@@ -1,8 +1,8 @@
 .stack {
   position: fixed;
   z-index: 60;
+  top: 84px;
   right: 12px;
-  bottom: 12px;
   display: flex;
   width: min(340px, calc(100vw - 24px));
   flex-direction: column;
@@ -83,13 +83,6 @@
   from {
     opacity: 0;
     transform: translateX(110%);
-  }
-}
-
-/* Clear of the phone tab bar. */
-@media (max-width: 767px) {
-  .stack {
-    bottom: calc(76px + env(safe-area-inset-bottom));
   }
 }
 
