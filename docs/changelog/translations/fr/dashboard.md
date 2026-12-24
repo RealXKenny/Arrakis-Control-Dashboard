@@ -18,6 +18,7 @@
 - **Notifications surgissantes** : les nouvelles alertes de la boîte de réception glissent depuis le côté, avec un lien vers la boîte.
 - **Alertes de territoires de guilde** : la console indique désormais pourquoi les territoires ne sont pas prêts, au plus toutes les dix minutes, et reste silencieuse pendant la préparation du premier relevé.
 - **Conditions et confidentialité** : mises à jour pour les avis sur le chatbot, les questions dans le chat du jeu, les diffusions Twitch, les fichiers d’annonces et les notifications surgissantes.
+- **Congères** : la neige en bas ressemble désormais à de vraies congères, avec des crêtes irrégulières, des ombres et des reflets.
 
 ## [3.0.3] - 2026-12-23
 

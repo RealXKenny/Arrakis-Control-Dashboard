@@ -18,6 +18,7 @@
 - **Notificaciones emergentes**: los avisos nuevos de la bandeja entran desde un lado, con un enlace a la bandeja.
 - **Avisos de territorios de gremio**: la consola explica ahora por qué los territorios no están listos, como máximo cada diez minutos, y no avisa mientras se prepara la primera lectura.
 - **Términos y privacidad**: actualizados para las valoraciones del chatbot, las preguntas en el chat del juego, los directos de Twitch, los archivos de anuncios y las notificaciones emergentes.
+- **Nieve acumulada**: la nieve de la parte inferior parece ahora ventisqueros reales, con crestas irregulares, sombras y destellos.
 
 ## [3.0.3] - 2026-12-23
 

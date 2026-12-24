@@ -18,6 +18,7 @@
 - **Wyskakujące powiadomienia**: nowe alerty ze skrzynki wsuwają się z boku, z odnośnikiem do skrzynki.
 - **Ostrzeżenia o terytoriach gildii**: konsola podaje teraz, dlaczego terytoria nie są gotowe, najwyżej co dziesięć minut, i milczy, gdy pierwszy odczyt jeszcze powstaje.
 - **Regulamin i polityka prywatności**: zaktualizowane o oceny odpowiedzi chatbota, pytania na czacie gry, transmisje Twitch, pliki ogłoszeń i wyskakujące powiadomienia.
+- **Zaspy**: śnieg na dole wygląda teraz jak prawdziwe zaspy, z nierównymi grzbietami, cieniami i błyskami.
 
 ## [3.0.3] - 2026-12-23
 

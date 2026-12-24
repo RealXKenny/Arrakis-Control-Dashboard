@@ -16,6 +16,7 @@
 - **Pop-up notifications**: new inbox alerts slide in from the side, with a link to the inbox.
 - **Guild territory warnings**: the console now says why territory is not ready, at most every ten minutes, and stays quiet while the first reading is still being built.
 - **Terms and Privacy Policy**: updated for chatbot answer ratings, game chat questions, Twitch streams, announcement files and pop-up notifications.
+- **Snow drift**: the snow along the bottom now looks like real drifts, with uneven crests, shade and glints.
 
 ## Patch Notes v3.0.3
 

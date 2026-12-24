@@ -18,6 +18,7 @@
 - **Açılır bildirimler**: gelen kutusundaki yeni uyarılar yandan kayarak gelir ve gelen kutusu bağlantısı içerir.
 - **Lonca bölgesi uyarıları**: konsol artık bölgelerin neden hazır olmadığını en fazla on dakikada bir belirtir ve ilk okuma hazırlanırken sessiz kalır.
 - **Koşullar ve Gizlilik Politikası**: sohbet botu yanıt değerlendirmeleri, oyun içi sohbet soruları, Twitch yayınları, duyuru dosyaları ve açılır bildirimler için güncellendi.
+- **Kar yığını**: alttaki kar artık düzensiz tepeleri, gölgeleri ve parıltılarıyla gerçek kar yığınlarına benziyor.
 
 ## [3.0.3] - 2026-12-23
 
