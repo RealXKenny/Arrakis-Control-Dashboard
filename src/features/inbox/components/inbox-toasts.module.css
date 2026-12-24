@@ -1,0 +1,93 @@
+.toasts {
+  position: fixed;
+  z-index: 60;
+  top: 84px;
+  right: 12px;
+  display: flex;
+  width: min(340px, calc(100vw - 24px));
+  flex-direction: column;
+  gap: 10px;
+  pointer-events: none;
+}
+
+.toast {
+  position: relative;
+  padding: 12px 40px 12px 14px;
+  border: 1px solid rgb(231 213 180 / 18%);
+  border-left: 3px solid var(--color-spice-400, #d99a4e);
+  border-radius: 12px;
+  background: #17181b;
+  box-shadow: 0 12px 30px rgb(0 0 0 / 45%);
+  pointer-events: auto;
+}
+
+.toast[data-urgent] {
+  border-left-color: #ef6a6a;
+}
+
+.eyebrow {
+  font-size: 0.625rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #c9a46a;
+}
+
+.title {
+  margin-top: 2px;
+  font-weight: 700;
+  color: #f5ead2;
+}
+
+.detail {
+  margin-top: 2px;
+  font-size: 0.8125rem;
+  color: #b9ad96;
+}
+
+.link {
+  display: inline-block;
+  margin-top: 6px;
+  min-height: 24px;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: #e8b878;
+}
+
+.close {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  font-size: 1.25rem;
+  color: #c9bda4;
+}
+
+.close:hover {
+  background: rgb(255 255 255 / 8%);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .toast {
+    animation: slide-in 320ms ease-out;
+  }
+}
+
+:global(html[data-motion='reduce']) .toast {
+  animation: none;
+}
+
+@keyframes slide-in {
+  from {
+    opacity: 0;
+    transform: translateX(110%);
+  }
+}
+
+@media print {
+  .toasts {
+    display: none;
+  }
+}

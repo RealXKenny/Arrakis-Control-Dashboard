@@ -5,6 +5,7 @@ import type { Series } from '../server/dashboard';
 import styles from './staff-dashboard.module.css';
 import { INTL_TAGS, type Locale } from '../../../lib/i18n/locales';
 import { translatePhrase } from '../../../lib/i18n/phrases';
+import { ChartPicker } from '../../../components/ui/chart-picker';
 
 /* Presentational pieces shared by the mod, admin and owner dashboards. Server-safe: no hooks, no client state. */
 
@@ -204,34 +205,50 @@ export function AreaChart({
   const peak = series.reduce((best, row) => (row.value > best.value ? row : best), series[0]!);
   return (
     <figure className={styles.chart} style={{ margin: 0 }}>
-      <svg
-        viewBox={`0 0 ${W} ${H}`}
-        preserveAspectRatio="none"
-        role="img"
-        aria-label={`${label}. Peak ${peak.value} at ${peak.label}.`}
-        style={{ height: 150 }}
-      >
-        {[0.25, 0.5, 0.75].map((ratio) => (
-          <line
-            key={ratio}
-            className={styles.gridLine}
-            x1={0}
-            x2={W}
-            y1={H * ratio}
-            y2={H * ratio}
-            vectorEffect="non-scaling-stroke"
-          />
-        ))}
-        <defs>
-          <linearGradient id={gradientId} x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" className={styles.areaStop} stopOpacity={0.35} />
-            <stop offset="100%" className={styles.areaStop} stopOpacity={0} />
-          </linearGradient>
-        </defs>
-        <path className={styles.area} d={area} style={{ fill: `url(#${gradientId})` }} />
-        <path className={styles.line} d={line} />
-        {altLine ? <path className={styles.lineAlt} d={altLine} /> : null}
-      </svg>
+      <div className="relative">
+        <svg
+          viewBox={`0 0 ${W} ${H}`}
+          preserveAspectRatio="none"
+          role="img"
+          aria-label={`${label}. Peak ${peak.value} at ${peak.label}.`}
+          style={{ height: 150 }}
+        >
+          {[0.25, 0.5, 0.75].map((ratio) => (
+            <line
+              key={ratio}
+              className={styles.gridLine}
+              x1={0}
+              x2={W}
+              y1={H * ratio}
+              y2={H * ratio}
+              vectorEffect="non-scaling-stroke"
+            />
+          ))}
+          <defs>
+            <linearGradient id={gradientId} x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" className={styles.areaStop} stopOpacity={0.35} />
+              <stop offset="100%" className={styles.areaStop} stopOpacity={0} />
+            </linearGradient>
+          </defs>
+          <path className={styles.area} d={area} style={{ fill: `url(#${gradientId})` }} />
+          <path className={styles.line} d={line} />
+          {altLine ? <path className={styles.lineAlt} d={altLine} /> : null}
+        </svg>
+        <ChartPicker
+          width={W}
+          height={H}
+          label={label}
+          points={series.map((row, index) => ({
+            x: main[index]![0],
+            y: main[index]![1],
+            title: row.label,
+            value:
+              alt?.[index] && legend?.[1]
+                ? `${legend[0]} ${formatCount(row.value)} · ${legend[1]} ${formatCount(alt[index]!.value)}`
+                : formatCount(row.value),
+          }))}
+        />
+      </div>
       <div className={styles.axis} aria-hidden>
         <span>{series[0]!.label}</span>
         <span>{series[Math.floor(series.length / 2)]!.label}</span>
@@ -256,42 +273,55 @@ export function Columns({ series, label }: { series: Series; label: string }) {
   const total = series.reduce((sum, row) => sum + row.value, 0);
   return (
     <figure className={styles.chart} style={{ margin: 0 }}>
-      <svg
-        viewBox={`0 0 ${W} ${H}`}
-        preserveAspectRatio="none"
-        role="img"
-        aria-label={`${label}. ${total} in total.`}
-        style={{ height: 150 }}
-      >
-        {[0.25, 0.5, 0.75].map((ratio) => (
-          <line
-            key={ratio}
-            className={styles.gridLine}
-            x1={0}
-            x2={W}
-            y1={H * ratio}
-            y2={H * ratio}
-            vectorEffect="non-scaling-stroke"
-          />
-        ))}
-        {series.map((row, index) => {
-          const height = Math.max(row.value ? 3 : 1, (row.value / max) * (H - 8));
-          return (
-            <rect
-              key={row.label + index}
-              className={styles.column}
-              data-last={index === series.length - 1}
-              x={index * (width + gap)}
-              y={H - height}
-              width={width}
-              height={height}
-              rx={2}
-            >
-              <title>{`${row.label}: ${row.value}`}</title>
-            </rect>
-          );
-        })}
-      </svg>
+      <div className="relative">
+        <svg
+          viewBox={`0 0 ${W} ${H}`}
+          preserveAspectRatio="none"
+          role="img"
+          aria-label={`${label}. ${total} in total.`}
+          style={{ height: 150 }}
+        >
+          {[0.25, 0.5, 0.75].map((ratio) => (
+            <line
+              key={ratio}
+              className={styles.gridLine}
+              x1={0}
+              x2={W}
+              y1={H * ratio}
+              y2={H * ratio}
+              vectorEffect="non-scaling-stroke"
+            />
+          ))}
+          {series.map((row, index) => {
+            const height = Math.max(row.value ? 3 : 1, (row.value / max) * (H - 8));
+            return (
+              <rect
+                key={row.label + index}
+                className={styles.column}
+                data-last={index === series.length - 1}
+                x={index * (width + gap)}
+                y={H - height}
+                width={width}
+                height={height}
+                rx={2}
+              >
+                <title>{`${row.label}: ${row.value}`}</title>
+              </rect>
+            );
+          })}
+        </svg>
+        <ChartPicker
+          width={W}
+          height={H}
+          label={label}
+          points={series.map((row, index) => ({
+            x: index * (width + gap) + width / 2,
+            y: H - Math.max(row.value ? 3 : 1, (row.value / max) * (H - 8)),
+            title: row.label,
+            value: formatCount(row.value),
+          }))}
+        />
+      </div>
       <div className={styles.axis} aria-hidden>
         <span>{series[0]!.label}</span>
         <span>{series.at(-1)!.label}</span>

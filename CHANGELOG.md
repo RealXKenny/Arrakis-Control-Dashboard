@@ -1,5 +1,23 @@
 # Changelog
 
+## Patch Notes v3.0.4
+
+### Fixes
+
+- **German release notes**: the 3.0.3 notes are now written in German. They showed the English text.
+- **Economy overview**: space between the figures and the two tables below them.
+- **Santa's sleigh**: redrawn with Santa, a sack of presents and three galloping reindeer.
+- **Graphs**: hover, tap or use the arrow keys to pick a point and read its value.
+- **Falling snow**: the flakes now look like real six-armed snowflakes.
+- **Streaming pages**: every Dune: Awakening stream can be browsed, 12 to a page.
+- **Community streams**: a listed channel is shown only while it plays Dune: Awakening.
+- **Guild logos**: a logo that fails to load now gives way to the guild’s initials in Safari too.
+- **Christmas trees**: they now stand in the top right corner instead of covering messages at the bottom.
+- **Pop-up notifications**: new inbox alerts slide in from the side, with a link to the inbox.
+- **Guild territory warnings**: the console now says why territory is not ready, at most every ten minutes, and stays quiet while the first reading is still being built.
+- **Terms and Privacy Policy**: updated for chatbot answer ratings, game chat questions, Twitch streams, announcement files and pop-up notifications.
+- **Snow drift**: the snow along the bottom now looks like real drifts, with uneven crests, shade and glints.
+
 ## Patch Notes v3.0.3
 
 ### New Features

@@ -2,7 +2,12 @@ import '../../../lib/assert-server';
 import { AppError } from '../../../lib/errors';
 import { logger } from '../../../lib/logger';
 import { getDuneClient, type DuneConsoleClient } from '../../../server/integrations/dune';
-import { InvalidReadingError, readShared, type CachePolicy } from '../../../lib/cache/shared-cache';
+import {
+  InvalidReadingError,
+  readShared,
+  type CachePolicy,
+  CacheUnavailableError,
+} from '../../../lib/cache/shared-cache';
 import { checkRateLimit } from '../../../lib/security/rate-limit';
 import { json, requireApiSession } from '../../../server/http';
 import { memberRows } from '../../guilds/members';
@@ -236,6 +241,24 @@ export async function readTerritory() {
   return readShared(policy(), ['all'], () => crawlTerritory(getDuneClient()));
 }
 
+const WARN_EVERY_MS = 10 * 60_000;
+let warnedAt = 0;
+
+/**
+ * Says in the console why there is no reading, at most every ten minutes. While another request is still building the
+ * first one there is nothing wrong, so that case stays quiet.
+ */
+export function reportNoReading(error: unknown, now = Date.now()) {
+  const reason = error instanceof CacheUnavailableError ? error.reason : 'upstream';
+  if (reason === 'busy' || now - warnedAt < WARN_EVERY_MS) return;
+  warnedAt = now;
+  logger.warn(
+    reason === 'invalid'
+      ? 'Guild territory is not ready: the Console answered for too few guilds or members (it may be restarting)'
+      : 'Guild territory is not ready: the Console did not answer (it may be restarting)',
+  );
+}
+
 /** `GET /api/v2/map/territory?map=HaggaBasin|DeepDesert`: the areas each guild holds on that map. */
 export async function getTerritory(request: Request) {
   const session = await requireApiSession();
@@ -253,7 +276,7 @@ export async function getTerritory(request: Request) {
   try {
     reading = await readTerritory();
   } catch (error) {
-    logger.warn('Guild territory reading unavailable', error);
+    reportNoReading(error);
     throw new AppError(
       'Guild territory is unavailable right now. Try again shortly.',
       503,

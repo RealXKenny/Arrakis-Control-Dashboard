@@ -2,6 +2,7 @@
 import { Phrase, usePhrase } from '../../../lib/i18n/context';
 
 import { Card } from '../../../components/ui/card';
+import { ChartPicker } from '../../../components/ui/chart-picker';
 import { LocalTime } from '../../../components/ui/local-time';
 import { useFormat } from '../../../lib/i18n/use-format';
 import { monotonePath } from '../../portal/population';
@@ -20,7 +21,7 @@ function HourLine({ values, top, id }: { values: (number | null)[]; top: number;
     else runs[runs.length - 1].push([(index + 0.5) * step, HEIGHT - (value / top) * (HEIGHT - 10) - 2]);
   });
   return (
-    <svg viewBox={`0 0 ${WIDTH} ${HEIGHT}`} preserveAspectRatio="none" className={styles.trend}>
+    <svg viewBox={`0 0 ${WIDTH} ${HEIGHT}`} preserveAspectRatio="none" className={styles.trend} aria-hidden="true">
       <defs>
         <linearGradient id={id} x1="0" y1="0" x2="0" y2="1">
           <stop offset="0%" stopColor="currentColor" stopOpacity={0.35} />
@@ -128,13 +129,14 @@ export function BotMetricsCard({ metrics }: { metrics: BotMetricsView }) {
                 <h3 className="text-sm font-semibold text-sand-200">{tr(entry.label)}</h3>
                 <span className="font-mono text-xs text-sand-400">{entry.summary ?? tr('No data')}</span>
               </div>
-              <div className={styles.chart} data-metric-chart={entry.id} aria-hidden="true">
+              <div className={styles.chart} data-metric-chart={entry.id}>
                 <HourLine values={values} top={top} id={`bot-metric-${entry.id}`} />
                 {metrics.hours.map((hour, index) => {
                   const value = values[index];
                   return (
                     <span
                       key={hour.hour}
+                      aria-hidden="true"
                       className={styles.metricBar}
                       data-metric={entry.id}
                       data-empty={value === null ? 'true' : undefined}
@@ -142,6 +144,20 @@ export function BotMetricsCard({ metrics }: { metrics: BotMetricsView }) {
                     />
                   );
                 })}
+                <ChartPicker
+                  width={WIDTH}
+                  height={HEIGHT}
+                  label={tr(entry.label)}
+                  points={metrics.hours.map((hour, index) => {
+                    const value = values[index] ?? null;
+                    return {
+                      x: ((index + 0.5) * WIDTH) / values.length,
+                      y: value === null ? HEIGHT - 2 : HEIGHT - (value / top) * (HEIGHT - 10) - 2,
+                      at: hour.hour,
+                      value: value === null ? tr('No data') : `${number(value)}${entry.unit}`,
+                    };
+                  })}
+                />
               </div>
               <div className={styles.barScale}>
                 <span>

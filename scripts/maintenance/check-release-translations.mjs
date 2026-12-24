@@ -5,7 +5,8 @@
  * Every release's notes must be translated into all twelve non-English dashboard languages before it can ship, so the
  * Changelog page and the bot's Translate button never fall behind. A translation counts only when it lines up with
  * the English notes the way `/api/v2/changelog` and the Changelog page use it: the same sections in the same order,
- * with the same number of items in each (see `sameShape` in `src/features/changelog/server/public-api.ts`).
+ * with the same number of items in each (see `sameShape` in `src/features/changelog/server/public-api.ts`), and no
+ * item is the English text copied over.
  *
  *   npm run changelog:translations:check                    # current dashboard version and newest bot notes
  *   node scripts/maintenance/check-release-translations.mjs dashboard 2.1.1
@@ -81,12 +82,30 @@ function describe(shape) {
 }
 
 /**
+ * Whether an item carries enough words to need translating; a list of command names alone reads the same everywhere.
+ * @param {string} item
+ */
+function needsWords(item) {
+  return (item.replace(/`[^`]*`|https?:\/\/\S+/g, '').match(/[A-Za-z]{2,}/g) ?? []).length >= 3;
+}
+
+/**
+ * Items of a translated release that are still the English text.
+ * @param {{ sections: { items: string[] }[] }} release
+ * @param {Set<string>} english
+ */
+function englishCopies(release, english) {
+  return release.sections.flatMap((section) => section.items).filter((item) => english.has(item) && needsWords(item));
+}
+
+/**
  * Problems with one release's translations, as readable lines (empty when every language lines up).
- * @param {{ project: 'dashboard' | 'bot', version: string, english: number[], read: (language: string) => string | null }} input
+ * @param {{ project: 'dashboard' | 'bot', version: string, english: number[], items?: string[], read: (language: string) => string | null }} input
  *   `read` returns a language's notes file, or null when it does not exist.
  */
-export function translationProblems({ project, version, english, read }) {
+export function translationProblems({ project, version, english, items = [], read }) {
   const problems = [];
+  const originals = new Set(items);
   for (const language of TRANSLATION_LANGUAGES) {
     const file = `docs/changelog/translations/${language}/${project}.md`;
     const source = read(language);
@@ -104,6 +123,9 @@ export function translationProblems({ project, version, english, read }) {
       problems.push(
         `${language}: ${file} [${version}] has ${describe(shape)}; the English notes have ${describe(english)}.`,
       );
+    const copies = englishCopies(release, originals);
+    if (copies.length)
+      problems.push(`${language}: ${file} [${version}] leaves ${copies.length} items in English; translate them.`);
   }
   return problems;
 }
@@ -123,6 +145,8 @@ function readOptional(relative, base = root) {
 export function checkProject(project, version, base = root) {
   const problems = [];
   let english;
+  /** @type {string[]} */
+  let items;
   if (project === 'dashboard') {
     version ??= JSON.parse(readFileSync(resolve(base, 'package.json'), 'utf8')).version;
     const release = parseNotes(readFileSync(resolve(base, 'CHANGELOG.md'), 'utf8')).find(
@@ -131,6 +155,7 @@ export function checkProject(project, version, base = root) {
     if (!release)
       return { version, problems: [`CHANGELOG.md has no "## Patch Notes v${version}" section to translate.`] };
     english = shapeOf(release);
+    items = release.sections.flatMap((section) => section.items);
     const snapshot = parseNotes(readOptional('docs/changelog/dashboard.md', base) ?? '').find(
       (entry) => entry.version === version,
     );
@@ -145,6 +170,7 @@ export function checkProject(project, version, base = root) {
       return { version, problems: [`docs/changelog/bot.md has no "## [${version}]" section to translate.`] };
     version = release.version;
     english = shapeOf(release);
+    items = release.sections.flatMap((section) => section.items);
   }
   if (!english.length)
     return { version, problems: [...problems, `The English ${project} ${version} notes have no items.`] };
@@ -153,6 +179,7 @@ export function checkProject(project, version, base = root) {
       project,
       version,
       english,
+      items,
       read: (language) => readOptional(`docs/changelog/translations/${language}/${project}.md`, base),
     }),
   );

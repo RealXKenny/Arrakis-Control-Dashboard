@@ -2,108 +2,126 @@
 
 <!-- Tłumaczenie docs/changelog/dashboard.md. Te same sekcje i tyle samo punktów co w oryginale, inaczej tłumaczenie nie jest używane. -->
 
+## [3.0.4] - 2026-12-23
+
+### Fixes
+
+- **Niemieckie informacje o wydaniach**: notatki 3.0.3 są teraz po niemiecku. Wcześniej wyświetlał się tekst angielski.
+- **Przegląd ekonomii**: dodano odstęp między liczbami a dwiema tabelami pod nimi.
+- **Sanie Świętego Mikołaja**: narysowane na nowo z Mikołajem, workiem prezentów i trzema galopującymi reniferami.
+- **Wykresy**: najedź kursorem, dotknij lub użyj strzałek, aby wybrać punkt i odczytać jego wartość.
+- **Śnieg**: płatki wyglądają teraz jak prawdziwe sześcioramienne płatki śniegu.
+- **Strony transmisji**: wszystkie transmisje Dune: Awakening można przeglądać po 12 na stronę.
+- **Transmisje społeczności**: kanał z listy jest pokazywany tylko wtedy, gdy gra w Dune: Awakening.
+- **Loga gildii**: gdy logo się nie wczyta, także w Safari pojawiają się teraz inicjały gildii.
+- **Choinki**: stoją teraz w prawym górnym rogu, zamiast zasłaniać komunikaty na dole.
+- **Wyskakujące powiadomienia**: nowe alerty ze skrzynki wsuwają się z boku, z odnośnikiem do skrzynki.
+- **Ostrzeżenia o terytoriach gildii**: konsola podaje teraz, dlaczego terytoria nie są gotowe, najwyżej co dziesięć minut, i milczy, gdy pierwszy odczyt jeszcze powstaje.
+- **Regulamin i polityka prywatności**: zaktualizowane o oceny odpowiedzi chatbota, pytania na czacie gry, transmisje Twitch, pliki ogłoszeń i wyskakujące powiadomienia.
+- **Zaspy**: śnieg na dole wygląda teraz jak prawdziwe zaspy, z nierównymi grzbietami, cieniami i błyskami.
+
 ## [3.0.3] - 2026-12-23
 
 ### New Features
 
-- **Bounties on Discord**: the bot can keep a live board of active bounties, naming the target, the reward and who posted each one. The website still names posters only to themselves and staff.
+- **Nagrody na Discordzie**: bot może utrzymywać tablicę aktywnych nagród na żywo z celem, nagrodą i zleceniodawcą. Strona internetowa nadal pokazuje zleceniodawców tylko im samym i ekipie.
 
 ### Improvements
 
-- **Quieter logs**: successful calls from the Discord bot and routine chat message counts are no longer printed at the default log level. Warnings, errors and chat outages still are.
-- **Live map sidebar**: it scrolls now, so the layer toggles stay reachable.
-- **Status history**: the daily server restart no longer colours a day as degraded or down, including days already recorded.
-- **Graphs**: the staff dashboards and the bot's last 24 hours use the same smooth chart as the portal.
-- **Casino**: the tables use the same cards and rounded corners as the rest of the site.
-- **Spacing and figures**: the season showcase no longer touches the cards below it, and service uptime on the admin dashboard reads 100% instead of 1.00%.
+- **Cichsze logi**: udane wywołania od bota Discord i rutynowe liczniki wiadomości czatu nie są już wypisywane na domyślnym poziomie logów. Ostrzeżenia, błędy i awarie czatu nadal są.
+- **Pasek boczny mapy na żywo**: można go teraz przewijać, więc przełączniki warstw pozostają dostępne.
+- **Historia statusu**: codzienny restart serwera nie oznacza już dnia kolorem jako pogorszonego lub niedziałającego, także dla dni już zapisanych.
+- **Wykresy**: panele ekipy i ostatnie 24 godziny bota używają tego samego płynnego wykresu co portal.
+- **Kasyno**: stoły używają tych samych kart i zaokrąglonych rogów co reszta strony.
+- **Odstępy i liczby**: prezentacja sezonu nie styka się już z kartami pod nią, a dostępność usług w panelu administratora pokazuje 100% zamiast 1.00%.
 
 ### Fixes
 
-- **Status page**: outages of five minutes or less are no longer counted against uptime or listed, since they are often one slow check. This covers days already recorded too.
-- **Layout**: space between the Plan and Compare buttons on the market, a footer that no longer presses against its edge on desktop, and an audit log that no longer scrolls sideways on phones.
-- **Pterodactyl egg**: updates now refresh the panel's egg when its description has no release number or an older one.
-- **Streaming now**: stream cards with a preview picture, title, channel description, viewers and time live, plus other Dune: Awakening streamers.
-- **Countdown**: the Christmas countdown is now a flip clock.
-- **Announcements**: attach up to 4 pictures, GIFs or videos (50 MB each), posted with the announcement. Needs bot 3.0.3.
-- **Announcements form**: the Channel and Ping a role boxes no longer overlap.
-- **Base backup converter**: what it learns from your bases is now kept. It was reading its saved library wrongly, so it stayed at the 61 placeables and 57 building pieces it shipped with. It relearns every base after the update.
-- The Discord invite link was replaced with the current one.
-- The translated release notes now include bot 3.0.2.
+- **Strona statusu**: przerwy trwające pięć minut lub krócej nie są już liczone przeciw dostępności ani wymieniane, bo często to jedno wolne sprawdzenie. Dotyczy to też dni już zapisanych.
+- **Układ**: odstęp między przyciskami Plan i Porównaj na rynku, stopka, która na komputerze nie przylega już do krawędzi, i dziennik audytu, który na telefonach nie przewija się w bok.
+- **Egg Pterodactyl**: aktualizacje odświeżają teraz egg panelu, gdy jego opis nie ma numeru wydania lub ma starszy.
+- **Teraz na żywo**: karty transmisji z obrazem podglądu, tytułem, opisem kanału, liczbą widzów i czasem trwania oraz inni streamerzy Dune: Awakening.
+- **Odliczanie**: świąteczne odliczanie to teraz zegar z przekręcanymi klapkami.
+- **Ogłoszenia**: załącz do 4 obrazów, GIF-ów lub filmów (po 50 MB), publikowanych razem z ogłoszeniem. Wymaga bota 3.0.3.
+- **Formularz ogłoszeń**: pola Kanał i Ping roli już się nie nakładają.
+- **Konwerter kopii bazy**: to, czego uczy się z Twoich baz, jest teraz zachowywane. Błędnie odczytywał zapisaną bibliotekę, więc pozostawał przy dostarczonych 61 obiektach do postawienia i 57 elementach budowlanych. Po aktualizacji uczy się od nowa z każdej bazy.
+- Link z zaproszeniem na Discord zastąpiono aktualnym.
+- Przetłumaczone informacje o wydaniach obejmują teraz bota 3.0.2.
 
 ## [3.0.2] - 2026-12-22
 
 ### New Features
 
-- **A clearer roadmap**: progress by status at a glance, grouping by quarter, status or app, simpler filters and a detail panel for every item with its description and linked items.
-- **Every roadmap item explained**: all items now have a description and a stable eight-character ID. Votes and follows carry over, and work shipped in 3.0.1 shows as Released.
-- **Christmas countdown**: from December 1 a banner counts down to midnight Eastern Time on December 25. It can be made smaller and links to the advent calendar.
-- **A Christmas Day surprise**: on December 25 the banner offers a gift to unwrap, with a thank-you message and a keepsake card. It gives no in-game reward.
-- **Santa takes new routes**: the sleigh now appears on phones too, comes in from different places on different paths, flies above everything without blocking clicks, and sometimes has an elf peeking out.
-- **Lights that flicker one by one**: every light on the corner pines now flickers on its own.
-- **Guild checklists**: the guild leader makes shared lists, and any member can tick items off.
-- **Tickets on the dashboard**: staff read and answer support tickets under Moderation → Tickets, claim, release, close and reopen them, and see new messages without refreshing. Closed transcripts now look like a Discord conversation.
-- **Failing-request alerts**: the owner gets a direct message and the status board shows a warning when the share of failing requests rises.
-- **Snooze a kind of DM**: hold one kind of bot DM back for a week from `/notify`.
-- **Group alerts**: the inbox can group related alerts by category.
-- **Guild export**: download your guild's roster and records as a JSON file from My Guild.
-- **Jobs board**: post contracts and crafting orders, or take one on, from the new Jobs page or `/job` in Discord.
-- **Weekly owner report**: owners get a Monday message about the dashboard's health and resource use.
-- **Records and anniversaries**: the hall of fame shows weekly records, and each anniversary is marked.
-- **Announcements and community awards**: a news board, and member voting for end-of-year awards.
-- **Spotlight, rivalries and practice cases**: highlight members, score friendly rivalries, and train new moderators on made-up reports.
-- **Case evidence**: moderators can add evidence to an open case.
-- **Guild dues and activity**: record who paid this month, and see operation sign-ups per member.
-- **Builds, loans, tournaments and clips**: four new community pages, shared with Discord.
-- **Game achievements**: the bot can show a member their dungeon runs and specialization levels.
-- **Your week**: one page with what you finished and what is coming up.
-- **Guild roster posts**: the bot can keep each guild’s member list posted in a Discord channel.
-- **Resource report**: the bot can record its memory, processor and disk use to plan hosting.
-- **Season recap**: your level, points and rewards once a season ends.
-- **`/unwrapped`**: the bot can show a member their own year.
-- **Streaming now**: see which community members are live on Twitch.
-- **Base ratings**: members rate shared bases from one to five stars.
-- **Event gallery**: approved event pictures in one place.
-- **Base upkeep**: guild officers see which member bases are running low on power.
-- **Task reminders**: opt in on the Tasks page to get due tasks and your goal progress as Discord messages.
-- **Season ranking on the races**: each month's weekly top tens add up to a season table.
-- **Your money records**: Personal data can now download your bank and casino records.
-- **Translation coverage**: `npm run translations:coverage` lists page text that no language can translate yet.
-- **Unread badge**: the installed app's icon shows that you have unread notifications.
-- **New Year countdown**: from December 26 a countdown to midnight New York time sits under the top bar.
-- **Savings goal**: set your own Solari goal on the Bank page and follow the progress.
-- **What changed**: the Changelog page names the releases that came out since your last visit.
-- **Players in town**: the Service status page shows how many players are in Arrakeen and Harko Village.
-- **Journey progress**: the Journey tab shows how much of the story, contracts, codex and tutorials you have done.
-- **PvP hot spots and explorers**: see where players fight most and who has discovered the most, when a read-only game database login is set.
-- **Spice spawn estimate**: the spice panel shows about how often new Deep Desert fields have appeared, marked as an estimate.
-- **Demo Mode**: `npm run demo` opens the dashboard with sample data, cut off from every real service.
-- **Suggested goals**: the Achievements page shows the milestones you are closest to.
-- **Your race records**: the Achievements page shows your best score, best place and weeks placed.
-- **Casino statistics**: rounds, wins, amount staked and biggest win, per game, on the casino history page.
-- **Solari price index**: the Market page charts how prices move as a whole.
-- **Most wanted items**: the Market page shows which items the most members are watching.
-- **Achievement badges** can be added to your player card.
-- **Weekly guild wars report** in Discord on Mondays. Needs bot 3.0.2.
-- **Export and import the bot's settings** on the Bot page.
-- **Quicker on phones**: Market and Bank shortcuts for the installed app and larger map controls on touch screens.
-- **New guides**: setting up a new community, an owner guide and a generated list of API routes.
+- **Czytelniejszy plan rozwoju**: postęp według statusu na pierwszy rzut oka, grupowanie według kwartału, statusu lub aplikacji, prostsze filtry i panel szczegółów każdej pozycji z opisem i powiązanymi elementami.
+- **Każda pozycja planu wyjaśniona**: wszystkie mają teraz opis i stały ośmioznakowy identyfikator. Głosy i obserwacje zostają zachowane, a praca wydana w 3.0.1 widnieje jako Wydana.
+- **Świąteczne odliczanie**: od 1 grudnia baner odlicza do północy czasu wschodniego 25 grudnia. Można go zmniejszyć; prowadzi do kalendarza adwentowego.
+- **Niespodzianka na Boże Narodzenie**: 25 grudnia baner oferuje prezent do rozpakowania z podziękowaniem i pamiątkową kartką. Nie daje nagrody w grze.
+- **Mikołaj obiera nowe trasy**: sanie pojawiają się teraz także na telefonach, nadlatują z różnych miejsc różnymi drogami, lecą nad wszystkim bez blokowania kliknięć, a czasem wygląda z nich elf.
+- **Światełka migające pojedynczo**: każde światełko na sosnach w rogach miga teraz osobno.
+- **Listy zadań gildii**: lider gildii tworzy wspólne listy, a każdy członek może odhaczać pozycje.
+- **Zgłoszenia w panelu**: ekipa czyta i odpowiada na zgłoszenia w Moderation → Tickets, przejmuje je, zwalnia, zamyka i otwiera ponownie oraz widzi nowe wiadomości bez odświeżania. Zamknięte transkrypcje wyglądają teraz jak rozmowa na Discordzie.
+- **Alerty o nieudanych żądaniach**: właściciel dostaje wiadomość prywatną, a tablica statusu pokazuje ostrzeżenie, gdy rośnie udział nieudanych żądań.
+- **Wstrzymanie rodzaju wiadomości**: wstrzymaj jeden rodzaj wiadomości od bota na tydzień przez `/notify`.
+- **Grupowanie alertów**: skrzynka odbiorcza może grupować powiązane alerty według kategorii.
+- **Eksport gildii**: pobierz listę członków i zapisy swojej gildii jako plik JSON ze strony Moja gildia.
+- **Tablica zleceń**: publikuj kontrakty i zamówienia rzemieślnicze lub przyjmuj je na nowej stronie Zlecenia albo przez `/job` na Discordzie.
+- **Tygodniowy raport dla właściciela**: właściciele dostają w poniedziałek wiadomość o kondycji panelu i zużyciu zasobów.
+- **Rekordy i rocznice**: galeria sław pokazuje rekordy tygodnia, a każda rocznica jest odznaczana.
+- **Ogłoszenia i nagrody społeczności**: tablica wiadomości i głosowanie członków na nagrody końca roku.
+- **Wyróżnienia, rywalizacje i sprawy treningowe**: wyróżniaj członków, punktuj przyjazne rywalizacje i szkol nowych moderatorów na zmyślonych zgłoszeniach.
+- **Dowody w sprawach**: moderatorzy mogą dodawać dowody do otwartej sprawy.
+- **Składki i aktywność gildii**: zapisuj, kto zapłacił w tym miesiącu, i zobacz zapisy na operacje każdego członka.
+- **Buildy, pożyczki, turnieje i klipy**: cztery nowe strony społeczności, wspólne z Discordem.
+- **Osiągnięcia z gry**: bot może pokazać członkowi jego przejścia lochów i poziomy specjalizacji.
+- **Twój tydzień**: jedna strona z tym, co udało Ci się ukończyć i co przed Tobą.
+- **Listy członków gildii**: bot może utrzymywać listę członków każdej gildii na kanale Discorda.
+- **Raport zasobów**: bot może zapisywać użycie pamięci, procesora i dysku do planowania hostingu.
+- **Podsumowanie sezonu**: Twój poziom, punkty i nagrody po zakończeniu sezonu.
+- **`/unwrapped`**: bot może pokazać członkowi jego własny rok.
+- **Teraz na żywo**: zobacz, którzy członkowie społeczności nadają na Twitchu.
+- **Oceny baz**: członkowie oceniają udostępnione bazy od jednej do pięciu gwiazdek.
+- **Galeria wydarzeń**: zatwierdzone zdjęcia z wydarzeń w jednym miejscu.
+- **Utrzymanie baz**: oficerowie gildii widzą, którym bazom członków kończy się prąd.
+- **Przypomnienia o zadaniach**: włącz na stronie Zadania, aby dostawać zadania z terminem i postęp celów jako wiadomości na Discordzie.
+- **Ranking sezonowy w wyścigach**: tygodniowe czołowe dziesiątki z każdego miesiąca sumują się w tabelę sezonu.
+- **Twoje zapisy finansowe**: strona danych osobowych pozwala teraz pobrać zapisy z banku i kasyna.
+- **Pokrycie tłumaczeń**: `npm run translations:coverage` wyświetla teksty stron, których żaden język nie może jeszcze przetłumaczyć.
+- **Znacznik nieprzeczytanych**: ikona zainstalowanej aplikacji pokazuje, że masz nieprzeczytane powiadomienia.
+- **Odliczanie do Nowego Roku**: od 26 grudnia pod górnym paskiem widnieje odliczanie do północy czasu nowojorskiego.
+- **Cel oszczędnościowy**: ustaw własny cel w Solari na stronie banku i śledź postęp.
+- **Co się zmieniło**: strona dziennika zmian wskazuje wydania, które pojawiły się od Twojej ostatniej wizyty.
+- **Gracze w mieście**: strona statusu usługi pokazuje, ilu graczy jest w Arrakeen i Harko Village.
+- **Postęp podróży**: karta podróży pokazuje, ile fabuły, kontraktów, kodeksu i samouczków masz za sobą.
+- **Gorące miejsca PvP i odkrywcy**: zobacz, gdzie gracze walczą najczęściej i kto odkrył najwięcej, gdy ustawiono login do bazy gry tylko do odczytu.
+- **Szacunek pojawiania się przyprawy**: panel przyprawy pokazuje, mniej więcej jak często pojawiały się nowe pola na Głębokiej Pustyni, oznaczone jako szacunek.
+- **Tryb demo**: `npm run demo` otwiera panel z przykładowymi danymi, odcięty od wszystkich prawdziwych usług.
+- **Sugerowane cele**: strona osiągnięć pokazuje kamienie milowe, którym jesteś najbliżej.
+- **Twoje rekordy wyścigów**: strona osiągnięć pokazuje Twój najlepszy wynik, najlepsze miejsce i liczbę tygodni w rankingu.
+- **Statystyki kasyna**: rundy, wygrane, postawione kwoty i największa wygrana dla każdej gry na stronie historii kasyna.
+- **Indeks cen Solari**: strona rynku przedstawia na wykresie ogólny ruch cen.
+- **Najbardziej poszukiwane przedmioty**: strona rynku pokazuje, które przedmioty obserwuje najwięcej członków.
+- **Odznaki osiągnięć** można dodać do swojej karty gracza.
+- **Tygodniowy raport wojen gildii** na Discordzie w poniedziałki. Wymaga bota 3.0.2.
+- **Eksport i import ustawień bota** na stronie bota.
+- **Szybciej na telefonach**: skróty do rynku i banku w zainstalowanej aplikacji oraz większe przyciski mapy na ekranach dotykowych.
+- **Nowe poradniki**: zakładanie nowej społeczności, przewodnik właściciela i generowana lista tras API.
 
 ## [3.0.1] - 2026-12-21
 
 ### Nowe funkcje
 
-- **Unwrapped as a video**: your year plays as a video in your own browser, with your time played, vehicles, bank months, records and player type.
-- **Unwrapped sound and sharing**: a soundtrack you can switch off, and a share link you can stop at any time.
-- **Christmas scenery**: the lit trees stand in front of the page with the snow in front of them, and the Santa hat sits on the logo.
-- Easier to read cards: Portal and base cards no longer cut text off, the journey card shows progress bars and the season showcase is compact.
-- Fixed season rewards failing with "Discord adapter request failed": the claim now sends your Discord roles to the game server.
-- Unwrapped is a story now: unwrap a sealed card, then cards play on their own with a pause button and tap to move, with new playtime, standing and summary cards.
-- Processed Ice, builder and playtime leaderboards show the top ten as bars, and the bank page charts Solaris moved in the last 14 days.
-- The floating Ko-fi button is gone (the top bar button replaces it), Plan and Compare are no longer cut off on the phone market, and the calendar works in New York days.
-- The roadmap is now kept in a data file in the dashboard instead of GitHub issues.
-- The desktop top bar is now a solid bar across the page that stays at the top while you scroll.
-- Christmas: the snow that builds up along the bottom of the screen now lies in front of the cards.
-- All times on the site are now New York time (ET), including daily economy, price and uptime totals, audit date filters and repeating events.
+- **Unwrapped jako film**: Twój rok odtwarza się jako film w Twojej przeglądarce, z czasem gry, pojazdami, miesiącami banku, rekordami i typem gracza.
+- **Dźwięk i udostępnianie Unwrapped**: ścieżka dźwiękowa, którą można wyłączyć, i link do udostępniania, który można w każdej chwili wstrzymać.
+- **Świąteczna sceneria**: oświetlone drzewka stoją przed stroną, śnieg przed nimi, a czapka Mikołaja siedzi na logo.
+- Czytelniejsze karty: karty portalu i baz nie ucinają już tekstu, karta podróży pokazuje paski postępu, a prezentacja sezonu jest zwarta.
+- Naprawiono nagrody sezonowe kończące się błędem „Discord adapter request failed”: odbiór wysyła teraz Twoje role Discorda na serwer gry.
+- Unwrapped to teraz historia: rozpakuj zapieczętowaną kartę, a potem karty odtwarzają się same, z przyciskiem pauzy i dotknięciem do przejścia dalej, z nowymi kartami czasu gry, pozycji i podsumowania.
+- Rankingi Processed Ice, budowniczych i czasu gry pokazują czołową dziesiątkę jako słupki, a strona banku przedstawia Solari przeniesione w ostatnich 14 dniach.
+- Pływający przycisk Ko-fi zniknął (zastępuje go przycisk na górnym pasku), Plan i Porównaj nie są już ucinane na rynku w telefonie, a kalendarz działa w dniach nowojorskich.
+- Plan rozwoju jest teraz przechowywany w pliku danych w panelu zamiast w zgłoszeniach GitHuba.
+- Górny pasek na komputerze to teraz pełny pasek przez całą stronę, który zostaje u góry podczas przewijania.
+- Święta: śnieg gromadzący się na dole ekranu leży teraz przed kartami.
+- Wszystkie godziny na stronie są teraz w czasie nowojorskim (ET), w tym dzienne sumy ekonomii, cen i dostępności, filtry dat audytu i powtarzające się wydarzenia.
 - **Historia banku na Discordzie**: `/bank history` pokazuje twoje wcześniejsze wpłaty i wypłaty, po dziesięć na stronę. Wymaga bota 3.0.1.
 - **Twoje nagrody na Discordzie**: `/bounty mine` pokazuje wystawione przez ciebie nagrody i jak skończyła się każda z nich. Wymaga bota 3.0.1.
 - **Pojedynki na Discordzie**: `/duel` rozstrzyga rzut monetą lub kośćmi między dwoma członkami o równe stawki z ich banków graczy, bez prowizji. Wymaga bota 3.0.1, banku i gry za Solari.
@@ -112,7 +130,7 @@
 
 ### Poprawki
 
-- **Pterodactyl egg updates**: the panel egg now updates to the installed release after an automatic update, like the bot's. Restart the server once after updating to 3.0.1.
+- **Aktualizacje egga Pterodactyl**: egg panelu aktualizuje się teraz do zainstalowanego wydania po automatycznej aktualizacji, tak jak egg bota. Po aktualizacji do 3.0.1 zrestartuj raz serwer.
 - **Przetłumaczone informacje o 3.0.0 podają właściwą wersję bota**: wymagały wersji, która nigdy nie wyszła; teraz podają bota 3.0.0.
 - **Odbieranie nagrody wyjaśnia brak odpowiedzi serwera gry**: zamiast „Internal server error” czeka dłużej i informuje, że nic nie wysłano.
 - **Dokładniejsza strona sezonu**: licznik zgadza się z nagrodami do odebrania, tekst jest poprawny, daty są czytelne, a historia pomija nierozpoczęte sezony.
@@ -186,6 +204,65 @@
 ### Uwagi do aktualizacji
 
 - Panel deklaruje teraz w `package.json` Node.js 22 lub nowszy, zgodnie z eggiem Pterodactyl i CI. Automatyczny aktualizator nie instaluje wydania na starszym Node.js; standardowy obraz Node.js 22 egga nie jest objęty zmianą.
+
+## [2.0.46] - 2026-12-15
+
+### Improvements
+
+- **Przepustka sezonowa przeprojektowana na przepustkę bojową**: strona **Season pass** wygląda teraz jak prawdziwa ścieżka nagród. Obok banera sezonu są odznaka poziomu, grubszy pasek XP i podgląd następnej nagrody. Ścieżka nagród ma szynę postępu z numerowanym węzłem dla każdego poziomu, wypełnioną do Twojej pozycji, i otwiera się na pierwszej czekającej nagrodzie (lub Twoim poziomie), z przyciskiem **Przejdź do swojego poziomu**. Karty nagród są większe, z czytelnymi stanami odebrana (zielony ptaszek), gotowa do odbioru (złota poświata) i zablokowana (kłódka, wyblakła grafika), a co dziesiąty poziom to szersza karta **Nagroda kamienia milowego**. Rozdziały poziomów (Poziomy 1–10 itd.) pokazują, jak daleko w nich jesteś. **Odbierz wszystkie dostępne** znajduje się teraz na samej ścieżce zamiast paska na całą szerokość niżej, informacja o automatycznym postępie to wąski pasek, a sezon z jedną kategorią celów pokazuje ją jako jedną szeroką kartę zamiast samotnego kafelka w pustym rzędzie. Strony sezonu zachowują ciemny wygląd w każdym motywie.
+
+### Fixes
+
+- **Odbierz wszystkie nie twierdzi już ciągle, że nagrody czekają**: po dostarczeniu wszystkiego przez **Odbierz wszystkie dostępne** przepustka mogła nadal pokazywać „1 nagroda gotowa do odbioru”. Strona otwiera się na liście sezonów, która pomijała stan dostawy każdej nagrody, więc każda odblokowana nagroda z przedmiotami w grze liczyła się jako nieodebrana w nieskończoność. Lista go teraz zawiera, więc liczba spada po dostarczeniu nagród, a karta pokazuje **Odebrano** dopiero po potwierdzeniu dostawy w grze. Gdy odbieranie wszystkiego zatrzyma się wcześniej (na przykład bo nadal jesteś zalogowany w grze lub serwer nie odpowiedział), pokazuje teraz tę przyczynę zamiast „Claim All finished”.
+
+## [2.0.45] - 2026-12-15
+
+### Fixes
+
+- **Synchronizacja postępu sezonu nie wstrzymuje się już na stronie proxy**: za Cloudflare lub Nginx automatyczna synchronizacja mogła zatrzymać się z komunikatem „The dashboard answered with a web page instead of season data (HTTP 502)”. Panel zamykał bezczynne połączenia po 5 sekundach, a Cloudflare używa ich ponownie nawet przez 15 minut, więc żądanie mogło trafić na właśnie zamykane połączenie, a Cloudflare nie ponawia takich żądań. Panel trzyma teraz bezczynne połączenia dłużej, niż używają ich Cloudflare i Nginx, a strona sezonu ponawia nieudaną synchronizację raz po 3 sekundach, zanim pokaże komunikat o wstrzymaniu.
+- **Synchronizacja postępu sezonu działa dla weteranów**: zapisywała każdy węzeł podróży, jaki postać kiedykolwiek widziała, więc postać z tysiącami ukończonych wpisów kodeksu, kontraktów czy fabuły przekraczała limit rozmiaru rekordu śledzenia sezonu i każda synchronizacja zawodziła. Teraz zapisywane są tylko węzły, które jeszcze mogą się liczyć (nowo ukończone i nieukończone). Grupa podróży, której gra nie raportuje, lub węzeł, którego panel nie może odczytać, jest pomijany zamiast psuć całą synchronizację.
+- **Błędy sezonu pokazują prawdziwą przyczynę**: problemy z danymi gry były odpowiadane HTTP 502, które Cloudflare zastępuje własną stroną błędu, więc strona sezonu mogła tylko powiedzieć, że dostała „a web page instead of season data”. Teraz używają statusów, które Cloudflare przepuszcza (422 i 424), więc widać faktyczny powód, a strona ponawia zgodnie z harmonogramem.
+- **Jasny powód, gdy aktualizacja egga nie może zalogować się do Pterodactyl**: automatyczna aktualizacja egga przez obszar administracyjny panelu zapisywała „the panel refused the admin sign-in (500); check the admin user and password” bez względu na przyczynę. Błąd 500 to awaria panelu, a nie złe hasło: Pterodactyl 1.x odpowiada tak, gdy włączona jest reCAPTCHA, a domyślnie jest. Aktualizator czyta teraz stronę logowania i przy włączonej reCAPTCHA zatrzymuje się przed wysłaniem hasła, zalecając wyłączenie jej w **Admin → Settings → Advanced**. Inne błędy są nazywane po imieniu: zły użytkownik lub hasło, odrzucona sesja, limit zapytań albo błąd serwera panelu (z typem błędu panelu), co nie mówi nic o haśle.
+
+## [2.0.44] - 2026-12-15
+
+### Improvements
+
+- **Zaokrąglone paski postępu**: każdy pasek postępu w panelu ma teraz w pełni zaokrąglone końce, zarówno pasek, jak i wypełnienie. Obejmuje to paski przetrwania na stronie postaci (Zdrowie, Nawodnienie, Uzależnienie od przyprawy, Przegrzanie i Wychłodzenie), postęp osiągnięć, etapy burzy Coriolisa, paski poziomu i celów sezonu, elementy budowlane na stronie bazy i pasek fabuły w Unwrapped. Pasek z odczytem powyżej maksimum, np. Zdrowie 260 / 205, nadal zatrzymuje się na pełnym, a liczby są pokazywane tak, jak zgłasza je gra.
+- **Zaokrąglone elementy mapy na żywo**: przyciski, kontrolki przybliżania, panel boczny, legenda, pole wyszukiwania, szczegóły znaczników i nakładki mają teraz takie same miękkie rogi jak reszta panelu. Widok pełnoekranowy pozostaje od krawędzi do krawędzi.
+- **Kształty zamiast tekstu ładowania**: karty gildii (tablica ogłoszeń, flota, projekty, ankiety, podania, dostępność, operacje, szablony, prośby o zasoby, wdrażanie, katalog baz i kampania Landsraad), bank gildii, ustawienia karty gracza oraz strony administratora i właściciela pokazują teraz podczas ładowania karty-zastępniki zamiast jednej linii „Loading…”, więc strona zachowuje kształt. Czytniki ekranu nadal słyszą ten sam komunikat. Ekrany ładowania czatu na żywo, baz i rynku używają tego samego migotania.
+- **Bez pustej luki w siatkach statystyk**: gdy strona postaci lub bazy ma nieparzystą liczbę statystyk, ostatnia zajmuje teraz cały wiersz zamiast zostawiać pustą szarą komórkę.
+- **Drobne poprawki rogów**: linia akcentu na kartach graczy mieści się teraz wewnątrz zaokrąglonych rogów karty, a komórki i legenda mapy aktywności mają łagodniejsze rogi.
+- **Łagodniejsza głębia kart, przycisków i menu**: karty i panele mają warstwowy cień z delikatnie podświetloną górną krawędzią, przyciski i karty są lekko uniesione, menu i formularze wyskakujące unoszą się wyżej, a paski postępu i pola tekstowe wyglądają na delikatnie wciśnięte. Cienie biorą odcień z motywu, więc jasne motywy mają ciepłe, miękkie cienie zamiast szarych. Stopka strony także podąża za motywem, więc logo i linki są czytelne w jasnych motywach.
+- **Aktualna dokumentacja**: wszystkie zrzuty w galerii dokumentacji i README wykonano na nowo z tego wydania, z nowymi obrazami stron banku i osiągnięć, a galeria sław, publiczne karty graczy i konfiguracja serwera mają teraz własne strony dokumentacji.
+- **Ukończone pozycje planu widnieją jako wydane**: pozycja zamknięta jako ukończona na GitHubie zawsze pokazuje się na stronie planu jako **Wydane**, nawet jeśli została na niej stara etykieta **Zaplanowane** lub **Testowanie**.
+- **Zapis uruchomienia banku gracza**: lista kontrolna uruchomienia banku zapisuje teraz, kiedy bank otwarto na serwerze produkcyjnym, i pozostaje listą dla każdego nowego serwera.
+
+## [2.0.43] - 2026-12-14
+
+### New Features
+
+- **Edycja zasad społeczności w panelu**: administratorzy dostają nową stronę **Rule book** w sekcji Admin. Zawiera wstęp, wszystkie ponumerowane sekcje i zasady, kroki egzekwowania, przewinienia prowadzące od razu do stałego bana i słowa końcowe, a zaczyna od zasad publikowanych dziś przez bota Discord. Zapis pokazuje zmiany według numerów zasad (np. **Zmieniona zasada 3.2** lub **Dodana zasada 8.6**), prosi o potwierdzenie, zanim któraś zasada dostanie nowy numer, wymaga podniesienia uprawnień administratora i trafia do dziennika audytu. Bot Discord przebudowuje post z zasadami z każdej zapisanej wersji, zwykle w 15 sekund. Wymaga bota Discord 2.0.32.
+- **Historia księgi zasad**: każdy zapis przechowuje wersję z informacją, kto ją zapisał, kiedy i które zasady zmienił. Na stronie widnieje 30 najnowszych i każdą można załadować z powrotem do edytora.
+- **Informacje o zmianach zasad**: zaznacz **Opublikuj informację o zmianie na kanale zasad Discorda** i napisz, co członkowie powinni wiedzieć. Bot publikuje ją raz pod zasadami, z numerami zmienionych zasad, i usuwa poprzednią.
+- **Przyciski z linkami w ogłoszeniach bota**: karta **Ogłoszenia** na stronie **Discord bot** ma nową sekcję **Przyciski z linkami**. Dodaj do pięciu przycisków, każdy z własnym tekstem i linkiem `https://`, a bot opublikuje je jako klikalne przyciski w jednym rzędzie pod ogłoszeniem, więc nie trzeba już wklejać surowego linku w tekst. Ogłoszenia bez przycisków wyglądają jak dotąd. Wymaga bota Discord 2.0.32; starszy bot publikuje ogłoszenie bez przycisków.
+- **Przycisk tłumaczenia w ogłoszeniach bota**: ogłoszenia wysyłane z karty **Ogłoszenia** kończą się teraz przyciskiem **Przetłumacz**. Każdy, kto go naciśnie, dostaje prywatną kopię w swoim języku Discorda, przetłumaczoną przez model AI bota, a każdy język jest tłumaczony raz niezależnie od liczby naciśnięć. Odznacz **Dodaj przycisk Przetłumacz** w formularzu, aby go pominąć. Gdy jest włączony, jego etykieta zajmuje 33 z 3500 znaków wiadomości. Wymaga bota Discord 2.0.32.
+
+### Improvements
+
+- **Kontrakt API bota jest sprawdzany przy każdym pull requeście**: nowy workflow Bot API Contract uruchamia test kontraktu API bota po stronie panelu i własny test kontraktu bota Discord na wspólnych przykładach z `tests/fixtures/bot-api/` przy każdym pull requeście i pushu do `main`. Bot jest testowany na gałęzi `main` lub na czubku otwartego pull requesta bota z tymi samymi przykładami, więc zmiana żądania lub odpowiedzi trasy bota, której bot nie obsłuży, powoduje teraz błąd zarówno w panelu, jak i w bocie. Oba testy kończą się w około minutę, a sprawdzenie pozostaje poza wymaganą bramką scalania, więc zmiana czekająca w repozytorium bota nigdy nie blokuje niezwiązanych pull requestów.
+
+### Upgrade Notes
+
+- Nic nie zmienia się na Discordzie, dopóki administrator nie zapisze księgi zasad po raz pierwszy; do tego czasu bot publikuje wbudowane zasady. Starszy bot też zachowuje wbudowane zasady. Bez nowych ustawień po obu stronach.
+
+## [2.0.42] - 2026-12-14
+
+### New Features
+
+- **Plany rozwoju według miesięcy**: pozycje mogą teraz mieć planowany miesiąc pokazany na karcie (np. **sty 2027**). Nowy filtr **Docelowy miesiąc** pokazuje jeden miesiąc lub cały kwartał, a planowane pozycje są w kolejności miesięcy, więc plan na Q1 2027 zaczyna się od stycznia. Planowany miesiąc to plan, nie obietnica.
+- **Przeprojektowana strona planu rozwoju**: plan jest teraz przystosowany do rocznych planów. Kafelki u góry pokazują każdy kwartał (i pracę wydaną przed planowaniem kwartalnym) z liczbą pozycji i paskiem postępu; kliknij, aby otworzyć kwartał pogrupowany według miesięcy. Każdy kwartał to zwijana sekcja pokazująca pierwsze pozycje z **Pokaż więcej**, więc strona nie jest już jedną długą ścianą kart. Domyślny jest zwarty widok **Lista**, a widok **Karty** jest o jedno kliknięcie. Nowe filtry aplikacji, obszaru i typu dołączają do statusu (teraz szybkie przyciski z liczbami), priorytetu i docelowego miesiąca, sortowanie według kolejności planu, liczby głosów lub ostatniej aktualizacji oraz przycisk **Wyczyść filtry**. Filtry są zachowane w linku strony, więc **Kopiuj link do tego widoku** udostępnia dokładnie to, co widzisz. Większy tekst o wyższym kontraście i układ na telefon, który nie ściska już trzech kolumn. Obserwowanie i głosowanie działają jak dotąd.
+- **Większe plany rozwoju**: plan czyta teraz do 500 pozycji z repozytorium zamiast 100 ostatnio aktualizowanych, więc starsze nie wypadają już z długiego planu.
 
 ## [2.0.40] - 2026-12-14
 
@@ -426,26 +503,26 @@
 - **Zaplecze właściciela**: właściciele mają wszystko, co administratorzy, plus panel, kto jest w personelu, z wynikiem bezpieczeństwa, stronę **Staff** do nadawania i odbierania dostępu moderatora i administratora panelu członkowi bez roli na Discordzie oraz stronę **Security**, by wymagać aplikacji uwierzytelniającej przy każdej akcji personelu, włączyć **awaryjną blokadę** narzędzi personelu (do odblokowania dostęp mają tylko właściciele), wylogować cały personel nadany w panelu i pobrać dziennik audytu.
 - **Panele personelu**: strony Moderation, Administration i Owner otwierają się pełnym panelem w stylu Console. **Panel Moderatora** pokazuje otwarte, nieprzypisane i najstarsze sprawy, nowe sprawy w tym tygodniu, członków z ograniczeniami, ukryte oferty, kolejkę spraw (od najstarszych), otwarte sprawy według typu, 14-dniowy wykres nowych spraw i aktywności personelu oraz ostatnie akcje personelu. **Panel Admina** dodaje graczy online teraz ze szczytami dzisiejszymi i z tego tygodnia oraz wykresem 24-godzinnym, każdy test statusu usług z 30-dniową dostępnością, ostatnie zmiany statusu, czy bot się zgłasza, logowania i odmowy na godzinę, przekrój zdarzeń audytu, pamięć panelu, opóźnienie pętli zdarzeń, błędy usług zewnętrznych i procesy w tle, Solaris w obiegu z najbogatszymi postaciami oraz ile przelewów i nagród tygodniowych czeka na administratora. **Panel Właściciela** dodaje wynik bezpieczeństwa na 100 z listą rzeczy do poprawy, skład personelu (i czy każda osoba jest wciąż na serwerze Discord), role personelu według poziomu, aktywność personelu dziennie i na osobę, odrzucone akcje personelu oraz które opcjonalne funkcje są włączone (nigdy ich wartości). Każdy panel kończy się skrótami do wszystkich narzędzi twojego poziomu, a jego karta w pasku bocznym nazywa się teraz **Dashboard**. Wolne lub niedostępne źródło pokazuje notatkę zamiast wstrzymywać stronę.
 - **Liczby z bota na panelach personelu**: z botem 2.0.24 **Panel Moderatora** pokazuje otwarte i nieprzejęte zgłoszenia na Discordzie, zgłoszenia dziennie i według kategorii, medianę czasu zamknięcia, złapanych przez honeypot i oczekujące podania do personelu. **Panel Admina** pokazuje członków Discorda i ilu jest online, zarchiwizowane wiadomości dziennie, otwarte zgłoszenia, sugestie, trwające giveawaye, członków z poziomami, oczekujące przypomnienia i prywatne pokoje głosowe. Bot wysyła tylko liczby, co 5 minut, na nową trasę API bota `POST /api/v1/bot/stats` (ten sam `BOT_API_TOKEN` co jego meldunek). Panel informuje, gdy bot jeszcze ich nie wysłał lub przestał.
-- **Game achievements**: the bot can show a member their dungeon runs and specialization levels.
-- **Your week**: one page with what you finished and what is coming up.
-- **Guild roster posts**: the bot can keep each guild’s member list posted in a Discord channel.
-- **Resource report**: the bot can record its memory, processor and disk use to plan hosting.
-- **Season recap**: your level, points and rewards once a season ends.
-- **`/unwrapped`**: the bot can show a member their own year.
-- **Streaming now**: see which community members are live on Twitch.
-- **Base ratings**: members rate shared bases from one to five stars.
-- **Event gallery**: approved event pictures in one place.
+- **Osiągnięcia z gry**: bot może pokazać członkowi jego przejścia lochów i poziomy specjalizacji.
+- **Twój tydzień**: jedna strona z tym, co udało Ci się ukończyć i co przed Tobą.
+- **Listy członków gildii**: bot może utrzymywać listę członków każdej gildii na kanale Discorda.
+- **Raport zasobów**: bot może zapisywać użycie pamięci, procesora i dysku do planowania hostingu.
+- **Podsumowanie sezonu**: Twój poziom, punkty i nagrody po zakończeniu sezonu.
+- **`/unwrapped`**: bot może pokazać członkowi jego własny rok.
+- **Teraz na żywo**: zobacz, którzy członkowie społeczności nadają na Twitchu.
+- **Oceny baz**: członkowie oceniają udostępnione bazy od jednej do pięciu gwiazdek.
+- **Galeria wydarzeń**: zatwierdzone zdjęcia z wydarzeń w jednym miejscu.
 - **Opieka nad bazą sprawdza się sama**: nie musisz już otwierać **Base upkeep**, żeby był aktualny. Panel sam sprawdza mniej więcej co 30 minut wodę i czas pracy generatora w bazach każdego zalogowanego członka, więc skrzynka opieki jest gotowa od razu po otwarciu (naciśnij **Refresh readings**, by uzyskać odczyt teraz), a wykres historii wody uzupełnia się także między wizytami. Jeśli woda lub czas pracy generatora w bazie spadnie do twojego progu (10% wody i 24 godziny generatora albo twoje własne progi z **Base plans**), bot Discorda wysyła ci jedną DM z informacją, która baza potrzebuje wody lub paliwa i kiedy generator prawdopodobnie się wyczerpie, oraz jeszcze jedną, gdy sytuacja stanie się krytyczna. Nic się nie powtarza, dopóki baza nie zostanie uzupełniona. Odznacz **Send me a Discord DM when water or generator runtime gets low** w skrzynce opieki, aby wyłączyć te wiadomości.
 - **Alerty cen rynkowych przez DM na Discordzie**: alerty cenowe z listy obserwowanych w **Market planner** nie czekają już, aż sprawdzisz oferty. Panel mniej więcej co 10 minut sprawdza najniższą cenę ofertową każdego obserwowanego przedmiotu, a gdy spadnie ona do twojego dolnego alertu lub wzrośnie do górnego, bot Discorda wysyła ci jedną DM z przedmiotem, ceną i twoim alertem. Każde przekroczenie to jedna DM (cena musi wrócić do twojego zakresu przed następnym) i nadal obowiązuje czas odnowienia obserwacji. Odznacz **Send me a Discord DM when a watched price crosses my alert** na liście obserwowanych, aby je wyłączyć.
-- **Game achievements**: the bot can show a member their dungeon runs and specialization levels.
-- **Your week**: one page with what you finished and what is coming up.
-- **Guild roster posts**: the bot can keep each guild’s member list posted in a Discord channel.
-- **Resource report**: the bot can record its memory, processor and disk use to plan hosting.
-- **Season recap**: your level, points and rewards once a season ends.
-- **`/unwrapped`**: the bot can show a member their own year.
-- **Streaming now**: see which community members are live on Twitch.
-- **Base ratings**: members rate shared bases from one to five stars.
-- **Event gallery**: approved event pictures in one place.
+- **Osiągnięcia z gry**: bot może pokazać członkowi jego przejścia lochów i poziomy specjalizacji.
+- **Twój tydzień**: jedna strona z tym, co udało Ci się ukończyć i co przed Tobą.
+- **Listy członków gildii**: bot może utrzymywać listę członków każdej gildii na kanale Discorda.
+- **Raport zasobów**: bot może zapisywać użycie pamięci, procesora i dysku do planowania hostingu.
+- **Podsumowanie sezonu**: Twój poziom, punkty i nagrody po zakończeniu sezonu.
+- **`/unwrapped`**: bot może pokazać członkowi jego własny rok.
+- **Teraz na żywo**: zobacz, którzy członkowie społeczności nadają na Twitchu.
+- **Oceny baz**: członkowie oceniają udostępnione bazy od jednej do pięciu gwiazdek.
+- **Galeria wydarzeń**: zatwierdzone zdjęcia z wydarzeń w jednym miejscu.
 - **Twoje bazy na Discordzie z `/base`**: nowa komenda bota `/base` pokazuje wodę w każdej z twoich baz, kiedy prawdopodobnie się skończy i kiedy skończy się paliwo w generatorze, na podstawie tych samych odczytów co **Base upkeep**.
 - **Schludniejszy górny pasek**: na komputerze pasek nad każdą stroną jest teraz osobnym panelem Console, z taką samą ramką, narożnikami i wypełnieniem jak panel strony pod nim oraz krótkim bursztynowym akcentem na górnej krawędzi. Pokazuje ikonę strony z paska bocznego w kafelku, nazywa sekcję paska bocznego i bieżącą stronę (na przykład **World / Base Marketplace**) wraz z jednozdaniowym opisem tej strony zamiast tej samej linii wszędzie, a panel strony poniżej nie powtarza już nazwy sekcji. Świąteczne lampki wiszą z dolnej krawędzi paska. Przyciski dźwięku, kolorów, ⌘K, powiadomień i konta tworzą teraz jeden rząd dopasowanych przycisków z ramką i fioletową poświatą po najechaniu jak w pasku bocznym. Na Portalu linki Quick actions są zwykłymi przyciskami Console zamiast podkreślonych linków, małe etykiety używają tego samego stylu nagłówków co reszta strony, a **Save current settings as activity** ma więcej miejsca nad paskiem układu. Tło i ramka paska bocznego ciągną się teraz przez całą długość długich stron.
 - **Noworoczny wygląd**: po zdjęciu świątecznych lampek panel sam zakłada noworoczny wygląd od 31 grudnia do 2 stycznia (czasu wschodniego USA): złotą girlandę ze złotymi i szampańskimi bombkami wzdłuż górnego paska, srebrne, złote i fioletowe iskrzące się konfetti pod nim, ciepłą złotą poświatę w pasku i złotą etykietę wersji w pasku bocznym. Podobnie jak lampki to czysty CSS, który migocze tylko wtedy, gdy twoje urządzenie pozwala na animacje.
@@ -644,3 +721,449 @@
 - Nagrody z wcześniejszych tygodni, których nigdy nie odebrano (do ośmiu tygodni wstecz), są wypłacane automatycznie po aktualizacji, gdy tylko dany zwycięzca będzie offline. Wypłaty wymagają, jak dotąd, `DUNE_API_KEY` z prawem zapisu dla graczy.
 - `DUNGEON_WEEKLY_PRIZES` jest nowe i domyślnie puste (tylko ranking). Pierwszy odczyt lochów po aktualizacji jedynie zaznacza, od kiedy zaczyna się liczenie, więc przejścia sprzed aktualizacji się nie liczą.
 - Ranking Solaris odczytuje teraz bazy każdej postaci, więc jego pierwsze odświeżenie po aktualizacji trwa nieco dłużej. To, że magazyn bazy zaczyna się liczyć, nie zmienia niczyjego tygodniowego zysku.
+
+## [2.0.12] - 2026-12-02
+
+### New Features
+
+- **Cały panel po niemiecku i francusku**: tekst na każdej stronie funkcji (tabele, formularze, karty, filtry, przyciski i komunikaty) podąża teraz za językiem wybranym w stopce, nie tylko tytuły stron. Przeglądarka pobiera tylko czytany język.
+- **Tagi w planie rozwoju**: każda pozycja pokazuje teraz, czy to funkcja, ulepszenie czy naprawa błędu, i jaki ma priorytet (wysoki, średni lub niski) do czasu wydania. Nowy filtr **Priorytet** jest obok filtrów statusu i kategorii, a prace w toku są oznaczone **W toku**.
+
+### Fixes
+
+- **Płynniejszy wykres aktywności graczy**: linia rytmu serwera na stronie przeglądu nie rozpada się już na szpice i przerwy, gdy przez kilka minut brakuje odczytu. Krótkie luki są łączone, a linia lekko wygładzona, przy czym podpis nadal pokazuje prawdziwy szczyt.
+- **Aktywność według dnia i godziny**: pola „Aktywność według godzin” to teraz tygodniowa siatka średniej liczby graczy online według Twojego lokalnego dnia i godziny, cieniowana od spokojnych do ruchliwych, z wyróżnionymi najbardziej i najmniej obleganymi porami. Godziny bez odczytów są oznaczone zamiast pokazywać „No data, 0 samples”.
+- **Krótsza strona statusu usługi**: restarty to po jednej linii z prostym czasem typu „4 min 11 s”, podsumowanie restartów, błędów i typowego czasu oraz zwinięte starsze restarty. Oś czasu stanu i restartów też jest zwarta, po dziesięć wpisów z **Pokaż więcej**.
+
+### Upgrade Notes
+
+- Nic nie trzeba konfigurować. Nowe tagi planu pochodzą z etykiet GitHuba `priority: high|medium|low` i `type: feature|improvement|bug` i pojawiają się od razu po aktualizacji.
+
+## [2.0.11] - 2026-12-02
+
+### Security
+
+- **Własne logowanie**: panel nie zależy już od wersji beta Auth.js. Logowanie przez Discord używa teraz własnego kodu panelu z jednorazowym stanem powiązanym z przeglądarką i PKCE, więc linku logowania nie da się odtworzyć ani rozpocząć z innej przeglądarki. Każde logowanie dostaje zupełnie nową sesję, a wylogowanie działa tylko z samego panelu. Po aktualizacji pozostajesz zalogowany: istniejące sesje nadal działają.
+
+### Upgrade Notes
+
+- Nic nie trzeba zmieniać: adres przekierowania Discorda pozostaje `<APP_URL>/api/auth/callback/discord`, a `AUTH_SECRET` jest używany jak dotąd. Logowanie, które podczas aktualizacji było na ekranie Discorda, trzeba rozpocząć od nowa.
+
+## [2.0.10] - 2026-12-02
+
+### New Features
+
+- **Więcej panelu po niemiecku i francusku**: tytuły i wstępy wszystkich stron, strona główna, strona logowania, strony błędów i „nie znaleziono” oraz wspólne komunikaty, np. **Spróbuj ponownie**, podążają teraz za językiem wybranym w stopce. Tekst wewnątrz stron funkcji (tabele, formularze i karty) jest na razie po angielsku.
+- **Śledź swoją postać na żywo na mapie**: przy `CONSOLE_REALTIME_STREAM=true` mapa śledzi Twoją postać ze strumienia czasu rzeczywistego Console, około pięć razy na sekundę, zamiast sprawdzać co trzy sekundy. Panel utrzymuje jeden strumień do Console dla wszystkich, wysyła każdemu tylko jego pozycję, co 30 sekund ponownie sprawdza sesję i powiązanie postaci i wraca do zwykłych aktualizacji co trzy sekundy, gdy strumień jest niedostępny. Wymaga klucza Console z odczytem Realtime Data i Players.
+- **Sezonowe cele reputacji frakcji**: przy `SEASON_REPUTATION_OBJECTIVES=true` automatyczne plany sezonu mogą zawierać „Zdobądź nową reputację frakcji” w kategorii Faction. Cel jest proponowany tylko, gdy Console potwierdzi, że reputacja należy do Twojej powiązanej postaci, a liczy się tylko reputacja zdobyta po rozpoczęciu śledzenia.
+- **Badanie czatu gildii i drużyny**: `npm run chat:survey` przez kilka minut nasłuchuje strumienia czatu gry i raportuje, jak trasowane i zbudowane są wiadomości gildii i drużyny, bez zapisywania treści, nazw ani identyfikatorów. Udostępnienie tego raportu to następny krok do pokazania czatu gildii i drużyny w czacie na żywo.
+
+### Upgrade Notes
+
+- Wszystko nowe jest wyłączone, dopóki tego nie włączysz: `CONSOLE_REALTIME_STREAM` i `SEASON_REPUTATION_OBJECTIVES` domyślnie mają `false`. Zmiany językowe nie wymagają konfiguracji.
+
+## [2.0.9] - 2026-12-01
+
+### New Features
+
+- **Obszar administratora**: nadaj jednej lub kilku rolom Discord dostęp administratora przez `ADMINISTRATOR_DISCORD_ROLE_IDS`, a ci członkowie mogą otworzyć `/admin` (po adresie; nie ma go w menu). Dostęp jest ponownie sprawdzany z Discordem przy każdej stronie i akcji, więc odebranie roli usuwa go od razu. Wszystko, co zmienia dane, wymaga najpierw niedawnego logowania lub, gdy administrator to włączy, kodu z aplikacji uwierzytelniającej (z dziesięcioma jednorazowymi kodami odzyskiwania). Ustaw `ADMIN_REQUIRE_TWO_STEP=true`, aby kod z aplikacji był obowiązkowy. Każdy krok trafia do dziennika audytu.
+- **Naprawa utkniętych przelewów Solari**: administratorzy widzą każdą niezakończoną wpłatę lub wypłatę kasyna na `/admin/transfers` i mogą rozstrzygnąć taką o nieznanym wyniku jako **ukończoną** lub **nieudaną** po sprawdzeniu Solari gracza w Console, z obowiązkowym powodem. Solari z nieudanej wypłaty wracają do portfela. Nic nie jest wysyłane do gry, a przelewu nigdy nie można rozliczyć dwa razy.
+- **Przegląd stanu i pełniejsze metryki**: `/admin/health` pokazuje na pierwszy rzut oka liczbę żądań i błędów na stronę, czasy odpowiedzi Console i Redis, zadania w tle i pamięci podręczne. `/api/metrics` raportuje teraz też żądania i opóźnienia dla tras, wywołania Console, czasy komend Redis i uruchomienia zadań.
+- **Zaplanowane kopie Redis**: ustaw `REDIS_BACKUP_DIR`, a panel codziennie zapisze skompresowaną kopię Redis z sumą kontrolną (`REDIS_BACKUP_INTERVAL_HOURS`, przechowując `REDIS_BACKUP_RETENTION`, domyślnie 14). Sesje, pamięci podręczne i inne krótkotrwałe dane są pomijane. `npm run redis:backup` tworzy, wyświetla, weryfikuje i przywraca kopie (najpierw próbnie; dodaje tylko brakujące klucze, chyba że podasz `--replace`). Status i pliki są na `/admin/backups`.
+- **Ogłoszenia baz mogą wygasać, być zgłaszane i moderowane**: ustaw `MARKETPLACE_LISTING_DAYS`, a ogłoszenia znikną z katalogu po tylu dniach od publikacji lub odnowienia; właściciele dostają przypomnienie w skrzynce tydzień wcześniej, a **Odnów ogłoszenie** je przywraca. Każdy członek może użyć **Zgłoś ogłoszenie**, co otwiera sprawę moderatora, a moderatorzy i administratorzy mogą je **Ukryć**, **Usunąć** lub **Przywrócić** na `/moderation/marketplace` z powodem widocznym dla właściciela.
+- **Obserwuj pozycje planu**: użyj **Obserwuj** na `/roadmap`, a dostaniesz alert w skrzynce, gdy zmieni się status, na przykład na Testowanie lub Wydane.
+- **Portfel Solari aktualizuje się na żywo na każdym urządzeniu**: zakład, wypłata, przelew lub doładowanie aktualizuje saldo w każdej otwartej karcie kasyna, na każdym zalogowanym urządzeniu, w mgnieniu oka. Wysyłany jest tylko sygnał „coś się zmieniło”; każda karta sama przeładowuje saldo.
+- **Powiadomienia na urządzeniu**: włącz **Powiadomienia na urządzeniu** w ustawieniach skrzynki, a nowe alerty będą się pojawiać jako powiadomienia systemowe na tym telefonie lub komputerze, nawet gdy panel nie jest otwarty. Respektuje wyciszone kategorie, czasy odnowienia i godziny ciszy, mówi tylko, w której kategorii jest nowość (nigdy szczegóły) i przestaje po wylogowaniu urządzenia. Operator serwera włącza to raz przez `npm run push:keys`.
+- **Przeszukuj cały czat na żywo i wyciszaj w różnych przeglądarkach**: **Przeszukaj całą historię** znajduje wiadomości po nazwie lub tekście we wszystkim, co panel wciąż przechowuje dla danej mapy, po 50 wstecz. Wyciszeni nadawcy są teraz zapisywani na koncie, więc lista idzie za Tobą do każdej przeglądarki, a serwer pomija ich w historii, wyszukiwaniu i na żywo.
+- **Przypomnienia na Discordzie o operacjach gildii, ankietach i wydarzeniach**: liderzy gildii włączają je w **Operations → Discord reminders**: do trzech przypomnień przed każdą operacją (wiadomością prywatną do wszystkich zapisanych lub na kanale z wzmianką), powiadomienia o zmianie godziny lub miejsca zbiórki albo odwołaniu oraz o otwarciu i zamknięciu ankiet. Członkowie zapisani na wydarzenie społeczności dostają wiadomość przed startem (`EVENT_REMINDER_MINUTES`, domyślnie 60 i 10 minut). Wysyła je bot Arrakis; panel sam nigdy nie kontaktuje się z Discordem.
+- **Bardziej urozmaicone plany sezonu**: automatyczne cele pamiętają teraz Twoje trzy ostatnie sezony, więc te same rodzaje pojawiają się rzadziej, a progi lekko rosną, gdy ukończono większość planu z poprzedniego sezonu, lub maleją, gdy niewiele.
+- **Znacznik na mapie płynie**: znacznik Twojej postaci na mapie na żywo porusza się teraz płynnie między odczytami pozycji zamiast przeskakiwać, a nadal przeskakuje od razu po teleportacji, zmianie świata lub gdy wolisz ograniczony ruch.
+- **Wydania są sprawdzane przed instalacją**: instalator i automatyczny aktualizator potwierdzają teraz na podstawie podpisanego przez GitHub zapisu pochodzenia kompilacji, że archiwum wydania zbudował workflow wydań tego repozytorium na `main`, zanim je zainstalują, oprócz sprawdzania sumy kontrolnej. Wydanie bez pasującego podpisanego zapisu jest odrzucane. Ustaw `AUTO_UPDATE_ATTESTATION=off` tylko wtedy, gdy serwer nie ma dostępu do API GitHuba.
+- **Niemiecki i francuski**: wybierz **Deutsch** lub **Français** w nowym menu języka w stopce. Przetłumaczone są nawigacja, menu i stopka, a panel zapamiętuje wybór na koncie. Bez wyboru podąża za językiem przeglądarki. Strony funkcji są na razie po angielsku.
+
+### Fixes
+
+- **Wykres aktywności graczy jest teraz płynny**: wykres „Server rhythm” na portalu nie wygląda już jak kolczasty kod kreskowy. Odczyty są uśredniane w przedziałach 15-minutowych i rysowane jako miękka krzywa z lekkim wypełnieniem i delikatnymi liniami pomocniczymi. Krzywa nigdy nie wygina się powyżej ani poniżej odczytów, przez które przechodzi, luki w zbieraniu nadal widać jako przerwy, a **Szczyt** nadal pokazuje najwyższy pojedynczy odczyt.
+
+### Upgrade Notes
+
+- Wszystko nowe jest wyłączone lub nieszkodliwe, dopóki tego nie skonfigurujesz. Opcjonalne ustawienia: `ADMINISTRATOR_DISCORD_ROLE_IDS` i `ADMIN_REQUIRE_TWO_STEP` dla obszaru administratora, `REDIS_BACKUP_DIR` (oraz `REDIS_BACKUP_INTERVAL_HOURS` i `REDIS_BACKUP_RETENTION`) dla kopii, `MARKETPLACE_LISTING_DAYS` dla wygasania ogłoszeń i `EVENT_REMINDER_MINUTES` dla przypomnień o wydarzeniach (`0` wyłącza).
+- Powiadomienia na urządzeniu: uruchom raz `npm run push:keys` i ustaw wypisane `WEB_PUSH_PUBLIC_KEY`, `WEB_PUSH_PRIVATE_KEY` (zachowaj w tajemnicy) i `WEB_PUSH_SUBJECT` (kontakt `mailto:` lub `https:`). `APP_URL` musi być publicznym adresem HTTPS.
+- Przypomnienia na Discordzie wymagają bota 2.0.9 lub nowszego z ustawionymi `DASHBOARD_URL` i `DASHBOARD_API_TOKEN` (`BOT_API_TOKEN` panelu).
+- Pochodzenie kompilacji jest sprawdzane od tego wydania (`AUTO_UPDATE_ATTESTATION=check`, domyślnie). Aktualizator i instalator muszą mieć dostęp do `api.github.com`, z którego już korzystają, by znaleźć wydania.
+
+## [2.0.7] - 2026-11-28
+
+### New Features
+
+- **Linki do panelu wyglądają lepiej na Discordzie**: wklejenie linku do panelu pokazuje teraz porządną kartę zamiast zwykłego podglądu: tytuł i logo Arrakis Control, krótki opis, co można robić (mapy na żywo 3D, Twoje bazy, jedno miejsce pracy) i przyciski **Zaloguj się**, **Otwórz mapę** i **Co nowego**. Korzysta z nowych podglądów linków z komponentami Discorda, a tam, gdzie nie da się ich pokazać, nadal jest zwykły podgląd.
+- **Metryki dla operatorów serwerów**: ustaw `METRICS_TOKEN` i skieruj Prometheusa (lub dowolny zbieracz) na `/api/metrics`, aby śledzić pamięć panelu, czas działania, opóźnienie pętli zdarzeń i działanie wspólnej pamięci podręcznej. Wyłączone, dopóki nie ustawisz tokenu, wymaga go przy każdym żądaniu i nigdy nie zawiera danych członków. Zobacz `docs/administration/monitoring.md`.
+- **Głosuj na plan rozwoju**: zalogowani członkowie mogą teraz głosować na planowane i trwające pozycje na `/roadmap` (po jednym głosie, kliknij ponownie, by cofnąć), a wszyscy widzą liczbę głosów, więc wiadomo, czego społeczność chce najbardziej. Nigdy nie widać, kto głosował.
+- **Zainstaluj panel jako aplikację**: Chrome, Edge i Android mogą teraz zainstalować Arrakis Control z paska adresu lub menu (**Install app** / **Add to Home Screen**), a Safari na iPhonie przez **Share → Add to Home Screen**. Otwiera się we własnym oknie z ikoną Arrakis i ma skróty do mapy na żywo, skrzynki i nowości. Nic nie jest zapisywane do użytku offline, więc potrzebuje połączenia jak strona.
+- **Wyszukiwanie i wyciszanie w czacie na żywo**: przeszukuj załadowane wiadomości po nazwie lub tekście i wyciszaj nadawcę, aby ukryć jego wiadomości w tej przeglądarce (odwycisz w **Wyciszeni**). Wyciszenie zmienia tylko to, co widzisz: nic nie jest usuwane, a inni nadal widzą wszystko.
+- **Portfel Solari synchronizuje się między kartami**: zakład, wypłata, przelew lub doładowanie w jednej karcie od razu aktualizuje saldo w innych otwartych kartach tej samej przeglądarki, bez czekania na przełączenie. Między kartami przechodzi tylko sygnał „coś się zmieniło”; każda karta przeładowuje własne saldo z serwera. Inne urządzenia nadal aktualizują się po otwarciu.
+- **Podpisane wydania, które można sprawdzić**: każde wydanie od 2.0.7 ma podpisane poświadczenie pochodzenia kompilacji dla archiwum, manifestu i egga, więc możesz potwierdzić, że pobranie pochodzi z workflow wydań tego repozytorium przez `gh attestation verify <file> --repo RealXKenny/Arrakis-Control-Dashboard`. Instalator i automatyczny aktualizator na razie nadal używają sumy kontrolnej.
+- **Redis Cluster testowany przy każdej zmianie**: pełny zestaw testów integracyjnych Redis działa teraz także na sześciowęzłowym klastrze Redis przy każdym pull requeście i musi przejść przed wydaniem, z obrazem Redis przypiętym do dokładnej wersji. Wdrożenia klastrowe mają takie samo pokrycie jak pojedynczy serwer Redis.
+
+### Fixes
+
+- **Konsola znów czyści się przy starcie i czyta się jak konsola bota**: panel czyści teraz konsolę i najpierw pokazuje baner Arrakis Control, dokładnie jak bot, więc restart zaczyna się na czystym ekranie. Każda linia ma jeden znacznik czasu, poziom i kolorową kategorię: własne linie panelu nie są już opakowane w drugi prefiks `NEXT` (który podwajał znacznik i oddzielał linie szczegółów), a baner startowy Next.js zwinięto w jedną linię `STARTUP` („Next.js 16.4.6 ready in 312ms”). Wszystko inne od Next.js nadal się pokazuje pod własną kategorią `NEXT`.
+
+### Upgrade Notes
+
+- Karta na Discordzie wymaga `APP_URL` ustawionego na publiczny adres panelu (już jest, jeśli działa logowanie); bez tego Discord pokazuje zwykły podgląd. Discord przechowuje podgląd około 30 minut, więc link wklejony przed aktualizacją może do tego czasu pokazywać stary.
+- Opcjonalnie: ustaw `METRICS_TOKEN` (co najmniej 32 losowe znaki), aby włączyć `/api/metrics`.
+- Nic nie trzeba konfigurować. Jak w bocie, konsola jest czyszczona tylko w terminalu lub kontenerze Pterodactyl, nigdy przy przekierowanym wyjściu lub ustawionym `NO_COLOR` / `LOG_COLOR=never`. Linie o aktualizacji wypisane przed restartem są czyszczone razem z nią.
+
+## [2.0.6] - 2026-11-28
+
+### New Features
+
+- **Zobacz, gdzie jesteś zalogowany**: nowa strona **Signed-in devices** (Personal → Privacy oraz w menu konta) wyświetla każdą przeglądarkę i aplikację zalogowaną na Twoje konto, z przybliżoną nazwą typu „Firefox on Windows”, czasem logowania i ostatniego użycia. **Wyloguj** kończy sesję jednego nierozpoznanego urządzenia, a **Wyloguj wszędzie** (wpisz `SIGN OUT EVERYWHERE`, by potwierdzić) kończy naraz wszystkie, łącznie z bieżącą. Przechowywane są tylko ta przybliżona nazwa i czasy: bez adresu IP i lokalizacji.
+- **Postępy w danych osobowych**: strona **Personal data** obejmuje teraz planer postępów (cele, listy badań i przepisów, buildy umiejętności, przypięte elementy podróży, listę kontrolną i notatnik) oraz dziennik obserwacji, więc możesz je wyeksportować z resztą danych lub usunąć. Oba należą do aktualnie powiązanej postaci; jeśli żadna nie jest powiązana lub nie da się teraz potwierdzić powiązania, są niedostępne i nic nie jest czytane ani zmieniane.
+
+### Upgrade Notes
+
+- Nic nie trzeba konfigurować. Logowania sprzed 2.0.6 pojawią się na liście urządzeń po ponownym użyciu; **Wyloguj wszędzie** też je kończy.
+
+## [2.0.5] - 2026-11-27
+
+### New Features
+
+- **Tygodniowy ranking Solari z nagrodami**: nowa karta **Ten tydzień** na `/solaris` układa postacie według Solari zdobytych od poniedziałku 00:00 UTC, więc co tydzień każdy ma nową szansę. Działa sama: tablica jest zapisywana co kilka minut, tydzień zamyka się automatycznie i pokazywani są zwycięzcy poprzedniego. Ustaw `SOLARIS_WEEKLY_PRIZES` (na przykład `500000,250000,100000`), aby płacić nagrody za czołowe miejsca; zwycięzcy odbierają je na stronie przez **Odbierz nagrodę**, będąc wylogowani z gry, tą samą sprawdzoną płatnością Solari co kasyno (nigdy dwa razy, nigdy ponownie, gdy gra nie potwierdzi). Nagrody są wyłączone, dopóki nie ustawisz kwot.
+- **Solari w banku w rankingu Solari**: suma postaci to teraz zdeponowany Solari Credit („Personal reserves” na stronie postaci) plus noszone monety Solari, a tabela pokazuje bank, monety i sumę.
+
+### Fixes
+
+- **Czat w pobliżu jest odbierany tak, jak wysyła go gra**: gra przekierowuje go na `chat.proximity`, a most czatu podsłuchuje strumień `chat.intercept` brokera przez prywatny exchange typu headers, który przepuszcza tylko kopie kierowane na `chat.proximity`, więc szepty oraz czat gildii i drużyny nigdy nie docierają do panelu. Czat w pobliżu widnieje w czacie na żywo pod nowym miejscem tylko do słuchania **Proximity (nearby)**, każda wiadomość jest zapisywana raz, a nadawca pochodzi z uwierzytelnionego użytkownika brokera. Włącz przez `CHAT_PROXIMITY_ENABLED=true`.
+- **Ranking Solari pokazywał 0 postaci**: szukał `player_id` na liście graczy Console, a ta nazywa identyfikator postaci `actor_id`, więc każda postać była pomijana i buforowano pustą tablicę. Teraz czyta właściwy identyfikator, a lista graczy bez użytecznych identyfikatorów jest odrzucana zamiast buforowana jako pusta tablica.
+- **Nieaktualna tablica Solari odświeża się teraz przy otwarciu strony**, a strona sprawdza co minutę, aż nadejdą nowe liczby, zamiast tkwić na starym odczycie.
+
+### Upgrade Notes
+
+- **Czat w pobliżu wymaga nowych uprawnień RabbitMQ**: użytkownik czatu potrzebuje configure, write i read na `arrakis-chat-filter-.*` oraz read na `chat.intercept`. Komenda jest w sekcji „Proximity chat” w `docs/features/live-chat.md`. Bez niej czat mapy nadal działa, a most zapisuje w logu, który krok odrzucono.
+- Opcjonalnie: ustaw `SOLARIS_WEEKLY_PRIZES`, aby włączyć tygodniowe nagrody. Wypłata wymaga klucza API Console z prawem zapisu do graczy i adresu Console HTTPS, jak przy dostarczaniu nagród sezonu. Pierwszy tydzień liczy się od uruchomienia 2.0.5.
+
+## [2.0.4] - 2026-11-27
+
+### New Features
+
+- **Czat w pobliżu w czacie na żywo**: ustaw `CHAT_PROXIMITY_ENABLED=true`, a czat w pobliżu słyszany na Twoich serwerach czatu pojawi się w czacie na żywo z oznaczeniem Proximity. Tylko do odczytu i domyślnie wyłączony; szepty oraz czat gildii i drużyny nigdy nie są pokazywane. To, czy Twoja gra wysyła czat w pobliżu przez RabbitMQ, wymaga jeszcze sprawdzenia na żywo (most czatu bota zapisuje, jakie rodzaje czatu widzi).
+
+### Fixes
+
+- **Dziennik zmian panelu 2.0.3 nigdy nie został opublikowany na Discordzie**: bot publikuje wydania panelu z opublikowanego dziennika zmian panelu (`docs/changelog/dashboard.md`), a 2.0.3 w nim pominięto. Teraz został dodany, więc bot opublikuje informacje 2.0.3, gdy ta wersja zacznie działać, a test pilnuje, by każde wydanie miało własne informacje.
+- **Aktualizacje nie utykają już na oczekiwaniu na linię gotowości**: nadzorca aktualizacji czekał w nieskończoność na linię gotowości nowej wersji. Panel, który przeszedł z 2.0.1 na 2.0.2 (który nigdy jej nie wypisywał), działał dalej, ale przestał sprawdzać aktualizacje. Wersja, która nie wypisze linii gotowości po dwukrotności `AUTO_UPDATE_HEALTH_SECONDS`, jest teraz wycofywana. Aktualizator jest wspólny z botem.
+
+### Upgrade Notes
+
+- Panel zaktualizowany z 2.0.1 do 2.0.2 może nadal czekać na tę linię i się nie aktualizować. Zrestartuj raz serwer panelu: wróci do 2.0.1, a potem zainstaluje najnowsze wydanie.
+
+## [2.0.3] - 2026-11-27
+
+### New Features
+
+- **Ranking Solari** (`/solaris`, w sekcji Community obok rankingu lochów): postacie uszeregowane według posiadanych Solari, z kluczowymi liczbami (liczba postaci, Solari w obiegu, najbogatszy, mediana), wyszukiwaniem po nazwie i Twoją pozycją. Salda pochodzą z tras graczy Console w jednym odświeżeniu co 10 minut współdzielonym przez pamięć podręczną Redis, nigdy po jednym na widza, a do przeglądarki trafiają tylko nazwy postaci i salda. Salda, których nie dało się odczytać, są pomijane i zliczane zamiast pokazywane jako zero.
+- **Unwrapped** (`/unwrapped`, w sekcji Community): podsumowanie roku jako przesuwane karty, jeden zestaw dla serwera (wydane wersje, największe wydanie, przejścia lochów i najszybsze, posiadane Solari, wydane pozycje planu) i jeden dla Ciebie (Twoje rekordy lochów i rekordy serwera, pozycja w Solari oraz, jeśli dziennik postępów śledzi, zdobyte poziomy i doświadczenie). Korzysta tylko z danych, które panel już przechowuje: karta bez danych jest pomijana zamiast pokazywana jako zero, a liczby ogólne lub bieżące mówią o tym na karcie.
+
+### Fixes
+
+- **Aktualizacje nie zatrzymują się już na `package-lock.json`**: npm sam przepisuje lockfile (na przykład podczas ponownej instalacji egga), a aktualizator uznawał to za lokalną zmianę i odmawiał aktualizacji. Aktualizator, wspólny z botem, teraz zawsze zastępuje `package-lock.json` i `npm-shrinkwrap.json` kopią z wydania. Pliki edytowane przez Ciebie są nadal chronione.
+- **Start jest wykrywany**: panel nigdy nie wypisywał linii `Arrakis Control Dashboard is listening`, na którą czeka kontrola stanu nadzorcy i egg Pterodactyl, więc panel mógł zostać na „Starting”, a zainstalowana aktualizacja nigdy nie była potwierdzona jako zdrowa. Linia gotowości programu startowego mówi teraz dokładnie to.
+- **Każda linia konsoli zachowuje wspólny układ**: własne linie startowe Next.js i komunikaty programu startowego (w tym uwagi o migracji `.env`) są wypisywane w tym samym stylu pod `NEXT` i `STARTUP`, wiadomość dłuższa niż konsola (120 kolumn w Pterodactyl) jest kontynuowana we wciętych liniach pod własnym zakresem zamiast zawijać się pod znacznikiem czasu, a zakresy dłuższe niż 12 znaków wypisują krótką nazwę.
+
+### Upgrade Notes
+
+- Serwer zatrzymany na 2.0.1 z `Conflict: package-lock.json` nadal uruchamia stary aktualizator. Usuń `package-lock.json` w menedżerze plików panelu i raz zrestartuj; aktualizacja zainstaluje wtedy najnowsze wydanie.
+
+## [2.0.2] - 2026-11-27
+
+### New Features
+
+- **Natychmiastowe aktualizacje**: panel i bot mogą teraz zainstalować nowe wydanie w około 30 sekund od publikacji zamiast czekać na następne zaplanowane sprawdzenie. Dodaj w obu repozytoriach webhook GitHuba dla zdarzeń wydań, wskazujący na `/api/v2/updates/github` i podpisany `UPDATE_WEBHOOK_SECRET`; panel sprawdza podpis i zapamiętuje nową wersję, a nadzorcy aktualizacji panelu i bota (`AUTO_UPDATE_SIGNAL_URL`) zaglądają do niej co `AUTO_UPDATE_SIGNAL_SECONDS`. Notatka tylko przyspiesza sprawdzenie: wydanie nadal jest pobierane z GitHuba i weryfikowane plik po pliku, a kanał, przypięta wersja, okno serwisowe, pomijane wersje i wycofywanie nadal obowiązują. Zaplanowane sprawdzanie pozostaje jako zapas.
+- **Wyróżnienia rankingu lochów**: rząd kluczowych liczb (lochy z rekordem, zliczone przejścia, najszybsze przejście, najczęściej przechodzony) i postacie z największą liczbą rekordów serwera.
+- **Filtr wielkości drużyny** na kartach rekordów i osobistych: solo, duet lub grupa (3+).
+- **Strata do rekordu serwera**: ostatnie przejścia i osobiste rekordy mają odznakę „Rekord serwera” lub pokazują stratę do niego, a karta osobista zlicza rekordy serwera, które masz.
+
+### Fixes
+
+- **Przenoszenie serwera 2.0.0 na automatyczne aktualizacje**: instalacja 2.0.0 nie ma aktualizatora, a jej `package.json` brakuje ustawień wydania, które aktualizator czyta, więc nigdy nie mogła się sama zaktualizować. Ponowna instalacja takiego serwera z panelu dodaje teraz tylko zweryfikowane pliki aktualizatora i `.arrakis/bootstrap.json` (ustawienia wydania), nie zmienia żadnego istniejącego pliku i wypisuje komendę startową do ustawienia. Aktualizator instaluje potem najnowsze wydanie przy następnym starcie, zachowując `.env`, certyfikaty i Twoje pliki.
+
+### Upgrade Notes
+
+- Na serwerze nadal działającym na 2.0.0: zrób kopię Redis, zaimportuj nowy egg, wybierz **Reinstall Server**, następnie w **Admin → Servers → Startup** ustaw komendę startową na `cd /home/container && exec node scripts/deployment/updater/supervisor.mjs` i zrestartuj. Import egga nie zmienia komendy startowej istniejącego serwera. Kroki są w `docs/deployment/automatic-updates.md`.
+- Serwery już na 2.0.1 z aktualizatorem zaktualizują się same.
+- Aby włączyć natychmiastowe aktualizacje, ustaw `UPDATE_WEBHOOK_SECRET` (32 znaki lub więcej) w panelu, dodaj w obu repozytoriach GitHub webhook z adresem `https://<your dashboard>/api/v2/updates/github`, typem treści `application/json`, tym samym sekretem i tylko zdarzeniem **Releases**, a potem ustaw `AUTO_UPDATE_SIGNAL_URL=https://<your dashboard>/api/v2/updates/signal` w bocie. Bez tego aktualizacje zachowują zwykły harmonogram. Kroki są w `docs/deployment/automatic-updates.md`.
+
+## [2.0.1] - 2026-11-26
+
+### New Features
+
+- **Ranking lochów** (`/dungeons`, w sekcji Community): najszybsze przejście każdego lochu i poziomu trudności, ostatnie przejścia z filtrami lochu i trudności i stronicowaniem oraz Twoje rekordy osobiste z powiązanej postaci. Czyta tylko udokumentowane endpointy Console `/api/dungeons/leaderboard` i `/api/dungeons/runs`, pokazuje, kiedy dane ostatnio zaktualizowano, odświeża się automatycznie, gdy strona jest widoczna, i zachowuje ostatni dobry odczyt z wyraźną etykietą „Z pamięci podręcznej”, gdy Console jest nieosiągalna. Członkowie drużyn, którzy usunęli postać, pozostają bezimienni.
+- **Publiczny plan rozwoju** (`/roadmap`): planowana, trwająca, testowana i wydana praca z obu repozytoriów Arrakis Control. Pojawiają się tylko zgłoszenia z etykietą `roadmap`; oznaczone jako security, private, internal, confidential lub embargoed nigdy, pull requesty są wykluczone, a docelowa wersja lub termin są pokazywane tylko, gdy opiekun ustawił je w kamieniu milowym zgłoszenia.
+- **Automatyczne aktualizacje dla Pterodactyl**: egg uruchamia teraz nadzorcę aktualizacji, który instaluje zweryfikowane wydania przy starcie i według harmonogramu (kanał stabilny lub przedpremierowy, przypięta wersja, częstotliwość, opcjonalne okno serwisowe UTC, opcjonalny token tylko do odczytu). Każdy plik jest sprawdzany względem sumy kontrolnej wydania, skrótu GitHuba i nowego manifestu plików; wydanie jest budowane w folderze przejściowym przed zatrzymaniem panelu; żaden zmieniony lub dodany przez Ciebie plik nie jest nadpisywany, a wersja, która nie startuje, jest wycofywana i pomijana.
+
+### Improvements
+
+- Centralna pamięć podręczna Redis obsługuje teraz odczyty Console wspólne dla wszystkich widzów (warstwy mapy, liczbę online, sumy graczy, historię restartów, katalog przedmiotów, punkty w centrach, rekordy lochów i plan rozwoju): jedno żądanie na odświeżenie niezależnie od liczby oglądających, odświeżanie w tle nieaktualnych danych, ostatnie dobre odczyty podczas awarii, rozproszone blokady odświeżania między instancjami, wersjonowane i walidowane wpisy i obsługa Redis Cluster. Operacje wrażliwe dla bezpieczeństwa nigdy nie używają buforowanych danych. Zobacz `docs/architecture/caching.md`.
+- Odczyty Dune Console mają teraz konfigurowalny limit czasu (`DUNE_API_TIMEOUT_MS`, domyślnie 20 sekund; sonda statusu najwyżej 10 sekund), do dwóch ponowień z rozrzutem respektujących `Retry-After` i wyłącznik obwodu szybko odrzucający podczas awarii. Zapisy nigdy nie są ponawiane.
+- Ostrzeżenie `Provider network failure … /api/server/status duration ms=5001` zniknęło: pojedyncze odwracalne błędy są logowane na DEBUG, długa awaria daje jedno ostrzeżenie (i krótkie podsumowanie najwyżej co dziesięć minut), a przywrócenie jedną linię info. Nieudane zapisy nadal są sygnalizowane.
+- Strony odświeżane w tle wstrzymują się, gdy karta jest ukryta, i nie pobierają ponownie danych już wyrenderowanych przez serwer.
+- Egg Pterodactyl oferuje teraz każde ustawienie aplikacji (czat na żywo, TLS RabbitMQ, kasyno, aktywność pokera, recenzenci wydarzeń, limit Console, ustawienia lochów i planu) i ukrywa poświadczenia RabbitMQ i GitHub przed użytkownikami panelu. Testy pilnują zgodności egga, `.env.example` i schematu zmiennych.
+
+- Problemy z połączeniem Redis są teraz logowane z przyczyną, np. `ECONNREFUSED`, `ETIMEDOUT` lub `WRONGPASS`: jedno ostrzeżenie przy zerwaniu i jedna linia info przy przywróceniu, zamiast ciszy. Ostrzeżenia typu „Community event announcements are temporarily unavailable” i „Population sample unavailable” też zawierają przyczynę. Ciągi połączeń są z nich usuwane.
+- Uruchomienie panelu bez kompilacji produkcyjnej kończy się teraz jasnym komunikatem, by uruchomić `npm run build` (lub przebudować serwer Pterodactyl), zamiast błędem Next.js.
+- Aktualizacje zależności: Next.js 16.4.6, React 19.3.1, amqplib 2.4.2 oraz wydania poprawkowe Vitest, Playwright, Tailwind CSS, Prettier i konfiguracji ESLint dla Next.js.
+- Porządki w kodzie bez zmian w działaniu: usunięto nieużywany kod (starą wymianę logowania Discord, nieużywane pomocniki pojazdów, rynku i baz oraz haki testowe, których nic nie wywoływało), przestano eksportować wartości używane tylko we własnym pliku i usunięto dwa nieużywane pakiety, `@fontsource/jetbrains-mono` (czcionka jest dołączona lokalnie) i `@types/amqplib` (amqplib dostarcza własne typy).
+- Timery w tle i nasłuchiwacze zdarzeń nie przekazują już obietnic callbackom, które je ignorują, a workflow wydania startuje tylko dla uruchomień CI na `main`, więc pushe do pull requestów i gałęzi wydań nie tworzą już pominiętych uruchomień.
+
+### Fixes
+
+- Automatyczne sezony przypisują teraz wygenerowane cele każdego członka do kategorii, w której gra je śledzi: XP i poziomy do Levels, fabułę do Story, kontrakty do Side quests, wpisy kodeksu do Exploration, a inne cele podróży do Achievements. Wcześniej wszystkie 100 były w Achievements, a inne karty pokazywały „0/0 No objectives configured”. Nieużywane kategorie są ukrywane; Faction pozostaje ukryta, bo reputacja frakcji nie jest zweryfikowanym dowodem z gry.
+- Synchronizacja postępu sezonu nie zatrzymuje się już na dobre z błędem JSON `Unexpected token '<'`, gdy proxy lub restartujący się serwer odpowie stroną, przekroczeniem czasu lub limitem. Wyjaśnia, co się stało, pokazuje status HTTP i ponawia automatycznie po 30 sekundach, potem po 1, 2 i do 5 minut. Jednoznaczne odmowy, np. brak powiązanej postaci, nadal zatrzymują z podaniem powodu.
+- Brakujące lub nieładujące się logo gildii zastępują teraz inicjały gildii na stronie i w katalogu, nawet gdy obraz zawiódł przed załadowaniem strony, zamiast pokazywać zepsuty obraz.
+
+### Upgrade Notes
+
+- Serwery Pterodactyl utworzone ze starszego egga nadal uruchamiają panel bezpośrednio. Aby otrzymywać automatyczne aktualizacje, zaimportuj nowy egg (lub zmień komendę startową na `node scripts/deployment/updater/supervisor.mjs`), jak opisano w `docs/deployment/automatic-updates.md`. **Reinstall** nie nadpisuje już istniejącej instalacji.
+- Nowe opcjonalne ustawienia: `DUNE_API_TIMEOUT_MS`, `DUNGEON_LEADERBOARD_REFRESH_SECONDS`, `ROADMAP_REPOSITORIES`, `ROADMAP_LABEL`, `ROADMAP_REFRESH_SECONDS`, `ROADMAP_GITHUB_TOKEN` i ustawienia `AUTO_UPDATE_*`. Wszystkie mają bezpieczne wartości domyślne.
+
+## [2.0.0] - 2026-11-25
+
+### New Features
+
+- Arrakis Hold'em: opcjonalny Texas Hold'em na niby-pieniądze, który członkowie otwierają jako aktywność Discord, uruchamianą z Discorda lub komendą `/poker` bota. Do czterech graczy w lobby, z opcjonalnymi graczami AI dla tych, którzy nie mogą znaleźć drugiej osoby. Żetony to nigdy nie Solari. Wyłączony, o ile nie ustawiono `POKER_ACTIVITY_ENABLED=true`.
+- Osobne strony Arrakeen i Harko Village pokazują obrazy map z gry z przybliżonymi znacznikami powiązanej postaci.
+- Arrakeen ma filtrowalne, przybliżenie wyrównane znaczniki lokacji, usług i kontraktów ze społeczności z listą dostępną z klawiatury.
+- Arrakeen używa ikon znaczników właściwych dla kategorii z dostarczonego atlasu.
+- Mapy Arrakeen i Harko Village można przeciągać oraz przybliżać przyciskami lub kółkiem myszy, jak Hagga Basin.
+
+- Harko Village pokazuje teraz punkty zainteresowania z Console (sprzedawców, CHOAM Exchange, Bank, Imperial Consulate, przedstawicieli rodów) jako znaczniki mapy i może umieścić powiązaną postać.
+- Znaczniki społeczności w Arrakeen wyrównano ponownie względem ikon mapy w grze i zmierzonych pozycji, co zmniejsza typowe przesunięcie z około 8 m do około 4 m.
+- Mapy na żywo mogą używać świeżej, jednoznacznej wywnioskowanej pozycji agenta dla powiązanej postaci, wracając do pozycji z Console, gdy dane czasu rzeczywistego są niedostępne.
+- Panel rytmu serwera na portalu może pokazać siedem dni zaobserwowanej łącznej populacji według lokalnego dnia i godziny, z liczbą próbek i stanami braku danych.
+- Status usługi pokazuje aktywną kolejkę restartów Console z odliczaniem skorygowanym o czas serwera i wyraźnym stanem niedostępności. Codzienne restarty i restarty po zmianie IP nie są w tej kolejce.
+- Status usługi pokazuje ostatnie zapisy restartów Console, gdy są dostępne, bez traktowania restartów jako potwierdzonych incydentów i bez wymyślania przyczyn.
+- Członkowie z osobno skonfigurowaną rolą przeglądającego kopie widzą oczyszczony status zaplanowanych kopii systemu i spisy bazy/systemu. Obecność archiwum nie dowodzi powodzenia ani próby przywrócenia; wyniki poszczególnych archiwów i dowody prób przywracania pozostają niedostępne.
+- Status usługi zawiera opcjonalny raport tylko do odczytu o 13 możliwościach serwera, restartów, populacji i kopii, ze stanami uprawnień, braku obsługi, awarii i limitów oraz lokalnymi dla procesu nieaktualnymi czasami ostatniego sukcesu.
+- Kalendarz społeczności łączy zaplanowane opublikowane wydarzenia, zweryfikowane osobiste zapisy gildii i aktywne restarty w kolejce w widokach agendy, tygodnia i miesiąca w czasie lokalnym; brakujące źródła pozostają widoczne.
+- Status usługi zapisuje siedem dni oczyszczonych obserwacji stanu i oddziela zaobserwowane pogorszenia, awarie i przywrócenia od potwierdzonej historii restartów. Skrzynka działań dodaje kategorie zaplanowanych wydarzeń i restartów w kolejce z ustawieniami powiadomień dla konta.
+- Wydarzenia społeczności obsługują prywatną rejestrację i rezygnację z ograniczoną liczbą miejsc i listami oczekujących, atomową ochroną ostatniego miejsca i automatycznym awansem oraz kontekstem własnego statusu w kalendarzu i skrzynce.
+- Galerie wydarzeń przyjmują zgłoszenia dowodów zarządzane przez właściciela, ze sprawdzonymi obrazami, przeglądem z uwzględnieniem uprawnień i osobno potwierdzanymi wynikami sędziowania pod dedykowaną rolą Discord recenzenta wydarzeń.
+- Pomoc graczom dodaje skategoryzowane prośby o pomoc, dostępność ochotników i atomowe dobieranie, pełny cykl zadań, prywatny czat uczestników, zgłaszanie nadużyć i alerty o aktywnych zadaniach w skrzynce.
+- Obszar moderatora o minimalnych uprawnieniach przegląda bezpośrednie zgłoszenia graczy i migawki dowodów nadużyć pomocy, z przydziałami, filtrowaniem i wyszukiwaniem, decyzjami, zamykaniem, ograniczoną historią i świeżą weryfikacją roli moderatora.
+- Przebudowana nawigacja: menu More zniknęło. Wszystko jest teraz w górnym rzędzie jako kategorie (Assets, Bases, Guilds, Casino, Community i Personal), a każda lista rozwijana używa takiego samego panelu jak Bases z kartą wstępną i grupami z tytułami. Na węższych ekranach komputerów rząd przenosi się do własnej linii zamiast ukrywać miejsca.
+- Narzędzia floty w pojazdach: skrzynka konserwacji uszeregowana według paliwa i najsłabszej części, prywatne pseudonimy i tagi, porównanie części obok siebie, planer ładunku na wyprawę i lokalizator ostatnio widzianego pojazdu, wszystko z odczytów ze sprawdzonymi uprawnieniami, z wyraźnie oznaczonymi niewiadomymi.
+- Strona wypraw: prywatne zakładki na mapie, zapisane trasy z szacunkami w linii prostej, dziennik zwiadowcy, lista kontrolna przed wyprawą na Głęboką Pustynię według zgłoszonego cyklu Coriolisa i dobrowolne, wygasające karty próśb o ratunek udostępniane przez niepubliczne linki dla członków.
+- Narzędzia utrzymania baz na `/upkeep`: skrzynka opieki nad bazą z własnymi progami alertów wody i generatora, wykresy zaobserwowanego zużycia wody z widocznymi lukami, minimalne zapasy na bazę, prywatne aliasy i strefy pojemników, listy inspekcyjne, powtarzające się przypomnienia o konserwacji, prywatna biblioteka wersji planów z porównaniami i listy przeprowadzkowe. Nieznane odczyty pozostają nieznane i nic nie wykonuje akcji w grze.
+- Uniwersalna wyszukiwarka przedmiotów przeszukuje Twój autoryzowany plecak, pojemniki baz i ładunek pojazdów ze sprawdzaniem uprawnień, a prywatne przypięte liczniki śledzą ważne dla Ciebie stosy.
+- Magazyn dodaje prywatny planer ekwipunku: zapisane zestawy do zbierania, walki, budowania i eksploracji ze sprawdzaniem gotowości i listami uzupełnień, porównanie sprzętu obok siebie, listę obserwowanego zużycia z własnymi progami, filtry ekwipunku wielokrotnego użytku, sugestie składowania z etykiet pojemników i zweryfikowanych wolnych miejsc oraz historię zmian ekwipunku z zapisywanych migawek.
+- Prywatny planer rynku dodaje listy obserwowanych według klasy z alertami cenowymi i czasami odnowienia, wykresy cen, koszyk z szacunkiem kosztów i braków, listy zakupów projektów porównane z magazynem, sprawdzenie budżetu względem salda Solari tylko do odczytu, zapisane filtry i ostatnie wyszukiwania, ceny gracza kontra broker oraz aktywność ukończonych zleceń i sprzedaży ze zweryfikowaną własnością, gdy Console je zapisuje.
+- Konfigurowalne widżety portalu ze zwartym widokiem osobistym, zapisane widoki aktywności dla różnych zajęć oraz motyw domyślny Console z 66 dodatkowymi motywami i studiem własnych kolorów.
+- Zunifikowana skrzynka działań dla potrzeb zasobów, działań zaopatrzeniowych i odpraw operacji, z ustawieniami powiadomień dla funkcji, godzinami ciszy, czasami odnowienia i drzemką.
+- Prywatny planer postępów dla powiązanej postaci: cele przypięte na portalu, cele oszczędnościowe frakcji i Solari, buildy umiejętności porównane ze zweryfikowanymi rangami, listy badań i przepisów, przypięte cele podróży, dobrowolny dziennik obserwacji, notatnik i odprawa po powrocie do gry.
+- Prywatne osobiste zadania i cele powiązane z przedmiotami, pojazdami, bazami i projektami oraz centrum prywatności do dobrowolnego udostępniania profilu, lokalizacji, rzemiosła i zaopatrzenia przez odwoływalne linki.
+- Szybkie akcje terenowe na telefonie, autoryzowana paleta komend z klawiatury (Ctrl lub Command + K) oraz wskaźniki świeżości i awarii z wyraźnym czasem ostatniego sukcesu na panelach monitorowania.
+- Eksport i usuwanie danych osobowych dla notatek, planów i przechowywanych migawek należących do panelu.
+- Projekty i rzemiosło gildii: budżety budowy ustalane przez lidera z kamieniami milowymi i odpowiedzialnymi członkami, prośby o brakujące zasoby jednym kliknięciem bez duplikatów, dobrowolne wspólne zapasy z rezerwacjami tylko planistycznymi, przydziały zaopatrzenia, sprawdzany dziennik wkładów z historią poprawek, osobne podsumowania kosztów (szacowanych, ręcznych i dostarczonych), dobrowolny katalog rzemieślników i kolejka zamówień z potwierdzanym przez zamawiającego odbiorem.
+- Prywatne narzędzia współpracy gildii: tablica ogłoszeń, planer operacji z zapisami na role, prośby o zasoby ze śledzeniem dostaw, wspólny katalog baz, wdrażanie rekrutów i ankiety gildii z głosowaniem zweryfikowanych postaci.
+- Operacje gildii zyskują listy oczekujących z jawnymi zaproszeniami na miejsce, karty zgłaszanej gotowości, odprawy dla ról, prywatne punkty trasy połączone z mapą na żywo, plany konwojów i raporty po akcji ze zrzutami ekranu i sprawdzanymi zadaniami następczymi. Nowa karta Logistics dodaje powtarzające się szablony operacji, tablicę dostępności z uwzględnieniem stref czasowych, rezerwacje floty dla pojazdów opublikowanych przez właściciela ze sprawdzaniem kolizji oraz cele kampanii Landsraad powiązane z celami zgłaszanymi przez serwer.
+- Sezony społeczności oferują 100-poziomową ścieżkę nagród, postęp weryfikowany przez serwer i trwałe kosmetyki profilu.
+- Automatyczne sezony korzystają teraz z deterministycznych planów osobistych zbudowanych z niezmiennego stanu początkowego przy zapisie. Cele opierają się tylko na zweryfikowanych danych gry, nigdy się nie powtarzają ani nie losują ponownie, nie kończą się natychmiast z istniejącego postępu i zgłaszają ograniczenia zamiast obiecywać niemożliwe ukończenie. Postacie na poziomie 200 dostają tylko cele podróży.
+- Osiem rotujących motywów sezonowych określa nazwy, podtytuły, opisy i nacisk nagród bez powtórzeń w cyklu.
+- Gospodarka nagród oparta na katalogu: każdy ze 100 poziomów ma pakiet nagród (przedmioty, Solari i kredyty rodu) generowany z katalogu przedmiotów Console w ramach budżetów na poziom, sezon i walutę. Przedmioty deweloperskie, zadaniowe, kontrolowane uprawnieniami i nieskategoryzowane są wykluczone, a niebezpieczne plany odrzucane przed publikacją.
+- Ręczne **Odbierz nagrodę** i **Odbierz wszystkie dostępne** dostarczają nagrody bezpośrednio bez zgody administratora: sprawdzanie po stronie serwera poziomu, własności, powiązania postaci i stanu offline, trwałe zapisy odbioru dla elementów, zapisany znacznik wysyłki przed każdym wywołaniem gry, dokładna weryfikacja salda i potwierdzeń oraz brak ponownej wysyłki niepewnych lub przerwanych dostaw. Odbiór pozostaje otwarty po zakończeniu sezonu.
+
+- Uproszczona konfiguracja Console: `DUNE_API_URL` i `DUNE_API_KEY` zastępują `CONSOLE_URL`, `CONSOLE_API_KEY` i `ADMIN_CONSOLE_API_KEY`, a `ADAPTER_TOKEN` to teraz `DUNE_ADAPTER_TOKEN` dla adaptera Discord Console, który przyjmuje tylko własny token. Autoryzacja panelu, uprzywilejowany transport HTTPS/loopback i błąd startu przy wycofanych ustawieniach bez zmian co do celu. Usunięto przełączniki automatyzacji i dostaw sezonu.
+
+- Dodano ilustrowane kategorie celów, podsumowania ukończenia i filtrowanie inspirowane Icehunter/dune-admin, z zachowanym przypisaniem MIT i oryginalną grafiką wektorową.
+
+- Prywatne ankiety gildii: pytania jednokrotnego wyboru publikowane przez lidera, lokalne godziny zamknięcia, głosowanie aktualną postacią, zmiany i wycofywanie głosów, wyniki zbiorcze i wcześniejsze zamknięcie. Niezmienne opublikowane opcje, atomowe rewizje, terminy w momencie zapisu, ograniczona retencja i czyszczenie przy rozwiązaniu chronią głosowanie bez ujawniania głosujących w widokach członków.
+
+- Wdrażanie rekrutów: prywatne przewodniki powitalne gildii, akceptacja zasad, przydatne miejsca, przydziały mentorów i postęp list kontrolnych dla postaci. Zweryfikowani liderzy sprawdzają postępy; zmienione zasady i pozycje wymagają ponownej akceptacji/ukończenia, z ograniczonym przechowywaniem, ochroną rewizji, zachowanymi szkicami i czyszczeniem przy rozwiązaniu.
+
+- Wspólny katalog baz gildii: członkowie przeszukują prywatne lokalizacje i filtrują po mapie, przeznaczeniu i archiwizacji; zweryfikowani liderzy prowadzą dane kontaktowe, instrukcje dostępu i notatki. Ograniczone przechowywanie, konflikty rewizji, zachowane szkice i czyszczenie przy rozwiązaniu chronią koordynację bez zmiany uprawnień w grze i publikowania planów.
+
+- Prośby o zasoby gildii: członkowie mogą prosić o materiały, deklarować dokładne ilości i zgłaszać dostawy; zamawiający lub liderzy osobno potwierdzają odbiór. Prywatne widoki, śledzenie częściowych dostaw, limity, konflikty rewizji i zachowane szkice chronią koordynację bez automatycznego przenoszenia przedmiotów czy waluty.
+
+- Planer operacji gildii: liderzy planują wypady z miejscami zbiórki i liczbą miejsc na role, a członkowie mogą dołączać, zmieniać role lub rezygnować przed startem. Harmonogramy w czasie lokalnym, prywatne listy drużyn, ochrona przed konfliktami, zachowanie szkiców oraz anulowanie i kończenie przez lidera porządkują plany gildii.
+
+- Tablica ogłoszeń gildii: obecni członkowie czytają prywatną wiadomość dnia, priorytety i przypięte ogłoszenia w Moja gildia. Świeżo zweryfikowani liderzy tworzą, edytują i usuwają posty, z ochroną przed konfliktami i zachowaniem szkiców po nieudanym zapisie.
+
+- Nowa strona statusu usługi osadza raport dostępności hostingu HetrixTools z automatycznym dopasowaniem rozmiaru i zapasowym linkiem do raportu. Wymaga logowania.
+- Nowa strona wydarzeń społeczności zbiera zawody, pule nagród, harmonogramy, instrukcje zgłoszeń i zasady. Członkowie mogą filtrować nadchodzące, bieżące i przeszłe wydarzenia; daty wyświetlają się w ich strefie czasowej.
+- Pierwszy konkurs budowania baz oferuje 500 000 monet Solari i kilka nowych przedmiotów w grze. Daty, konkretne nagrody rzeczowe oraz szczegóły zgłoszeń i oceniania zostaną ogłoszone; lista nagród nie przyznaje automatycznie waluty ani przedmiotów.
+- Arrakis Control zbudowano od podstaw jako wersję 2 z nowym wyglądem „Modern Dune”: głębokie obsydianowe tła, stonowane piaskowe panele, bursztyn przyprawy dla akcji i stanów aktywnych, ostre rogi i płaskie, twarde cienie.
+- Nowa strona główna z własną tożsamością wydm, responsywnym nagłówkiem, ilustracjami funkcji i osobnymi sekcjami dla graczy, społeczności i operatorów serwerów. Nagłówek ma okrągłą odznakę V2; uproszczona stopka pokazuje markę i zastrzeżenie Funcom bez odznaki wersji.
+- Nowa siatka rynku: ścisła plansza 5 × 5 z 25 ofertami na stronę, wyszukiwaniem, sortowaniem i filtrem Moje oferty. Usunięto stare moduły wywiadu i odkupu.
+- Nowa strona pojazdów: przełącznik Własne / Udostępnione pojawia się tylko, gdy masz oba, i znika całkowicie, gdy nie masz dostępu. Pojazdy kontenerowe (BP_ContainerVehicle) pokazują pojemność ładunku i nie mają już paska paliwa.
+- Nowy rynek baz: przesyłaj własne układy baz (JSON do 2 MiB) z tytułem, opisem i wymaganym zdjęciem frontowym, a potem przeglądaj, wyszukuj i filtruj udostępnienia społeczności według mapy. Każda baza ma stronę szczegółów z elementami, pobraniem układu i importem do mojej postaci. Właściciele mogą zmienić zdjęcie bez zmiany pozycji oferty lub usunąć oferty.
+- Nowa strona posiadłości ze wskaźnikami czasu działania, wody i magazynu dla każdej własnej i udostępnionej bazy, pobieraniem planu i pełnoekranowym podglądem 3D.
+- Nowa strona magazynu: przeszukuj ekwipunek, filtruj po pojemniku i przełączaj między siatką a listą.
+- Nowa strona przeglądu z warunkami terenowymi na żywo dla Hagga Basin i Głębokiej Pustyni, odliczaniem Coriolisa, sumami z giełdy, 24-godzinnym wykresem populacji i układem sił Landsraad.
+- Nowa strona postaci z parametrami życiowymi, pozycją we frakcjach, specjalizacjami, postępem podróży i założonym sprzętem.
+- Gildie i Moja gildia zostały przebudowane: przeglądaj gildie rekrutujące, aplikuj z pytaniami gildii, rozmawiaj prywatnie z oceniającymi, zarządzaj składem i rangami, edytuj wymagania dołączenia, przesyłaj logo i przeglądaj podania. Pytania w podaniach obsługują krótki tekst, akapity, listy rozwijane, strefy czasowe, pola wyboru i liczby dziesiętne.
+- Mapa na żywo ma teraz własną stronę dla Hagga Basin i Głębokiej Pustyni z widokami 2D i 3D, przeszukiwalnymi znacznikami, bazami, pojazdami i opcjonalną warstwą czasu rzeczywistego dla graczy online i obiektów świata. Zapasowy widok 2D pozostaje, gdy WebGL2 jest niedostępne.
+- Opcjonalne automatyczne ogłaszanie każdego nowo wdrożonego wydania, wysyłane raz nawet przy jednoczesnym starcie kilku serwerów.
+- Nowa publiczna strona dziennika zmian, do której prowadzą przyciski ogłoszeń, oraz czytelne maszynowo migawki wydań pod `/api/v2/changelog` i endpoint najnowszego wydania. Ogłoszenia panelu prowadzą bezpośrednio do tej historii wydań.
+- Możesz teraz logować się adresem e-mail i hasłem, a także przez Discord. Hasło ustawisz po pierwszym logowaniu przez Discord. Sesje trwają 30 dni.
+- Godziny są teraz pokazywane w Twojej strefie i języku, na przykład `Nov 7, 2026, 11:19 PM EST`, z automatyczną obsługą czasu letniego. Najedź na godzinę, by zobaczyć pełny czas lokalny i UTC. Dotyczy to „Last reading” na przeglądzie, dat publikacji baz, czatu gildii i czasów podań. Odliczania, np. cykl Coriolisa i kadencja Landsraad, nadal odliczają czas trwania.
+- Strona dziennika zmian i ogłoszenia o wydaniach rozumieją pogrupowany format Patch Notes (New Features, Improvements, Fixes itd.).
+- Opcjonalny czat na żywo łączy panel z Dune: Awakening przez istniejący protokół czatu gry zgodny z botem. Wybierz skonfigurowane miejsce, czytaj wiadomości graczy i wysyłaj z uwierzytelnionego konta panelu bez odświeżania strony.
+- Czat na żywo łączy wiadomości z gry, panelu i zweryfikowanego przekaźnika Discord w jedną chronologiczną rozmowę. Przekazy z Discorda pokazują nazwę nadawcy i niebieską odznakę Discorda; prawdziwe wiadomości graczy zachowują odznakę Game, nawet gdy ich tekst naśladuje prefiks Discorda.
+- Historia czatu jest przechowywana w Redis Streams, ze stronami początkowymi po 50 wiadomości, stronicowaniem starszych i konfigurowalnymi domyślnymi siedmioma dniami i 10 000 wiadomości na miejsce. Redis Pub/Sub i uwierzytelnione Server-Sent Events zapewniają aktualizacje na żywo i odzyskiwanie pominiętych wiadomości.
+- Standardowy program startowy Node.js/Pterodactyl automatycznie uruchamia i nadzoruje most czatu, gdy czat jest włączony. Przychodzące wiadomości z gry są pobierane, zanim ktoś otworzy czat, a proces udostępnia lokalne endpointy stanu, gotowości i metryk bez treści.
+- TLS RabbitMQ przyjmuje pełne certyfikaty PEM bezpośrednio w `.env`, także wieloliniowe i z eskejpowanymi nowymi liniami. Opcjonalne certyfikaty i klucze klienta obsługują wzajemne TLS; dotychczasowe ustawienia plików nadal działają.
+- Zdjęcia profilowe Discorda są teraz przechowywane jako bajty obrazu w Redis i serwowane przez uwierzytelnione adresy panelu w nawigacji, profilach i czacie. Przeglądarki nie pobierają już ich z CDN Discorda; brakujące pobiera serwer i zapisuje przed podaniem.
+- Solaris Exchange dodaje kasynowe lobby w stylu Diuny, portfel, historię rund, narzędzia uczciwości i zasady. Sześć gier to The Emperor's Hand (Blackjack), The Spice Wheel (ruletka), Fate of Arrakis (kości), Spice Harvest (miny), Ornithopter Run (crash) i The Great Houses (rzut monetą).
+- Zakłady w kasynie używają prawdziwych Solari z gry przez portfel oparty na Redis, z saldami w dokładnych liczbach całkowitych, rezerwacją stawek, idempotentnym rozliczaniem, zobowiązanymi seedami serwera i konfigurowalnymi limitami stawek i wypłat. Wpłaty, wypłaty i zakłady są domyślnie wyłączone; przed włączeniem ruch prawdziwych pieniędzy wymaga weryfikacji dla danego wdrożenia.
+
+### Community Contributions
+
+- Studio wyglądu zawiera 66 motywów z PR #298, z zachowanym przypisaniem MIT z upstreamu i osobnymi warunkami danych próbek.
+- Ilustrowane kategorie celów sezonu i grafiki wektorowe zainspirował Icehunter/dune-admin i zachowują przypisanie MIT z upstreamu.
+- Integracje restartów, stanu i kopii korzystają z dokumentacji API i strukturalnych kontraktów odpowiedzi Dune Console od Red-Blink; nieobsługiwane dowody pozostają wyraźnie niedostępne.
+
+### Improvements
+
+- Mapy na żywo mają osobne pozycje nawigacji i legendę dopasowaną do warstw obecnych w każdym odczycie.
+- `npm run env:migrate` automatycznie aktualizuje istniejący `.env`: zmienia nazwy zastąpionych zmiennych, usuwa wycofane, dodaje nowe jako zakomentowane pola, zachowuje kopię ze znacznikiem czasu i nigdy nie wypisuje wartości. Uruchamia się też przed `npm run dev` i `npm start`.
+- Konfiguracja Console uproszczona do `DUNE_API_URL`, `DUNE_API_KEY` i `DUNE_ADAPTER_TOKEN` zamiast `CONSOLE_URL`, `CONSOLE_API_KEY`, `ADMIN_CONSOLE_API_KEY` i `ADAPTER_TOKEN`. Produkcja nie startuje na wycofanych nazwach bez zamienników. Egg Pterodactyl udostępnia nowe zmienne jako ukryte sekrety.
+- Dopracowanie w stylu Console na komputerze i telefonie ze wspólnymi pomocnikami przycisków, kart, menu i kontrolek używanymi w sezonach i personalizacji.
+- Rozszerzono pokrycie integracji Redis i przywracania klastra, w tym zapisy stanu początkowego, odbioru i dostaw na prawdziwych celach samodzielnych i sześciowęzłowych klastrach.
+- Wszystkie wytyczne dla agentów kodujących są teraz w jednym `AGENTS.md`; foldery reguł dla narzędzi i pliki towarzyszące usunięto.
+- Rozszerzono pokrycie komponentów, dostępności i responsywności na projekty Chromium, Safari, iPhone i Android.
+
+- Weryfikacja Redis Cluster działa przy pushach V2 z trzema węzłami głównymi i trzema replikami, zachowując logi testów i końcową topologię. Szersze testy na prawdziwym Redis sprawdzają współbieżność przelewów, niepewność i uzgadnianie, odzyskiwanie wielostronicowe i przerwane rozliczanie rundy po ponownym połączeniu. Połączenia puli klastra nie dziedziczą już wyboru bazy z trybu samodzielnego, a zamknięcie puli zamyka wszystkie połączenia.
+
+- Końcowy audyt wydania sprawdza 25 tras członków przy sześciu szerokościach komputera, tabletu i telefonu, automatyzację WCAG 2.0/2.1/2.2 AA, nawigację klawiaturą i ograniczony ruch. Poprawiono formularze przesyłania baz i uczciwości na małych ekranach, czytelny tekst drugorzędny, ogłaszanie ładowania i semantykę niedostępnych wskaźników. Dodano oczyszczone zrzuty z buildu produkcyjnego strony głównej, przeglądu, kasyna, Blackjacka, ustawień dźwięku i nawigacji.
+
+- Zalogowani odwiedzający widzą teraz przyciski otwarcia panelu zamiast zachęt do logowania przez Discord. Górne paski dla niezalogowanych pokazują tylko markę i Zaloguj się, także na telefonach.
+- Ogłoszenia o wydaniach i postępach na Discordzie używają teraz tokenu głównego bota i kontenerów Components V2 zamiast webhooków. Opublikowane wydarzenia społeczności ogłaszają się automatycznie, aktualizują istniejące posty i dokładnie raportują oczekujące lub niepewne wyniki.
+- Duże ogłoszenia dziennika zmian dzielą pełne informacje i kategorie na numerowane wiadomości zamiast cicho ucinać wydanie. Zbyt długie pojedyncze wpisy są kontynuowane w częściach, a ogłoszenia przekraczające limit 50 wiadomości są odrzucane przed wysłaniem.
+- Ogłoszenia o wydarzeniach odzyskują znane błędy przez niepokrywające się skanowanie w tle. Cofnięcie publikacji zastępuje ogłoszenie informacją o wycofaniu bez ujawniania prywatnych zmian szkicu; zapisy wydarzeń są oddzielone od wyników dostarczenia na Discord.
+- Wspólne śledzenie ogłoszeń na Discordzie używa dzierżaw Redis i zapisanego zamiaru wysłania. Niezmienione wiadomości nie są publikowane ponownie, limity powodują wycofanie, a niepewne pierwsze utworzenie nie jest ślepo ponawiane po przekroczeniu czasu lub restarcie.
+- Logi konsoli mają wyrównane kolumny poziomu i usługi, odrębne kolory Redis i mostu czatu oraz czytelne wiersze metadanych zamiast wbudowanego JSON. Wpisy audytu mają ten sam styl, z jasnymi komunikatami logowania i wylogowania, kolorowymi wynikami i identyfikatorami korelacji. Filtrowanie sekretów i strukturalne rekordy audytu w Redis pozostają; narzędzia przesyłające logi konsoli muszą się dostosować do czytelnego formatu.
+- Status mostu czatu to teraz jedna zwięzła linia: bezczynne połączenia mówią, że czekają na wiadomości; aktywne podsumowania pokazują liczbę odebranych i zapisanych, a liczniki wyjątków tylko gdy wystąpiły. Identyczne podsumowania się nie powtarzają, awarie i przeciążenie dają ostrzeżenia, a pełna diagnostyka jest na DEBUG i w endpoincie metryk.
+- Powtarzające się nawiązywanie połączeń puli Redis jest teraz tylko na DEBUG, co skraca zwykłe wyjście startowe. Ustawienie `NO_COLOR` wyłącza kolory ANSI, a przekierowane wyjście startowe nie jest już czyszczone jak w interaktywnym terminalu.
+- Publiczny dziennik zmian ma szerszy układ wydań, karty kategorii, liczniki, wyszukiwanie we wszystkich wpisach, filtry kategorii i rozwijane podglądy. Kod w linii i wyróżnienia nadal są bezpiecznie renderowane jako tekstowe elementy React.
+- Istniejące sesje zalogowanych automatycznie pobierają brakujące pseudonimy z serwera Discord bez wylogowywania. Nieudane opcjonalne odświeżenia profilu czekają pięć minut; zwykłe sprawdzanie autoryzacji i unieważnianie sesji nadal obowiązują.
+- Strona główna używa teraz lokalnych ilustracji panelu, mapy i gildii zamiast przedstawiać przykładową telemetrię jako dane na żywo. Opisy funkcji prowadzą do ich stron, a akcje w nagłówku i na końcu zależą od bieżącej sesji.
+- Strony są teraz renderowane na serwerze, a wspólne dane krótko buforowane, więc wielu członków otwierających tę samą stronę kosztuje jedno zapytanie do serwera gry zamiast wielu.
+- Limity odczytu chronią panel: 120 odczytów na minutę na połączenie i 2400 na minutę ogółem (regulowane przez `API_GLOBAL_READ_LIMIT`).
+- Ceny, stany magazynowe i inne bardzo duże liczby są przechowywane dokładnie i formatowane tylko przy wyświetlaniu.
+- Wyszukiwanie, sortowanie, filtry i stronicowanie na stronach rynku, rynku baz i magazynu są w pasku adresu, więc każdy widok można dodać do zakładek i udostępnić.
+- Lepsza dostępność: link przeskoku do treści, nawigacja przyjazna klawiaturze, czytelne dla czytników wartości wskaźników i wyłączanie wszystkich animacji, gdy system prosi o ograniczony ruch.
+- Redis używa teraz ioredis i może działać na Redis Cluster po ustawieniu `REDIS_CLUSTER_NODES`. Wszystkie operacje na wielu kluczach używają kluczy z tagami hash, więc działają na klastrze.
+- Podglądy linków do panelu pochodzą teraz z metadanych strony i używają publicznego `APP_URL`.
+- Informacje o wydaniach używają nowego formatu Patch Notes, a workflow wydania publikuje sekcję zgodną z wersją pakietu.
+- Strony dla zalogowanych używają teraz do 1600 pikseli szerokości zamiast wąskiej wyśrodkowanej kolumny, a przegląd to responsywna siatka: warunki przyprawy i Twoja postać, cztery karty podsumowań, a potem populacja serwera i Landsraad. Liczby w podsumowaniach są wyrównane w kolumnach, a małe etykiety powiększono dla czytelności.
+- Karta warunków przyprawy pokazuje teraz odliczanie Coriolisa i ostatni odczyt jako dwie czytelne liczby, a karta rytmu serwera mówi słowami, gdy nikogo nie było online, zamiast rysować płaską linię.
+- Stopka to teraz tylko znak Arrakis Control i „Fan-made. Not affiliated with Funcom.” bez linków.
+- Kod jest teraz uporządkowany według funkcji (`src/features/…`) ze wspólnymi elementami w `src/components`, `src/server` i `src/lib`, a testy automatyczne pilnują układu, granicy przeglądarka/serwer i listy plików w katalogu głównym. Poradniki do tego są w `docs/architecture/`.
+- Znacznie więcej testów automatycznych obejmuje teraz rynek, pojazdy, logowanie, adresy klientów, zachowanie Redis Cluster i ponowne sprawdzanie sesji.
+- Czat na żywo ma responsywny układ: Twoje wiadomości po lewej, innych po prawej. O autorstwie w panelu decydują identyfikatory kont panelu. Wiadomości z gry, przekaźnika Discord i starsze są grupowane wizualnie według nazwy powiązanej postaci oraz nazwy użytkownika, nazwy wyświetlanej lub pseudonimu z Discorda; zgodność nazw wpływa tylko na wygląd i nigdy nie autoryzuje operacji na koncie. Zdjęcia profilowe, odznaki źródeł, separatory dat, znaczniki czasu i czytelniejsze pole pisania ułatwiają śledzenie rozmów na komputerze i telefonie.
+- Czat zachowuje miejsce po wczytaniu starszej historii, oferuje skok do nowych wiadomości, gdy przewiniesz w górę, i ogranicza liczbę wiadomości w długo działającej karcie. Zmiana miejsca odrzuca nieaktualną historię, wysyłki i subskrypcje poprzedniego.
+- Status publikacji w czacie publicznym to teraz `Sent`, `Sending`, `Not sent` lub `Unconfirmed`, bez nazw infrastruktury na stronie. Sent oznacza, że zgłoszenie przyjęto; nie twierdzi, że gra je wyświetliła.
+- Potwierdzone błędy publikacji czatu są ponawiane łącznie do trzech prób z krótkimi przerwami i jednym stałym identyfikatorem wiadomości. Po ostatniej porażce wiadomość znika ze wspólnej rozmowy i pojawia się tylko u nadawcy w prywatnej informacji `Not sent` z przyciskiem `Dismiss message`.
+- Połączenia i kanały wydawcy RabbitMQ są używane ponownie. Przywracanie brokera i procesu używa ograniczonego wycofywania, odtwarza powiązania konsumentów po ponownym połączeniu i wyłącza się razem z panelem przy SIGINT lub SIGTERM.
+- Konsument panelu używa własnej wyłącznej kolejki generowanej przez brokera, zgodnej z uprawnieniami istniejącego brokera gry, bez konkurowania z botem Discord i bez nazwanych exchange dead-letter. Liczba kolejek, wiek wiadomości, prefetch i ponowienia przetwarzania są ograniczone.
+- Przechowywanie awatarów Discorda używa zgodnej z klastrem, ograniczonej pamięci do 512 obrazów, z usuwaniem najdawniej używanych i wygasaniem po 30 dniach bezczynności. Zachowane obrazy są dostępne podczas awarii Discorda, a zmiana skrótu awatara wybiera nowy obraz po ponownej weryfikacji konta.
+- Własność ofert na rynku obsługuje teraz klucze właściciela oparte na HMAC, z narzędziem migracji starszych ofert. Publikowanie, usuwanie, rozliczanie miejsca i sprawdzanie limitów są w Redis atomowe.
+- Pełnoekranowe podglądy baz i modele na mapie mają wspólny katalog elementów, teren i natywne transformacje, łącznie z warstwami materiałów i zasięgiem pentashield. Renderowane są tylko pobliskie modele, usuwane przy zmianie widoku lub wyboru.
+- Dokumentację zebrano w `docs/`: instalacja, konfiguracja, funkcje, API, integracje, bezpieczeństwo, operacje, migracja i rozwiązywanie problemów. Spisy repozytorium, zasady rozmieszczenia i adaptery narzędzi AI mają jeden autorytatywny kontrakt projektu.
+- GitHub Actions sprawdza teraz jakość, dokumentację, konfigurację asystentów, bezpieczeństwo workflow i zależności. Weryfikacja przeglądarkowa działa na czterech shardach CI, obok niej test dymny produkcji, a osobne jednorazowe zestawy Redis obejmują tryb samodzielny i klaster.
+- Automatyzacja wydań wymaga udanego CI dla stabilnej wersji już na `main`. Publikuje dokładne archiwum źródeł, sumę SHA-256 i egg Pterodactyl; instalator sprawdza archiwum i domyślnie odmawia przy brakujących lub błędnych danych integralności.
+- Przelewy Solari wymagają świeżego sprawdzenia powiązanej postaci i postaci offline. Korekta w Console musi potwierdzić dokładną walutę, kwotę, stan offline i oczekiwane saldo przed rozliczeniem portfela; niejasne wyniki trafiają do kwarantanny zamiast automatycznego ponawiania. Odzyskiwanie obsługuje przerwane rezerwacje i rozliczanie rund bez dublowania salda.
+
+### Fixes
+
+- Liczby uczestników w sumach sezonu zaczynają się teraz od pierwszej zapisanej aktywności członka, a nie od utworzenia pustego rekordu przez śledzenie.
+- Istniejące poziomy postaci i ukończone podróże nie kończą już od razu nowego sezonu.
+- Odczyty ekwipunku resetują się przy zmianie kontekstu konta, akcje na tablecie zawijają się, wyświetlone potwierdzenia czatu są weryfikowane, a nawigacja po komendach pozostaje w granicach układu komputerowego.
+- Siatki i etykiety przesyłania baz nie wychodzą już poza wąskie ekrany, a siatka magazynu mieści się na telefonach.
+- Siedmiokartowa nawigacja gildii mieści się na szerokość, a dane testowe przeglądarki dla sezonów są izolowane między shardami CI i ponowieniami.
+
+- Liczniki dziennika zmian rozróżniają aktualizacje wydań od pojedynczych zmian, więc wersja 2 jest pokazana jako jedna aktualizacja. Zaznaczony tekst ma widoczne niebieskie podświetlenie przy kopiowaniu.
+- Przywrócono wspólne zmienne kolorów CSS Obsidian, Sand i Spice, więc przyciski główne, obwódki fokusu i style funkcji znów mają zamierzone kolory.
+- Kontrolki i marka w nagłówku dopasowują się do wąskich ekranów, zachowując wygodne pola dotyku. Nawigacja dopasowuje się do wąskich ekranów bez poziomego przewijania.
+- Naprawiono odczytywanie list węzłów Redis Cluster z adresami IPv6 z błędnym hostem i portem.
+- Awaria lub limit Discorda przy ponownym sprawdzaniu logowania hasłem nie jest już traktowana jako cofnięte połączenie z Discordem.
+- Siatka ładowania rynku przewija się teraz wewnątrz obszaru na telefonie zamiast rozpychać całą stronę poza ekran.
+- Aktualizacje dostarczenia czatu nie próbują już dopisywać istniejącego identyfikatora Redis Stream. Osobne wygasające rekordy stanu są nakładane na historię, więc zmiana stanu nie może kolidować z zapisaną wiadomością ani pozostawić jej wiecznie oczekującej.
+- Błędy sieci w przeglądarce i utracone potwierdzenia publikacji pozostają teraz `Unconfirmed` zamiast być raportowane jako pewna porażka. Niepewne wysyłki nigdy nie są ponawiane automatycznie; celowe sprawdzenie statusu używa pierwotnego klucza idempotencji.
+- Ponowione lub równoległe żądania tej samej wiadomości czatu nie rozpoczynają już kolejnej sekwencji publikacji. Ponownie dostarczone zdarzenia przychodzące są atomowo deduplikowane przed powiadomieniem na żywo.
+- Uzgadnianie SSE odświeża nierozstrzygnięte stany dostarczenia, chroni przed nadpisaniem nowszych stanów starymi zdarzeniami, subskrybuje przed wczytaniem historii i sprząta nasłuchiwacze po wyjściu klientów. Strumienie pozostają trwałym źródłem odzyskiwania, gdy powiadomienia Pub/Sub zostaną pominięte.
+- Nieprawidłowe, wygasłe lub należące do innego miejsca rekordy Stream są odrzucane przy odczycie historii i uzgadnianiu, a kursory stronicowania i tak je mijają. Spóźnione zdarzenia z poprzedniego miejsca nie mogą przeciec do nowo wybranej rozmowy.
+- Proces odbioru nie kończy się już błędem przy próbie zadeklarowania własnego exchange dead-letter, na który istniejący broker gry nie pozwala. Jego koperta wychodząca, dokładne klucze tras z rozróżnianiem wielkości liter i właściwości AMQP pozostają zgodne z botem referencyjnym.
+- Uwierzytelnione obrazy profilowe używają teraz spójnych inicjałów zastępczych, gdy przechowywanie Redis lub ładowanie obrazu jest niedostępne, zamiast zostawiać zepsuty obraz w nawigacji, profilach lub czacie.
+
+### Security
+
+- Tylko strona aktywności pokera może być osadzana w ramce i tylko przez Discorda; wszystkie inne są nieosadzalne. Logowanie aktywności weryfikuje z Discordem rolę członka i instancję aktywności.
+- Postęp sezonu, odbiory i dostawy są związane z kanonicznymi identyfikatorami pionka i kontrolera, używają atomowych rekordów CAS i nigdy nie przyjmują dowodów, kwot ani odbiorców od klienta.
+- Token adaptera Discord jest oddzielny od klucza API Console, a uprzywilejowany transport Console wymaga HTTPS lub loopback.
+- Role moderatora, recenzenta wydarzeń i przeglądającego kopie są niezależnie weryfikowane z aktualnym członkostwem w gildii Discord i domyślnie odmawiają. Dowody spraw, ocenianie wydarzeń i dowody kopii nigdy nie dziedziczą uprawnień lidera gildii, administratora ani siebie nawzajem.
+
+- Członkowie, którzy opuszczą serwer Discord lub stracą wymaganą rolę, są teraz wylogowywani w ciągu 30 minut. Gdy Discord jest nieosiągalny, sesja pozostaje ważna do 6 godzin od ostatniego udanego sprawdzenia.
+- Logowanie hasłem za każdym razem ponownie sprawdza gildię i rolę na Discordzie. Hasła są haszowane scrypt, tokeny odświeżania Discorda szyfrowane przed zapisem, a z kontem można powiązać tylko e-mail zweryfikowany przez Discorda.
+- Logowanie hasłem jest ograniczone na e-mail, na połączenie i na parę e-mail–połączenie.
+- Limity ufają teraz tylko adresowi dopisanemu przez Twoje reverse proxy do `X-Forwarded-For`, więc sfałszowany nagłówek nie może wybrać innego koszyka limitu. Ustaw `TRUSTED_PROXY_COUNT` na liczbę proxy przed panelem (domyślnie 1, użyj 0 przy bezpośrednim wystawieniu).
+- Przesyłane pliki są liczone w trakcie, obrazy rozpoznawane po zawartości, a nie nazwie pliku, a każde nowe żądanie zmiany sprawdza, czy pochodzi z samego panelu.
+- Żądania ogłoszeń na Discordzie wyłączają automatyczne wzmianki, używają stałego źródła API Discorda po HTTPS, odrzucają przekierowania i sprawdzają, czy skonfigurowane kanały należą do gildii panelu. Tokeny bota i surowe błędy dostawcy nigdy nie trafiają do przeglądarki ani podglądów.
+- Ustawienia gildii, zmiany składu i decyzje o podaniach wymagają świeżo zweryfikowanego przywództwa powiązanej postaci. Dzierżawy przeglądu, sprawdzanie generacji i idempotencja chronią równoległe decyzje i ponowne podania; prywatne rozmowy są ograniczone do zamierzonych uczestników.
+- Endpointy historii, wysyłania i SSE czatu niezależnie wymagają sesji i skonfigurowanego miejsca. Wysyłanie wymusza sprawdzanie tego samego pochodzenia, ograniczoną długość tekstu i limity na członka i miejsce; treść czatu jest renderowana jako tekst.
+- Weryfikacja łańcucha certyfikatów i nazwy hosta RabbitMQ pozostaje włączona. Wbudowany PEM ma pierwszeństwo przed ścieżkami plików; błędne certyfikaty, niekompletne tożsamości klienta i niezgodne klucze bezpiecznie zawodzą bez logowania treści certyfikatów, kluczy prywatnych, haseł ani adresów z poświadczeniami.
+- Pobieranie awatarów używa stałego endpointu Discorda po HTTPS bez przekierowań i przekazywania poświadczeń sesji, z limitem pięciu sekund, ścisłą kontrolą PNG i ograniczonym rozmiarem. Uwierzytelnione chybienia pamięci mają limity na członka i całe wdrożenie, a równoległe pobrania są ograniczone.
+- Content Security Policy przeglądarki nie dopuszcza już CDN Discorda jako źródła obrazów. Odpowiedzi z obrazami profilowymi są prywatne, no-store, chronione przez `nosniff` i ograniczone do użycia z tego samego pochodzenia.
+- Zdarzenia audytu bezpieczeństwa są redagowane i ograniczone, a indeksy sesji umożliwiają unieważnianie bez ujawniania surowych tokenów. Uprawnienia workflow, przypięte akcje i kontrole źródła wydań ograniczają uprzywilejowaną automatyzację do zaufanych ścieżek.
+- Trasy kasyna wyprowadzają właściciela portfela z sesji i trzymają nieujawniony stan gry na serwerze. Niepewne korekty walut nigdy nie są automatycznie powtarzane, a niepewne przelewy trafiają do kwarantanny.
+- Start ostrzega, gdy `DUNE_API_URL` używa zwykłego HTTP na publicznym hoście, bo klucz API Console leciałby niezaszyfrowany. Logowanie aktywności pokera jest ograniczone na aktywność i na adres, więc gracze za proxy Discorda nie dzielą jednego małego budżetu. Audyt startowy z 2026-11-26 jest w `docs/security/audit-2026-11-26.md`.
+
+### Privacy
+
+- Własność na rynku używa nieprzezroczystego klucza wydawcy zamiast ujawniać identyfikator konta jako klucz właściciela oferty.
+- Twój adres e-mail pozostaje na serwerze i nigdy nie jest wysyłany do przeglądarki.
+- Ładowanie zdjęcia profilowego nie łączy już przeglądarki członka bezpośrednio z CDN Discorda. Serwer panelu pobiera brakujący obraz raz do pamięci i obsługuje kolejne żądania z Redis, dopóki jest przechowywany.
+- Oczekujące, nieudane i niepewne wiadomości czatu z panelu są wyłączone ze wspólnej historii i SSE. Ostateczne porażki pozostają lokalnie w otwartej rozmowie nadawcy; odrzucenie informacji nie wysyła żądania usunięcia ani ponowienia. Ograniczone rekordy wewnętrzne zostają dla idempotencji i uzgadniania.
+- Logi operacyjne czatu, kontrole stanu i metryki pomijają treści wiadomości i poświadczenia brokera. Wbudowane klucze prywatne TLS nigdy nie są zapisywane do tymczasowych plików certyfikatów.
+- Szkice wydarzeń społeczności są wyłączone ze stron członków i API odczytu. Token bota Discord pozostaje po stronie serwera.
+
+### Removed
+
+- Panel nie publikuje już dzienników zmian na Discordzie; jedynym publikującym je jest bot Arrakis Control, który czyta `/api/v2/changelog`. Usunięto `CHANGELOG_CHANNEL_ID` i `CHANGELOG_AUTO_ANNOUNCE`. Ogłoszenia wydarzeń społeczności bez zmian.
+- Usunięto stronę mapy Overland, jej pozycję w nawigacji i obraz: Console nie raportuje dla niej punktów zainteresowania ani pozycji na żywo.
+- Usunięto obszar administratora, API administratora, związaną konfigurację i interfejsy ręcznego uzgadniania. Wyspecjalizowane procesy po stronie serwera obsługują odzyskiwanie i poddają niepewne wyniki kwarantannie.
+- Usunięto poradnik projektu dla konkretnego narzędzia i jego walidację; wspólne instrukcje dla agentów kodujących są w `AGENTS.md`.
+- Usunięto menu nawigacji More, foldery reguł agentów dla narzędzi (Cursor, Windsurf, Cline, Roo, Continue, Codex, Copilot), pliki towarzyszące Codex, Kimi i Gemini oraz wycofane zmienne `CONSOLE_*`, `ADMIN_CONSOLE_API_KEY` i `ADAPTER_TOKEN`.
+
+- Usunięto pliki Docker build, Compose i ignorowania w katalogu głównym, skrypty startowe kontenera i własny obraz aplikacji. Wydania używają standardowego środowiska Node.js w Pterodactyl, a opcjonalny czat startuje przez istniejący program startowy Node.js bez dodatkowego wymaganego menedżera procesów.
+- Usunięto drugi rząd nawigacji, który był pod górnym paskiem.
+- Usunięto sezonowe motywy kalendarzowe i widżet ogłoszeń Announcify.
+- Usunięto moduł karty podglądu linku Discord, zastąpiony standardowymi metadanymi strony.
+- Usunięto jednostronicowy portal z przełącznikiem `?view=`, zastąpiony osobnymi stronami z własnymi adresami.
+- Usunięto techniczne nazwy brokera i klucze tras z publicznego widoku czatu, a nieudane wysyłki nie zostają już jako wpisy we wspólnej rozmowie ani nie oferują automatycznego ponownego wysłania.
+- Dostarczanie dziennika zmian przez webhook i jego ustawienie URL zastąpiono wspólnym tokenem bota Discord i skonfigurowanymi identyfikatorami kanałów. Bot nie przejmuje ani nie edytuje istniejących postów webhooka.
+- Usunięto demonstracyjne kredyty kasyna i uzupełnianie; Exchange używa prawdziwych Solari i jawnej bramki włączenia po stronie serwera.
+
+### Upgrade Notes
+
+- Ustaw `MODERATOR_DISCORD_ROLE_IDS` tylko dla obszaru spraw moderatora, a `EVENT_REVIEWER_DISCORD_ROLE_IDS` osobno dla przeglądu i oceniania zgłoszeń na wydarzenia. Każde wymaga aktualnej weryfikacji roli w gildii Discord i nie daje innych uprawnień.
+- Ustaw `BACKUP_VIEWER_DISCORD_ROLE_IDS` na osobne role Discord uprawnione do oglądania statusu kopii i nadaj kluczowi Console zakres `backups:read`. Skonfigurowany bot Discord musi móc czytać członków gildii.
+- Ustaw `AUTH_SECRET` na co najmniej 32 losowe znaki. Jest wymagany w produkcji.
+- W portalu deweloperskim Discorda zmień adres przekierowania OAuth2 na `<APP_URL>/api/auth/callback/discord`.
+- Przy zatrzymanym panelu uruchom `npm run redis:rekey` na próbę i `npm run redis:rekey -- --apply`, aby zmienić nazwy istniejących kluczy Redis, a potem uruchom wersję 2. Dane do klastra przenieś dopiero później.
+- Po aktualizacji każdy zostanie raz poproszony o ponowne zalogowanie.
+- Aby włączyć ogłoszenia na Discordzie, ustaw tylko po stronie serwera `DISCORD_BOT_TOKEN`, `CHANGELOG_CHANNEL_ID` i `COMMUNITY_EVENTS_CHANNEL_ID`. Można użyć istniejącego głównego bota; nie trzeba dodatkowego procesu ani sesji Gateway. Usuń przestarzałe `CHANGELOG_WEBHOOK_URL`. Opcjonalnie ustaw `CHANGELOG_AUTO_ANNOUNCE=true`; pierwsze uruchomienie zapisuje bieżące wydanie jako punkt odniesienia zamiast odtwarzać stare.
+- Daj botowi View Channel, Send Messages i Read Message History na skonfigurowanych kanałach tekstowych lub ogłoszeń. Oba kanały muszą należeć do `DISCORD_GUILD_ID`; publiczny `APP_URL` po HTTPS dostarcza linki ogłoszeń. Trzymaj token poza Git i logami i wpisz go przez ukryte ustawienie sekretu przy korzystaniu z egga Pterodactyl.
+- Każde stabilne wydanie dołącza teraz gotowy egg Pterodactyl (`egg-arrakis-control-dashboard.json`) do wydania na GitHubie. Egg pobiera najnowsze wydanie i buduje je w `/home/container`; host dostarcza `SERVER_PORT`.
+- Użyj Node.js 22 lub nowszego. Zbuduj przez `npm run build` i uruchom przez `npm start`; `npm run dev` zachowuje program startowy dla programistów. Docker nie jest wymagany.
+- Przed zachowaniem opublikowanych ofert rynku utrzymuj `OWNER_KEY_SECRET` stabilny i oddzielny od innych poświadczeń. Przejrzyj `npm run marketplace:rekey` i przewodnik migracji przed zmianą kluczy właścicieli; starsze klucze są przyjmowane do czasu migracji.
+- Aby włączyć czat na żywo, ustaw `CHAT_ENABLED=true`, `RABBITMQ_URL`, `CHAT_BRIDGE_FUNCOM_ID` i `CHAT_SERVERS` z dokładnymi kluczami map (z rozróżnianiem wielkości liter). Program startowy sam uruchamia proces; `npm run chat:bridge` to osobna komenda diagnostyczna i nie może działać obok nadzorowanego procesu.
+- Konto czatu na brokerze potrzebuje istniejącego exchange `chat.map` oraz uprawnień do kolejek `amq.gen-*` generowanych przez brokera, powiązań i publikowania. `CHAT_BRIDGE_QUEUE` zostaje tylko dla zgodności i jest ignorowane; nie trzeba tworzyć nazwanych zasobów dead-letter panelu.
+- Dla TLS RabbitMQ użyj `amqps://` z wbudowanym `RABBITMQ_TLS_CA`, opcjonalną parą `RABBITMQ_TLS_CERT` i `RABBITMQ_TLS_KEY` lub ich wariantami `_PATH`. `RABBITMQ_CA_FILE` pozostaje starszym zapasem dla pliku CA. Ufaj wystawiającemu CA lub jawnie zaufanemu samopodpisanemu certyfikatowi serwera; certyfikat serwera nie jest tożsamością klienta. Użyj nazwy hosta zgodnej z certyfikatem i nie wyłączaj weryfikacji.
+- Ustaw `CHAT_DISCORD_BOT_FUNCOM_ID` tylko na dokładny identyfikator Funcom zaufanego bota przekaźnika, aby włączyć przypisywanie do Discorda. Ujmuj w cudzysłów wartości środowiskowe zawierające `#`. Redis automatycznie zapewnia istniejącą pamięć awatarów; nie trzeba katalogu obrazów ani nowych ustawień.
+- Istniejąca historia czatu w Redis przetrwa restarty panelu, dopóki jest przechowywana, ale wyłączna kolejka odbioru RabbitMQ nie zbiera zaległości offline. Wiadomości wysłanych, gdy żaden konsument panelu nie był połączony, nie da się odzyskać z Redis, jeśli nie zostały wcześniej zapisane. Potwierdzenie wydawcy nie dowodzi dostarczenia w grze.
+- Wydarzenia społeczności inicjują pierwszy konkurs raz na magazyn Redis i zachowują edycje po restartach. Opublikowane wydarzenia są rozważane do automatycznych ogłoszeń na Discordzie przy starcie i po zapisach; skonfiguruj bota i kanał przed włączeniem tego w produkcji.
+- Trzymaj `CASINO_SOLARIS_ENABLED=false`, dopóki proces przelewów i uzgadniania nie zostanie niezależnie zweryfikowany dla Twojego wdrożenia. Przejrzyj `CASINO_MAX_WAGER` i `CASINO_MAX_PAYOUT` przed włączeniem prawdziwych zakładów; nie ma zapasowych pieniędzy demo.
+- Te informacje opisują zaimplementowany kod, a nie twierdzenie, że każda integracja jest zweryfikowana w produkcji. Dostarczanie w grze na żywo, jednorazowe skrypty Redis w trybie samodzielnym i klastrowym, uprawnienia kanałów Discord i prawdziwe przelewy Solari wymagają sprawdzenia odpowiedniej infrastruktury. Pozostałe ograniczenia opisują poradniki funkcji i postępu w `docs/`.

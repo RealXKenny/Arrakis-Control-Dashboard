@@ -5,6 +5,7 @@ import { useEffect, useState } from 'react';
 import { Card } from '../../../components/ui/card';
 import { LocalTime } from '../../../components/ui/local-time';
 import { INTL_TAGS } from '../../../lib/i18n/locales';
+import { ChartPicker } from '../../../components/ui/chart-picker';
 import {
   REPORT_TREND_TYPES,
   isReportTrendType,
@@ -39,18 +40,32 @@ function BarChart({ title, bars, tall = false }: { title: string; bars: Bar[]; t
   return (
     <figure className="mt-5">
       <figcaption className="text-sm font-semibold text-sand-100">{title}</figcaption>
-      <div aria-hidden="true" className={`mt-2 flex items-end gap-[2px] ${tall ? 'h-32' : 'h-24'}`}>
-        {bars.map((bar) => (
-          <div
-            key={bar.key}
-            title={`${bar.name}: ${bar.value}`}
-            className="flex-1 rounded-t-[2px] bg-spice-400/80"
-            style={{
-              height: bar.value ? `${Math.max(4, (bar.value / top) * 100)}%` : '1px',
-              opacity: bar.value ? 1 : 0.3,
-            }}
-          />
-        ))}
+      <div className="relative">
+        <div aria-hidden="true" className={`mt-2 flex items-end gap-[2px] ${tall ? 'h-32' : 'h-24'}`}>
+          {bars.map((bar) => (
+            <div
+              key={bar.key}
+              title={`${bar.name}: ${bar.value}`}
+              className="flex-1 rounded-t-[2px] bg-spice-400/80"
+              style={{
+                height: bar.value ? `${Math.max(4, (bar.value / top) * 100)}%` : '1px',
+                opacity: bar.value ? 1 : 0.3,
+              }}
+            />
+          ))}
+        </div>
+        <ChartPicker
+          width={bars.length}
+          height={100}
+          label={title}
+          points={bars.map((bar, index) => ({
+            x: index + 0.5,
+            y: 100 - (bar.value / top) * 100,
+            title: bar.name,
+            value: String(bar.value),
+            unit: 'reports',
+          }))}
+        />
       </div>
       <div aria-hidden="true" className="mt-1 flex gap-[2px] font-mono text-[0.625rem] text-sand-500">
         {bars.map((bar) => (

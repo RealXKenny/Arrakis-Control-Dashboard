@@ -5822,6 +5822,7 @@
     "Streaming is not set up": "未設定直播",
     "The owner can list the community’s Twitch channels to show them here.": "擁有者可以加入社群的 Twitch 頻道。",
     "Twitch could not be read": "無法讀取 Twitch",
+    "Open inbox": "開啟收件匣",
     "Nobody is live right now.": "目前沒有人直播。",
     "Pictures and videos": "圖片與影片",
     "Optional. Up to 4 files, 50 MB each: PNG, JPG, GIF, WebP, MP4, WebM or MOV.": "選填。最多 4 個檔案，每個 50 MB：PNG、JPG、GIF、WebP、MP4、WebM 或 MOV。",

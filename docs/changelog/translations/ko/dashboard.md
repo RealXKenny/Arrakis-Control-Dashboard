@@ -2,108 +2,126 @@
 
 <!-- docs/changelog/dashboard.md 번역입니다. 원문과 같은 섹션, 같은 항목 수여야 하며, 다르면 이 번역은 쓰이지 않습니다. -->
 
+## [3.0.4] - 2026-12-23
+
+### Fixes
+
+- **독일어 릴리스 노트**: 3.0.3 노트가 이제 독일어로 작성되었습니다. 이전에는 영어 텍스트가 표시되었습니다.
+- **경제 개요**: 수치와 그 아래 두 표 사이에 여백을 두었습니다.
+- **산타의 썰매**: 산타, 선물 자루, 질주하는 순록 세 마리로 새로 그렸습니다.
+- **그래프**: 마우스를 올리거나 탭하거나 방향키를 사용해 지점을 선택하고 값을 확인하세요.
+- **눈**: 눈송이가 이제 여섯 갈래의 진짜 눈 결정처럼 보입니다.
+- **방송 페이지**: 모든 Dune: Awakening 방송을 페이지당 12개씩 볼 수 있습니다.
+- **커뮤니티 방송**: 등록된 채널은 Dune: Awakening을 플레이할 때만 표시됩니다.
+- **길드 로고**: 로고를 불러오지 못하면 이제 Safari에서도 길드 이니셜이 표시됩니다.
+- **크리스마스트리**: 아래쪽 메시지를 가리지 않도록 오른쪽 위로 옮겼습니다.
+- **팝업 알림**: 새 받은 편지함 알림이 옆에서 밀려 들어오며 받은 편지함 링크가 함께 표시됩니다.
+- **길드 영토 경고**: 영토가 준비되지 않은 이유를 콘솔에 최대 10분마다 표시하며, 첫 읽기를 만드는 동안에는 알리지 않습니다.
+- **이용 약관 및 개인정보 처리방침**: 챗봇 답변 평가, 게임 채팅 질문, Twitch 방송, 공지 첨부 파일, 팝업 알림에 맞춰 업데이트했습니다.
+- **쌓인 눈**: 화면 아래의 눈이 고르지 않은 능선과 그늘, 반짝임이 있는 실제 눈더미처럼 보입니다.
+
 ## [3.0.3] - 2026-12-23
 
 ### New Features
 
-- **Bounties on Discord**: the bot can keep a live board of active bounties, naming the target, the reward and who posted each one. The website still names posters only to themselves and staff.
+- **Discord의 현상금**: 봇이 진행 중인 현상금의 실시간 게시판을 유지하며 대상, 보상, 게시자를 표시할 수 있습니다. 웹사이트는 여전히 게시자 이름을 본인과 스태프에게만 보여 줍니다.
 
 ### Improvements
 
-- **Quieter logs**: successful calls from the Discord bot and routine chat message counts are no longer printed at the default log level. Warnings, errors and chat outages still are.
-- **Live map sidebar**: it scrolls now, so the layer toggles stay reachable.
-- **Status history**: the daily server restart no longer colours a day as degraded or down, including days already recorded.
-- **Graphs**: the staff dashboards and the bot's last 24 hours use the same smooth chart as the portal.
-- **Casino**: the tables use the same cards and rounded corners as the rest of the site.
-- **Spacing and figures**: the season showcase no longer touches the cards below it, and service uptime on the admin dashboard reads 100% instead of 1.00%.
+- **더 조용한 로그**: Discord 봇의 성공한 호출과 일상적인 채팅 메시지 수는 더 이상 기본 로그 레벨에 출력되지 않습니다. 경고, 오류, 채팅 장애는 계속 출력됩니다.
+- **실시간 지도 사이드바**: 이제 스크롤할 수 있어 레이어 토글에 계속 접근할 수 있습니다.
+- **상태 기록**: 이미 기록된 날을 포함해, 매일의 서버 재시작 때문에 해당 날짜가 성능 저하나 중단으로 표시되지 않습니다.
+- **그래프**: 스태프 대시보드와 봇의 최근 24시간 그래프가 포털과 같은 부드러운 차트를 사용합니다.
+- **카지노**: 테이블이 사이트의 나머지 부분과 같은 카드와 둥근 모서리를 사용합니다.
+- **여백과 수치**: 시즌 쇼케이스가 아래 카드에 붙지 않으며, 관리자 대시보드의 서비스 가동률이 1.00%가 아니라 100%로 표시됩니다.
 
 ### Fixes
 
-- **Status page**: outages of five minutes or less are no longer counted against uptime or listed, since they are often one slow check. This covers days already recorded too.
-- **Layout**: space between the Plan and Compare buttons on the market, a footer that no longer presses against its edge on desktop, and an audit log that no longer scrolls sideways on phones.
-- **Pterodactyl egg**: updates now refresh the panel's egg when its description has no release number or an older one.
-- **Streaming now**: stream cards with a preview picture, title, channel description, viewers and time live, plus other Dune: Awakening streamers.
-- **Countdown**: the Christmas countdown is now a flip clock.
-- **Announcements**: attach up to 4 pictures, GIFs or videos (50 MB each), posted with the announcement. Needs bot 3.0.3.
-- **Announcements form**: the Channel and Ping a role boxes no longer overlap.
-- **Base backup converter**: what it learns from your bases is now kept. It was reading its saved library wrongly, so it stayed at the 61 placeables and 57 building pieces it shipped with. It relearns every base after the update.
-- The Discord invite link was replaced with the current one.
-- The translated release notes now include bot 3.0.2.
+- **상태 페이지**: 5분 이하의 중단은 대개 느린 확인 한 번이므로 가동률에 반영하거나 목록에 표시하지 않습니다. 이미 기록된 날에도 적용됩니다.
+- **레이아웃**: 시장의 Plan과 Compare 버튼 사이에 여백을 두었고, 데스크톱에서 푸터가 가장자리에 붙지 않으며, 휴대폰에서 감사 로그가 옆으로 스크롤되지 않습니다.
+- **Pterodactyl egg**: 이제 업데이트 시 패널의 egg 설명에 릴리스 번호가 없거나 오래된 번호가 있으면 egg를 새로 고칩니다.
+- **지금 방송 중**: 미리보기 사진, 제목, 채널 설명, 시청자 수, 방송 시간이 있는 방송 카드와 다른 Dune: Awakening 스트리머를 보여 줍니다.
+- **카운트다운**: 크리스마스 카운트다운이 플립 시계로 바뀌었습니다.
+- **공지**: 사진, GIF, 동영상을 최대 4개(각 50MB)까지 첨부해 공지와 함께 게시합니다. 봇 3.0.3이 필요합니다.
+- **공지 양식**: Channel과 Ping a role 상자가 더 이상 겹치지 않습니다.
+- **기지 백업 변환기**: 내 기지에서 학습한 내용이 이제 유지됩니다. 저장된 라이브러리를 잘못 읽고 있어 기본 제공되는 배치물 61개와 건축 부품 57개에 머물렀습니다. 업데이트 후 모든 기지를 다시 학습합니다.
+- Discord 초대 링크를 현재 링크로 교체했습니다.
+- 번역된 릴리스 노트에 이제 봇 3.0.2가 포함됩니다.
 
 ## [3.0.2] - 2026-12-22
 
 ### New Features
 
-- **A clearer roadmap**: progress by status at a glance, grouping by quarter, status or app, simpler filters and a detail panel for every item with its description and linked items.
-- **Every roadmap item explained**: all items now have a description and a stable eight-character ID. Votes and follows carry over, and work shipped in 3.0.1 shows as Released.
-- **Christmas countdown**: from December 1 a banner counts down to midnight Eastern Time on December 25. It can be made smaller and links to the advent calendar.
-- **A Christmas Day surprise**: on December 25 the banner offers a gift to unwrap, with a thank-you message and a keepsake card. It gives no in-game reward.
-- **Santa takes new routes**: the sleigh now appears on phones too, comes in from different places on different paths, flies above everything without blocking clicks, and sometimes has an elf peeking out.
-- **Lights that flicker one by one**: every light on the corner pines now flickers on its own.
-- **Guild checklists**: the guild leader makes shared lists, and any member can tick items off.
-- **Tickets on the dashboard**: staff read and answer support tickets under Moderation → Tickets, claim, release, close and reopen them, and see new messages without refreshing. Closed transcripts now look like a Discord conversation.
-- **Failing-request alerts**: the owner gets a direct message and the status board shows a warning when the share of failing requests rises.
-- **Snooze a kind of DM**: hold one kind of bot DM back for a week from `/notify`.
-- **Group alerts**: the inbox can group related alerts by category.
-- **Guild export**: download your guild's roster and records as a JSON file from My Guild.
-- **Jobs board**: post contracts and crafting orders, or take one on, from the new Jobs page or `/job` in Discord.
-- **Weekly owner report**: owners get a Monday message about the dashboard's health and resource use.
-- **Records and anniversaries**: the hall of fame shows weekly records, and each anniversary is marked.
-- **Announcements and community awards**: a news board, and member voting for end-of-year awards.
-- **Spotlight, rivalries and practice cases**: highlight members, score friendly rivalries, and train new moderators on made-up reports.
-- **Case evidence**: moderators can add evidence to an open case.
-- **Guild dues and activity**: record who paid this month, and see operation sign-ups per member.
-- **Builds, loans, tournaments and clips**: four new community pages, shared with Discord.
-- **Game achievements**: the bot can show a member their dungeon runs and specialization levels.
-- **Your week**: one page with what you finished and what is coming up.
-- **Guild roster posts**: the bot can keep each guild’s member list posted in a Discord channel.
-- **Resource report**: the bot can record its memory, processor and disk use to plan hosting.
-- **Season recap**: your level, points and rewards once a season ends.
-- **`/unwrapped`**: the bot can show a member their own year.
-- **Streaming now**: see which community members are live on Twitch.
-- **Base ratings**: members rate shared bases from one to five stars.
-- **Event gallery**: approved event pictures in one place.
-- **Base upkeep**: guild officers see which member bases are running low on power.
-- **Task reminders**: opt in on the Tasks page to get due tasks and your goal progress as Discord messages.
-- **Season ranking on the races**: each month's weekly top tens add up to a season table.
-- **Your money records**: Personal data can now download your bank and casino records.
-- **Translation coverage**: `npm run translations:coverage` lists page text that no language can translate yet.
-- **Unread badge**: the installed app's icon shows that you have unread notifications.
-- **New Year countdown**: from December 26 a countdown to midnight New York time sits under the top bar.
-- **Savings goal**: set your own Solari goal on the Bank page and follow the progress.
-- **What changed**: the Changelog page names the releases that came out since your last visit.
-- **Players in town**: the Service status page shows how many players are in Arrakeen and Harko Village.
-- **Journey progress**: the Journey tab shows how much of the story, contracts, codex and tutorials you have done.
-- **PvP hot spots and explorers**: see where players fight most and who has discovered the most, when a read-only game database login is set.
-- **Spice spawn estimate**: the spice panel shows about how often new Deep Desert fields have appeared, marked as an estimate.
-- **Demo Mode**: `npm run demo` opens the dashboard with sample data, cut off from every real service.
-- **Suggested goals**: the Achievements page shows the milestones you are closest to.
-- **Your race records**: the Achievements page shows your best score, best place and weeks placed.
-- **Casino statistics**: rounds, wins, amount staked and biggest win, per game, on the casino history page.
-- **Solari price index**: the Market page charts how prices move as a whole.
-- **Most wanted items**: the Market page shows which items the most members are watching.
-- **Achievement badges** can be added to your player card.
-- **Weekly guild wars report** in Discord on Mondays. Needs bot 3.0.2.
-- **Export and import the bot's settings** on the Bot page.
-- **Quicker on phones**: Market and Bank shortcuts for the installed app and larger map controls on touch screens.
-- **New guides**: setting up a new community, an owner guide and a generated list of API routes.
+- **더 명확한 로드맵**: 상태별 진행 상황을 한눈에 보고, 분기, 상태 또는 앱별로 묶으며, 더 간단한 필터와 설명 및 연결 항목이 있는 항목별 상세 패널을 제공합니다.
+- **모든 로드맵 항목 설명**: 이제 모든 항목에 설명과 안정적인 8자리 ID가 있습니다. 투표와 팔로우는 유지되며, 3.0.1에 출시된 작업은 Released로 표시됩니다.
+- **크리스마스 카운트다운**: 12월 1일부터 배너가 12월 25일 동부 시간 자정까지 카운트다운합니다. 작게 접을 수 있으며 어드벤트 달력으로 연결됩니다.
+- **크리스마스 당일 깜짝 선물**: 12월 25일에 배너에서 선물을 풀 수 있으며, 감사 메시지와 기념 카드가 담겨 있습니다. 게임 내 보상은 없습니다.
+- **산타의 새 경로**: 이제 휴대폰에도 썰매가 나타나며, 여러 위치에서 다른 경로로 들어오고, 클릭을 막지 않은 채 모든 것 위를 날고, 가끔 엘프가 고개를 내밉니다.
+- **하나씩 깜빡이는 조명**: 모서리 소나무의 모든 조명이 이제 각자 깜빡입니다.
+- **길드 체크리스트**: 길드 리더가 공유 목록을 만들고 어느 멤버든 항목을 체크할 수 있습니다.
+- **대시보드의 티켓**: 스태프가 Moderation → Tickets에서 지원 티켓을 읽고 답하며, 담당, 해제, 닫기, 다시 열기를 하고, 새로 고침 없이 새 메시지를 봅니다. 닫힌 대화록은 이제 Discord 대화처럼 보입니다.
+- **요청 실패 알림**: 실패 요청 비율이 올라가면 소유자가 DM을 받고 상태판에 경고가 표시됩니다.
+- **특정 종류의 DM 일시 중지**: `/notify`에서 봇 DM 한 종류를 일주일 동안 보류합니다.
+- **알림 묶기**: 받은 편지함에서 관련 알림을 카테고리별로 묶을 수 있습니다.
+- **길드 내보내기**: My Guild에서 길드 명단과 기록을 JSON 파일로 다운로드합니다.
+- **작업 게시판**: 새 작업 페이지나 Discord의 `/job`에서 계약과 제작 주문을 등록하거나 맡습니다.
+- **주간 소유자 보고서**: 소유자가 월요일마다 대시보드의 상태와 리소스 사용량에 관한 메시지를 받습니다.
+- **기록과 기념일**: 명예의 전당에 주간 기록이 표시되고 매 기념일을 기립니다.
+- **공지와 커뮤니티 어워드**: 뉴스 게시판과 연말 어워드 멤버 투표.
+- **스포트라이트, 라이벌전, 연습 사건**: 멤버를 조명하고, 우호적인 라이벌전 점수를 매기며, 가상의 신고로 새 관리자를 훈련합니다.
+- **사건 증거**: 관리자가 열린 사건에 증거를 추가할 수 있습니다.
+- **길드 회비와 활동**: 이번 달 납부자를 기록하고 멤버별 작전 신청을 확인합니다.
+- **빌드, 대출, 토너먼트, 클립**: Discord와 공유되는 새 커뮤니티 페이지 네 개.
+- **게임 업적**: 봇이 멤버에게 던전 기록과 전문화 레벨을 보여 줄 수 있습니다.
+- **나의 한 주**: 완료한 일과 다가오는 일을 한 페이지에서 봅니다.
+- **길드 명단 게시물**: 봇이 각 길드의 멤버 목록을 Discord 채널에 계속 게시할 수 있습니다.
+- **리소스 보고서**: 봇이 호스팅 계획을 위해 메모리, 프로세서, 디스크 사용량을 기록할 수 있습니다.
+- **시즌 결산**: 시즌이 끝나면 레벨, 포인트, 보상을 확인합니다.
+- **`/unwrapped`**: 봇이 멤버에게 자신의 한 해를 보여 줄 수 있습니다.
+- **지금 방송 중**: 어느 커뮤니티 멤버가 Twitch에서 방송 중인지 확인합니다.
+- **기지 평점**: 멤버가 공유 기지에 별 1~5개의 평점을 매깁니다.
+- **이벤트 갤러리**: 승인된 이벤트 사진을 한곳에 모았습니다.
+- **기지 유지**: 길드 간부가 전력이 부족해지는 멤버 기지를 확인합니다.
+- **할 일 알림**: Tasks 페이지에서 신청하면 마감된 할 일과 목표 진행 상황을 Discord 메시지로 받습니다.
+- **레이스 시즌 순위**: 매월의 주간 상위 10위를 합산해 시즌 표를 만듭니다.
+- **내 금전 기록**: Personal data에서 은행 및 카지노 기록을 다운로드할 수 있습니다.
+- **번역 커버리지**: `npm run translations:coverage`는 아직 어떤 언어로도 번역할 수 없는 페이지 텍스트를 나열합니다.
+- **읽지 않음 배지**: 설치한 앱의 아이콘에 읽지 않은 알림이 있음이 표시됩니다.
+- **새해 카운트다운**: 12월 26일부터 상단 바 아래에 뉴욕 시간 자정까지의 카운트다운이 표시됩니다.
+- **저축 목표**: Bank 페이지에서 나만의 Solari 목표를 설정하고 진행 상황을 확인합니다.
+- **변경 사항**: Changelog 페이지가 마지막 방문 이후 나온 릴리스를 알려 줍니다.
+- **마을의 플레이어**: Service status 페이지에 Arrakeen과 Harko Village에 있는 플레이어 수가 표시됩니다.
+- **여정 진행**: Journey 탭에 스토리, 계약, 코덱스, 튜토리얼을 얼마나 완료했는지 표시됩니다.
+- **PvP 격전지와 탐험가**: 읽기 전용 게임 데이터베이스 로그인이 설정되어 있으면 플레이어들이 가장 많이 싸우는 곳과 가장 많이 발견한 사람을 봅니다.
+- **스파이스 생성 추정**: 스파이스 패널에 새 Deep Desert 지대가 대략 얼마나 자주 나타났는지 추정치로 표시됩니다.
+- **데모 모드**: `npm run demo`는 모든 실제 서비스와 분리된 샘플 데이터로 대시보드를 엽니다.
+- **추천 목표**: Achievements 페이지에 가장 근접한 이정표가 표시됩니다.
+- **내 레이스 기록**: Achievements 페이지에 최고 점수, 최고 순위, 입상 주 수가 표시됩니다.
+- **카지노 통계**: 카지노 기록 페이지에 게임별 라운드, 승리, 베팅 금액, 최대 당첨이 표시됩니다.
+- **Solari 가격 지수**: Market 페이지에 가격 전체의 움직임이 차트로 표시됩니다.
+- **인기 아이템**: Market 페이지에 가장 많은 멤버가 지켜보는 아이템이 표시됩니다.
+- **업적 배지**를 플레이어 카드에 추가할 수 있습니다.
+- 매주 월요일 Discord의 **주간 길드 전쟁 보고서**. 봇 3.0.2가 필요합니다.
+- Bot 페이지에서 **봇 설정 내보내기 및 가져오기**.
+- **휴대폰에서 더 빠르게**: 설치한 앱의 Market 및 Bank 바로가기와 터치 화면의 더 큰 지도 컨트롤.
+- **새 가이드**: 새 커뮤니티 설정, 소유자 가이드, 자동 생성된 API 경로 목록.
 
 ## [3.0.1] - 2026-12-21
 
 ### 새 기능
 
-- **Unwrapped as a video**: your year plays as a video in your own browser, with your time played, vehicles, bank months, records and player type.
-- **Unwrapped sound and sharing**: a soundtrack you can switch off, and a share link you can stop at any time.
-- **Christmas scenery**: the lit trees stand in front of the page with the snow in front of them, and the Santa hat sits on the logo.
-- Easier to read cards: Portal and base cards no longer cut text off, the journey card shows progress bars and the season showcase is compact.
-- Fixed season rewards failing with "Discord adapter request failed": the claim now sends your Discord roles to the game server.
-- Unwrapped is a story now: unwrap a sealed card, then cards play on their own with a pause button and tap to move, with new playtime, standing and summary cards.
-- Processed Ice, builder and playtime leaderboards show the top ten as bars, and the bank page charts Solaris moved in the last 14 days.
-- The floating Ko-fi button is gone (the top bar button replaces it), Plan and Compare are no longer cut off on the phone market, and the calendar works in New York days.
-- The roadmap is now kept in a data file in the dashboard instead of GitHub issues.
-- The desktop top bar is now a solid bar across the page that stays at the top while you scroll.
-- Christmas: the snow that builds up along the bottom of the screen now lies in front of the cards.
-- All times on the site are now New York time (ET), including daily economy, price and uptime totals, audit date filters and repeating events.
+- **동영상으로 보는 Unwrapped**: 플레이 시간, 탈것, 은행 월별 기록, 각종 기록, 플레이어 유형이 담긴 나의 한 해가 브라우저에서 동영상으로 재생됩니다.
+- **Unwrapped 사운드와 공유**: 끌 수 있는 사운드트랙과 언제든 중단할 수 있는 공유 링크.
+- **크리스마스 풍경**: 불 켜진 트리가 눈을 앞에 두고 페이지 앞에 서 있으며, 산타 모자가 로고에 얹혀 있습니다.
+- 더 읽기 쉬운 카드: Portal 및 기지 카드의 텍스트가 잘리지 않고, 여정 카드에 진행 막대가 표시되며, 시즌 쇼케이스가 간결해졌습니다.
+- 시즌 보상이 "Discord adapter request failed"로 실패하던 문제를 수정했습니다. 이제 수령 시 Discord 역할을 게임 서버로 보냅니다.
+- Unwrapped가 이제 스토리 형식입니다. 봉인된 카드를 풀면 카드가 일시 정지 버튼과 탭 이동과 함께 자동 재생되며, 플레이 시간, 순위, 요약 카드가 새로 생겼습니다.
+- Processed Ice, 건축가, 플레이 시간 리더보드가 상위 10명을 막대로 보여 주고, 은행 페이지에 최근 14일간 이동한 Solaris 차트가 표시됩니다.
+- 떠 있는 Ko-fi 버튼이 없어졌고(상단 바 버튼으로 대체), 휴대폰 시장에서 Plan과 Compare가 잘리지 않으며, 달력은 뉴욕 날짜 기준으로 작동합니다.
+- 로드맵은 이제 GitHub 이슈 대신 대시보드의 데이터 파일에 보관합니다.
+- 데스크톱 상단 바가 이제 페이지를 가로지르는 고정 막대로, 스크롤해도 위에 남습니다.
+- 크리스마스: 화면 아래에 쌓이는 눈이 이제 카드 앞에 놓입니다.
+- 일일 경제, 가격, 가동률 합계, 감사 날짜 필터, 반복 이벤트를 포함해 사이트의 모든 시간이 이제 뉴욕 시간(ET)입니다.
 - **Discord에서 은행 내역**: `/bank history`로 지난 입금과 출금을 한 페이지에 10건씩 봅니다. 봇 3.0.1이 필요합니다.
 - **Discord에서 내 현상금**: `/bounty mine`으로 내가 건 현상금과 종료된 현상금의 결과를 봅니다. 봇 3.0.1이 필요합니다.
 - **Discord 결투**: `/duel`은 두 멤버가 플레이어 은행에서 같은 금액을 걸고 동전 던지기나 주사위로 승부합니다. 수수료는 없습니다. 봇 3.0.1, 은행, 솔라리 플레이가 필요합니다.
@@ -112,7 +130,7 @@
 
 ### 수정 사항
 
-- **Pterodactyl egg updates**: the panel egg now updates to the installed release after an automatic update, like the bot's. Restart the server once after updating to 3.0.1.
+- **Pterodactyl egg 업데이트**: 패널 egg가 이제 봇처럼 자동 업데이트 후 설치된 릴리스로 업데이트됩니다. 3.0.1로 업데이트한 뒤 서버를 한 번 재시작하세요.
 - **번역된 3.0.0 노트의 봇 버전 수정**: 출시된 적 없는 버전을 요구했으며, 이제 봇 3.0.0으로 표시합니다.
 - **보상 받기가 게임 서버 무응답을 알려줌**: "Internal server error" 대신 더 오래 기다린 뒤 아무것도 보내지 않았다고 알려줘요.
 - **정확한 시즌 페이지**: 받은 보상 수가 받을 수 있는 보상과 일치하고, 안내 문구와 날짜가 바르게 보이며, 기록에서 시작 전 시즌을 빼요.
@@ -186,6 +204,65 @@
 ### 업그레이드 참고
 
 - 대시보드는 이제 `package.json`에 Node.js 22 이상을 명시하여 Pterodactyl egg 및 CI와 맞춥니다. 자동 업데이터는 이전 Node.js에는 릴리스를 설치하지 않으며, egg의 표준 Node.js 22 이미지는 영향을 받지 않습니다.
+
+## [2.0.46] - 2026-12-15
+
+### Improvements
+
+- **시즌 패스를 배틀 패스로 재디자인**: **Season pass** 페이지가 이제 실제 보상 트랙처럼 보입니다. 레벨 배지, 더 두꺼운 XP 막대, 다음 보상 미리보기가 시즌 배너 옆에 있습니다. 보상 트랙에는 모든 레벨의 번호 노드가 있는 진행 레일이 현재 위치까지 채워져 있고, 대기 중인 첫 보상(또는 현재 레벨)에서 열리며, 돌아가기 위한 **Jump to your level** 버튼이 있습니다. 보상 카드는 더 커졌고 수령함(녹색 체크), 수령 가능(빛나는 금색), 잠김(자물쇠, 흐린 그림) 상태가 분명하며, 10레벨마다 더 넓은 **Milestone reward** 카드가 있습니다. 레벨 챕터(Levels 1–10 등)는 각 챕터의 진행도를 보여 줍니다. **Claim All Available**은 더 아래의 전체 폭 막대 대신 보상 트랙 위에 있고, 자동 진행 안내는 얇은 띠이며, 목표 카테고리가 하나인 시즌은 빈 줄의 외로운 타일 대신 넓은 카드 하나로 표시합니다. 시즌 페이지는 모든 테마에서 어두운 모습을 유지합니다.
+
+### Fixes
+
+- **Claim All이 더 이상 보상이 준비되었다고 반복하지 않습니다**: **Claim All Available**이 모두 전달한 뒤에도 시즌 패스가 "1 reward ready to claim"이라고 표시할 수 있었습니다. 페이지는 시즌 목록으로 열리는데, 목록에 각 보상의 전달 상태가 빠져 있어 게임 내 아이템이 있는 잠금 해제된 보상이 모두 영원히 미수령으로 집계되었습니다. 이제 목록에 포함되어 보상이 전달되는 즉시 개수가 줄고, 보상 카드는 게임 내 전달이 확인되어야 **Claimed**로 표시합니다. Claim All이 일찍 멈추면(예: 아직 게임에 접속 중이거나 게임 서버가 응답하지 않는 경우) 이제 "Claim All finished" 대신 그 이유를 표시합니다.
+
+## [2.0.45] - 2026-12-15
+
+### Fixes
+
+- **시즌 진행 동기화가 더 이상 프록시 페이지에서 멈추지 않습니다**: Cloudflare나 Nginx 뒤에서 자동 시즌 진행 동기화가 "The dashboard answered with a web page instead of season data (HTTP 502)"로 멈출 수 있었습니다. 대시보드는 유휴 연결을 5초 후 닫는데 Cloudflare는 최대 15분간 재사용하므로, 동기화 요청이 막 닫히는 연결에 도착할 수 있었고 Cloudflare는 이런 요청을 재시도하지 않습니다. 대시보드는 이제 Cloudflare와 Nginx의 재사용 시간보다 오래 유휴 연결을 유지하며, 시즌 페이지는 실패한 동기화를 3초 후 한 번 재시도한 다음에야 일시 중지 메시지를 표시합니다.
+- **시즌 진행 동기화가 베테랑 캐릭터에서도 작동합니다**: 동기화가 캐릭터가 본 모든 여정 노드를 저장해, 코덱스, 계약 또는 스토리 항목을 수천 개 완료한 캐릭터는 시즌 추적 기록이 크기 제한을 넘어 모든 동기화가 실패했습니다. 이제 아직 반영될 수 있는 노드(새로 완료한 것과 아직 끝나지 않은 것)만 저장합니다. 게임이 보고하지 않는 여정 그룹이나 대시보드가 읽을 수 없는 노드는 전체 동기화를 실패시키지 않고 건너뜁니다.
+- **시즌 오류가 실제 원인을 표시합니다**: 게임 데이터 문제에 HTTP 502로 응답했는데, Cloudflare가 이를 자체 오류 페이지로 바꿔 시즌 페이지는 "a web page instead of season data"를 받았다고만 말할 수 있었습니다. 이제 Cloudflare가 통과시키는 상태 코드(422, 424)를 사용해 실제 원인이 표시되며, 페이지는 정상 일정대로 계속 재시도합니다.
+- **egg 업데이트가 Pterodactyl에 로그인하지 못할 때 명확한 원인 표시**: 패널 관리 영역을 통한 자동 egg 업데이트는 어떤 문제든 "the panel refused the admin sign-in (500); check the admin user and password"라고 기록했습니다. 500은 잘못된 비밀번호가 아니라 패널 오류입니다. Pterodactyl 1.x는 기본으로 켜져 있는 reCAPTCHA가 켜져 있으면 이렇게 응답합니다. 이제 업데이터는 로그인 페이지를 읽고, reCAPTCHA가 켜져 있으면 비밀번호를 보내기 전에 중단하고 **Admin → Settings → Advanced**에서 끄라고 안내합니다. 다른 실패도 실제 원인대로 표시합니다. 잘못된 사용자 또는 비밀번호, 거부된 세션, 속도 제한, 패널 서버 오류(패널의 오류 유형 포함)이며, 마지막 경우는 비밀번호와 무관합니다.
+
+## [2.0.44] - 2026-12-15
+
+### Improvements
+
+- **둥근 진행 막대**: 대시보드의 모든 진행 막대는 이제 막대와 채움 모두 양 끝이 완전히 둥급니다. Character 페이지의 Survival 막대(Health, Hydration, Spice addiction, Heat exhaustion, Cold), 업적 진행, 코리올리 폭풍 단계, 시즌 레벨 및 목표 막대, 기지 페이지의 건축 부품, Unwrapped의 스토리 막대가 해당됩니다. Health 260 / 205처럼 최댓값을 넘는 막대는 여전히 가득 찬 상태에서 멈추며, 수치는 게임이 보고하는 대로 표시합니다.
+- **둥근 실시간 지도 컨트롤**: 실시간 지도의 버튼, 확대/축소 컨트롤, 측면 패널, 범례, 검색 상자, 마커 상세, 오버레이가 이제 대시보드의 나머지와 같은 부드러운 모서리를 가집니다. 전체 화면 지도 보기는 가장자리까지 채워집니다.
+- **로딩 텍스트 대신 로딩 형태**: 길드 탭(게시판, 함대, 프로젝트, 투표, 지원서, 가능 시간, 작전, 템플릿, 자원 요청, 온보딩, 기지 디렉터리, Landsraad 캠페인), 길드 은행, 플레이어 카드 설정, 관리자 및 소유자 페이지가 이제 "Loading…" 한 줄 대신 자리 표시 카드를 보여 주어 페이지 형태가 유지됩니다. 화면 낭독기는 같은 로딩 메시지를 듣습니다. 실시간 채팅, 기지, 시장 로딩 화면도 같은 반짝임 효과를 사용합니다.
+- **통계 그리드의 빈칸 없음**: Character 페이지나 기지 페이지의 통계 수가 홀수이면 마지막 항목이 빈 회색 칸을 남기지 않고 한 줄 전체를 차지합니다.
+- **작은 모서리 수정**: 플레이어 카드의 강조선이 이제 카드의 둥근 모서리 안에 있고, 활동 히트맵의 셀과 범례는 더 부드러운 모서리를 사용합니다.
+- **카드, 버튼, 메뉴의 부드러운 깊이감**: 카드와 패널은 겹겹의 그림자와 은은하게 빛나는 상단 가장자리를 갖고, 버튼과 탭은 약간 도드라지며, 메뉴와 팝업 양식은 한 단계 더 떠 보이고, 진행 막대와 텍스트 필드는 살짝 눌린 모습입니다. 그림자는 테마의 색조를 따르므로 밝은 테마는 회색 대신 따뜻하고 부드러운 그림자를 갖습니다. 사이트 푸터도 이제 테마를 따라 밝은 테마에서 로고와 링크가 잘 보입니다.
+- **최신 문서**: 문서 갤러리와 README의 모든 스크린샷을 이 릴리스에서 다시 찍었고, 은행과 업적 페이지의 새 사진을 추가했으며, 명예의 전당, 공개 플레이어 카드, 서버 설정 페이지에 전용 문서 페이지가 생겼습니다.
+- **완료된 로드맵 항목이 출시됨으로 표시됩니다**: GitHub에서 완료로 닫힌 항목은 이전 **Planned** 또는 **Testing** 라벨이 남아 있어도 로드맵 페이지에서 항상 **Released**로 표시합니다.
+- **플레이어 은행 오픈 기록**: 은행 오픈 체크리스트에 라이브 서버에서 은행이 열린 시점이 기록되며, 새 서버를 위한 체크리스트로 남습니다.
+
+## [2.0.43] - 2026-12-14
+
+### New Features
+
+- **대시보드에서 커뮤니티 규칙 편집**: 관리자에게 Admin 아래 새 **Rule book** 페이지가 생겼습니다. 서문, 번호가 붙은 모든 섹션과 규칙, 제재 단계, 바로 영구 차단되는 위반, 맺음말을 담고 있으며 현재 Discord 봇이 게시하는 규칙에서 시작합니다. 저장하면 규칙 번호 기준의 변경 사항(예: **Changed rule 3.2** 또는 **Added rule 8.6**)을 보여 주고, 규칙에 새 번호가 생기기 전에 확인을 요청하며, 관리자 추가 인증이 필요하고 감사 로그에 기록됩니다. Discord 봇은 저장된 모든 버전으로 규칙 게시물을 대개 15초 안에 다시 만듭니다. Discord 봇 2.0.32가 필요합니다.
+- **규칙집 기록**: 저장할 때마다 누가, 언제, 어떤 규칙을 바꿨는지와 함께 버전을 보관합니다. 최신 30개가 페이지에 나열되며, 어느 것이든 편집기로 다시 불러올 수 있습니다.
+- **규칙 변경 안내**: **Post a change notice in the Discord rules channel**을 체크하고 멤버가 알아야 할 내용을 적으세요. 봇이 바뀐 규칙 번호와 함께 규칙 아래에 안내를 한 번 게시하고 이전 안내는 삭제합니다.
+- **봇 공지의 링크 버튼**: **Discord bot** 페이지의 **Announcements** 탭에 새 **Link buttons** 섹션이 있습니다. 각각 고유 텍스트와 `https://` 링크가 있는 버튼을 최대 5개 추가하면 봇이 공지 아래 한 줄의 클릭 가능한 버튼으로 게시하므로, 본문에 원시 링크를 붙일 필요가 없습니다. 버튼이 없는 공지는 이전과 같습니다. Discord 봇 2.0.32가 필요하며, 이전 봇은 버튼 없이 게시합니다.
+- **봇 공지의 번역 버튼**: **Announcements** 탭에서 보낸 공지 끝에 이제 **Translate** 버튼이 붙습니다. 누른 멤버는 Discord 봇의 AI 모델이 번역한 공지 사본을 자신의 Discord 언어로 비공개로 받으며, 몇 명이 누르든 언어당 한 번만 번역합니다. 빼려면 양식의 **Add a Translate button** 체크를 해제하세요. 켜져 있는 동안 버튼 라벨은 메시지의 3,500자 중 33자를 차지합니다. Discord 봇 2.0.32가 필요합니다.
+
+### Improvements
+
+- **모든 풀 리퀘스트에서 봇 API 계약을 확인합니다**: 새 Bot API Contract 워크플로가 모든 풀 리퀘스트와 `main` 푸시에서 `tests/fixtures/bot-api/`의 공유 예제를 사용해 대시보드의 봇 API 계약 테스트와 Discord 봇 자체 계약 테스트를 실행합니다. 봇은 `main` 브랜치 또는 같은 예제를 포함한 열린 봇 풀 리퀘스트의 head에서 테스트하므로, 봇이 처리할 수 없는 봇 경로의 요청이나 응답 변경은 이제 봇뿐 아니라 대시보드에서도 실패합니다. 두 테스트는 약 1분이면 끝나며, 봇 저장소에서 대기 중인 변경이 관련 없는 풀 리퀘스트를 막지 않도록 필수 병합 게이트에는 포함하지 않습니다.
+
+### Upgrade Notes
+
+- 관리자가 규칙집을 처음 저장할 때까지 Discord에는 아무 변화가 없으며, 그때까지 봇은 내장 규칙을 계속 게시합니다. 이전 봇도 내장 규칙을 유지합니다. 양쪽 모두 새 설정은 없습니다.
+
+## [2.0.42] - 2026-12-14
+
+### New Features
+
+- **월별 로드맵 계획**: 로드맵 항목에 계획 월을 지정할 수 있으며 각 카드에 표시됩니다(예: **Jan 2027**). 새 **Target month** 필터는 한 달 또는 분기 전체를 보여 주고, 계획 항목은 월 순서로 나열되므로 2027년 1분기 계획은 1월부터 읽힙니다. 계획 월은 약속이 아닌 계획입니다.
+- **로드맵 페이지 재디자인**: 로드맵이 이제 1년 치 계획에 맞게 만들어졌습니다. 상단 타일에 각 분기(및 분기 계획 이전에 출시된 작업)가 항목 수와 진행 막대와 함께 표시되며, 클릭하면 월별로 묶인 해당 분기가 열립니다. 모든 분기는 접을 수 있는 섹션으로 처음 항목을 보여 주고 **Show more**가 있어, 더 이상 긴 카드 벽이 되지 않습니다. 간결한 **List** 보기가 기본이며 **Cards** 보기는 한 번의 클릭입니다. 앱, 영역, 유형의 새 필터가 상태(이제 개수가 있는 빠른 버튼), 우선순위, 목표 월과 함께 있고, 계획 순서, 최다 투표, 최근 업데이트순 정렬과 **Clear filters** 버튼이 있습니다. 필터는 페이지 링크에 유지되므로 **Copy link to this view**는 보이는 그대로를 공유합니다. 더 크고 대비가 높은 글자와 더 이상 세 열을 억지로 넣지 않는 휴대폰 레이아웃을 제공합니다. 팔로우와 투표는 이전처럼 작동합니다.
+- **더 큰 로드맵**: 로드맵이 이제 최근 업데이트된 100개 대신 저장소당 최대 500개 항목을 읽으므로, 긴 계획에서 오래된 항목이 빠지지 않습니다.
 
 ## [2.0.40] - 2026-12-14
 
@@ -426,26 +503,26 @@
 - **소유자 백엔드**: 소유자는 관리자의 모든 것에 더해, 누가 스태프인지와 보안 점수를 보여 주는 대시보드, Discord 역할이 없는 멤버에게 대시보드 모더레이터·관리자 권한을 주거나 빼는 **Staff** 페이지, 그리고 모든 스태프 작업에 인증 앱을 요구하고, 스태프 도구를 **비상 잠금**(해제할 때까지 소유자만 접근)으로 두고, 대시보드에서 부여한 스태프를 모두 로그아웃시키고, 감사 로그를 내려받는 **Security** 페이지를 받습니다.
 - **스태프 대시보드**: Moderation, Administration, Owner 페이지는 Console 스타일의 완전한 대시보드로 열립니다. **모더레이터 대시보드**는 열린·미배정·가장 오래된 케이스, 이번 주 새 케이스, 제한된 멤버, 숨겨진 매물, 케이스 대기열(오래된 순), 유형별 열린 케이스, 새 케이스와 스태프 활동의 14일 차트, 최근 스태프 작업을 보여 줍니다. **관리자 대시보드**는 여기에 현재 접속 중인 플레이어와 오늘·이번 주 최고치, 24시간 차트, 30일 가동률이 포함된 모든 서비스 상태 점검, 최근 상태 변화, 봇의 응답 여부, 시간당 로그인과 거부, 감사 이벤트 구성, 대시보드 메모리, 이벤트 루프 지연, 외부 서비스 오류와 백그라운드 워커, 가장 부유한 캐릭터와 함께 유통 중인 Solaris, 관리자를 기다리는 송금과 주간 상품 수를 더합니다. **소유자 대시보드**는 고칠 점 체크리스트가 있는 100점 만점 보안 점수, 스태프 명단(각자가 아직 Discord 서버에 있는지), 등급별 스태프 역할, 날짜별·사람별 스태프 활동, 거부된 스태프 작업, 켜진 선택 기능(값은 절대 표시하지 않음)을 더합니다. 각 대시보드는 내 등급의 모든 도구로 가는 실행 버튼으로 끝나며, 사이드바 탭 이름은 이제 **Dashboard**입니다. 느리거나 사용할 수 없는 데이터 원본은 페이지를 붙잡지 않고 안내를 표시합니다.
 - **스태프 대시보드의 봇 수치**: 봇 2.0.24와 함께 **모더레이터 대시보드**는 열린 Discord 티켓과 담당자 없는 티켓, 하루별·카테고리별 티켓, 닫기까지의 중앙값 시간, 허니팟 적발 수, 대기 중인 스태프 지원서를 보여 줍니다. **관리자 대시보드**는 Discord 멤버 수와 온라인 수, 하루별 보관된 메시지, 열린 티켓, 제안, 진행 중인 경품 행사, 레벨이 있는 멤버, 대기 중인 알림, 개인 음성 채널을 보여 줍니다. 봇은 숫자만 5분마다 새 봇 API 경로 `POST /api/v1/bot/stats`(체크인과 같은 `BOT_API_TOKEN`)로 보냅니다. 봇이 아직 보내지 않았거나 멈추면 패널에 표시됩니다.
-- **Game achievements**: the bot can show a member their dungeon runs and specialization levels.
-- **Your week**: one page with what you finished and what is coming up.
-- **Guild roster posts**: the bot can keep each guild’s member list posted in a Discord channel.
-- **Resource report**: the bot can record its memory, processor and disk use to plan hosting.
-- **Season recap**: your level, points and rewards once a season ends.
-- **`/unwrapped`**: the bot can show a member their own year.
-- **Streaming now**: see which community members are live on Twitch.
-- **Base ratings**: members rate shared bases from one to five stars.
-- **Event gallery**: approved event pictures in one place.
+- **게임 업적**: 봇이 멤버에게 던전 기록과 전문화 레벨을 보여 줄 수 있습니다.
+- **나의 한 주**: 완료한 일과 다가오는 일을 한 페이지에서 봅니다.
+- **길드 명단 게시물**: 봇이 각 길드의 멤버 목록을 Discord 채널에 계속 게시할 수 있습니다.
+- **리소스 보고서**: 봇이 호스팅 계획을 위해 메모리, 프로세서, 디스크 사용량을 기록할 수 있습니다.
+- **시즌 결산**: 시즌이 끝나면 레벨, 포인트, 보상을 확인합니다.
+- **`/unwrapped`**: 봇이 멤버에게 자신의 한 해를 보여 줄 수 있습니다.
+- **지금 방송 중**: 어느 커뮤니티 멤버가 Twitch에서 방송 중인지 확인합니다.
+- **기지 평점**: 멤버가 공유 기지에 별 1~5개의 평점을 매깁니다.
+- **이벤트 갤러리**: 승인된 이벤트 사진을 한곳에 모았습니다.
 - **기지 관리가 스스로 확인됩니다**: 최신 상태로 유지하려고 **Base upkeep**을 열 필요가 없어졌습니다. 대시보드는 로그인한 모든 멤버 기지의 물과 발전기 남은 시간을 약 30분마다 스스로 확인하므로 관리 수신함은 열자마자 준비되어 있고(바로 측정하려면 **Refresh readings**를 누르세요), 물 기록 차트도 방문 사이에 채워집니다. 기지의 물이나 발전기 남은 시간이 알림 기준(물 10%와 발전기 24시간, 또는 **Base plans**에서 정한 내 기준)까지 떨어지면 Discord 봇이 어느 기지에 물이나 연료가 필요한지, 발전기가 언제 멈출 것으로 예상되는지 DM 한 통을 보내고, 위급해지면 한 통 더 보냅니다. 기지를 다시 채울 때까지 반복되지 않습니다. DM을 끄려면 관리 수신함에서 **Send me a Discord DM when water or generator runtime gets low** 체크를 해제하세요.
 - **Discord DM으로 받는 마켓 가격 알림**: **Market planner** 관심 목록의 가격 알림은 더 이상 매물을 확인할 때까지 기다리지 않습니다. 대시보드는 약 10분마다 관심 아이템마다 최저 판매가를 확인하고, 가격이 하한 알림까지 내려가거나 상한 알림까지 오르면 Discord 봇이 아이템, 가격, 알림 기준이 담긴 DM 한 통을 보냅니다. 기준을 넘을 때마다 DM 한 통이며(다음 알림 전에 가격이 범위 안으로 돌아와야 함) 관심 항목의 재사용 대기시간도 그대로 적용됩니다. 끄려면 관심 목록에서 **Send me a Discord DM when a watched price crosses my alert** 체크를 해제하세요.
-- **Game achievements**: the bot can show a member their dungeon runs and specialization levels.
-- **Your week**: one page with what you finished and what is coming up.
-- **Guild roster posts**: the bot can keep each guild’s member list posted in a Discord channel.
-- **Resource report**: the bot can record its memory, processor and disk use to plan hosting.
-- **Season recap**: your level, points and rewards once a season ends.
-- **`/unwrapped`**: the bot can show a member their own year.
-- **Streaming now**: see which community members are live on Twitch.
-- **Base ratings**: members rate shared bases from one to five stars.
-- **Event gallery**: approved event pictures in one place.
+- **게임 업적**: 봇이 멤버에게 던전 기록과 전문화 레벨을 보여 줄 수 있습니다.
+- **나의 한 주**: 완료한 일과 다가오는 일을 한 페이지에서 봅니다.
+- **길드 명단 게시물**: 봇이 각 길드의 멤버 목록을 Discord 채널에 계속 게시할 수 있습니다.
+- **리소스 보고서**: 봇이 호스팅 계획을 위해 메모리, 프로세서, 디스크 사용량을 기록할 수 있습니다.
+- **시즌 결산**: 시즌이 끝나면 레벨, 포인트, 보상을 확인합니다.
+- **`/unwrapped`**: 봇이 멤버에게 자신의 한 해를 보여 줄 수 있습니다.
+- **지금 방송 중**: 어느 커뮤니티 멤버가 Twitch에서 방송 중인지 확인합니다.
+- **기지 평점**: 멤버가 공유 기지에 별 1~5개의 평점을 매깁니다.
+- **이벤트 갤러리**: 승인된 이벤트 사진을 한곳에 모았습니다.
 - **`/base`로 Discord에서 내 기지 확인**: 봇의 새 `/base` 명령은 **Base upkeep**과 같은 값으로 각 기지의 물, 물이 바닥날 예상 시각, 발전기 연료가 떨어지는 시각을 보여 줍니다.
 - **더 깔끔한 상단 바**: 데스크톱에서 각 페이지 위의 바는 이제 독립된 Console 패널로, 아래 페이지 패널과 같은 테두리, 모서리, 채우기에 위쪽 가장자리의 짧은 호박색 강조선이 있습니다. 페이지의 사이드바 아이콘을 타일로 보여 주고, 모든 페이지에 같은 줄 대신 그 페이지만의 한 줄 설명과 함께 사이드바 섹션과 현재 페이지(예: **World / Base Marketplace**)를 표시하며, 아래 페이지 패널은 더 이상 섹션 이름을 반복하지 않습니다. 연휴 조명은 바의 아래 가장자리에 매달립니다. 소리, 색상, ⌘K, 알림, 계정 버튼은 이제 사이드바와 같은 테두리와 보라색 호버 빛을 가진 한 줄의 통일된 버튼입니다. 포털에서는 Quick actions 링크가 밑줄 링크 대신 단순한 Console 버튼이 되었고, 작은 라벨은 페이지의 다른 부분과 같은 제목 스타일을 쓰며, **Save current settings as activity**는 레이아웃 바 위로 여유 공간이 생겼습니다. 긴 페이지에서도 사이드바 배경과 테두리가 페이지 끝까지 이어집니다.
 - **새해 분위기**: 크리스마스 조명이 내려가면 대시보드는 12월 31일부터 1월 2일까지(미국 동부 시간) 스스로 새해 분위기로 바뀝니다. 상단 바를 따라 금색과 샴페인색 장식볼이 달린 금색 가랜드, 그 아래 은색·금색·보라색 반짝이는 색종이, 바 안의 따뜻한 금빛, 사이드바의 금색 버전 태그입니다. 조명과 마찬가지로 순수 CSS이며 기기가 움직임을 허용할 때만 반짝입니다.
@@ -644,3 +721,449 @@
 - 이전 주에 받지 않은 상금(최대 8주 전까지)은 업데이트 후 각 우승자가 오프라인이 되면 자동으로 지급됩니다. 지급에는 이전과 같이 플레이어 쓰기 권한이 있는 `DUNE_API_KEY`가 필요합니다.
 - `DUNGEON_WEEKLY_PRIZES`는 새 설정이며 기본값은 비어 있습니다(순위만 표시). 업데이트 후 첫 던전 읽기는 집계 시작 지점만 표시하므로 업데이트 이전의 클리어는 계산되지 않습니다.
 - Solaris 순위표가 이제 각 캐릭터의 소유 기지를 읽으므로, 업데이트 후 첫 새로 고침은 조금 더 걸립니다. 기지 보관분이 계산되기 시작해도 누구의 주간 수익도 바뀌지 않습니다.
+
+## [2.0.12] - 2026-12-02
+
+### New Features
+
+- **대시보드 전체를 독일어와 프랑스어로**: 모든 기능 페이지 안의 텍스트(표, 양식, 카드, 필터, 버튼, 메시지)가 이제 페이지 제목뿐 아니라 푸터에서 고른 언어를 따릅니다. 브라우저는 읽는 언어만 다운로드합니다.
+- **로드맵 태그**: 각 로드맵 항목에 이제 기능, 개선, 버그 수정 여부와 출시 전까지의 우선순위(높음, 중간, 낮음)가 표시됩니다. 새 **Priority** 필터가 상태 및 카테고리 필터 옆에 있고, 진행 중인 작업은 **In progress**로 표시합니다.
+
+### Fixes
+
+- **더 부드러운 플레이어 활동 그래프**: Overview의 Server rhythm 선이 몇 분간 측정이 누락되어도 더 이상 뾰족한 튐과 이음새로 끊기지 않습니다. 짧은 공백은 연결하고 선을 부드럽게 다듬되, 설명에는 실제 최고치를 표시합니다.
+- **요일 및 시간별 활동**: "Activity by hour" 상자가 이제 현지 요일과 시간별 평균 접속자 수의 주간 그리드로, 한산함에서 혼잡까지 음영으로 표시하고 가장 붐비는 시간과 가장 한산한 시간을 알려 줍니다. 측정값이 없는 시간은 "No data, 0 samples" 대신 표시로 구분합니다.
+- **더 짧아진 Service status 페이지**: 재시작을 "4 min 11 s" 같은 소요 시간과 함께 한 줄씩 보여 주고, 재시작 수, 실패 수, 일반적 소요 시간 요약을 제공하며, 오래된 재시작은 접습니다. 상태 및 재시작 타임라인도 간결해져 한 번에 10개씩 **Show more**로 봅니다.
+
+### Upgrade Notes
+
+- 설정할 것은 없습니다. 새 로드맵 태그는 GitHub 라벨 `priority: high|medium|low`와 `type: feature|improvement|bug`에서 가져오며 업데이트 직후 표시됩니다.
+
+## [2.0.11] - 2026-12-02
+
+### Security
+
+- **자체 로그인**: 대시보드는 더 이상 Auth.js 베타에 의존하지 않습니다. Discord 로그인은 이제 브라우저에 묶인 일회용 state와 PKCE를 쓰는 대시보드 자체 코드를 사용하므로, 로그인 링크를 재사용하거나 다른 브라우저에서 시작할 수 없습니다. 로그인할 때마다 완전히 새 세션을 받고, 로그아웃은 대시보드에서만 작동합니다. 업데이트를 거쳐도 로그인 상태가 유지됩니다. 기존 세션은 계속 작동합니다.
+
+### Upgrade Notes
+
+- 바꿀 것은 없습니다. Discord 리디렉션 주소는 `<APP_URL>/api/auth/callback/discord` 그대로이며 `AUTH_SECRET`은 이전처럼 사용합니다. 업데이트 중 Discord 화면에 있던 로그인은 다시 시작해야 합니다.
+
+## [2.0.10] - 2026-12-02
+
+### New Features
+
+- **더 많은 대시보드가 독일어와 프랑스어로**: 모든 페이지의 제목과 소개, 홈 페이지, 로그인 페이지, 오류 및 "page not found" 페이지, **Try again** 같은 공통 메시지가 이제 푸터에서 고른 언어를 따릅니다. 기능 페이지 안의 텍스트(표, 양식, 카드)는 아직 영어입니다.
+- **지도에서 내 캐릭터를 실시간으로 따라가기**: `CONSOLE_REALTIME_STREAM=true`이면 지도는 3초마다 확인하는 대신 Console의 실시간 스트림으로 초당 약 5회 내 캐릭터를 따라갑니다. 대시보드는 모두를 위해 Console로 스트림 하나를 유지하고, 각 멤버에게 본인 위치만 보내며, 30초마다 세션과 캐릭터 연동을 다시 확인하고, 스트림을 쓸 수 없으면 일반 3초 업데이트로 돌아갑니다. Realtime Data 및 Players 읽기 권한이 있는 Console 키가 필요합니다.
+- **파벌 평판 시즌 목표**: `SEASON_REPUTATION_OBJECTIVES=true`이면 자동 시즌 계획에 "Earn new faction reputation"이 Faction 항목으로 포함될 수 있습니다. Console이 평판이 연동 캐릭터의 것임을 확인할 때만 제공되며, 추적 시작 후 얻은 평판만 계산합니다.
+- **길드 및 파티 채팅 조사**: `npm run chat:survey`는 게임 채팅 피드를 몇 분간 듣고, 메시지 텍스트, 이름, ID를 기록하지 않은 채 길드 및 파티 메시지의 라우팅과 구조를 보고합니다. 그 보고서를 공유하는 것이 Live Chat에 길드 및 파티 채팅을 표시하기 위한 다음 단계입니다.
+
+### Upgrade Notes
+
+- 새 기능은 모두 켜기 전까지 꺼져 있습니다. `CONSOLE_REALTIME_STREAM`과 `SEASON_REPUTATION_OBJECTIVES`는 기본값이 `false`입니다. 언어 변경은 설정이 필요 없습니다.
+
+## [2.0.9] - 2026-12-01
+
+### New Features
+
+- **관리자 영역**: `ADMINISTRATOR_DISCORD_ROLE_IDS`로 하나 이상의 Discord 역할에 관리자 접근 권한을 주면 해당 멤버가 `/admin`을 열 수 있습니다(주소로 접속하며 메뉴에는 없음). 모든 페이지와 작업에서 Discord로 접근 권한을 다시 확인하므로 역할을 회수하면 즉시 제거됩니다. 데이터를 바꾸는 작업은 먼저 최근 로그인이 필요하며, 관리자가 켜면 인증 앱의 코드(일회용 복구 코드 10개 포함)가 필요합니다. 앱 코드를 필수로 하려면 `ADMIN_REQUIRE_TWO_STEP=true`를 설정하세요. 모든 단계는 감사 로그에 남습니다.
+- **멈춘 Solaris 송금 처리**: 관리자는 `/admin/transfers`에서 완료되지 않은 모든 카지노 입출금을 확인하고, 결과를 알 수 없는 건은 Console에서 플레이어의 Solaris를 확인한 뒤 사유를 반드시 적어 **completed** 또는 **failed**로 처리할 수 있습니다. 실패한 출금의 Solaris는 지갑으로 돌아갑니다. 게임에는 아무것도 보내지 않으며, 송금은 두 번 처리할 수 없습니다.
+- **상태 개요와 더 풍부한 지표**: `/admin/health`에서 페이지별 요청률과 오류, Console 및 Redis 응답 시간, 백그라운드 작업과 캐시를 한눈에 봅니다. `/api/metrics`는 이제 경로별 요청과 지연 시간, Console 호출, Redis 명령 시간, 작업 실행도 보고합니다.
+- **예약 Redis 백업**: `REDIS_BACKUP_DIR`를 설정하면 대시보드가 매일 Redis의 압축 및 체크섬 백업을 저장합니다(`REDIS_BACKUP_INTERVAL_HOURS`, `REDIS_BACKUP_RETENTION`개 보관, 기본 14). 세션, 캐시 등 수명이 짧은 데이터는 제외합니다. `npm run redis:backup`은 백업을 생성, 나열, 검증, 복원합니다(먼저 모의 실행하며 `--replace`를 지정하지 않으면 없는 키만 추가). 상태와 파일은 `/admin/backups`에 있습니다.
+- **기지 목록의 만료, 신고, 관리**: `MARKETPLACE_LISTING_DAYS`를 설정하면 게시 또는 갱신 후 그 일수가 지나면 목록에서 내려가며, 소유자는 일주일 전 받은 편지함 알림을 받고 **Renew listing**으로 다시 올립니다. 모든 멤버가 **Report listing**으로 관리 사건을 열 수 있고, 관리자와 운영자는 `/moderation/marketplace`에서 소유자에게 보이는 사유와 함께 **Hide**, **Remove**, **Restore**할 수 있습니다.
+- **로드맵 항목 팔로우**: `/roadmap`의 항목을 **Follow**하면 상태가 바뀔 때(예: Testing 또는 Released) 받은 편지함 알림을 받습니다.
+- **Solaris 지갑이 모든 기기에서 실시간 갱신**: 베팅, 지급, 송금, 충전이 로그인한 모든 기기의 열린 카지노 탭 잔액에 곧바로 반영됩니다. "변경 있음" 신호만 전송하며 각 탭이 자체 잔액을 다시 불러옵니다.
+- **기기 알림**: 받은 편지함 설정에서 **Device notifications**를 켜면 대시보드를 열지 않아도 새 알림이 해당 휴대폰이나 컴퓨터의 시스템 알림으로 나타납니다. 음소거한 카테고리, 대기 시간, 조용한 시간을 따르며, 어느 카테고리에 소식이 있는지만 알려 주고(세부 내용 없음), 해당 기기에서 로그아웃하면 중단됩니다. 서버 운영자가 `npm run push:keys`로 한 번 켭니다.
+- **Live Chat 전체 검색과 브라우저 간 음소거**: **Search all history**는 대시보드가 해당 맵에 대해 아직 저장 중인 모든 것에서 이름이나 텍스트로 메시지를 찾아 50개씩 과거로 보여 줍니다. 음소거한 발신자는 이제 계정에 저장되어 모든 브라우저에 적용되며, 서버가 기록, 검색, 실시간 피드에서 제외합니다.
+- **길드 작전, 투표, 이벤트의 Discord 알림**: 길드 리더가 **Operations → Discord reminders**에서 켭니다. 작전마다 최대 세 번의 알림(신청자 전원에게 DM 또는 채널에 멘션과 함께 게시), 작전 시간이나 집결지 변경 및 취소 안내, 투표 시작과 마감 안내를 보냅니다. 커뮤니티 이벤트에 신청한 멤버는 시작 전에 DM을 받습니다(`EVENT_REMINDER_MINUTES`, 기본 60분과 10분 전). Arrakis 봇이 보내며 대시보드는 Discord에 직접 접속하지 않습니다.
+- **더 다양한 시즌 계획**: 자동 시즌 목표가 최근 세 시즌을 기억해 같은 종류가 덜 나오며, 지난 시즌 계획을 대부분 완료했다면 목표가 조금 커지고 적게 완료했다면 줄어듭니다.
+- **미끄러지듯 움직이는 지도 마커**: 실시간 지도의 내 캐릭터 마커가 위치 측정 사이를 건너뛰지 않고 부드럽게 이동하며, 순간이동, 월드 변경 후 또는 동작 줄이기를 선호하는 경우에는 바로 이동합니다.
+- **설치 전에 릴리스를 확인합니다**: 설치 프로그램과 자동 업데이터는 이제 체크섬 확인에 더해, GitHub의 서명된 빌드 출처 기록으로 릴리스 아카이브가 이 저장소의 `main` 릴리스 워크플로에서 빌드되었는지 확인한 뒤 설치합니다. 일치하는 서명 기록이 없는 릴리스는 거부합니다. 서버가 GitHub API에 접속할 수 없는 경우에만 `AUTO_UPDATE_ATTESTATION=off`로 설정하세요.
+- **독일어와 프랑스어**: 푸터의 새 **Language** 메뉴에서 **Deutsch** 또는 **Français**를 선택하세요. 탐색, 메뉴, 푸터가 번역되며 대시보드는 선택을 계정에 저장합니다. 선택하지 않으면 브라우저 언어를 따릅니다. 기능 페이지는 아직 영어입니다.
+
+### Fixes
+
+- **플레이어 활동 그래프가 이제 부드럽습니다**: 포털의 "Server rhythm" 차트가 더 이상 뾰족한 바코드처럼 보이지 않습니다. 측정값을 15분 구간으로 평균 내어 옅은 채움과 희미한 안내선이 있는 부드러운 곡선으로 그립니다. 곡선은 지나는 측정값보다 위아래로 휘지 않고, 수집 공백은 여전히 끊김으로 표시하며, **Peak**는 여전히 단일 최고 측정값을 보여 줍니다.
+
+### Upgrade Notes
+
+- 새 기능은 모두 설정하기 전까지 꺼져 있거나 영향이 없습니다. 선택 설정: 관리자 영역의 `ADMINISTRATOR_DISCORD_ROLE_IDS`와 `ADMIN_REQUIRE_TWO_STEP`, 백업의 `REDIS_BACKUP_DIR`(및 `REDIS_BACKUP_INTERVAL_HOURS`, `REDIS_BACKUP_RETENTION`), 목록 만료의 `MARKETPLACE_LISTING_DAYS`, 이벤트 알림의 `EVENT_REMINDER_MINUTES`(`0`이면 끔).
+- 기기 알림: `npm run push:keys`를 한 번 실행하고 출력된 `WEB_PUSH_PUBLIC_KEY`, `WEB_PUSH_PRIVATE_KEY`(비밀 유지), `WEB_PUSH_SUBJECT`(`mailto:` 또는 `https:` 연락처)를 설정하세요. `APP_URL`은 공개 HTTPS 주소여야 합니다.
+- Discord 알림에는 `DASHBOARD_URL`과 `DASHBOARD_API_TOKEN`(대시보드의 `BOT_API_TOKEN`)이 설정된 2.0.9 이상의 봇이 필요합니다.
+- 빌드 출처는 이 릴리스부터 확인합니다(`AUTO_UPDATE_ATTESTATION=check`, 기본값). 업데이터와 설치 프로그램은 `api.github.com`에 접속할 수 있어야 하며, 릴리스를 찾기 위해 이미 접속하고 있습니다.
+
+## [2.0.7] - 2026-11-28
+
+### New Features
+
+- **Discord에서 대시보드 링크가 더 보기 좋아졌습니다**: Discord에 대시보드 링크를 게시하면 평범한 미리보기 대신 Arrakis Control 제목과 로고, 짧은 설명, 할 수 있는 일(3D 실시간 지도, 내 기지, 하나의 작업 공간), **Sign in**, **Open the map**, **What's new** 버튼이 있는 카드가 표시됩니다. Discord의 새 컴포넌트 링크 미리보기를 사용하며, 표시할 수 없는 곳에서는 일반 미리보기가 나옵니다.
+- **서버 운영자용 지표**: `METRICS_TOKEN`을 설정하고 Prometheus(또는 다른 스크레이퍼)를 `/api/metrics`로 연결하면 대시보드의 메모리, 가동 시간, 이벤트 루프 지연, 공유 캐시의 동작 상태를 추적합니다. 토큰을 설정하기 전까지 꺼져 있고, 모든 요청에 토큰이 필요하며 멤버 데이터는 포함하지 않습니다. `docs/administration/monitoring.md`를 참고하세요.
+- **로드맵 투표**: 로그인한 멤버는 `/roadmap`의 계획 및 진행 중 항목에 투표할 수 있고(항목당 한 표, 다시 클릭하면 취소), 모두가 각 항목의 득표수를 볼 수 있어 커뮤니티가 가장 원하는 것을 알 수 있습니다. 투표자는 표시하지 않습니다.
+- **대시보드를 앱으로 설치**: Chrome, Edge, Android에서 주소창이나 메뉴로(**Install app** / **Add to Home Screen**), iPhone의 Safari에서는 **Share → Add to Home Screen**으로 Arrakis Control을 설치할 수 있습니다. Arrakis 아이콘의 전용 창에서 열리며 실시간 지도, 받은 편지함, 새 소식 바로가기가 있습니다. 오프라인용으로 저장하지 않으므로 웹사이트처럼 연결이 필요합니다.
+- **Live Chat 검색과 음소거**: 불러온 메시지를 이름이나 텍스트로 검색하고, 발신자를 음소거해 이 브라우저에서 메시지를 숨깁니다(**Muted**에서 언제든 해제). 음소거는 내게 보이는 것만 바꾸며 아무것도 삭제되지 않고 다른 멤버는 모두 볼 수 있습니다.
+- **Solaris 지갑이 탭 간에 동기화됩니다**: 한 탭의 베팅, 지급, 송금, 충전이 같은 브라우저의 다른 열린 탭 잔액에 바로 반영되어, 탭을 전환할 때까지 기다릴 필요가 없습니다. 탭 사이에는 "변경 있음" 신호만 전달하며 각 탭이 서버에서 잔액을 다시 불러옵니다. 다른 기기는 열 때 갱신됩니다.
+- **확인 가능한 서명 릴리스**: 2.0.7부터 모든 릴리스는 아카이브, 매니페스트, egg에 대한 서명된 빌드 출처 증명을 가지므로 `gh attestation verify <file> --repo RealXKenny/Arrakis-Control-Dashboard`로 다운로드가 이 저장소의 릴리스 워크플로에서 나왔는지 확인할 수 있습니다. 설치 프로그램과 자동 업데이터는 당분간 체크섬 확인을 계속 사용합니다.
+- **모든 변경에서 Redis Cluster를 테스트합니다**: 전체 Redis 통합 테스트가 이제 모든 풀 리퀘스트에서 6노드 Redis Cluster에 대해서도 실행되며 릴리스 전에 통과해야 하고, Redis 이미지는 정확한 버전으로 고정했습니다. 클러스터 배포는 단일 Redis 서버와 같은 검증을 받습니다.
+
+### Fixes
+
+- **콘솔이 다시 시작 시 지워지고 봇처럼 읽힙니다**: 대시보드가 이제 봇과 똑같이 콘솔을 지우고 Arrakis Control 배너를 먼저 보여 주어 재시작이 깨끗한 화면에서 시작됩니다. 모든 줄은 타임스탬프 하나, 레벨, 색상 카테고리를 가집니다. 대시보드 자체 줄은 더 이상 두 번째 `NEXT` 접두사로 감싸지 않으며(타임스탬프가 중복되고 상세 줄이 분리되었음), Next.js 시작 배너는 `STARTUP` 한 줄("Next.js 16.4.6 ready in 312ms")로 합쳤습니다. Next.js의 다른 출력은 여전히 별도 `NEXT` 카테고리로 표시됩니다.
+
+### Upgrade Notes
+
+- Discord 카드에는 `APP_URL`이 대시보드의 공개 주소로 설정되어야 합니다(로그인이 작동하면 이미 설정됨). 없으면 Discord가 일반 미리보기를 표시합니다. Discord는 미리보기를 약 30분 보관하므로 업데이트 전에 게시한 링크는 그때까지 이전 미리보기를 보일 수 있습니다.
+- 선택 사항: `/api/metrics`를 켜려면 `METRICS_TOKEN`(무작위 32자 이상)을 설정하세요.
+- 설정할 것은 없습니다. 봇처럼 콘솔은 터미널이나 Pterodactyl 컨테이너에서만 지워지며, 출력이 리디렉션되거나 `NO_COLOR` / `LOG_COLOR=never`가 설정되면 지우지 않습니다. 재시작 전에 출력된 업데이트 줄은 함께 지워집니다.
+
+## [2.0.6] - 2026-11-28
+
+### New Features
+
+- **로그인한 위치 확인**: 새 **Signed-in devices** 페이지(Personal → Privacy 및 계정 메뉴)에 계정에 로그인한 모든 브라우저와 앱이 "Firefox on Windows" 같은 대략적인 이름, 로그인 시각, 마지막 사용 시각과 함께 나열됩니다. **Sign out**은 알 수 없는 기기 하나를 종료하고, **Sign out everywhere**(`SIGN OUT EVERYWHERE`를 입력해 확인)는 지금 사용 중인 것을 포함한 모든 로그인을 한 번에 종료합니다. 대략적인 기기 이름과 시각만 보관하며 IP 주소나 위치는 보관하지 않습니다.
+- **개인 데이터의 진행 정보**: **Personal data** 페이지에 진행 플래너(목표, 연구 및 제작법 목록, 스킬 빌드, 여정 고정, 체크리스트, 노트)와 관찰 일지가 포함되어, 다른 데이터와 함께 내보내거나 삭제할 수 있습니다. 둘 다 현재 연동 캐릭터에 속합니다. 연동 캐릭터가 없거나 지금 연동을 확인할 수 없으면 사용 불가로 표시하며 아무것도 읽거나 바꾸지 않습니다.
+
+### Upgrade Notes
+
+- 설정할 것은 없습니다. 2.0.6 이전의 로그인은 다시 사용되면 기기 목록에 나타나며, **Sign out everywhere**는 그것도 종료합니다.
+
+## [2.0.5] - 2026-11-27
+
+### New Features
+
+- **상금이 있는 주간 Solaris 리더보드**: `/solaris`의 새 **This week** 탭은 월요일 00:00 UTC 이후 획득한 Solaris로 캐릭터 순위를 매겨 매주 모두에게 새 기회를 줍니다. 자동으로 운영됩니다. 몇 분마다 순위를 기록하고, 주가 자동으로 마감되며 지난주 우승자를 표시합니다. 상위 순위에 상금을 주려면 `SOLARIS_WEEKLY_PRIZES`(예: `500000,250000,100000`)를 설정하세요. 우승자는 게임에서 로그아웃한 상태로 페이지의 **Collect prize**로 받으며, 카지노와 같은 확인된 Solaris 지급을 사용합니다(두 번 지급하지 않고, 게임이 확인하지 않아도 재전송하지 않음). 금액을 설정하기 전까지 상금은 꺼져 있습니다.
+- **Solaris 리더보드의 은행 Solari**: 캐릭터의 합계는 이제 은행의 Solari Credit(Character 페이지의 "Personal reserves")과 소지한 Solaris 코인을 더한 값이며, 표에 은행, 코인, 합계를 보여 줍니다.
+
+### Fixes
+
+- **근거리 채팅을 게임이 보내는 방식대로 수신합니다**: 게임은 근거리 채팅을 `chat.proximity`로 리디렉션하며, Chat Bridge는 이제 `chat.proximity`로 향하는 사본만 통과시키는 비공개 headers 익스체인지를 통해 브로커의 `chat.intercept` 피드를 탭하므로 귓속말, 길드, 파티 채팅은 대시보드에 도달하지 않습니다. 근거리 채팅은 Live Chat의 새 수신 전용 **Proximity (nearby)** 대상에 표시되고, 각 메시지는 한 번만 저장되며, 발신자는 브로커가 인증한 사용자에서 가져옵니다. `CHAT_PROXIMITY_ENABLED=true`로 켭니다.
+- **Solaris 리더보드에 캐릭터 0명이 표시되던 문제**: Console의 플레이어 목록에서 `player_id`를 찾았지만 Console의 캐릭터 ID 이름은 `actor_id`여서 모든 캐릭터가 건너뛰어지고 빈 순위가 캐시되었습니다. 이제 올바른 ID를 읽으며, 사용할 수 있는 ID가 없는 플레이어 목록은 빈 순위로 캐시하지 않고 거부합니다.
+- **오래된 Solaris 순위가 페이지를 열면 새로 고쳐지며**, 새 수치가 도착할 때까지 페이지가 1분마다 다시 확인해 이전 측정값에 머물지 않습니다.
+
+### Upgrade Notes
+
+- **근거리 채팅에는 새 RabbitMQ 권한이 필요합니다**: 채팅 사용자에게 `arrakis-chat-filter-.*`의 configure, write, read 권한과 `chat.intercept`의 read 권한이 필요합니다. 명령은 `docs/features/live-chat.md`의 "Proximity chat"에 있습니다. 없으면 맵 채팅은 계속 작동하고 브리지가 어느 단계가 거부되었는지 기록합니다.
+- 선택 사항: 주간 상금을 켜려면 `SOLARIS_WEEKLY_PRIZES`를 설정하세요. 상금 지급에는 플레이어 쓰기 권한이 있는 Console API 키와 HTTPS Console 주소가 필요합니다(시즌 보상 전달과 동일). 첫 주는 2.0.5가 실행되는 즉시 집계를 시작합니다.
+
+## [2.0.4] - 2026-11-27
+
+### New Features
+
+- **Live Chat의 근거리 채팅**: `CHAT_PROXIMITY_ENABLED=true`로 설정하면 채팅 서버에서 들리는 게임 내 주변 채팅이 Proximity 배지와 함께 Live Chat에 표시됩니다. 읽기 전용이며 기본 꺼짐이고, 귓속말, 길드, 파티 채팅은 절대 표시하지 않습니다. 게임이 근거리 채팅을 RabbitMQ로 보내는지는 여전히 실환경 확인이 필요합니다(봇의 채팅 브리지가 보이는 채팅 유형을 기록합니다).
+
+### Fixes
+
+- **대시보드의 2.0.3 변경 내역이 Discord에 게시되지 않았습니다**: 봇은 대시보드의 공개 변경 내역(`docs/changelog/dashboard.md`)에서 대시보드 릴리스를 게시하는데 2.0.3이 빠져 있었습니다. 이제 추가되어 이 버전이 실행되면 봇이 2.0.3 노트를 게시하며, 모든 릴리스에 자체 노트가 있는지 테스트가 확인합니다.
+- **업데이트가 더 이상 준비 줄을 기다리며 멈추지 않습니다**: 업데이트 감독기가 새 버전의 준비 줄을 영원히 기다렸습니다. 2.0.1에서 2.0.2(준비 줄을 출력하지 않음)로 간 대시보드는 계속 실행되었지만 업데이트 확인을 멈췄습니다. 이제 `AUTO_UPDATE_HEALTH_SECONDS`의 두 배가 지나도 준비 줄을 출력하지 않은 버전은 롤백합니다. 업데이터는 봇과 공유합니다.
+
+### Upgrade Notes
+
+- 2.0.1에서 2.0.2로 업데이트한 대시보드는 아직 준비 줄을 기다리며 업데이트하지 않을 수 있습니다. 대시보드 서버를 한 번 재시작하면 2.0.1로 돌아간 뒤 최신 릴리스를 설치합니다.
+
+## [2.0.3] - 2026-11-27
+
+### New Features
+
+- **Solaris 리더보드**(`/solaris`, Community의 던전 리더보드 옆): 보유 Solaris로 캐릭터 순위를 매기며, 주요 수치(순위 캐릭터 수, 보유 Solaris, 최고 부자, 중앙값), 이름 검색, 내 순위를 제공합니다. 잔액은 Console의 플레이어 경로에서 10분마다 한 번 갱신해 Redis 캐시로 공유하며 방문자마다 조회하지 않고, 캐릭터 이름과 잔액만 브라우저에 전달합니다. 읽지 못한 잔액은 0으로 표시하지 않고 제외해 개수를 셉니다.
+- **Unwrapped**(`/unwrapped`, Community): 넘겨 보는 카드 형식의 연간 결산으로, 서버용(출시한 릴리스, 가장 큰 릴리스, 던전 기록과 최단 클리어, 보유 Solaris, 출시된 로드맵 항목)과 나를 위한 것(내 던전 기록과 서버 기록, Solaris 순위, 진행 일지가 추적 중이면 얻은 레벨과 경험치) 두 세트입니다. 대시보드가 이미 보관하는 데이터만 사용합니다. 근거가 없는 카드는 0으로 표시하지 않고 제외하며, 전체 기간이나 현재 수치는 카드에 그렇게 표시합니다.
+
+### Fixes
+
+- **업데이트가 더 이상 `package-lock.json`에서 멈추지 않습니다**: npm이 lockfile을 스스로 다시 쓰는데(예: egg 재설치 중) 업데이터가 이를 로컬 변경으로 보고 업데이트를 거부했습니다. 봇과 공유하는 업데이터는 이제 `package-lock.json`과 `npm-shrinkwrap.json`을 항상 릴리스 사본으로 교체합니다. 직접 편집한 파일은 이전처럼 보호됩니다.
+- **시작이 감지됩니다**: 대시보드가 업데이트 감독기의 상태 확인과 Pterodactyl egg가 기다리는 `Arrakis Control Dashboard is listening` 줄을 출력하지 않아, 패널이 "Starting"에 머물고 설치된 업데이트가 정상으로 확인되지 않을 수 있었습니다. 런처의 준비 줄이 이제 정확히 그렇게 출력합니다.
+- **모든 콘솔 줄이 공통 레이아웃을 유지합니다**: Next.js 자체 시작 줄과 런처 메시지(`.env` 마이그레이션 안내 포함)는 `NEXT`와 `STARTUP` 아래 같은 스타일로 출력하고, 콘솔보다 긴 메시지(Pterodactyl 안에서는 120열)는 타임스탬프 아래로 줄바꿈하지 않고 해당 스코프 아래 들여쓴 줄로 이어지며, 12자 열보다 긴 스코프는 짧은 이름을 출력합니다.
+
+### Upgrade Notes
+
+- `Conflict: package-lock.json`으로 2.0.1에 멈춘 서버는 여전히 이전 업데이터를 실행합니다. 패널의 File Manager에서 `package-lock.json`을 삭제하고 한 번 재시작하면 업데이트가 최신 릴리스를 설치합니다.
+
+## [2.0.2] - 2026-11-27
+
+### New Features
+
+- **즉시 업데이트**: 대시보드와 봇이 이제 예약 확인을 기다리지 않고 게시 후 약 30초 안에 새 릴리스를 설치할 수 있습니다. 두 저장소에 릴리스 이벤트용 GitHub 웹후크를 추가해 `/api/v2/updates/github`를 가리키고 `UPDATE_WEBHOOK_SECRET`으로 서명하세요. 대시보드는 서명을 확인하고 새 버전을 기록하며, 대시보드와 봇의 업데이트 감독기(`AUTO_UPDATE_SIGNAL_URL`)가 `AUTO_UPDATE_SIGNAL_SECONDS`마다 확인합니다. 기록은 확인을 앞당길 뿐이며, 릴리스는 여전히 GitHub에서 받아 파일별로 검증하고 채널, 고정 버전, 유지보수 시간대, 건너뛴 버전, 롤백이 모두 적용됩니다. 예약 확인은 대체 수단으로 계속 켜져 있습니다.
+- **던전 리더보드 하이라이트**: 주요 수치(기록 있는 던전, 집계된 런, 최단 클리어, 가장 많이 돈 던전) 행과 서버 기록을 가장 많이 보유한 캐릭터.
+- 기록 및 개인 탭의 **파티 인원 필터**: 솔로, 듀오, 그룹(3명 이상).
+- **서버 기록과의 격차**: 최근 런과 개인 최고 기록에 "Server record" 배지 또는 기록보다 얼마나 뒤처졌는지 표시되며, 개인 탭은 보유한 서버 기록 수를 셉니다.
+
+### Fixes
+
+- **2.0.0 서버를 자동 업데이트로 전환**: 2.0.0 설치에는 업데이터가 없고 `package.json`에 업데이터가 읽는 릴리스 설정이 없어 스스로 업데이트할 수 없었습니다. 패널에서 해당 서버를 재설치하면 이제 검증된 업데이터 파일과 `.arrakis/bootstrap.json`(릴리스 설정)만 추가하고 기존 파일은 바꾸지 않으며, 설정할 시작 명령을 출력합니다. 업데이터는 다음 시작 때 `.env`, 인증서, 내 파일을 유지한 채 최신 릴리스를 설치합니다.
+
+### Upgrade Notes
+
+- 아직 2.0.0을 실행 중인 서버: Redis를 백업하고 새 egg를 가져온 뒤 **Reinstall Server**를 선택하고, **Admin → Servers → Startup**에서 시작 명령을 `cd /home/container && exec node scripts/deployment/updater/supervisor.mjs`로 설정한 후 재시작하세요. egg를 가져와도 기존 서버의 시작 명령은 바뀌지 않습니다. 절차는 `docs/deployment/automatic-updates.md`에 있습니다.
+- 업데이터가 있는 2.0.1 서버는 스스로 업데이트됩니다.
+- 즉시 업데이트를 켜려면 대시보드에 `UPDATE_WEBHOOK_SECRET`(32자 이상)을 설정하고, 두 GitHub 저장소에 페이로드 URL `https://<your dashboard>/api/v2/updates/github`, content type `application/json`, 같은 시크릿, **Releases** 이벤트만 지정한 웹후크를 추가한 뒤 봇에 `AUTO_UPDATE_SIGNAL_URL=https://<your dashboard>/api/v2/updates/signal`을 설정하세요. 설정하지 않으면 업데이트는 평소 일정대로 진행됩니다. 절차는 `docs/deployment/automatic-updates.md`에 있습니다.
+
+## [2.0.1] - 2026-11-26
+
+### New Features
+
+- **던전 리더보드**(`/dungeons`, Community): 모든 던전과 난이도의 최단 기록, 던전 및 난이도 필터와 페이지가 있는 최근 런, 연동 캐릭터의 개인 최고 기록. Console의 문서화된 `/api/dungeons/leaderboard`와 `/api/dungeons/runs` 엔드포인트만 읽고, 데이터의 마지막 업데이트 시각을 표시하며, 페이지가 보이는 동안 자동 새로 고침하고, Console에 접속할 수 없으면 마지막 정상 측정값을 "Cached" 라벨과 함께 유지합니다. 캐릭터를 삭제한 파티원은 이름 없이 표시됩니다.
+- **공개 로드맵**(`/roadmap`): 두 Arrakis Control 저장소의 계획, 진행 중, 테스트, 출시 작업. `roadmap` 라벨이 있는 이슈만 나타나며, security, private, internal, confidential, embargoed 라벨이 붙은 것은 절대 나타나지 않고, 풀 리퀘스트는 제외하며, 목표 버전이나 마감일은 관리자가 이슈의 마일스톤에 설정한 경우에만 표시합니다.
+- **Pterodactyl 자동 업데이트**: egg가 이제 업데이트 감독기를 시작해 시작 시와 일정에 따라 검증된 릴리스를 설치합니다(안정 또는 프리릴리스 채널, 버전 고정, 간격, 선택적 UTC 유지보수 시간대, 선택적 읽기 전용 토큰). 모든 파일은 릴리스의 체크섬, GitHub 다이제스트, 새 파일별 매니페스트로 확인하고, 대시보드를 중지하기 전에 스테이징 폴더에서 릴리스를 빌드하며, 직접 바꾸거나 추가한 파일은 절대 덮어쓰지 않고, 시작하지 않는 버전은 롤백 후 건너뜁니다.
+
+### Improvements
+
+- 중앙 Redis 캐시가 이제 모든 방문자가 공유하는 Console 읽기(지도 레이어, 접속자 수, 플레이어 합계, 재시작 기록, 아이템 카탈로그, 허브 관심 지점, 던전 기록, 로드맵)를 뒷받침합니다. 몇 명이 보든 새로 고침당 업스트림 요청 하나, 오래된 데이터의 백그라운드 새로 고침, 장애 시 마지막 정상 측정값, 인스턴스 간 분산 새로 고침 잠금, 버전 및 검증된 항목, Redis Cluster 지원. 보안에 민감한 작업은 캐시된 데이터를 사용하지 않습니다. `docs/architecture/caching.md`를 참고하세요.
+- Dune Console 읽기에 이제 설정 가능한 시간 제한(`DUNE_API_TIMEOUT_MS`, 기본 20초, 상태 확인은 최대 10초), `Retry-After`를 따르는 최대 두 번의 지터 재시도, 장애 시 빠르게 실패하는 서킷 브레이커가 있습니다. 쓰기는 재시도하지 않습니다.
+- `Provider network failure … /api/server/status duration ms=5001` 경고가 없어졌습니다. 개별 복구 가능한 실패는 DEBUG로 기록하고, 지속되는 장애는 경고 한 번(그리고 최대 10분에 한 번 짧은 요약), 복구는 info 한 줄을 남깁니다. 실패한 쓰기는 여전히 경고합니다.
+- 백그라운드에서 새로 고치는 페이지는 탭이 숨겨진 동안 일시 중지하며, 서버가 이미 렌더링한 데이터를 다시 가져오지 않습니다.
+- Pterodactyl egg가 이제 모든 애플리케이션 설정(실시간 채팅, RabbitMQ TLS, 카지노, Poker Activity, 이벤트 심사자, Console 시간 제한, 던전 및 로드맵 설정)을 제공하고 RabbitMQ와 GitHub 자격 증명을 패널 사용자에게 숨깁니다. 테스트가 egg, `.env.example`, 환경 스키마를 동기화된 상태로 유지합니다.
+
+- Redis 연결 문제를 이제 `ECONNREFUSED`, `ETIMEDOUT`, `WRONGPASS` 같은 원인과 함께 기록합니다. 조용히 넘어가지 않고 연결이 끊기면 경고 한 번, 복구되면 info 한 줄을 남깁니다. "Community event announcements are temporarily unavailable"과 "Population sample unavailable" 같은 경고에도 원인이 포함됩니다. 이 메시지에서 연결 문자열은 제거합니다.
+- 프로덕션 빌드가 없는 상태에서 대시보드를 시작하면 Next.js 오류 대신 `npm run build`를 실행(또는 Pterodactyl 서버를 다시 빌드)하라는 명확한 메시지와 함께 중단합니다.
+- 의존성 업데이트: Next.js 16.4.6, React 19.3.1, amqplib 2.4.2, Vitest, Playwright, Tailwind CSS, Prettier, Next.js ESLint 설정의 패치 릴리스.
+- 동작 변화 없는 코드 정리: 사용하지 않는 코드(이전 Discord 로그인 교환, 사용하지 않는 탈것, 시장, 기지 도우미, 아무도 호출하지 않는 테스트 전용 훅)를 제거하고, 자체 파일에서만 쓰는 값의 내보내기를 중단하며, 사용하지 않는 패키지 두 개 `@fontsource/jetbrains-mono`(글꼴은 로컬에 번들됨)와 `@types/amqplib`(amqplib이 자체 타입 제공)를 제거했습니다.
+- 백그라운드 타이머와 이벤트 리스너가 더 이상 Promise를 무시하는 콜백에 넘기지 않으며, 릴리스 워크플로는 `main`의 CI 실행에서만 시작하므로 풀 리퀘스트와 릴리스 브랜치 푸시가 더 이상 건너뛴 릴리스 실행을 만들지 않습니다.
+
+### Fixes
+
+- 자동 시즌이 이제 각 멤버의 생성 목표를 게임이 추적하는 카테고리로 분류합니다: XP 및 레벨 목표는 Levels, 스토리는 Story, 계약은 Side quests, 코덱스 항목은 Exploration, 기타 여정 목표는 Achievements. 이전에는 100개 모두 Achievements에 있었고 다른 카드는 "0/0 No objectives configured"로 표시되었습니다. 시즌에서 쓰지 않는 카테고리는 숨기며, 파벌 평판은 검증된 게임 근거가 아니므로 Faction은 계속 숨깁니다.
+- 프록시나 재시작 중인 서버가 웹 페이지, 시간 초과 또는 속도 제한으로 응답해도 시즌 진행 동기화가 더 이상 `Unexpected token '<'` JSON 오류로 영구 중단되지 않습니다. 무슨 일인지 설명하고 HTTP 상태를 표시하며 30초 후, 그다음 1분, 2분, 최대 5분 간격으로 자동 재시도합니다. 연동 캐릭터 없음 같은 확실한 거부는 이유와 함께 중단합니다.
+- 누락되었거나 로드에 실패한 길드 로고는 페이지 로드가 끝나기 전에 이미지가 실패한 경우에도 깨진 이미지 대신 길드 페이지와 길드 디렉터리에서 길드 이니셜을 표시합니다.
+
+### Upgrade Notes
+
+- 이전 egg로 만든 Pterodactyl 서버는 계속 대시보드를 직접 시작합니다. 자동 업데이트를 받으려면 `docs/deployment/automatic-updates.md`의 설명대로 새 egg를 가져오거나 시작 명령을 `node scripts/deployment/updater/supervisor.mjs`로 변경하세요. **Reinstall**은 더 이상 기존 설치를 덮어쓰지 않습니다.
+- 새 선택 설정: `DUNE_API_TIMEOUT_MS`, `DUNGEON_LEADERBOARD_REFRESH_SECONDS`, `ROADMAP_REPOSITORIES`, `ROADMAP_LABEL`, `ROADMAP_REFRESH_SECONDS`, `ROADMAP_GITHUB_TOKEN` 및 `AUTO_UPDATE_*` 설정. 모두 안전한 기본값이 있습니다.
+
+## [2.0.0] - 2026-11-25
+
+### New Features
+
+- Arrakis Hold'em: 멤버가 Discord 또는 봇의 `/poker` 명령에서 Discord Activity로 여는 선택적 가상 머니 Texas Hold'em. 로비당 최대 4명이며, 두 번째 사람을 구하지 못하면 선택적 AI 플레이어를 추가합니다. 칩은 Solaris가 아닙니다. `POKER_ACTIVITY_ENABLED=true`가 아니면 꺼져 있습니다.
+- 별도의 Arrakeen 및 Harko Village 페이지가 연동 캐릭터의 대략적인 마커가 있는 게임 지도 이미지를 보여 줍니다.
+- Arrakeen에 필터링할 수 있고 대략 정렬된 커뮤니티 위치, 서비스, 계약 마커와 키보드로 접근 가능한 목록이 있습니다.
+- Arrakeen은 제공된 아틀라스의 카테고리별 지도 마커 아이콘을 사용합니다.
+- Arrakeen과 Harko Village 지도는 Hagga Basin처럼 드래그로 이동하고 버튼이나 마우스 휠로 확대/축소할 수 있습니다.
+
+- Harko Village에 이제 Console의 관심 지점(상인, CHOAM Exchange, Bank, Imperial Consulate, 가문 대표)이 지도 마커로 표시되며 연동 캐릭터를 배치할 수 있습니다.
+- Arrakeen 커뮤니티 마커를 게임 내 지도 아이콘과 측정 위치에 맞춰 다시 정렬해, 일반적인 오차를 약 8m에서 약 4m로 줄였습니다.
+- 실시간 지도는 연동 캐릭터에 대해 최신이고 명확한 추론 에이전트 위치를 사용할 수 있으며, 실시간 데이터를 쓸 수 없으면 Console 위치로 대체합니다.
+- 포털의 서버 리듬 패널이 현지 요일과 시간별로 관측된 총 인구를 7일간 보여 줄 수 있으며, 샘플 수와 데이터 누락 상태도 표시합니다.
+- Service status에 서버 시간을 보정한 카운트다운과 명시적인 사용 불가 상태를 갖춘 활성 Console 재시작 대기열이 표시됩니다. 일일 및 IP 변경 재시작 일정은 이 대기열에 포함되지 않습니다.
+- Service status에 가능한 경우 최근 Console 재시작 기록이 표시되며, 재시작을 확인된 장애로 취급하거나 원인을 지어내지 않습니다.
+- 별도로 설정한 백업 뷰어 역할의 멤버는 정리된 예약 시스템 백업 상태와 데이터베이스/시스템 목록을 볼 수 있습니다. 아카이브의 존재는 성공이나 복원 연습의 증거가 아니며, 아카이브별 결과와 복원 연습 증거는 아직 제공되지 않습니다.
+- Service status에 서버, 재시작, 인구, 백업의 13개 기능에 대한 선택적 읽기 전용 보고서가 포함되며, 권한, 미지원, 장애, 속도 제한 상태와 프로세스 로컬의 오래된 마지막 성공 시각을 보여 줍니다.
+- 커뮤니티 달력이 예약된 게시 이벤트, 확인된 개인 길드 신청, 대기 중인 활성 재시작을 현지 시간의 일정, 주, 월 보기로 모아 보여 주며, 없는 출처도 표시합니다.
+- Service status가 7일간의 정리된 상태 관측을 기록하고, 관측된 성능 저하, 장애, 복구를 확인된 재시작 기록과 구분합니다. 조치 가능한 받은 편지함에 계정별 알림 설정이 있는 예약 이벤트 및 대기 재시작 카테고리가 추가되었습니다.
+- 커뮤니티 이벤트가 제한된 참석 좌석과 대기 목록, 마지막 좌석의 원자적 보호와 자동 승급이 있는 비공개 신청 및 취소를 지원하며, 본인 상태의 달력과 받은 편지함 맥락도 제공합니다.
+- 이벤트 갤러리는 소유자가 관리하는 증거 제출을 받으며, 이미지 검증, 권한 기반 검토, 전용 Discord 이벤트 심사자 역할에 따른 별도 확인 심사 결과를 제공합니다.
+- 플레이어 지원에 카테고리별 도움 요청, 자원봉사자 가능 상태와 원자적 매칭, 전체 배정 수명 주기, 참가자 전용 채팅, 악용 신고, 진행 중 배정의 받은 편지함 알림이 추가됩니다.
+- 최소 권한 관리자 작업 공간에서 직접 플레이어 신고와 지원 악용 증거 스냅샷을 배정, 필터/검색, 결정, 종결, 제한된 기록, 최신 관리자 역할 확인과 함께 검토합니다.
+- 탐색 재구성: More 메뉴가 없어졌습니다. 이제 모든 것이 상단 줄의 카테고리(Assets, Bases, Guilds, Casino, Community, Personal)에 있으며, 모든 드롭다운이 소개 카드와 제목 그룹이 있는 동일한 Bases 스타일 패널을 사용합니다. 좁은 데스크톱 너비에서는 대상을 숨기지 않고 줄을 별도 행에 배치합니다.
+- Vehicles의 함대 도구: 연료와 가장 약한 부품 순으로 정렬한 정비 받은 편지함, 비공개 별명과 태그, 부품 나란히 비교, 이동 화물 플래너, 마지막 관측 탈것 위치 찾기. 모두 권한을 확인한 측정값을 사용하며 알 수 없는 것은 명시합니다.
+- Expeditions 페이지: 비공개 지도 북마크, 직선 계획 추정이 있는 저장 경로, 정찰 일지, 보고된 코리올리 주기를 사용하는 Deep Desert 출발 체크리스트, 비공개 멤버 링크로 공유하는 만료형 구조 요청 카드(선택).
+- `/upkeep`의 기지 유지 도구: 자체 물 및 발전기 경고 수준이 있는 기지 관리 받은 편지함, 빈틈이 보이는 관측 물 사용량 차트, 기지별 비축 최소치, 비공개 컨테이너 별칭과 구역, 점검 체크리스트, 반복 유지보수 알림, 비교 기능이 있는 비공개 청사진 개정 라이브러리, 이전 체크리스트. 알 수 없는 값은 그대로 두며 게임 내 동작은 수행하지 않습니다.
+- 통합 아이템 검색기가 권한을 확인해 허용된 배낭, 기지 컨테이너, 탈것 화물을 검색하며, 비공개 고정 아이템 카운터가 관심 있는 묶음을 추적합니다.
+- Storage에 비공개 장비 플래너가 추가됩니다: 준비 상태 확인과 재보급 체크리스트가 있는 채집, 전투, 건축, 탐험 저장 로드아웃, 장비 나란히 비교, 사용자 기준의 마모 감시 목록, 재사용 가능한 인벤토리 필터, 컨테이너 라벨과 확인된 빈 칸에 기반한 보관 추천, 기록한 스냅샷의 인벤토리 변화 기록.
+- 비공개 시장 플래너에 가격 알림과 대기 시간이 있는 등급별 관심 목록, 관측 가격 차트, 등록가 및 부족분 추정이 있는 장바구니, 보관함과 비교하는 프로젝트 쇼핑 목록, 읽기 전용 Solaris 잔액 기준 예산 확인, 저장 필터와 최근 검색, 플레이어 대 중개상 가격, Console이 기록한 경우의 완료 주문 활동과 소유 확인된 판매가 추가됩니다.
+- 간결한 개인 보기가 있는 사용자 지정 포털 위젯, 활동별 저장 보기, 66개의 추가 테마와 사용자 색상 스튜디오를 갖춘 Console 기본 테마.
+- 자산 필요, 보급 후속 조치, 작전 브리핑을 위한 통합 조치 받은 편지함. 기능별 알림 설정, 조용한 시간, 대기 시간, 다시 알림 컨트롤을 제공합니다.
+- 연동 캐릭터를 위한 비공개 진행 플래너: 포털에 고정한 목표, 파벌 및 Solari 저축 목표, 확인된 랭크와 비교하는 스킬 빌드, 연구 및 제작법 체크리스트, 고정 여정 목표, 선택적 관찰 일지, 노트, 게임 복귀 브리핑.
+- 아이템, 탈것, 기지, 프로젝트에 연결된 비공개 개인 할 일과 목표, 그리고 취소 가능한 링크로 프로필, 위치, 제작, 보급을 자발적으로 공유하는 개인정보 센터.
+- 모바일 현장 빠른 작업, 권한 기반 키보드 명령 팔레트(Ctrl 또는 Command + K), 모니터링 패널의 명시적인 마지막 성공 시각과 최신성 및 장애 표시.
+- 대시보드가 소유한 노트, 계획, 보관 스냅샷에 대한 개인 데이터 내보내기 및 삭제 컨트롤.
+- 길드 프로젝트와 제작: 마일스톤과 담당 멤버가 있는 리더 정의 건설 예산, 중복 없는 원클릭 부족 자원 요청, 계획용 예약만 하는 선택적 공유 비축, 조달 배정, 수정 기록이 있는 검토된 기여 일지, 관측 추정/수동/전달 비용의 개별 요약, 선택적 제작 디렉터리와 요청자 확인 인계 영수증이 있는 의뢰 대기열.
+- 비공개 길드 협업 도구: 게시판, 역할 신청이 있는 작전 플래너, 전달 추적이 있는 자원 요청, 공유 기지 디렉터리, 신입 온보딩, 확인된 캐릭터 투표를 지원하는 길드 투표.
+- 길드 작전에 명시적 좌석 초대가 있는 대기 목록, 자가 보고 준비 카드, 역할별 브리핑, 실시간 지도에 연결된 비공개 웨이포인트, 호송 계획, 스크린샷과 검토된 후속 작업이 있는 작전 후 보고서가 추가됩니다. 새 Logistics 탭에 반복 작전 템플릿, 시간대를 고려한 가능 시간 게시판, 소유자가 게시한 탈것의 충돌 확인 함대 배차 예약, 서버가 보고하는 목표에 연결된 Landsraad 캠페인 목표가 추가됩니다.
+- 커뮤니티 시즌은 100레벨 보상 트랙, 서버가 확인한 진행, 영구 프로필 꾸미기를 제공합니다.
+- 자동 시즌은 이제 변경 불가능한 등록 기준선에서 만든 결정적 개인 계획을 사용합니다. 목표는 확인된 게임 데이터에만 기반하고, 반복하거나 다시 뽑지 않으며, 기존 진행으로 즉시 완료되지 않고, 불가능한 완료를 약속하는 대신 한계를 알립니다. 200레벨 캐릭터는 여정 목표만 받습니다.
+- 순환하는 8개 시즌 테마가 시즌 이름, 부제, 설명, 보상 초점을 정하며 한 주기 안에서 반복되지 않습니다.
+- 카탈로그 기반 보상 경제: 100개 레벨 각각에 레벨별, 시즌별, 통화 예산 안에서 Console 아이템 카탈로그로 생성한 아이템, Solaris, House Credits 보상 묶음이 있습니다. 개발자, 퀘스트, 권한 제어, 미분류 아이템은 제외하며 안전하지 않은 계획은 게시 전에 거부합니다.
+- 수동 **Claim Reward**와 **Claim All Available**은 관리자 승인 없이 보상을 직접 전달합니다. 서버 측 레벨, 소유권, 캐릭터 바인딩, 오프라인 확인, 구성 요소별 영구 수령 기록, 모든 게임 호출 전의 저장된 전송 표시, 정확한 잔액 및 영수증 확인을 거치며 불확실하거나 중단된 전달은 재전송하지 않습니다. 시즌이 끝난 후에도 수령할 수 있습니다.
+
+- 간소화된 Console 설정: `DUNE_API_URL`과 `DUNE_API_KEY`가 `CONSOLE_URL`, `CONSOLE_API_KEY`, `ADMIN_CONSOLE_API_KEY`를 대체하고, `ADAPTER_TOKEN`은 자체 토큰만 받는 Console의 Discord 어댑터용 `DUNE_ADAPTER_TOKEN`으로 이름이 바뀌었습니다. 대시보드 권한 부여, 특권 HTTPS/루프백 전송, 폐기 설정 시작 오류의 의도는 그대로입니다. 시즌 자동화 및 전달 토글은 제거되었습니다.
+
+- Icehunter/dune-admin에서 영감을 받은 삽화 목표 카테고리, 완료 요약, 필터링을 추가했으며, MIT 저작자 표시를 유지하고 독창적인 벡터 아트를 사용합니다.
+
+- 비공개 길드 투표: 리더가 게시하는 단일 선택 질문, 현지 마감 시간, 현재 캐릭터 투표, 투표 변경/철회, 집계 결과, 조기 종료. 게시 후 변경 불가한 선택지, 원자적 개정, 커밋 시점 마감, 제한된 보관, 해산 정리가 멤버 보기에 투표자 신원을 노출하지 않고 투표를 보호합니다.
+
+- 신입 온보딩: 비공개 길드 환영 안내, 규칙 확인, 유용한 위치, 멘토 배정, 캐릭터별 체크리스트 진행. 확인된 리더가 진행을 검토하며, 바뀐 규칙/항목은 다시 확인/완료해야 하고, 제한된 저장, 개정 보호, 보존된 초안, 해산 정리가 적용됩니다.
+
+- 공유 길드 기지 디렉터리: 멤버는 비공개 위치를 검색하고 지도, 용도, 보관 상태로 필터링하며, 확인된 리더는 연락처, 접근 방법, 메모를 관리합니다. 제한된 저장, 개정 충돌, 보존된 초안, 해산 정리가 게임 내 권한을 바꾸거나 청사진을 게시하지 않고 협업을 보호합니다.
+
+- 길드 자원 요청: 멤버는 재료를 요청하고 정확한 수량을 약속하며 전달을 보고하고, 요청자나 리더가 수령을 따로 확인합니다. 비공개 보기, 부분 전달 추적, 할당량, 개정 충돌, 보존된 초안이 아이템이나 통화를 자동으로 옮기지 않고 협업을 보호합니다.
+
+- 길드 작전 플래너: 리더는 집결지와 역할 정원이 있는 런을 예약하고, 멤버는 시작 전에 참가, 역할 전환, 철회할 수 있습니다. 현지 시간 일정, 비공개 팀 목록, 충돌 방지, 초안 보존, 리더의 취소/완료 컨트롤이 길드 계획을 정리해 줍니다.
+
+- 길드 게시판: 현재 멤버는 My guild에서 비공개 오늘의 메시지, 우선순위, 고정 공지를 읽습니다. 새로 확인된 리더는 게시물을 만들고 수정하고 삭제할 수 있으며, 충돌 방지와 저장 실패 후 초안 보존이 적용됩니다.
+
+- 새 Service status 페이지에 HetrixTools 호스팅 가용성 보고서가 자동 크기 조정 및 직접 보고서 대체 링크와 함께 포함됩니다. 로그인이 필요합니다.
+- 새 Community events 페이지에 대회, 상금 풀, 일정, 참가 방법, 규칙이 모여 있습니다. 멤버는 예정, 진행 중, 지난 이벤트를 필터링할 수 있으며 날짜는 자신의 시간대로 표시됩니다.
+- 첫 번째 Base Building Competition은 500,000 Solaris 코인과 새 게임 내 아이템 몇 개를 제공합니다. 날짜, 구체적인 아이템 상품, 참가 및 심사 세부 사항은 추후 발표하며, 상품 목록이 통화나 아이템을 자동으로 지급하지는 않습니다.
+- Arrakis Control이 새로운 "Modern Dune" 디자인의 버전 2로 처음부터 다시 만들어졌습니다: 깊은 흑요석 배경, 차분한 사막 모래색 패널, 작업과 활성 상태의 Spice Melange 호박색, 날카로운 모서리와 평평하고 진한 그림자.
+- 맞춤 모래 능선 아이덴티티, 반응형 히어로, 기능 삽화, 플레이어, 커뮤니티, 서버 운영자를 위한 전용 섹션이 있는 새 랜딩 페이지. 헤더에는 원형 V2 배지가 있고, 간소화된 푸터는 버전 배지 없이 브랜드와 Funcom 고지를 표시합니다.
+- 새 Market 그리드: 페이지당 25개 목록의 엄격한 5 × 5 보드, 검색, 정렬, My listings 필터. 기존 인텔리전스 및 바이백 모듈은 제거되었습니다.
+- 새 Vehicles 페이지: Owned / Shared 전환은 둘 다 있을 때만 나타나며, 접근 권한이 없으면 완전히 사라집니다. 컨테이너 탈것(BP_ContainerVehicle)은 화물 용량을 보여 주고 연료 막대는 더 이상 표시하지 않습니다.
+- 새 Base Marketplace: 제목, 설명, 필수 정면 사진과 함께 자신의 기지 배치(JSON 최대 2MiB)를 업로드한 뒤, 커뮤니티가 공유한 것을 지도별로 둘러보고 검색하고 필터링합니다. 각 기지에는 부품, 배치 다운로드, Import to my character가 있는 상세 페이지가 있습니다. 소유자는 목록 위치를 바꾸지 않고 사진을 교체하거나 목록을 삭제할 수 있습니다.
+- 새 Holdings 페이지에 소유 및 공유 기지 전체의 가동 시간, 물, 저장 게이지, 청사진 다운로드, 전체 화면 3D 미리보기가 있습니다.
+- 새 Storage 페이지: 인벤토리를 검색하고, 컨테이너로 필터링하며, 그리드와 목록을 전환합니다.
+- 새 Overview 페이지에 Hagga Basin과 Deep Desert의 실시간 현장 상황, 코리올리 카운트다운, 거래소 합계, 24시간 서버 인구 차트, Landsraad 세력 균형이 있습니다.
+- 새 Character 페이지에 생체 수치, 파벌 평판, 전문화, 여정 진행, 착용 장비가 있습니다.
+- Guilds와 My Guild를 새로 만들었습니다: 모집 중인 길드를 둘러보고, 길드의 질문에 답해 지원하며, 검토자와 비공개 채팅하고, 명단과 직급을 관리하고, 가입 조건을 편집하고, 로고를 업로드하고, 지원서를 검토합니다. 지원 질문은 짧은 텍스트, 단락, 드롭다운, 시간대, 체크박스, 소수 답변을 지원합니다.
+- Live Map이 이제 Hagga Basin과 Deep Desert용 전용 페이지를 가지며, 2D 및 3D 보기, 검색 가능한 마커, 기지, 탈것, 접속 플레이어와 월드 오브젝트를 위한 선택적 실시간 레이어를 제공합니다. WebGL2를 사용할 수 없으면 2D 대체 화면이 제공됩니다.
+- 새로 배포된 각 릴리스의 선택적 자동 공지. 여러 서버가 함께 시작해도 한 번만 전송합니다.
+- 공지 버튼이 연결되는 새 공개 Changelog 페이지와 `/api/v2/changelog` 및 최신 릴리스 엔드포인트의 기계 판독 가능한 릴리스 스냅샷. 대시보드 공지는 게시된 릴리스 기록으로 바로 연결됩니다.
+- 이제 Discord뿐 아니라 이메일과 비밀번호로도 로그인할 수 있습니다. 첫 Discord 로그인 후 비밀번호를 설정하세요. 세션은 30일간 유지됩니다.
+- 이제 시간은 `Nov 7, 2026, 11:19 PM EST`처럼 내 시간대와 언어로 표시되며 서머타임도 처리됩니다. 시간에 마우스를 올리면 전체 현지 및 UTC 값을 볼 수 있습니다. Overview의 "Last reading", 기지 게시 날짜, 길드 채팅 및 지원 시간이 해당됩니다. 코리올리 주기와 Landsraad 임기 같은 카운트다운은 여전히 남은 기간으로 표시됩니다.
+- Changelog 페이지와 릴리스 공지가 그룹화된 Patch Notes 형식(New Features, Improvements, Fixes 등)을 이해합니다.
+- 선택 사항인 Live Chat은 기존의 봇 호환 게임 채팅 프로토콜로 대시보드를 Dune: Awakening에 연결합니다. 설정된 대상을 선택해 들어오는 플레이어 메시지를 읽고, 새로 고침 없이 인증된 대시보드 계정으로 메시지를 보냅니다.
+- Live Chat은 게임, 대시보드, 확인된 Discord 중계 메시지를 시간순 하나의 대화로 합칩니다. Discord 중계는 중계된 발신자 이름과 Discord 파란색 배지를 표시하며, 실제 플레이어 메시지는 텍스트가 Discord 접두사를 흉내 내도 Game 배지를 유지합니다.
+- 채팅 기록은 Redis Streams에 저장되며, 50개 메시지의 첫 페이지, 이전 메시지 페이지 나누기, 대상당 7일 및 10,000개 메시지의 설정 가능한 기본값이 있습니다. Redis Pub/Sub과 인증된 Server-Sent Events가 실시간 업데이트와 누락 메시지 복구를 제공합니다.
+- 채팅이 켜져 있으면 표준 Node.js/Pterodactyl 런처가 Chat Bridge를 자동으로 시작하고 감독합니다. 누군가 Live Chat을 열기 전부터 수신 게임 메시지를 소비하며, 워커는 로컬 상태, 준비, 내용 없는 지표 엔드포인트를 제공합니다.
+- RabbitMQ TLS는 여러 줄 값과 이스케이프된 줄바꿈을 포함해 `.env`에 직접 넣은 전체 PEM 인증서를 받습니다. 선택적 클라이언트 인증서와 개인 키로 상호 TLS를 지원하며, 기존 인증서 파일 설정도 계속 지원합니다.
+- Discord 프로필 사진은 이제 Redis에 이미지 바이트로 저장되고 탐색, 프로필, 채팅 전반에서 인증된 대시보드 URL로 제공됩니다. 브라우저는 더 이상 Discord CDN에서 사진을 로드하지 않으며, 없는 사진은 서버가 가져와 저장한 뒤 제공합니다.
+- Solaris Exchange에 Dune 테마 카지노 로비, 지갑, 라운드 기록, 공정성 도구, 규칙이 추가됩니다. 여섯 가지 게임은 The Emperor's Hand(블랙잭), The Spice Wheel(룰렛), Fate of Arrakis(주사위), Spice Harvest(지뢰), Ornithopter Run(크래시), The Great Houses(동전 던지기)입니다.
+- 카지노 베팅은 Redis 기반 지갑을 통해 실제 게임 내 Solaris를 사용하며, 정확한 정수 잔액, 예약 베팅, 멱등 정산, 커밋된 서버 시드, 설정 가능한 베팅 및 지급 한도가 있습니다. 입금, 출금, 베팅은 기본으로 꺼져 있으며, 실제 자금 이동을 켜기 전에 배포별 검증이 필요합니다.
+
+### Community Contributions
+
+- 꾸미기 스튜디오에 PR #298의 66개 테마 선택지가 포함되며, 원본 MIT 저작자 표시와 별도의 색상 견본 데이터 조건을 유지합니다.
+- 삽화 시즌 목표 카테고리와 벡터 아트는 Icehunter/dune-admin에서 영감을 받았으며 원본 MIT 저작자 표시를 유지합니다.
+- 재시작, 상태, 백업 연동은 Red-Blink의 Dune Console API 문서와 구조화된 응답 계약을 사용하며, 지원되지 않는 증거는 명시적으로 사용 불가로 남습니다.
+
+### Improvements
+
+- 실시간 지도에는 별도의 탐색 대상과 각 측정값에 있는 레이어를 따르는 범례가 있습니다.
+- `npm run env:migrate`는 기존 `.env`를 자동 업데이트합니다. 대체된 변수의 이름을 바꾸고, 폐기된 변수를 제거하고, 새 변수를 주석 처리된 자리 표시자로 추가하며, 타임스탬프 백업을 남기고 값은 절대 출력하지 않습니다. `npm run dev`와 `npm start` 전에도 실행됩니다.
+- Console 설정이 `DUNE_API_URL`, `DUNE_API_KEY`, `DUNE_ADAPTER_TOKEN`으로 간소화되어 `CONSOLE_URL`, `CONSOLE_API_KEY`, `ADMIN_CONSOLE_API_KEY`, `ADAPTER_TOKEN`을 대체합니다. 프로덕션은 대체 값 없이 폐기된 이름만 있으면 시작을 거부합니다. Pterodactyl egg는 새 변수를 숨김 시크릿으로 제공합니다.
+- 시즌과 개인화 전반에 쓰는 공통 버튼, 카드, 메뉴, 컨트롤 도우미로 콘솔 스타일의 데스크톱 및 모바일 다듬기.
+- 실제 단독 및 6노드 Cluster 대상에서 기준선, 수령, 전달 기록을 포함한 Redis 통합 및 Cluster 복구 검증 범위를 넓혔습니다.
+- 모든 코딩 에이전트 지침이 이제 하나의 `AGENTS.md`에 있으며, 도구별 규칙 폴더와 동반 파일은 제거되었습니다.
+- Chromium, Safari, iPhone, Android 프로젝트 전반에서 컴포넌트, 접근성, 반응형 검증 범위를 넓혔습니다.
+
+- Redis Cluster 검증이 V2 푸시에서 마스터 3개와 복제본 3개로 실행되며 테스트 로그와 최종 토폴로지를 보관합니다. 확장된 실제 Redis 검증은 전송 동시성, 불확실/조정, 다중 페이지 복구, 재연결 후 중단된 라운드 정산을 시험합니다. Cluster 풀 연결은 더 이상 단독 데이터베이스 선택을 상속하지 않으며, 풀 종료 시 모든 연결을 닫습니다.
+
+- 최종 릴리스 감사 검증은 여섯 가지 데스크톱/태블릿/모바일 너비의 멤버 경로 25개, WCAG 2.0/2.1/2.2 AA 자동화, 키보드 탐색, 동작 줄이기를 확인합니다. 작은 화면의 기지 업로드 및 공정성 양식, 읽기 쉬운 보조 텍스트, 로딩 안내, 사용 불가 게이지 의미를 개선했습니다. 랜딩 페이지, 개요, 카지노, 블랙잭, 사운드 설정, 탐색의 정리된 프로덕션 빌드 스크린샷을 추가했습니다.
+
+- 로그인한 방문자에게는 이제 Discord 로그인 안내 대신 Open dashboard 작업이 표시됩니다. 로그아웃 상태의 상단 바는 모바일을 포함해 브랜드와 Sign in만 표시합니다.
+- Discord 릴리스 및 진행 공지가 이제 웹후크 대신 메인 봇 토큰과 Components V2 컨테이너를 사용합니다. 게시된 커뮤니티 이벤트는 자동으로 공지하고, 기존 게시물을 업데이트하며, 대기 중이거나 불확실한 결과를 정확히 보고합니다.
+- 긴 변경 내역 공지는 릴리스를 조용히 자르는 대신 전체 노트와 카테고리를 번호가 붙은 Discord 메시지로 나눕니다. 지나치게 긴 개별 노트는 여러 부분에 이어지며, 50개 메시지 한도를 넘는 공지는 보내기 전에 거부합니다.
+- 이벤트 공지는 겹치지 않는 백그라운드 스캔으로 알려진 실패를 복구합니다. 게시 취소 시 비공개 초안 변경을 노출하지 않고 기존 공지를 철회 안내로 바꾸며, 이벤트 저장은 Discord 전달 결과와 분리됩니다.
+- 공유 Discord 공지 추적은 Redis 임대와 저장된 전송 의도를 사용합니다. 바뀌지 않은 메시지는 다시 게시하지 않고, 속도 제한에는 백오프하며, 불확실한 최초 생성은 시간 초과나 재시작 후 무작정 재시도하지 않습니다.
+- 콘솔 로그가 이제 정렬된 심각도와 서비스 열, 구별되는 Redis 및 Chat Bridge 색상, 인라인 JSON 대신 읽기 쉬운 메타데이터 행을 사용합니다. 감사 콘솔 항목도 같은 스타일이며, 명확한 로그인/로그아웃 메시지, 색상 결과, 상관 ID를 표시합니다. 비밀 필터링과 구조화된 Redis 감사 기록은 유지되며, 콘솔 로그 수집기는 읽기 쉬운 형식에 맞춰야 합니다.
+- Chat Bridge 상태가 이제 간결한 한 줄입니다. 유휴 연결은 메시지를 기다린다고 알리고, 활성 요약은 수신 및 저장 합계를 보여 주며 예외 카운터는 있을 때만 표시합니다. 동일한 요약은 조용히 넘어가고, 장애와 백프레셔는 경고를 내며, 전체 진단은 DEBUG와 지표 엔드포인트에서 볼 수 있습니다.
+- 반복되는 Redis 풀 연결 설정은 이제 DEBUG에서만 출력해 일상 시작 출력이 짧아졌습니다. `NO_COLOR`를 설정하면 ANSI 색상을 끄며, 리디렉션된 시작 출력은 대화형 터미널처럼 지우지 않습니다.
+- 공개 Changelog에 더 넓은 릴리스 일지, 카테고리 카드, 개수, 모든 노트 검색, 카테고리 필터, 펼칠 수 있는 미리보기가 생겼습니다. 인라인 코드와 강조는 텍스트 기반 React 요소로 안전하게 렌더링합니다.
+- 기존 로그인 세션이 이제 로그아웃 없이 누락된 Discord 서버 별명을 자동으로 가져옵니다. 선택적 프로필 새로 고침이 실패하면 5분간 물러서며, 일반 권한 확인과 세션 폐기는 계속 적용됩니다.
+- 랜딩 페이지는 이제 샘플 텔레메트리를 실시간 데이터처럼 보여 주는 대신 로컬 대시보드, 지도, 길드 삽화를 사용합니다. 기능 설명은 대시보드 페이지로 연결되고, 히어로와 마무리 버튼은 현재 세션을 따릅니다.
+- 이제 페이지를 서버에서 렌더링하고 공유 데이터를 잠시 캐시하므로, 여러 멤버가 같은 페이지를 열어도 게임 서버 요청은 여러 번이 아니라 한 번입니다.
+- 읽기 제한이 대시보드를 보호합니다: 연결당 분당 120회, 전체 분당 2,400회(`API_GLOBAL_READ_LIMIT`로 조정 가능).
+- 가격, 재고 및 기타 매우 큰 숫자는 정확하게 보관하며 표시할 때만 서식을 적용합니다.
+- Market, Base Marketplace, Storage 페이지의 검색, 정렬, 필터, 페이지가 주소 표시줄에 저장되어 모든 보기를 북마크하고 공유할 수 있습니다.
+- 접근성 향상: 본문 바로가기 링크, 키보드 친화적 탐색, 화면 낭독기용 읽을 수 있는 게이지 값, 시스템이 동작 줄이기를 요청하면 모든 애니메이션 끄기.
+- Redis가 이제 ioredis를 사용하며 `REDIS_CLUSTER_NODES`를 설정하면 Redis Cluster에서 실행할 수 있습니다. 모든 다중 키 저장 작업은 해시 태그 키를 사용해 클러스터에서 작동합니다.
+- 대시보드 링크 미리보기는 이제 공개 `APP_URL`을 사용하는 페이지 메타데이터에서 가져옵니다.
+- 릴리스 노트는 새 Patch Notes 형식을 사용하며, 릴리스 워크플로는 패키지 버전과 일치하는 섹션을 게시합니다.
+- 로그인한 페이지는 이제 좁은 중앙 열 대신 최대 1,600픽셀 너비를 사용하며, Overview는 반응형 그리드입니다: 스파이스 상황과 내 캐릭터, 요약 카드 네 개, 그다음 서버 인구와 Landsraad. 요약 숫자는 열에 맞춰 정렬되고 작은 라벨은 읽기 쉽게 키웠습니다.
+- 스파이스 상황 카드는 이제 코리올리 카운트다운과 마지막 측정값을 두 개의 명확한 수치로 보여 주며, Server rhythm 카드는 접속자가 없을 때 평평한 선 대신 문구로 알려 줍니다.
+- 푸터는 이제 링크 없이 Arrakis Control 마크와 "Fan-made. Not affiliated with Funcom."만 있습니다.
+- 코드는 이제 기능별로 정리되고(`src/features/…`) 공유 부분은 `src/components`, `src/server`, `src/lib`에 있으며, 자동 테스트가 레이아웃, 브라우저/서버 경계, 루트 파일 목록을 강제합니다. 안내는 `docs/architecture/`에 있습니다.
+- 이제 시장, 탈것, 로그인, 클라이언트 주소, Redis Cluster 동작, 세션 재확인을 훨씬 많은 자동 테스트가 검증합니다.
+- Live Chat은 내 메시지는 왼쪽, 다른 발신자는 오른쪽에 두는 반응형 메시지 레이아웃을 사용합니다. 대시보드 계정 ID가 대시보드 작성자를 결정합니다. 게임, Discord 중계, 레거시 메시지는 연동 캐릭터 이름과 Discord 사용자 이름, 표시 이름 또는 서버 별명으로 시각적으로 묶습니다. 이름 일치는 표시에만 영향을 주며 계정 작업 권한을 주지 않습니다. 프로필 사진, 출처 배지, 날짜 구분선, 타임스탬프, 더 명확한 작성창으로 데스크톱과 모바일에서 대화를 따라가기 쉬워졌습니다.
+- 채팅은 이전 기록을 불러올 때 위치를 유지하고, 위로 스크롤한 상태면 새 메시지로 이동을 제안하며, 오래 열린 브라우저 탭이 보관하는 메시지를 제한합니다. 대상을 전환하면 이전 대상의 오래된 기록, 전송, 구독을 버립니다.
+- 공개 채팅 게시 상태가 이제 `Sent`, `Sending`, `Not sent`, `Unconfirmed`로 표시되며, 인프라 이름은 페이지에 노출하지 않습니다. Sent는 제출이 접수되었다는 뜻이며 게임에 표시되었다고 주장하지 않습니다.
+- 확인된 채팅 게시 실패는 짧은 지연과 하나의 고정 메시지 ID로 총 최대 3회 시도합니다. 마지막 실패 후 메시지는 공유 대화에서 사라지고 발신자에게만 `Dismiss message` 버튼이 있는 비공개 `Not sent` 안내로 표시됩니다.
+- RabbitMQ 게시자 연결과 채널을 재사용합니다. 브로커와 워커 복구는 제한된 백오프를 사용하고, 재연결 후 소비자 바인딩을 복원하며, SIGINT 또는 SIGTERM 시 대시보드와 함께 종료합니다.
+- 대시보드 소비자는 브로커가 생성한 자체 전용 큐를 사용해 기존 게임 브로커의 권한에 맞추며, Discord 봇과 경쟁하거나 이름 있는 데드 레터 익스체인지를 요구하지 않습니다. 큐 수, 메시지 수명, prefetch, 처리 재시도는 제한됩니다.
+- Discord 아바타 저장은 Cluster 호환 제한 캐시(최대 512개 이미지, 최근 사용이 가장 오래된 항목 제거, 30일 미사용 만료)를 사용합니다. 보관 이미지는 Discord 장애 중에도 사용할 수 있고, 아바타 해시가 바뀌면 계정 재확인 후 새 이미지를 자동 선택합니다.
+- Marketplace 소유권이 이제 HMAC 기반 소유자 키를 지원하며, 이전 목록용 마이그레이션 도구가 있습니다. 게시, 삭제, 저장 용량 계산, 할당량 확인은 Redis에서 원자적으로 처리합니다.
+- 전체 화면 기지 미리보기와 지도 모델은 재질 레이어와 pentashield 범위를 포함해 건축 카탈로그, 지형, 네이티브 변환을 공유합니다. 렌더링은 가까운 모델로 제한하며 보기나 선택이 바뀌면 해제합니다.
+- 문서를 `docs/`에 통합해 설치, 설정, 기능, API, 연동, 보안, 운영, 마이그레이션, 문제 해결을 다룹니다. 저장소 목록, 배치 규칙, AI 도구 어댑터는 하나의 공식 프로젝트 계약을 공유합니다.
+- GitHub Actions가 이제 품질, 문서, 어시스턴트 설정, 워크플로 보안, 의존성을 검증합니다. 브라우저 검증은 네 개의 CI 샤드에서, 프로덕션 스모크는 함께 실행되며, 별도의 일회용 Redis 테스트 모음이 단독 및 Cluster 동작을 다룹니다.
+- 릴리스 자동화는 이미 `main`에 있는 안정 버전의 CI 성공을 요구합니다. 정확한 소스 아카이브, SHA-256 체크섬, Pterodactyl egg를 게시하며, 설치 프로그램은 아카이브를 검증하고 무결성 정보가 없거나 잘못되면 기본적으로 중단합니다.
+- Solaris 송금은 최신 연동 캐릭터 확인과 오프라인 캐릭터가 필요합니다. Console 조정은 지갑 정산 전에 정확한 통화, 금액, 오프라인 상태, 예상 결과 잔액을 확인해야 하며, 불명확한 결과는 자동 재시도하지 않고 격리합니다. 복구는 잔액을 중복 지급하지 않고 중단된 예약과 라운드 정산을 처리합니다.
+
+### Fixes
+
+- 시즌 합계의 참가자 수는 이제 추적이 빈 기록을 만든 시점이 아니라 멤버의 첫 기록된 활동부터 셉니다.
+- 기존 캐릭터 레벨과 완료한 여정이 더 이상 새 시즌을 즉시 완료하지 않습니다.
+- 계정 맥락이 바뀌면 인벤토리 측정값이 초기화되고, 태블릿 작업 버튼이 줄바꿈되며, 본 채팅 수신 확인을 검증하고, 명령 탐색이 데스크톱 중단점 범위 안에 머뭅니다.
+- 기지 업로드 그리드와 라벨이 좁은 화면에서 더 이상 넘치지 않으며, 저장 그리드가 휴대폰 화면에 맞습니다.
+- 탭 7개의 길드 탐색이 너비에 맞고, 시즌 브라우저 픽스처가 CI 샤드와 재시도 간에 격리됩니다.
+
+- 변경 내역 카운터가 릴리스 업데이트와 개별 변경을 구분하므로 버전 2는 업데이트 하나로 표시됩니다. 선택한 텍스트는 복사하기 쉽게 눈에 띄는 파란색으로 강조합니다.
+- 공유 Obsidian, Sand, Spice CSS 색상 변수를 복원해 기본 버튼, 포커스 링, 기능 스타일이 의도한 색으로 일관되게 표시됩니다.
+- 헤더 컨트롤과 브랜딩이 이제 사용 가능한 터치 영역을 유지하며 좁은 화면에 맞춰집니다. 탐색도 가로 넘침 없이 좁은 화면에 맞춰집니다.
+- IPv6 주소로 적은 Redis Cluster 노드 목록을 잘못된 호스트와 포트로 읽던 문제를 수정했습니다.
+- 비밀번호 로그인 재확인 중의 Discord 장애나 속도 제한을 더 이상 Discord 연결 폐기로 취급하지 않습니다.
+- Market 로딩 그리드가 페이지 전체를 화면보다 넓게 밀지 않고 모바일 작업 영역 안에서 스크롤됩니다.
+- 채팅 전달 업데이트가 더 이상 기존 Redis Stream ID를 다시 추가하려 하지 않습니다. 만료되는 별도의 전달 상태 기록을 기록 위에 덧씌우므로, 상태 변경이 저장된 메시지와 충돌하거나 영구 대기로 남지 않습니다.
+- 브라우저 네트워크 실패와 게시 확인 유실은 이제 확실한 실패로 보고하지 않고 `Unconfirmed`로 남습니다. 불확실한 전송은 자동 재시도하지 않으며, 의도적인 상태 확인은 원래의 멱등 키를 재사용합니다.
+- 같은 채팅 메시지의 재시도 또는 동시 요청이 더 이상 게시 절차를 새로 시작하지 않습니다. 재전달된 수신 이벤트는 실시간 알림 전에 원자적으로 중복 제거합니다.
+- SSE 조정이 미해결 전달 상태를 새로 고치고, 오래된 이벤트가 최신 상태를 덮어쓰지 않게 하며, 기록을 불러오기 전에 구독하고, 클라이언트가 나가면 리스너를 정리합니다. Pub/Sub 알림을 놓쳐도 Streams가 영구 복구 원본으로 남습니다.
+- 유효하지 않거나 만료되었거나 대상이 다른 Stream 기록은 기록 및 조정 읽기에서 거부하며, 페이지 커서는 그 너머로 진행합니다. 이전 대상의 늦은 이벤트가 새로 선택한 대화에 섞이지 않습니다.
+- 수신 워커가 기존 게임 브로커가 허용하지 않는 사용자 지정 데드 레터 익스체인지를 선언하려다 실패하지 않습니다. 발신 봉투, 대소문자를 정확히 구분하는 라우팅 키, AMQP 속성은 참조 봇과 호환됩니다.
+- 인증된 프로필 이미지는 Redis 저장소나 이미지 로드를 사용할 수 없을 때 탐색, 프로필, 채팅에 깨진 이미지를 남기지 않고 일관된 이니셜 대체 표시를 사용합니다.
+
+### Security
+
+- 포커 Activity 페이지만 프레임에 넣을 수 있고 Discord만 가능하며, 다른 모든 페이지는 프레임에 넣을 수 없습니다. Activity 로그인은 Discord로 멤버 역할과 Activity 인스턴스를 확인합니다.
+- 시즌 진행, 수령, 전달은 표준 pawn 및 controller ID에 묶이며, 원자적 CAS 기록을 사용하고, 클라이언트가 제공한 증거, 금액, 수령인은 절대 받지 않습니다.
+- Discord 어댑터 토큰은 Console API 키와 분리되며, 특권 Console 전송에는 HTTPS 또는 루프백이 필요합니다.
+- 관리자, 이벤트 심사자, 백업 뷰어 역할은 현재 Discord 길드 멤버십으로 각각 확인하며 실패 시 차단합니다. 사건 증거, 이벤트 심사, 백업 증거는 길드 리더, 관리자 또는 서로의 권한을 상속하지 않습니다.
+
+- Discord 서버를 나가거나 필요한 역할을 잃은 멤버는 이제 30분 안에 로그아웃됩니다. Discord에 접속할 수 없으면 세션은 마지막 성공 확인 후 최대 6시간 유효합니다.
+- 비밀번호 로그인은 매번 Discord 길드와 역할을 다시 확인합니다. 비밀번호는 scrypt로 해시하고, Discord 갱신 토큰은 저장 전에 암호화하며, Discord에서 확인된 이메일만 계정에 연결할 수 있습니다.
+- 비밀번호 로그인은 이메일별, 연결별, 이메일과 연결 조합별로 제한됩니다.
+- 속도 제한은 이제 리버스 프록시가 `X-Forwarded-For`에 추가한 주소만 신뢰하므로, 위조 헤더로 다른 제한 버킷을 고를 수 없습니다. `TRUSTED_PROXY_COUNT`를 대시보드 앞의 프록시 수로 설정하세요(기본 1, 직접 노출 시 0).
+- 업로드는 스트리밍되는 동안 크기를 세고, 사진은 파일 이름이 아닌 내용으로 식별하며, 모든 새 변경 요청은 대시보드 자체에서 왔는지 확인합니다.
+- Discord 공지 요청은 자동 멘션을 끄고, 고정된 HTTPS Discord API 오리진을 사용하며, 리디렉션을 거부하고, 설정된 채널이 대시보드의 Discord 길드에 속하는지 확인합니다. 봇 토큰과 원시 공급자 오류는 브라우저나 공지 미리보기에 절대 들어가지 않습니다.
+- 길드 설정, 명단 변경, 지원 결정에는 새로 확인된 연동 캐릭터의 리더 권한이 필요합니다. 검토 임대, 세대 확인, 멱등성이 동시 결정과 재지원을 보호하며, 비공개 대화는 의도한 참가자에게만 제한됩니다.
+- 채팅 기록, 전송, SSE 엔드포인트는 각각 세션과 설정된 대상을 요구합니다. 전송은 동일 출처 확인, 텍스트 길이 제한, 멤버별 및 대상별 속도 제한을 적용하며, 채팅 내용은 텍스트로 렌더링합니다.
+- RabbitMQ 인증서 체인과 호스트 이름 확인은 계속 켜져 있습니다. 인라인 PEM이 파일 경로보다 우선하며, 잘못된 인증서, 불완전한 클라이언트 식별, 호환되지 않는 키는 인증서 내용, 개인 키, 비밀번호, 자격 증명이 있는 연결 URL을 기록하지 않고 안전하게 실패합니다.
+- 아바타 다운로드는 리디렉션 없는 고정 HTTPS Discord 엔드포인트를 사용하며, 세션 자격 증명 전달 없음, 5초 시간 제한, 엄격한 PNG 확인, 제한된 이미지 크기를 적용합니다. 인증된 캐시 미스는 멤버별 및 배포 전체 제한이 있고, 동시 다운로드는 상한이 있습니다.
+- 브라우저 Content Security Policy는 더 이상 Discord CDN을 이미지 출처로 허용하지 않습니다. 프로필 이미지 응답은 private, no-store이며 `nosniff`로 보호하고 동일 출처에서만 사용할 수 있습니다.
+- 보안 감사 이벤트는 민감 정보를 가리고 크기를 제한하며, 세션 인덱스는 원시 세션 토큰을 노출하지 않고 폐기를 지원합니다. 워크플로 권한, 액션 고정, 릴리스 소스 확인이 특권 자동화를 신뢰할 수 있는 릴리스 경로로 제한합니다.
+- 카지노 경로는 세션에서 지갑 소유권을 도출하고 공개되지 않은 게임 상태를 서버에 보관합니다. 불확실한 통화 조정은 자동 반복하지 않으며, 불확실한 송금은 격리합니다.
+- `DUNE_API_URL`이 공개 호스트에서 일반 HTTP를 사용하면 Console API 키가 암호화 없이 전송되므로 시작 시 경고합니다. 포커 Activity 로그인은 주소별뿐 아니라 Activity별로 제한해 Discord 프록시 뒤의 플레이어가 작은 예산 하나를 나눠 쓰지 않습니다. 2026-11-26 출시 감사는 `docs/security/audit-2026-11-26.md`에 있습니다.
+
+### Privacy
+
+- Marketplace 소유권은 계정 ID를 목록의 소유자 키로 노출하지 않고 불투명한 게시자 키를 사용합니다.
+- 이메일 주소는 서버에 남으며 브라우저로 전송되지 않습니다.
+- 프로필 사진을 로드할 때 더 이상 멤버의 브라우저가 Discord CDN에 직접 연결하지 않습니다. 대시보드 서버가 없는 이미지를 캐시용으로 한 번 다운로드하고, 보관되는 동안 이후 요청은 Redis에서 제공합니다.
+- 대기, 실패, 불확실한 대시보드 채팅 데이터는 공유 기록과 SSE에서 제외합니다. 최종 실패는 발신자의 열린 대화에만 남으며, 안내를 닫아도 삭제나 재시도 요청을 보내지 않습니다. 멱등성과 조정을 위한 제한된 내부 기록은 남습니다.
+- 채팅 운영 로그, 상태 확인, 지표에는 메시지 본문과 브로커 자격 증명이 없습니다. 인라인 TLS 개인 키는 임시 인증서 파일에 절대 쓰지 않습니다.
+- 커뮤니티 이벤트 초안은 멤버 페이지와 읽기 API에서 제외됩니다. Discord 봇 토큰은 서버 측에 남습니다.
+
+### Removed
+
+- 대시보드는 더 이상 변경 내역을 Discord에 게시하지 않습니다. Arrakis Control 봇이 유일한 변경 내역 게시자이며 `/api/v2/changelog`를 읽습니다. `CHANGELOG_CHANNEL_ID`와 `CHANGELOG_AUTO_ANNOUNCE`는 제거되었습니다. 커뮤니티 이벤트 공지는 그대로입니다.
+- Overland 지도 페이지, 탐색 항목, 이미지: Console이 해당 지도의 관심 지점이나 실시간 위치를 보고하지 않습니다.
+- 관리자 작업 공간, 관리자 API, 관련 설정, 수동 조정 인터페이스. 범위가 제한된 서버 측 워커가 복구를 처리하고 불확실한 결과를 격리합니다.
+- 도구별 프로젝트 가이드와 그 검증. 공유 코딩 에이전트 지침은 `AGENTS.md`에 있습니다.
+- More 탐색 메뉴, 도구별 에이전트 규칙 폴더(Cursor, Windsurf, Cline, Roo, Continue, Codex, Copilot), Codex, Kimi, Gemini 동반 파일, 폐기된 `CONSOLE_*`, `ADMIN_CONSOLE_API_KEY`, `ADAPTER_TOKEN` 변수.
+
+- 루트의 Docker 빌드, Compose, 무시 파일, 컨테이너 엔트리포인트 스크립트, 사용자 지정 애플리케이션 이미지. 릴리스는 표준 Pterodactyl Node.js 런타임을 사용하며, 선택적 채팅은 추가 프로세스 관리자 없이 기존 Node.js 런처로 시작합니다.
+- 상단 바 아래에 있던 두 번째 탐색 줄.
+- 계절 달력 테마와 Announcify 공지 위젯.
+- 표준 페이지 메타데이터로 대체된 Discord 링크 미리보기 카드 모듈.
+- `?view=` 전환기가 있던 단일 페이지 포털은 각자 주소를 가진 별도 페이지로 대체되었습니다.
+- 공개 채팅 화면에서 브로커의 기술적 이름과 라우팅 키를 제거했으며, 실패한 전송은 더 이상 공유 대화 항목으로 남거나 자동 재전송 작업을 제공하지 않습니다.
+- 변경 내역 웹후크 전달과 URL 설정은 공유 Discord 봇 토큰과 설정된 채널 ID로 대체되었습니다. 기존 웹후크 소유 게시물은 봇이 가져가거나 수정하지 않습니다.
+- 카지노 데모 크레딧과 충전 흐름이 제거되었습니다. Exchange는 실제 Solaris와 명시적인 서버 측 활성화 게이트를 사용합니다.
+
+### Upgrade Notes
+
+- `MODERATOR_DISCORD_ROLE_IDS`는 관리자 사건 작업 공간에만, `EVENT_REVIEWER_DISCORD_ROLE_IDS`는 이벤트 제출 검토 및 심사에 별도로 설정하세요. 각각 현재 Discord 길드 역할 확인이 필요하며 다른 권한은 주지 않습니다.
+- 백업 상태를 볼 수 있는 별도 Discord 역할에 `BACKUP_VIEWER_DISCORD_ROLE_IDS`를 설정하고 Console 키에 `backups:read` 범위를 부여하세요. 설정된 Discord 봇은 길드 멤버를 읽을 수 있어야 합니다.
+- `AUTH_SECRET`을 32자 이상의 무작위 문자로 설정하세요. 프로덕션에서는 필수입니다.
+- Discord 개발자 포털에서 OAuth2 리디렉션 URI를 `<APP_URL>/api/auth/callback/discord`로 변경하세요.
+- 대시보드를 중지한 상태에서 `npm run redis:rekey`로 모의 실행하고 `npm run redis:rekey -- --apply`로 기존 Redis 키 이름을 바꾼 뒤 버전 2를 시작하세요. 데이터를 클러스터로 옮기는 것은 그 후에만 하세요.
+- 업그레이드 후 모두 한 번 다시 로그인해야 합니다.
+- Discord 공지를 켜려면 서버 전용 `DISCORD_BOT_TOKEN`, `CHANGELOG_CHANNEL_ID`, `COMMUNITY_EVENTS_CHANNEL_ID`를 설정하세요. 기존 메인 봇을 재사용할 수 있으며 추가 봇 프로세스나 Gateway 세션은 필요 없습니다. 쓰지 않는 `CHANGELOG_WEBHOOK_URL` 설정은 제거하세요. 선택적으로 `CHANGELOG_AUTO_ANNOUNCE=true`를 설정할 수 있으며, 첫 실행은 이전 릴리스를 다시 보내지 않고 현재 릴리스를 기준선으로 기록합니다.
+- 설정한 텍스트 또는 공지 채널에서 봇에 View Channel, Send Messages, Read Message History 권한을 주세요. 두 채널 모두 `DISCORD_GUILD_ID`에 속해야 하며 공개 HTTPS `APP_URL`이 공지 링크를 제공합니다. 토큰은 Git과 로그에 남기지 말고 Pterodactyl egg를 쓸 때는 숨김 시크릿 설정으로 입력하세요.
+- 이제 모든 안정 릴리스는 GitHub Release에 바로 쓸 수 있는 Pterodactyl egg(`egg-arrakis-control-dashboard.json`)를 첨부합니다. egg는 최신 릴리스를 다운로드해 `/home/container`에서 빌드하며, 호스트가 `SERVER_PORT`를 제공합니다.
+- Node.js 22 이상을 사용하세요. `npm run build`로 빌드하고 `npm start`로 시작합니다. `npm run dev`는 개발 런처를 유지합니다. Docker는 필요 없습니다.
+- 게시된 마켓 목록을 유지하기 전에 `OWNER_KEY_SECRET`을 안정적으로, 다른 자격 증명과 분리해 두세요. 기존 소유자 키를 바꾸기 전에 `npm run marketplace:rekey`와 마이그레이션 가이드를 검토하세요. 레거시 키는 마이그레이션할 때까지 계속 허용됩니다.
+- Live Chat을 켜려면 `CHAT_ENABLED=true`, `RABBITMQ_URL`, `CHAT_BRIDGE_FUNCOM_ID`, 대소문자를 정확히 맞춘 맵 키의 `CHAT_SERVERS`를 설정하세요. 런처가 워커를 자동으로 시작합니다. `npm run chat:bridge`는 단독 진단 명령이며 감독 중인 워커와 함께 실행하면 안 됩니다.
+- 채팅 브로커 계정에는 기존 `chat.map` 익스체인지와 브로커가 생성한 `amq.gen-*` 큐, 바인딩, 게시 권한이 필요합니다. `CHAT_BRIDGE_QUEUE`는 호환성을 위해서만 남아 있으며 무시됩니다. 이름 있는 대시보드 데드 레터 리소스를 만들 필요는 없습니다.
+- RabbitMQ TLS는 인라인 `RABBITMQ_TLS_CA`, 선택적 쌍 `RABBITMQ_TLS_CERT`와 `RABBITMQ_TLS_KEY` 또는 그 `_PATH` 대안과 함께 `amqps://`를 사용하세요. `RABBITMQ_CA_FILE`은 레거시 CA 파일 대체 수단으로 남아 있습니다. 발급 CA 또는 명시적으로 신뢰한 자체 서명 서버 인증서를 신뢰하세요. 서버 인증서는 클라이언트 식별 정보가 아닙니다. 인증서와 일치하는 호스트 이름을 사용하고 확인을 켜 두세요.
+- Discord 출처 표시를 켜려면 `CHAT_DISCORD_BOT_FUNCOM_ID`를 신뢰하는 중계 봇의 정확한 Funcom ID로만 설정하세요. `#`가 포함된 환경 값은 따옴표로 묶으세요. 기존 아바타 캐시는 Redis가 자동 제공하며, 이미지 디렉터리나 새 아바타 환경 설정은 필요 없습니다.
+- 기존 Redis 채팅 기록은 보관되는 동안 대시보드 재시작 후에도 남지만, 전용 RabbitMQ 수신 큐는 오프라인 백로그를 모으지 않습니다. 대시보드 소비자가 연결되지 않은 동안 보낸 메시지는 이전에 저장되지 않았다면 Redis에서 복구할 수 없습니다. 게시자 확인은 게임 내 전달의 증거가 아닙니다.
+- 커뮤니티 이벤트는 Redis 저장소당 첫 대회를 한 번 초기화하며 재시작 후에도 편집 내용을 유지합니다. 게시된 이벤트는 시작 시와 저장 후 Discord 자동 공지 대상으로 검토되므로, 프로덕션에서 이 동작을 켜기 전에 봇과 채널을 설정하세요.
+- 배포에 대한 송금 및 조정 절차를 독립적으로 확인하기 전까지 `CASINO_SOLARIS_ENABLED=false`를 유지하세요. 실제 베팅을 켜기 전에 `CASINO_MAX_WAGER`와 `CASINO_MAX_PAYOUT`을 검토하세요. 데모 머니 대체 수단은 없습니다.
+- 이 노트는 구현된 코드를 설명하며, 모든 연동이 프로덕션에서 검증되었다는 주장이 아닙니다. 실제 게임 전달, 일회용 단독/Cluster Redis 스크립트, Discord 채널 권한, 실제 Solaris 송금은 각각의 인프라 확인이 필요합니다. 남은 제한 사항은 `docs/`의 기능 및 진행 가이드를 참고하세요.

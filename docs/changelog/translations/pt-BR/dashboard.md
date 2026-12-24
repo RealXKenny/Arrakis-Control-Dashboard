@@ -2,108 +2,126 @@
 
 <!-- Tradução de docs/changelog/dashboard.md. Mesmas seções e mesmo número de itens do original; caso contrário, a tradução não é usada. -->
 
+## [3.0.4] - 2026-12-23
+
+### Fixes
+
+- **Notas de versão em alemão**: as notas da 3.0.3 agora estão escritas em alemão. Antes mostravam o texto em inglês.
+- **Visão geral da economia**: espaço entre os números e as duas tabelas abaixo deles.
+- **Trenó do Papai Noel**: redesenhado com o Papai Noel, um saco de presentes e três renas galopando.
+- **Gráficos**: passe o mouse, toque ou use as setas do teclado para escolher um ponto e ler seu valor.
+- **Neve**: os flocos agora parecem flocos de verdade, com seis braços.
+- **Páginas de transmissões**: todas as transmissões de Dune: Awakening podem ser vistas, 12 por página.
+- **Transmissões da comunidade**: um canal da lista só aparece enquanto joga Dune: Awakening.
+- **Logotipos de guilda**: quando um logotipo não carrega, as iniciais da guilda agora aparecem também no Safari.
+- **Árvores de Natal**: agora ficam no canto superior direito em vez de cobrir mensagens embaixo.
+- **Notificações pop-up**: os novos avisos da caixa de entrada deslizam pela lateral, com um link para ela.
+- **Avisos de territórios de guilda**: o console agora diz por que os territórios não estão prontos, no máximo a cada dez minutos, e fica em silêncio enquanto a primeira leitura é preparada.
+- **Termos e privacidade**: atualizados para as avaliações do chatbot, perguntas no chat do jogo, transmissões da Twitch, arquivos de anúncios e notificações pop-up.
+- **Neve acumulada**: a neve na parte de baixo agora parece montes de verdade, com cristas irregulares, sombras e brilhos.
+
 ## [3.0.3] - 2026-12-23
 
 ### New Features
 
-- **Bounties on Discord**: the bot can keep a live board of active bounties, naming the target, the reward and who posted each one. The website still names posters only to themselves and staff.
+- **Recompensas no Discord**: o bot pode manter um quadro ao vivo de recompensas ativas, com o alvo, o prêmio e quem publicou cada uma. O site continua mostrando os autores apenas para eles mesmos e para a equipe.
 
 ### Improvements
 
-- **Quieter logs**: successful calls from the Discord bot and routine chat message counts are no longer printed at the default log level. Warnings, errors and chat outages still are.
-- **Live map sidebar**: it scrolls now, so the layer toggles stay reachable.
-- **Status history**: the daily server restart no longer colours a day as degraded or down, including days already recorded.
-- **Graphs**: the staff dashboards and the bot's last 24 hours use the same smooth chart as the portal.
-- **Casino**: the tables use the same cards and rounded corners as the rest of the site.
-- **Spacing and figures**: the season showcase no longer touches the cards below it, and service uptime on the admin dashboard reads 100% instead of 1.00%.
+- **Logs mais silenciosos**: chamadas bem-sucedidas do bot do Discord e contagens rotineiras de mensagens de chat não são mais impressas no nível de log padrão. Avisos, erros e quedas do chat continuam sendo.
+- **Barra lateral do mapa ao vivo**: agora ela rola, para que os botões de camadas continuem acessíveis.
+- **Histórico de status**: a reinicialização diária do servidor não marca mais um dia como degradado ou fora do ar, inclusive dias já registrados.
+- **Gráficos**: os painéis da equipe e as últimas 24 horas do bot usam o mesmo gráfico suave do portal.
+- **Cassino**: as mesas usam os mesmos cartões e cantos arredondados do restante do site.
+- **Espaçamento e números**: a vitrine da temporada não encosta mais nos cartões abaixo dela, e o tempo de atividade do serviço no painel de administração mostra 100% em vez de 1.00%.
 
 ### Fixes
 
-- **Status page**: outages of five minutes or less are no longer counted against uptime or listed, since they are often one slow check. This covers days already recorded too.
-- **Layout**: space between the Plan and Compare buttons on the market, a footer that no longer presses against its edge on desktop, and an audit log that no longer scrolls sideways on phones.
-- **Pterodactyl egg**: updates now refresh the panel's egg when its description has no release number or an older one.
-- **Streaming now**: stream cards with a preview picture, title, channel description, viewers and time live, plus other Dune: Awakening streamers.
-- **Countdown**: the Christmas countdown is now a flip clock.
-- **Announcements**: attach up to 4 pictures, GIFs or videos (50 MB each), posted with the announcement. Needs bot 3.0.3.
-- **Announcements form**: the Channel and Ping a role boxes no longer overlap.
-- **Base backup converter**: what it learns from your bases is now kept. It was reading its saved library wrongly, so it stayed at the 61 placeables and 57 building pieces it shipped with. It relearns every base after the update.
-- The Discord invite link was replaced with the current one.
-- The translated release notes now include bot 3.0.2.
+- **Página de status**: quedas de cinco minutos ou menos não contam mais contra o tempo de atividade nem são listadas, já que muitas vezes são apenas uma verificação lenta. Vale também para dias já registrados.
+- **Layout**: espaço entre os botões Plan e Compare no mercado, um rodapé que não fica mais colado na borda no computador e um registro de auditoria que não rola mais para os lados em celulares.
+- **Egg do Pterodactyl**: as atualizações agora renovam o egg do painel do Pterodactyl quando a descrição dele não tem número de versão ou tem um antigo.
+- **Ao vivo agora**: cartões de transmissão com imagem de prévia, título, descrição do canal, espectadores e tempo no ar, além de outros streamers de Dune: Awakening.
+- **Contagem regressiva**: a contagem regressiva de Natal agora é um relógio de placas.
+- **Anúncios**: anexe até 4 imagens, GIFs ou vídeos (50 MB cada), publicados junto com o anúncio. Requer o bot 3.0.3.
+- **Formulário de anúncios**: as caixas Canal e Mencionar um cargo não se sobrepõem mais.
+- **Conversor de backups de base**: o que ele aprende com as suas bases agora é mantido. Ele lia a biblioteca salva de forma errada, então ficava nos 61 objetos posicionáveis e 57 peças de construção com que veio. Ele reaprende todas as bases após a atualização.
+- O link de convite do Discord foi substituído pelo atual.
+- As notas de versão traduzidas agora incluem o bot 3.0.2.
 
 ## [3.0.2] - 2026-12-22
 
 ### New Features
 
-- **A clearer roadmap**: progress by status at a glance, grouping by quarter, status or app, simpler filters and a detail panel for every item with its description and linked items.
-- **Every roadmap item explained**: all items now have a description and a stable eight-character ID. Votes and follows carry over, and work shipped in 3.0.1 shows as Released.
-- **Christmas countdown**: from December 1 a banner counts down to midnight Eastern Time on December 25. It can be made smaller and links to the advent calendar.
-- **A Christmas Day surprise**: on December 25 the banner offers a gift to unwrap, with a thank-you message and a keepsake card. It gives no in-game reward.
-- **Santa takes new routes**: the sleigh now appears on phones too, comes in from different places on different paths, flies above everything without blocking clicks, and sometimes has an elf peeking out.
-- **Lights that flicker one by one**: every light on the corner pines now flickers on its own.
-- **Guild checklists**: the guild leader makes shared lists, and any member can tick items off.
-- **Tickets on the dashboard**: staff read and answer support tickets under Moderation → Tickets, claim, release, close and reopen them, and see new messages without refreshing. Closed transcripts now look like a Discord conversation.
-- **Failing-request alerts**: the owner gets a direct message and the status board shows a warning when the share of failing requests rises.
-- **Snooze a kind of DM**: hold one kind of bot DM back for a week from `/notify`.
-- **Group alerts**: the inbox can group related alerts by category.
-- **Guild export**: download your guild's roster and records as a JSON file from My Guild.
-- **Jobs board**: post contracts and crafting orders, or take one on, from the new Jobs page or `/job` in Discord.
-- **Weekly owner report**: owners get a Monday message about the dashboard's health and resource use.
-- **Records and anniversaries**: the hall of fame shows weekly records, and each anniversary is marked.
-- **Announcements and community awards**: a news board, and member voting for end-of-year awards.
-- **Spotlight, rivalries and practice cases**: highlight members, score friendly rivalries, and train new moderators on made-up reports.
-- **Case evidence**: moderators can add evidence to an open case.
-- **Guild dues and activity**: record who paid this month, and see operation sign-ups per member.
-- **Builds, loans, tournaments and clips**: four new community pages, shared with Discord.
-- **Game achievements**: the bot can show a member their dungeon runs and specialization levels.
-- **Your week**: one page with what you finished and what is coming up.
-- **Guild roster posts**: the bot can keep each guild’s member list posted in a Discord channel.
-- **Resource report**: the bot can record its memory, processor and disk use to plan hosting.
-- **Season recap**: your level, points and rewards once a season ends.
-- **`/unwrapped`**: the bot can show a member their own year.
-- **Streaming now**: see which community members are live on Twitch.
-- **Base ratings**: members rate shared bases from one to five stars.
-- **Event gallery**: approved event pictures in one place.
-- **Base upkeep**: guild officers see which member bases are running low on power.
-- **Task reminders**: opt in on the Tasks page to get due tasks and your goal progress as Discord messages.
-- **Season ranking on the races**: each month's weekly top tens add up to a season table.
-- **Your money records**: Personal data can now download your bank and casino records.
-- **Translation coverage**: `npm run translations:coverage` lists page text that no language can translate yet.
-- **Unread badge**: the installed app's icon shows that you have unread notifications.
-- **New Year countdown**: from December 26 a countdown to midnight New York time sits under the top bar.
-- **Savings goal**: set your own Solari goal on the Bank page and follow the progress.
-- **What changed**: the Changelog page names the releases that came out since your last visit.
-- **Players in town**: the Service status page shows how many players are in Arrakeen and Harko Village.
-- **Journey progress**: the Journey tab shows how much of the story, contracts, codex and tutorials you have done.
-- **PvP hot spots and explorers**: see where players fight most and who has discovered the most, when a read-only game database login is set.
-- **Spice spawn estimate**: the spice panel shows about how often new Deep Desert fields have appeared, marked as an estimate.
-- **Demo Mode**: `npm run demo` opens the dashboard with sample data, cut off from every real service.
-- **Suggested goals**: the Achievements page shows the milestones you are closest to.
-- **Your race records**: the Achievements page shows your best score, best place and weeks placed.
-- **Casino statistics**: rounds, wins, amount staked and biggest win, per game, on the casino history page.
-- **Solari price index**: the Market page charts how prices move as a whole.
-- **Most wanted items**: the Market page shows which items the most members are watching.
-- **Achievement badges** can be added to your player card.
-- **Weekly guild wars report** in Discord on Mondays. Needs bot 3.0.2.
-- **Export and import the bot's settings** on the Bot page.
-- **Quicker on phones**: Market and Bank shortcuts for the installed app and larger map controls on touch screens.
-- **New guides**: setting up a new community, an owner guide and a generated list of API routes.
+- **Um roadmap mais claro**: progresso por status em um relance, agrupamento por trimestre, status ou app, filtros mais simples e um painel de detalhes para cada item com descrição e itens relacionados.
+- **Todos os itens do roadmap explicados**: todos os itens agora têm descrição e um ID estável de oito caracteres. Votos e seguimentos são mantidos, e o trabalho entregue na 3.0.1 aparece como Released.
+- **Contagem regressiva de Natal**: a partir de 1º de dezembro um banner faz a contagem regressiva até a meia-noite, horário do leste dos EUA, de 25 de dezembro. Ele pode ser reduzido e leva ao calendário do advento.
+- **Uma surpresa de Natal**: em 25 de dezembro o banner oferece um presente para desembrulhar, com uma mensagem de agradecimento e um cartão de lembrança. Não dá nenhuma recompensa no jogo.
+- **O Papai Noel pega novas rotas**: o trenó agora também aparece em celulares, chega de lugares diferentes por caminhos diferentes, voa acima de tudo sem bloquear cliques e às vezes tem um duende espiando.
+- **Luzes que piscam uma a uma**: cada luz nos pinheiros dos cantos agora pisca sozinha.
+- **Listas de tarefas da guilda**: o líder da guilda cria listas compartilhadas, e qualquer membro pode marcar os itens.
+- **Tickets no painel**: a equipe lê e responde tickets de suporte em Moderação → Tickets, assume, libera, fecha e reabre, e vê novas mensagens sem atualizar a página. As transcrições fechadas agora parecem uma conversa do Discord.
+- **Alertas de requisições com falha**: o dono recebe uma mensagem direta e o quadro de status mostra um aviso quando a proporção de requisições com falha aumenta.
+- **Adiar um tipo de DM**: segure um tipo de DM do bot por uma semana pelo `/notify`.
+- **Alertas agrupados**: a caixa de entrada pode agrupar alertas relacionados por categoria.
+- **Exportação da guilda**: baixe a lista de membros e os registros da sua guilda como um arquivo JSON em My Guild.
+- **Mural de trabalhos**: publique contratos e encomendas de fabricação, ou aceite um, pela nova página Trabalhos ou por `/job` no Discord.
+- **Relatório semanal do dono**: os donos recebem uma mensagem às segundas sobre a saúde do painel e o uso de recursos.
+- **Recordes e aniversários**: o hall da fama mostra recordes semanais, e cada aniversário é marcado.
+- **Anúncios e prêmios da comunidade**: um mural de notícias e votação dos membros para os prêmios de fim de ano.
+- **Destaques, rivalidades e casos de treino**: destaque membros, pontue rivalidades amistosas e treine novos moderadores com denúncias fictícias.
+- **Evidências de casos**: moderadores podem adicionar evidências a um caso aberto.
+- **Taxas e atividade da guilda**: registre quem pagou este mês e veja as inscrições em operações por membro.
+- **Builds, empréstimos, torneios e clipes**: quatro novas páginas da comunidade, compartilhadas com o Discord.
+- **Conquistas do jogo**: o bot pode mostrar a um membro suas incursões em masmorras e níveis de especialização.
+- **Sua semana**: uma página com o que você concluiu e o que está por vir.
+- **Publicações de lista de guildas**: o bot pode manter a lista de membros de cada guilda publicada em um canal do Discord.
+- **Relatório de recursos**: o bot pode registrar o uso de memória, processador e disco para planejar a hospedagem.
+- **Recapitulação da temporada**: seu nível, pontos e recompensas quando uma temporada termina.
+- **`/unwrapped`**: o bot pode mostrar a um membro o ano dele.
+- **Ao vivo agora**: veja quais membros da comunidade estão ao vivo na Twitch.
+- **Avaliações de bases**: os membros avaliam bases compartilhadas de uma a cinco estrelas.
+- **Galeria de eventos**: as imagens de eventos aprovadas em um só lugar.
+- **Manutenção de bases**: os oficiais da guilda veem quais bases dos membros estão com pouca energia.
+- **Lembretes de tarefas**: ative na página Tasks para receber como mensagens no Discord as tarefas com prazo e o progresso das suas metas.
+- **Ranking de temporada nas corridas**: os top dez semanais de cada mês somam em uma tabela de temporada.
+- **Seus registros financeiros**: Dados pessoais agora permite baixar seus registros do banco e do cassino.
+- **Cobertura de traduções**: `npm run translations:coverage` lista os textos de páginas que nenhum idioma consegue traduzir ainda.
+- **Selo de não lidas**: o ícone do app instalado mostra que você tem notificações não lidas.
+- **Contagem regressiva de Ano-Novo**: a partir de 26 de dezembro, uma contagem regressiva até a meia-noite no horário de Nova York fica abaixo da barra superior.
+- **Meta de economia**: defina sua própria meta de Solari na página Banco e acompanhe o progresso.
+- **O que mudou**: a página Changelog indica as versões lançadas desde a sua última visita.
+- **Jogadores na cidade**: a página Service status mostra quantos jogadores estão em Arrakeen e em Harko Village.
+- **Progresso da jornada**: a aba Journey mostra quanto da história, contratos, códex e tutoriais você concluiu.
+- **Pontos quentes de PvP e exploradores**: veja onde os jogadores mais lutam e quem mais descobriu, quando um login somente leitura do banco de dados do jogo está configurado.
+- **Estimativa de surgimento de especiaria**: o painel de especiaria mostra com que frequência, aproximadamente, novos campos do Deep Desert apareceram, marcado como estimativa.
+- **Modo de demonstração**: `npm run demo` abre o painel com dados de exemplo, isolado de todos os serviços reais.
+- **Metas sugeridas**: a página Conquistas mostra os marcos dos quais você está mais perto.
+- **Seus recordes nas corridas**: a página Conquistas mostra sua melhor pontuação, melhor colocação e semanas classificado.
+- **Estatísticas do cassino**: rodadas, vitórias, valor apostado e maior ganho, por jogo, na página de histórico do cassino.
+- **Índice de preços em Solari**: a página Mercado mostra em gráfico como os preços se movem como um todo.
+- **Itens mais procurados**: a página Mercado mostra quais itens mais membros estão observando.
+- **Selos de conquistas** podem ser adicionados ao seu cartão de jogador.
+- **Relatório semanal de guerras de guildas** no Discord às segundas. Requer o bot 3.0.2.
+- **Exporte e importe as configurações do bot** na página Bot.
+- **Mais rápido em celulares**: atalhos de Mercado e Banco no app instalado e controles de mapa maiores em telas de toque.
+- **Novos guias**: como montar uma nova comunidade, um guia do dono e uma lista gerada das rotas da API.
 
 ## [3.0.1] - 2026-12-21
 
 ### Novos recursos
 
-- **Unwrapped as a video**: your year plays as a video in your own browser, with your time played, vehicles, bank months, records and player type.
-- **Unwrapped sound and sharing**: a soundtrack you can switch off, and a share link you can stop at any time.
-- **Christmas scenery**: the lit trees stand in front of the page with the snow in front of them, and the Santa hat sits on the logo.
-- Easier to read cards: Portal and base cards no longer cut text off, the journey card shows progress bars and the season showcase is compact.
-- Fixed season rewards failing with "Discord adapter request failed": the claim now sends your Discord roles to the game server.
-- Unwrapped is a story now: unwrap a sealed card, then cards play on their own with a pause button and tap to move, with new playtime, standing and summary cards.
-- Processed Ice, builder and playtime leaderboards show the top ten as bars, and the bank page charts Solaris moved in the last 14 days.
-- The floating Ko-fi button is gone (the top bar button replaces it), Plan and Compare are no longer cut off on the phone market, and the calendar works in New York days.
-- The roadmap is now kept in a data file in the dashboard instead of GitHub issues.
-- The desktop top bar is now a solid bar across the page that stays at the top while you scroll.
-- Christmas: the snow that builds up along the bottom of the screen now lies in front of the cards.
-- All times on the site are now New York time (ET), including daily economy, price and uptime totals, audit date filters and repeating events.
+- **Unwrapped em vídeo**: o seu ano é reproduzido como vídeo no seu próprio navegador, com tempo de jogo, veículos, meses no banco, recordes e tipo de jogador.
+- **Som e compartilhamento do Unwrapped**: uma trilha sonora que você pode desligar e um link de compartilhamento que você pode encerrar a qualquer momento.
+- **Cenário de Natal**: as árvores iluminadas ficam à frente da página com a neve à frente delas, e o gorro do Papai Noel fica sobre o logo.
+- Cartões mais fáceis de ler: os cartões do portal e das bases não cortam mais texto, o cartão de jornada mostra barras de progresso e a vitrine da temporada está compacta.
+- Corrigido o erro "Discord adapter request failed" nas recompensas de temporada: o resgate agora envia seus cargos do Discord ao servidor do jogo.
+- O Unwrapped agora é uma história: abra um cartão lacrado e os cartões passam sozinhos, com botão de pausa e toque para avançar, com novos cartões de tempo de jogo, reputação e resumo.
+- As classificações de Processed Ice, construtores e tempo de jogo mostram o top dez em barras, e a página do banco mostra em gráfico os Solaris movimentados nos últimos 14 dias.
+- O botão flutuante do Ko-fi foi removido (o botão da barra superior o substitui), Plan e Compare não são mais cortados no mercado em celulares, e o calendário funciona com os dias de Nova York.
+- O roadmap agora é mantido em um arquivo de dados no painel em vez de issues do GitHub.
+- A barra superior no computador agora é uma barra sólida ao longo da página que fica no topo enquanto você rola.
+- Natal: a neve que se acumula na parte de baixo da tela agora fica à frente dos cartões.
+- Todos os horários do site agora seguem o fuso de Nova York (ET), incluindo totais diários de economia, preços e tempo de atividade, filtros de data da auditoria e eventos recorrentes.
 - **Histórico do banco no Discord**: `/bank history` lista seus depósitos e retiradas anteriores, dez por página. Requer o bot 3.0.1.
 - **Suas recompensas no Discord**: `/bounty mine` mostra as recompensas que você publicou e como cada uma terminou. Requer o bot 3.0.1.
 - **Duelos no Discord**: `/duel` decide um cara ou coroa ou um lance de dados entre dois membros com apostas iguais do banco de jogador, sem taxa. Requer o bot 3.0.1, o banco e o jogo com Solaris.
@@ -112,7 +130,7 @@
 
 ### Correções
 
-- **Pterodactyl egg updates**: the panel egg now updates to the installed release after an automatic update, like the bot's. Restart the server once after updating to 3.0.1.
+- **Atualizações do egg do Pterodactyl**: o egg do painel do Pterodactyl agora se atualiza para a versão instalada após uma atualização automática, como o do bot. Reinicie o servidor uma vez depois de atualizar para a 3.0.1.
 - **Notas traduzidas da 3.0.0 citam a versão certa do bot**: pediam uma versão nunca publicada; agora dizem bot 3.0.0.
 - **Resgatar recompensa explica um servidor do jogo sem resposta**: em vez de "Internal server error", espera mais e diz que nada foi enviado.
 - **Página da temporada precisa**: o contador bate com o que há para resgatar, o texto está certo, as datas são legíveis e o histórico omite temporadas não iniciadas.
@@ -186,6 +204,65 @@
 ### Notas de atualização
 
 - O painel agora declara Node.js 22 ou mais recente no `package.json`, igual ao egg do Pterodactyl e à CI. O atualizador automático não instala uma versão em um Node.js mais antigo; a imagem padrão Node.js 22 do egg não é afetada.
+
+## [2.0.46] - 2026-12-15
+
+### Improvements
+
+- **Passe de temporada redesenhado como passe de batalha**: a página **Passe de temporada** agora parece uma verdadeira trilha de recompensas. Um selo de nível, uma barra de XP mais grossa e uma prévia da próxima recompensa ficam ao lado do banner da temporada. A trilha tem um trilho de progresso com um nó numerado para cada nível, preenchido até onde você está, e abre na primeira recompensa que espera por você (ou no seu nível atual), com um botão **Ir para o seu nível** para voltar ali. Os cartões de recompensa estão maiores, com estados claros de resgatada (marca verde), pronta para resgatar (dourado brilhante) e bloqueada (cadeado, arte esmaecida), e a cada dez níveis há um cartão mais largo de **Recompensa de marco**. Os capítulos de níveis (Níveis 1–10 e assim por diante) mostram quanto você avançou em cada um. **Resgatar todas as disponíveis** agora fica na própria trilha, em vez de uma barra de largura total mais abaixo, a nota de progresso automático é uma faixa fina, e uma temporada com uma única categoria de objetivos a mostra como um cartão largo em vez de um bloco solitário em uma linha vazia. As páginas de temporada mantêm o visual escuro em todos os temas.
+
+### Fixes
+
+- **Resgatar tudo não fica mais dizendo que há recompensas prontas**: depois que **Resgatar todas as disponíveis** entregava tudo, o passe de temporada ainda podia dizer "1 recompensa pronta para resgatar". A página abre na lista de temporadas, que deixava de fora o estado de entrega de cada recompensa, então toda recompensa desbloqueada com itens no jogo contava como não resgatada para sempre. A lista agora o inclui, então a contagem cai assim que as recompensas são entregues, e um cartão só mostra **Resgatada** quando a entrega no jogo é confirmada. Quando Resgatar tudo para antes do fim (por exemplo porque você ainda está conectado ao jogo ou o servidor do jogo não respondeu), agora mostra esse motivo em vez de "Claim All finished".
+
+## [2.0.45] - 2026-12-15
+
+### Fixes
+
+- **A sincronização do progresso da temporada não pausa mais por uma página de proxy**: atrás do Cloudflare ou Nginx, a sincronização automática podia parar com "The dashboard answered with a web page instead of season data (HTTP 502)". O painel fechava conexões ociosas após 5 segundos, enquanto o Cloudflare continua reutilizando-as por até 15 minutos, então uma requisição de sincronização podia cair em uma conexão que estava sendo fechada, e o Cloudflare não repete esse tipo de requisição. O painel agora mantém conexões ociosas abertas por mais tempo do que o Cloudflare e o Nginx as reutilizam, e a página da temporada tenta de novo uma sincronização com falha uma vez após 3 segundos antes de mostrar uma mensagem de pausa.
+- **A sincronização do progresso da temporada funciona para personagens veteranos**: a sincronização guardava todos os nós de jornada que um personagem já tinha visto, então um personagem com milhares de entradas concluídas de códex, contratos ou história estourava o limite de tamanho do registro de acompanhamento, e toda sincronização falhava. Agora só são guardados os nós que ainda podem contar (os recém-concluídos e os não concluídos). Um grupo de jornada que o jogo não informa, ou um nó que o painel não consegue ler, é ignorado em vez de fazer toda a sincronização falhar.
+- **Erros de temporada mostram o motivo real**: problemas nos dados do jogo eram respondidos com HTTP 502, que o Cloudflare substitui por sua própria página de erro, então a página da temporada só podia dizer que recebeu "a web page instead of season data". Eles agora usam status que o Cloudflare deixa passar (422 e 424), então o motivo real aparece, e a página continua tentando no ritmo normal.
+- **Motivo claro quando a atualização do egg não consegue entrar no Pterodactyl**: a atualização automática do egg pela área de administração do painel do Pterodactyl registrava "the panel refused the admin sign-in (500); check the admin user and password" fosse qual fosse o problema. Um 500 é uma falha do painel do Pterodactyl, não uma senha errada: o Pterodactyl 1.x responde assim quando o reCAPTCHA está ativado, o que é o padrão. O atualizador agora lê a página de login e, quando o reCAPTCHA está ativado, para antes de enviar a senha e orienta desativá-lo em **Admin → Settings → Advanced**. Outras falhas são nomeadas pelo que são: usuário ou senha errados, sessão recusada, limite de taxa ou um erro de servidor do painel do Pterodactyl (com o tipo de erro dele), que não diz nada sobre a senha.
+
+## [2.0.44] - 2026-12-15
+
+### Improvements
+
+- **Barras de progresso arredondadas**: todas as barras de progresso do painel agora têm pontas totalmente arredondadas, tanto na barra quanto no preenchimento. Isso inclui as barras de Sobrevivência na página Personagem (Saúde, Hidratação, Vício em especiaria, Exaustão por calor e Frio), o progresso das conquistas, as fases da tempestade de Coriolis, as barras de nível e objetivos da temporada, as peças de construção na página de uma base e a barra de história no Unwrapped. Uma barra com leitura acima do máximo, como Saúde 260 / 205, continua parando no máximo, e os números são mostrados como o jogo os informa.
+- **Controles arredondados no mapa ao vivo**: os botões, controles de zoom, painel lateral, legenda, caixa de busca, detalhes de marcadores e sobreposições do mapa ao vivo agora têm os mesmos cantos suaves do restante do painel. A visualização do mapa em tela cheia continua de ponta a ponta.
+- **Formas de carregamento em vez de texto**: as abas da guilda (mural, frota, projetos, enquetes, candidaturas, disponibilidade, operações, modelos, pedidos de recursos, integração, diretório de bases e campanha do Landsraad), o banco da guilda, as configurações do cartão de jogador e as páginas de administração e do dono agora mostram cartões provisórios enquanto carregam, em vez de uma única linha "Loading…", então a página mantém o formato. Leitores de tela continuam ouvindo a mesma mensagem de carregamento. As telas de carregamento do chat ao vivo, das bases e do mercado usam o mesmo efeito de brilho.
+- **Sem espaço vazio nas grades de estatísticas**: quando a página Personagem ou a de uma base tem um número ímpar de estatísticas, a última agora ocupa a linha inteira em vez de deixar uma célula cinza vazia.
+- **Pequenas correções nos cantos**: a linha de destaque nos cartões de jogador agora fica dentro dos cantos arredondados, e as células e a legenda do mapa de calor de atividade usam cantos mais suaves.
+- **Profundidade mais suave em cartões, botões e menus**: cartões e painéis ganham uma sombra em camadas com uma leve borda superior iluminada, botões e abas ficam ligeiramente elevados, menus e formulários pop-up flutuam um degrau acima, e barras de progresso e campos de texto parecem levemente afundados. As sombras pegam o tom do seu tema, então temas claros recebem sombras quentes e suaves em vez de cinzentas. O rodapé do site agora também segue o tema, para que o logo e os links continuem legíveis em temas claros.
+- **Documentação atualizada**: todas as capturas de tela da galeria da documentação e do README foram refeitas a partir desta versão, com novas imagens das páginas do banco e das conquistas, e as páginas do hall da fama, dos cartões públicos de jogador e da configuração do servidor agora têm suas próprias páginas de documentação.
+- **Itens concluídos do roadmap aparecem como lançados**: um item fechado como concluído no GitHub agora sempre aparece como **Released** na página do roadmap, mesmo que o antigo rótulo **Planned** ou **Testing** tenha ficado nele.
+- **Registro da entrada em operação do banco de jogador**: a lista de verificação do banco agora registra quando ele abriu no servidor ao vivo e continua como lista de verificação para qualquer servidor novo.
+
+## [2.0.43] - 2026-12-14
+
+### New Features
+
+- **Edite as regras da comunidade no painel**: os administradores ganham uma nova página **Livro de regras** em Admin. Ela reúne a introdução, cada seção e regra numerada, as etapas de aplicação, as infrações que levam direto ao banimento permanente e as palavras finais, e começa com as regras que o bot do Discord publica hoje. Ao salvar, mostra o que muda em termos de números de regra (como **Regra 3.2 alterada** ou **Regra 8.6 adicionada**), pede confirmação antes que qualquer regra receba um número novo, exige a verificação extra de admin e é registrada no log de auditoria. O bot do Discord reconstrói sua publicação de regras a cada versão salva, geralmente em até 15 segundos. Requer o bot do Discord 2.0.32.
+- **Histórico do livro de regras**: cada salvamento guarda uma versão com quem salvou, quando e quais regras mudaram. As 30 mais novas são listadas na página, e qualquer uma delas pode ser carregada de volta no editor.
+- **Avisos de mudança de regras**: marque **Post a change notice in the Discord rules channel** e escreva o que os membros devem saber. O bot publica o aviso uma vez abaixo das regras, com os números das regras alteradas, e remove o aviso anterior.
+- **Botões de link nos anúncios do bot**: a aba **Anúncios** da página **Discord bot** tem uma nova seção **Botões de link**. Adicione até cinco botões, cada um com seu texto e um link `https://`, e o bot os publica como botões clicáveis em uma fileira abaixo do anúncio, então uma publicação não precisa mais de um link cru colado no texto. Anúncios sem botões continuam como antes. Requer o bot do Discord 2.0.32; um bot mais antigo publica o anúncio sem os botões.
+- **Botão Traduzir nos anúncios do bot**: os anúncios enviados pela aba **Anúncios** agora terminam com um botão **Traduzir**. Qualquer membro que o clique recebe uma cópia privada do anúncio no idioma do próprio Discord, traduzida pelo modelo de IA do bot do Discord, e cada idioma é traduzido uma única vez, não importa quantos membros cliquem. Desmarque **Adicionar um botão Traduzir** no formulário para deixá-lo de fora. Seu rótulo ocupa 33 dos 3.500 caracteres da mensagem enquanto está ativado. Requer o bot do Discord 2.0.32.
+
+### Improvements
+
+- **O contrato da API do bot é verificado em todo pull request**: um novo workflow Bot API Contract executa o teste de contrato da API do bot feito pelo painel e o teste de contrato do próprio bot do Discord contra os exemplos compartilhados em `tests/fixtures/bot-api/` em todo pull request e em pushes para `main`. O bot é testado na sua branch `main`, ou no head de um pull request aberto do bot que traga os mesmos exemplos, então uma mudança na requisição ou resposta de uma rota do bot que o bot não consiga tratar agora falha no painel e no bot. Os dois testes terminam em cerca de um minuto, e a verificação fica fora do bloqueio obrigatório de merge, para que uma mudança aguardando no repositório do bot nunca bloqueie pull requests sem relação.
+
+### Upgrade Notes
+
+- Nada muda no Discord até um administrador salvar o livro de regras pela primeira vez; até lá o bot continua publicando suas regras embutidas. Um bot mais antigo também mantém suas regras embutidas. Sem novas configurações em nenhum dos lados.
+
+## [2.0.42] - 2026-12-14
+
+### New Features
+
+- **Planos do roadmap por mês**: os itens do roadmap agora podem ter um mês planejado, mostrado em cada cartão (como **jan. de 2027**). Um novo filtro **Mês previsto** mostra um mês ou um trimestre inteiro, e os itens planejados são listados em ordem de mês, para que o plano do 1º trimestre de 2027 comece por janeiro. Um mês planejado é um plano, não uma promessa.
+- **Página do roadmap redesenhada**: o roadmap agora foi feito para um ano de planos. Blocos no topo mostram cada trimestre (e o trabalho lançado antes do planejamento trimestral) com a quantidade de itens e uma barra de progresso; clique em um para abrir aquele trimestre, agrupado por mês. Cada trimestre é uma seção recolhível que mostra os primeiros itens com **Mostrar mais**, então a página não vira mais uma longa parede de cartões. Uma visualização compacta em **Lista** é o padrão, com a visualização em **Cartões** a um clique. Novos filtros de app, área e tipo se juntam ao de status (agora botões rápidos com contagens), prioridade e mês previsto, ordenação por ordem do plano, mais votados ou atualizados recentemente, e um botão **Limpar filtros**. Os filtros ficam no link da página, então **Copiar link desta visualização** compartilha exatamente o que você vê. Texto maior e com mais contraste, e um layout para celular que não espreme mais três colunas. Seguir e votar funcionam como antes.
+- **Roadmaps maiores**: o roadmap agora lê até 500 itens por repositório em vez dos 100 atualizados mais recentemente, então itens antigos não somem mais de um plano longo.
 
 ## [2.0.40] - 2026-12-14
 
@@ -426,26 +503,26 @@
 - **Área do dono**: donos têm tudo que os administradores têm, mais um painel de quem é da staff com uma pontuação de segurança, uma página **Staff** para dar ou tirar acesso de moderador e administrador do painel a um membro sem cargo no Discord, e uma página **Security** para exigir um app autenticador em toda ação da staff, colocar as ferramentas da staff em **bloqueio de emergência** (só os donos mantêm acesso até desbloquear), desconectar toda a staff concedida pelo painel e baixar o registro de auditoria.
 - **Painéis da staff**: as páginas Moderation, Administration e Owner abrem em um painel completo no visual do Console. O **painel de Moderador** mostra casos abertos, sem responsável e os mais antigos, casos novos da semana, membros restritos, anúncios ocultos, a fila de casos (mais antigos primeiro), casos abertos por tipo, um gráfico de 14 dias de casos novos e atividade da staff, e ações recentes da staff. O **painel de Admin** acrescenta os jogadores online agora com os picos de hoje e da semana e um gráfico de 24 horas, cada verificação de status dos serviços com a disponibilidade de 30 dias, mudanças recentes de status, se o bot está se reportando, logins e recusas por hora, a mistura de eventos de auditoria, memória do painel, atraso do event loop, erros externos e workers em segundo plano, Solaris em circulação com os personagens mais ricos, e quantas transferências e prêmios semanais aguardam um administrador. O **painel do Dono** acrescenta uma pontuação de segurança de 0 a 100 com uma lista do que corrigir, a lista da staff (e se cada pessoa ainda está no servidor do Discord), cargos da staff por nível, atividade da staff por dia e por pessoa, ações da staff recusadas e quais recursos opcionais estão ligados (nunca os valores). Cada painel termina com um atalho para cada ferramenta do seu nível, e a aba dele na barra lateral agora se chama **Dashboard**. Uma fonte lenta ou indisponível mostra um aviso em vez de segurar a página.
 - **Números do bot nos painéis da staff**: com o bot 2.0.24, o **painel de Moderador** mostra tickets do Discord abertos e não assumidos, tickets por dia e por categoria, o tempo mediano para fechar um, capturas do honeypot e candidaturas à staff aguardando. O **painel de Admin** mostra membros do Discord e quantos estão online, mensagens arquivadas por dia, tickets abertos, sugestões, sorteios em andamento, membros com níveis, lembretes pendentes e salas de voz privadas. O bot envia só números, a cada 5 minutos, para a nova rota da API do bot `POST /api/v1/bot/stats` (o mesmo `BOT_API_TOKEN` do seu check-in). Um painel avisa quando o bot ainda não os enviou ou parou.
-- **Game achievements**: the bot can show a member their dungeon runs and specialization levels.
-- **Your week**: one page with what you finished and what is coming up.
-- **Guild roster posts**: the bot can keep each guild’s member list posted in a Discord channel.
-- **Resource report**: the bot can record its memory, processor and disk use to plan hosting.
-- **Season recap**: your level, points and rewards once a season ends.
-- **`/unwrapped`**: the bot can show a member their own year.
-- **Streaming now**: see which community members are live on Twitch.
-- **Base ratings**: members rate shared bases from one to five stars.
-- **Event gallery**: approved event pictures in one place.
+- **Conquistas do jogo**: o bot pode mostrar a um membro suas incursões em masmorras e níveis de especialização.
+- **Sua semana**: uma página com o que você concluiu e o que está por vir.
+- **Publicações de lista de guildas**: o bot pode manter a lista de membros de cada guilda publicada em um canal do Discord.
+- **Relatório de recursos**: o bot pode registrar o uso de memória, processador e disco para planejar a hospedagem.
+- **Recapitulação da temporada**: seu nível, pontos e recompensas quando uma temporada termina.
+- **`/unwrapped`**: o bot pode mostrar a um membro o ano dele.
+- **Ao vivo agora**: veja quais membros da comunidade estão ao vivo na Twitch.
+- **Avaliações de bases**: os membros avaliam bases compartilhadas de uma a cinco estrelas.
+- **Galeria de eventos**: as imagens de eventos aprovadas em um só lugar.
 - **O cuidado das bases se verifica sozinho**: você não precisa mais abrir **Base upkeep** para mantê-lo atualizado. O painel verifica sozinho a água e o tempo de gerador das bases de cada membro logado a cada 30 minutos, mais ou menos, então a caixa de cuidados está pronta assim que você abre (aperte **Refresh readings** para uma leitura imediata), e o gráfico do histórico de água também se preenche entre as visitas. Se a água ou o tempo de gerador de uma base cair até seu nível de alerta (10% de água e 24 horas de gerador, ou seus próprios níveis em **Base plans**), o bot do Discord manda uma DM dizendo qual base precisa de água ou combustível e quando o gerador deve acabar, e mais uma se ficar crítico. Nada se repete até a base ser reabastecida. Desmarque **Send me a Discord DM when water or generator runtime gets low** na caixa de cuidados para desligar as DMs.
 - **Alertas de preço do mercado por DM no Discord**: os alertas de preço da lista de observação do **Market planner** não esperam mais você conferir os anúncios. O painel verifica a cada 10 minutos, mais ou menos, o menor preço pedido de cada item observado, e quando ele cai até seu alerta baixo ou sobe até seu alerta alto, o bot do Discord manda uma DM com o item, o preço e seu alerta. Cada cruzamento envia uma DM (o preço precisa voltar para dentro da sua faixa antes do próximo) e o tempo de espera da observação continua valendo. Desmarque **Send me a Discord DM when a watched price crosses my alert** na lista de observação para desligá-los.
-- **Game achievements**: the bot can show a member their dungeon runs and specialization levels.
-- **Your week**: one page with what you finished and what is coming up.
-- **Guild roster posts**: the bot can keep each guild’s member list posted in a Discord channel.
-- **Resource report**: the bot can record its memory, processor and disk use to plan hosting.
-- **Season recap**: your level, points and rewards once a season ends.
-- **`/unwrapped`**: the bot can show a member their own year.
-- **Streaming now**: see which community members are live on Twitch.
-- **Base ratings**: members rate shared bases from one to five stars.
-- **Event gallery**: approved event pictures in one place.
+- **Conquistas do jogo**: o bot pode mostrar a um membro suas incursões em masmorras e níveis de especialização.
+- **Sua semana**: uma página com o que você concluiu e o que está por vir.
+- **Publicações de lista de guildas**: o bot pode manter a lista de membros de cada guilda publicada em um canal do Discord.
+- **Relatório de recursos**: o bot pode registrar o uso de memória, processador e disco para planejar a hospedagem.
+- **Recapitulação da temporada**: seu nível, pontos e recompensas quando uma temporada termina.
+- **`/unwrapped`**: o bot pode mostrar a um membro o ano dele.
+- **Ao vivo agora**: veja quais membros da comunidade estão ao vivo na Twitch.
+- **Avaliações de bases**: os membros avaliam bases compartilhadas de uma a cinco estrelas.
+- **Galeria de eventos**: as imagens de eventos aprovadas em um só lugar.
 - **Suas bases no Discord com `/base`**: o novo comando `/base` do bot mostra a água de cada uma das suas bases, quando ela deve acabar e quando o combustível do gerador acaba, com as mesmas leituras de **Base upkeep**.
 - **Uma barra superior mais arrumada**: no computador, a barra acima de cada página agora é um painel do Console próprio, com a mesma borda, os mesmos cantos e o mesmo preenchimento do painel da página abaixo e um curto destaque âmbar na borda de cima. Ela mostra o ícone da página em um bloco, nomeia a seção da barra lateral e a página em que você está (por exemplo **World / Base Marketplace**) com a descrição de uma linha da própria página, em vez da mesma linha em todas, e o painel da página não repete mais o nome da seção. As luzes de fim de ano ficam penduradas na borda de baixo da barra. Os botões de som, cores, ⌘K, notificações e conta agora são uma fileira de botões iguais com a borda e o brilho violeta ao passar o mouse da barra lateral. No Portal, os links de Quick actions são botões simples do Console em vez de links sublinhados, os rótulos pequenos usam o mesmo estilo de título do resto da página, e **Save current settings as activity** tem mais espaço acima da barra de layout. O fundo e a borda da barra lateral também vão até o fim da página em páginas longas.
 - **Visual de Ano Novo**: depois que as luzes de Natal saem, o painel coloca sozinho um visual de Ano Novo de 31 de dezembro a 2 de janeiro (horário do Leste dos EUA): uma guirlanda dourada com bolas douradas e champanhe ao longo da barra superior, confetes brilhantes prateados, dourados e violeta abaixo dela, um brilho dourado quente na barra e uma etiqueta de versão dourada na barra lateral. Como as luzes, é CSS puro e só cintila quando seu dispositivo permite animações.
@@ -644,3 +721,449 @@
 - Prêmios de semanas anteriores que nunca foram recebidos (até oito semanas atrás) são pagos automaticamente após a atualização, assim que cada vencedor estiver offline. Os pagamentos precisam de `DUNE_API_KEY` com acesso de escrita a jogadores, como antes.
 - `DUNGEON_WEEKLY_PRIZES` é novo e vazio por padrão (só ranking). A primeira leitura de masmorras após a atualização só marca onde a contagem começa, então runs de antes da atualização não contam.
 - O ranking de Solaris agora lê as bases de cada personagem, então a primeira atualização dele depois do update demora um pouco mais. O armazenamento das bases passar a contar não muda o ganho semanal de ninguém.
+
+## [2.0.12] - 2026-12-02
+
+### New Features
+
+- **O painel inteiro em alemão e francês**: o texto dentro de todas as páginas de recursos (tabelas, formulários, cartões, filtros, botões e mensagens) agora segue o idioma que você escolhe no rodapé, não só os títulos das páginas. Seu navegador baixa apenas o idioma que você está lendo.
+- **Tags no roadmap**: cada item do roadmap agora mostra se é um recurso, uma melhoria ou uma correção de bug, e qual é a prioridade (alta, média ou baixa) até ser lançado. Um novo filtro **Prioridade** fica ao lado dos filtros de status e categoria, e o trabalho em andamento recebe o rótulo **Em andamento**.
+
+### Fixes
+
+- **Gráfico de atividade de jogadores mais suave**: a linha de ritmo do servidor na Visão geral não se quebra mais em picos e emendas quando uma leitura é perdida por alguns minutos. Lacunas curtas são preenchidas e a linha é levemente suavizada, enquanto a legenda continua mostrando o pico real.
+- **Atividade por dia e hora**: as caixas de "Atividade por hora" agora são uma grade semanal da média de jogadores online por dia da semana e hora no seu fuso, sombreada de calmo a movimentado, com os horários de maior e menor movimento destacados. Horas sem leituras são marcadas em vez de mostrar "No data, 0 samples".
+- **Página Service status mais curta**: cada reinicialização aparece em uma linha com uma duração simples como "4 min 11 s", um resumo de reinicializações, falhas e duração típica, e as reinicializações antigas recolhidas. A linha do tempo de saúde e reinicializações também está compacta, dez itens por vez com **Mostrar mais**.
+
+### Upgrade Notes
+
+- Nada para configurar. As novas tags do roadmap vêm dos rótulos do GitHub `priority: high|medium|low` e `type: feature|improvement|bug` e aparecem logo após a atualização.
+
+## [2.0.11] - 2026-12-02
+
+### Security
+
+- **Nosso próprio login**: o painel não depende mais do beta do Auth.js. Entrar com o Discord agora usa o código do próprio painel com um state de uso único vinculado ao navegador e PKCE, então um link de login não pode ser reutilizado nem iniciado em outro navegador. Cada login recebe uma sessão totalmente nova, e sair só funciona a partir do próprio painel. Você continua conectado durante a atualização: as sessões existentes continuam funcionando.
+
+### Upgrade Notes
+
+- Nada para mudar: o endereço de redirecionamento do Discord continua `<APP_URL>/api/auth/callback/discord`, e `AUTH_SECRET` é usado como antes. Um login que estava no meio da tela do Discord durante a atualização precisa ser iniciado novamente.
+
+## [2.0.10] - 2026-12-02
+
+### New Features
+
+- **Mais do painel em alemão e francês**: o título e a introdução de todas as páginas, a página inicial, a página de login, as páginas de erro e de "página não encontrada" e mensagens compartilhadas como **Tentar novamente** agora seguem o idioma escolhido no rodapé. O texto dentro das páginas de recursos (tabelas, formulários e cartões) ainda está em inglês por enquanto.
+- **Siga seu personagem ao vivo no mapa**: com `CONSOLE_REALTIME_STREAM=true`, o mapa segue o seu personagem a partir do fluxo em tempo real do console, cerca de cinco vezes por segundo, em vez de verificar a cada três segundos. O painel mantém um único fluxo com o console para todos, envia a cada membro apenas a própria posição, verifica de novo sua sessão e o vínculo do personagem a cada 30 segundos e volta às atualizações normais de três segundos quando o fluxo não está disponível. Requer uma chave do console com leitura de Realtime Data e Players.
+- **Objetivos de temporada de reputação de facção**: com `SEASON_REPUTATION_OBJECTIVES=true`, os planos automáticos de temporada podem incluir "Ganhar nova reputação de facção", na categoria Facção. Ele só é oferecido quando o console confirma que a reputação pertence ao seu personagem vinculado, e só conta a reputação ganha depois que o acompanhamento começa.
+- **Levantamento do chat de guilda e de grupo**: `npm run chat:survey` escuta o feed de chat do jogo por alguns minutos e informa como as mensagens de guilda e de grupo são roteadas e estruturadas, sem registrar nenhum texto, nome ou ID. Compartilhar esse relatório é o próximo passo para mostrar o chat de guilda e de grupo no Chat ao vivo.
+
+### Upgrade Notes
+
+- Tudo o que é novo fica desativado até você ativar: `CONSOLE_REALTIME_STREAM` e `SEASON_REPUTATION_OBJECTIVES` têm padrão `false`. As mudanças de idioma não precisam de configuração.
+
+## [2.0.9] - 2026-12-01
+
+### New Features
+
+- **Uma área de administrador**: dê acesso de administrador a um ou mais cargos do Discord com `ADMINISTRATOR_DISCORD_ROLE_IDS`, e esses membros podem abrir `/admin` (pelo endereço; não está no menu). O acesso é verificado de novo com o Discord em cada página e ação, então retirar o cargo o remove na hora. Qualquer coisa que altere dados exige primeiro um login recente ou, depois que um administrador ativar, um código de um app autenticador (com dez códigos de recuperação de uso único). Defina `ADMIN_REQUIRE_TWO_STEP=true` para tornar o código do app obrigatório. Cada passo fica no log de auditoria.
+- **Corrija transferências de Solaris travadas**: os administradores veem todo depósito ou saque de cassino não concluído em `/admin/transfers` e podem resolver um cujo resultado é desconhecido como **concluído** ou **com falha** depois de conferir os Solaris do jogador no console, com um motivo obrigatório. Os Solaris de um saque com falha voltam para a carteira. Nada é enviado ao jogo, e uma transferência nunca pode ser resolvida duas vezes.
+- **Uma visão geral de saúde e métricas mais completas**: `/admin/health` mostra de relance taxas de requisições e erros por página, tempos de resposta do console e do Redis, tarefas em segundo plano e caches. `/api/metrics` agora também informa requisições e latência por rota, chamadas ao console, tempos de comandos do Redis e execuções de tarefas.
+- **Backups agendados do Redis**: defina `REDIS_BACKUP_DIR` e o painel grava todo dia um backup compactado e com checksum do seu Redis (`REDIS_BACKUP_INTERVAL_HOURS`, mantendo `REDIS_BACKUP_RETENTION`, padrão 14). Sessões, caches e outros dados de curta duração ficam de fora. `npm run redis:backup` cria, lista, verifica e restaura backups (primeiro uma simulação; ele só adiciona chaves ausentes, a menos que você informe `--replace`). O status e os arquivos ficam em `/admin/backups`.
+- **Anúncios de bases podem expirar, ser denunciados e moderados**: defina `MARKETPLACE_LISTING_DAYS` e os anúncios saem do catálogo essa quantidade de dias após serem publicados ou renovados; os donos recebem um lembrete na caixa de entrada uma semana antes, e **Renovar anúncio** o coloca de volta. Qualquer membro pode **Denunciar anúncio**, o que abre um caso de moderação, e moderadores e administradores podem **Ocultar**, **Remover** ou **Restaurar** um anúncio em `/moderation/marketplace` com um motivo que o dono vê.
+- **Siga itens do roadmap**: clique em **Seguir** em um item no `/roadmap` e você recebe um alerta na caixa de entrada quando o status dele mudar, por exemplo para Testing ou Released.
+- **A carteira de Solaris atualiza ao vivo em todos os dispositivos**: uma aposta, pagamento, transferência ou recarga agora atualiza o saldo em todas as abas abertas do cassino, em qualquer dispositivo em que você esteja conectado, em instantes. Só é enviado um sinal de "algo mudou"; cada aba recarrega o próprio saldo.
+- **Notificações do dispositivo**: ative **Notificações do dispositivo** nas configurações da caixa de entrada e os novos alertas aparecem como notificações do sistema naquele celular ou computador, mesmo com o painel fechado. Segue suas categorias silenciadas, intervalos e horários de silêncio, informa apenas qual categoria tem novidade (nunca os detalhes) e para quando aquele dispositivo sai da conta. O operador do servidor ativa uma vez com `npm run push:keys`.
+- **Pesquise todo o Chat ao vivo e silencie em todos os navegadores**: **Pesquisar todo o histórico** encontra mensagens por nome ou texto em tudo o que o painel ainda guarda daquele mapa, 50 por vez, voltando no tempo. Os remetentes silenciados agora são salvos na sua conta, então a lista acompanha você em todos os navegadores, e o servidor os deixa fora do histórico, da busca e do feed ao vivo.
+- **Lembretes no Discord para operações, enquetes e eventos da guilda**: os líderes de guilda os ativam em **Operações → Lembretes no Discord**: até três lembretes antes de cada operação (por DM para todos os inscritos, ou publicados em um canal mencionando-os), avisos quando o horário ou ponto de encontro muda ou a operação é cancelada, e abertura e fechamento de enquetes. Os membros inscritos em um evento da comunidade recebem uma DM antes do início (`EVENT_REMINDER_MINUTES`, padrão 60 e 10 minutos). O bot Arrakis os envia; o painel nunca contata o Discord diretamente.
+- **Planos de temporada mais variados**: os objetivos automáticos de temporada agora lembram suas três últimas temporadas, para que os mesmos tipos apareçam menos, e as metas crescem um pouco quando você concluiu a maior parte do plano da temporada anterior ou diminuem quando concluiu pouco.
+- **Seu marcador no mapa desliza**: o marcador do seu personagem no mapa ao vivo agora se move suavemente entre leituras de posição em vez de saltar, e ainda vai direto para o local depois de um teletransporte, uma mudança de mundo ou quando você prefere movimento reduzido.
+- **As versões são verificadas antes de serem instaladas**: o instalador e o atualizador automático agora confirmam, a partir do registro assinado de procedência de build do GitHub, que um arquivo de versão foi gerado pelo workflow de release deste repositório na `main` antes de instalá-lo, além da verificação de checksum. Uma versão sem um registro assinado correspondente é recusada. Defina `AUTO_UPDATE_ATTESTATION=off` apenas se o seu servidor não conseguir acessar a API do GitHub.
+- **Alemão e francês**: escolha **Deutsch** ou **Français** no novo menu **Idioma** no rodapé. A navegação, os menus e o rodapé são traduzidos, e o painel guarda a escolha na sua conta. Sem uma escolha, segue o idioma do navegador. As páginas de recursos ainda estão em inglês por enquanto.
+
+### Fixes
+
+- **O gráfico de atividade de jogadores agora é suave**: o gráfico "Ritmo do servidor" no portal não parece mais um código de barras cheio de picos. As leituras são agrupadas em médias de 15 minutos e desenhadas como uma curva suave com preenchimento leve e linhas-guia discretas. A curva nunca passa acima nem abaixo das leituras que atravessa, lacunas na coleta continuam aparecendo como interrupções, e **Pico** continua mostrando a maior leitura individual.
+
+### Upgrade Notes
+
+- Tudo o que é novo fica desativado ou inofensivo até você configurar. Configurações opcionais: `ADMINISTRATOR_DISCORD_ROLE_IDS` e `ADMIN_REQUIRE_TWO_STEP` para a área de administração, `REDIS_BACKUP_DIR` (mais `REDIS_BACKUP_INTERVAL_HOURS` e `REDIS_BACKUP_RETENTION`) para backups, `MARKETPLACE_LISTING_DAYS` para a expiração de anúncios e `EVENT_REMINDER_MINUTES` para lembretes de eventos (`0` os desativa).
+- Notificações do dispositivo: execute `npm run push:keys` uma vez e defina `WEB_PUSH_PUBLIC_KEY`, `WEB_PUSH_PRIVATE_KEY` (mantenha em segredo) e `WEB_PUSH_SUBJECT` (um contato `mailto:` ou `https:`) exibidos. `APP_URL` precisa ser o endereço HTTPS público.
+- Os lembretes no Discord requerem o bot 2.0.9 ou posterior com `DASHBOARD_URL` e `DASHBOARD_API_TOKEN` (o `BOT_API_TOKEN` do painel) definidos.
+- A procedência do build é verificada a partir desta versão (`AUTO_UPDATE_ATTESTATION=check`, o padrão). O atualizador e o instalador precisam acessar `api.github.com`, o que já fazem para encontrar versões.
+
+## [2.0.7] - 2026-11-28
+
+### New Features
+
+- **Links do painel ficam melhores no Discord**: publicar um link do painel no Discord agora mostra um cartão de verdade em vez da prévia simples: o título e o logo do Arrakis Control, uma descrição curta, o que você pode fazer (mapas ao vivo em 3D, suas bases, um único espaço de trabalho) e botões **Sign in**, **Open the map** e **What's new**. Usa as novas prévias de link com componentes do Discord, e o que não conseguir mostrá-las continua exibindo a prévia normal.
+- **Métricas para operadores de servidor**: defina `METRICS_TOKEN` e aponte o Prometheus (ou qualquer coletor) para `/api/metrics` para acompanhar a memória, o tempo de atividade, o atraso do event loop do painel e o desempenho do cache compartilhado. Fica desativado até você definir o token, exige esse token em toda requisição e nunca inclui dados de membros. Veja `docs/administration/monitoring.md`.
+- **Vote no roadmap**: os membros conectados agora podem votar nos itens planejados e em andamento no `/roadmap` (um voto cada, clique de novo para retirar), e todos veem quantos votos cada item tem, ficando claro o que a comunidade mais quer. Quem votou nunca é mostrado.
+- **Instale o painel como um app**: Chrome, Edge e Android agora podem instalar o Arrakis Control pela barra de endereços ou pelo menu (**Instalar app** / **Adicionar à tela inicial**), e o Safari no iPhone com **Compartilhar → Adicionar à Tela de Início**. Ele abre em sua própria janela com o ícone de Arrakis e tem atalhos para o mapa ao vivo, a caixa de entrada e as novidades. Nada é salvo para uso offline, então precisa de conexão como o site.
+- **Pesquisar e silenciar no Chat ao vivo**: pesquise as mensagens carregadas por nome ou texto e silencie um remetente para ocultar as mensagens dele neste navegador (reative quando quiser em **Silenciados**). Silenciar muda apenas o que você vê: nada é excluído e os outros membros continuam vendo tudo.
+- **Sua carteira de Solaris fica sincronizada entre abas**: uma aposta, pagamento, transferência ou recarga em uma aba agora atualiza na hora o saldo nas outras abas abertas do mesmo navegador, em vez de esperar você voltar a elas. Só um sinal de "algo mudou" passa entre as abas; cada aba recarrega o próprio saldo do servidor. Outros dispositivos ainda atualizam quando você os abre.
+- **Versões assinadas que você pode verificar**: toda versão a partir da 2.0.7 traz uma atestação assinada de procedência de build para o arquivo, o manifesto e o egg, para você confirmar que um download veio do workflow de release deste repositório com `gh attestation verify <file> --repo RealXKenny/Arrakis-Control-Dashboard`. O instalador e o atualizador automático continuam usando a verificação de checksum por enquanto.
+- **O Redis Cluster é testado a cada mudança**: a suíte completa de integração com Redis agora também roda contra um Redis Cluster de seis nós em todo pull request e precisa passar antes de uma versão, com a imagem do Redis fixada em uma versão exata. Implantações em cluster têm a mesma cobertura de um único servidor Redis.
+
+### Fixes
+
+- **O console volta a ser limpo na inicialização e se parece com o do bot**: o painel agora limpa o console e mostra primeiro o banner do Arrakis Control, exatamente como o bot, então uma reinicialização começa em uma tela limpa. Cada linha tem um horário, um nível e uma categoria colorida: as linhas do próprio painel não vêm mais embrulhadas em um segundo prefixo `NEXT` (que duplicava o horário e separava as linhas de detalhe), e o banner de inicialização do Next.js é condensado em uma única linha `STARTUP` ("Next.js 16.4.6 ready in 312ms"). Qualquer outra coisa que o Next.js imprima continua aparecendo, sob sua própria categoria `NEXT`.
+
+### Upgrade Notes
+
+- O cartão do Discord requer `APP_URL` definido com o endereço público do painel (já está, se o login funciona); sem ele o Discord mostra a prévia normal. O Discord mantém uma prévia por cerca de 30 minutos, então um link publicado antes da atualização pode mostrar a prévia antiga até lá.
+- Opcional: defina `METRICS_TOKEN` (pelo menos 32 caracteres aleatórios) para ativar `/api/metrics`.
+- Nada para configurar. Como no bot, o console só é limpo em um terminal ou contêiner do Pterodactyl, nunca quando a saída é redirecionada ou `NO_COLOR` / `LOG_COLOR=never` está definido. As linhas de atualização impressas antes da reinicialização são apagadas junto.
+
+## [2.0.6] - 2026-11-28
+
+### New Features
+
+- **Veja onde você está conectado**: uma nova página **Dispositivos conectados** (Pessoal → Privacidade, e no menu da conta) lista todos os navegadores e apps conectados à sua conta, com um nome aproximado como "Firefox on Windows", quando entrou e quando foi usado pela última vez. **Sair** encerra um dispositivo que você não reconhece, e **Sair de todos os lugares** (digite `SIGN OUT EVERYWHERE` para confirmar) encerra todos os logins de uma vez, incluindo o atual. Só esse nome aproximado e os horários são guardados: nenhum endereço IP ou localização.
+- **Progressão nos seus dados pessoais**: a página **Dados pessoais** agora inclui seu planejador de progressão (metas, listas de pesquisa e receitas, builds de habilidades, marcações da jornada, lista de tarefas e caderno) e seu diário de observações, para você exportá-los com o restante dos seus dados ou apagá-los. Ambos pertencem ao personagem atualmente vinculado; se não houver personagem vinculado, ou o vínculo não puder ser confirmado no momento, aparecem como indisponíveis e nada é lido nem alterado.
+
+### Upgrade Notes
+
+- Nada para configurar. Logins feitos antes da 2.0.6 aparecem na lista de dispositivos quando forem usados de novo; **Sair de todos os lugares** também os encerra.
+
+## [2.0.5] - 2026-11-27
+
+### New Features
+
+- **Classificação semanal de Solaris com prêmios**: uma nova aba **Esta semana** em `/solaris` classifica os personagens por quantos Solaris ganharam desde segunda-feira 00:00 UTC, então todos têm uma nova chance toda semana. Funciona sozinha: o quadro é registrado a cada poucos minutos, a semana fecha automaticamente e os vencedores da semana anterior são mostrados. Defina `SOLARIS_WEEKLY_PRIZES` (por exemplo `500000,250000,100000`) para pagar prêmios aos primeiros colocados; os vencedores coletam na página com **Coletar prêmio** enquanto estão fora do jogo, usando o mesmo pagamento verificado de Solaris do cassino (nunca pago duas vezes, nunca reenviado quando o jogo não confirma). Os prêmios ficam desativados até você definir os valores.
+- **Solari do banco na classificação de Solaris**: o total de um personagem agora é o Solari Credit no banco (as "Personal reserves" da página Personagem) mais as moedas Solaris que ele carrega, e a tabela mostra banco, moedas e total.
+
+### Fixes
+
+- **O chat de proximidade é capturado da forma como o jogo o envia**: o jogo redireciona o chat de proximidade para `chat.proximity`, e a Chat Bridge agora escuta o feed `chat.intercept` do broker por uma exchange de cabeçalhos privada que só deixa passar cópias destinadas a `chat.proximity`, então sussurros e chats de guilda e de grupo nunca chegam ao painel. O chat de proximidade aparece em um novo destino somente leitura **Proximidade (por perto)** no Chat ao vivo, cada mensagem é guardada uma vez, e o remetente vem do usuário autenticado pelo broker. Ative com `CHAT_PROXIMITY_ENABLED=true`.
+- **A classificação de Solaris mostrava 0 personagens**: ela procurava um `player_id` na lista de jogadores do console, mas o console chama o id do personagem de `actor_id`, então todos os personagens eram ignorados e um quadro vazio era guardado em cache. Agora ela lê o id correto, e uma lista de jogadores sem ids utilizáveis é rejeitada em vez de ser guardada em cache como um quadro vazio.
+- **Um quadro de Solaris desatualizado agora é atualizado quando você abre a página**, e a página volta a verificar a cada minuto até os novos números chegarem, em vez de ficar em uma leitura antiga.
+
+### Upgrade Notes
+
+- **O chat de proximidade precisa de novas permissões no RabbitMQ**: o usuário de chat precisa de configure, write e read em `arrakis-chat-filter-.*` e de read em `chat.intercept`. O comando está em "Proximity chat" em `docs/features/live-chat.md`. Sem isso, o chat do mapa continua funcionando e a ponte registra qual etapa foi recusada.
+- Opcional: defina `SOLARIS_WEEKLY_PRIZES` para ativar os prêmios semanais. Pagar prêmios exige que a chave da API do console tenha acesso de escrita a jogadores e um endereço HTTPS do console, como a entrega de recompensas de temporada. A primeira semana começa a contar assim que a 2.0.5 é executada.
+
+## [2.0.4] - 2026-11-27
+
+### New Features
+
+- **Chat de proximidade no Chat ao vivo**: defina `CHAT_PROXIMITY_ENABLED=true` e o chat próximo do jogo ouvido nos seus servidores de chat aparece no Chat ao vivo com um selo Proximity. É somente leitura e desativado por padrão; sussurros e chats de guilda e de grupo nunca são mostrados. Se o seu jogo envia o chat de proximidade pelo RabbitMQ ainda precisa de uma verificação ao vivo (a ponte de chat do bot registra quais tipos de chat ela vê).
+
+### Fixes
+
+- **O registro de alterações 2.0.3 do painel nunca foi publicado no Discord**: o bot publica as versões do painel a partir do registro de alterações publicado do painel (`docs/changelog/dashboard.md`), e a 2.0.3 ficou de fora. Ela foi adicionada agora, então o bot publica as notas da 2.0.3 assim que esta versão estiver em execução, e um teste garante que cada versão traga suas próprias notas.
+- **As atualizações não ficam mais presas esperando uma linha de pronto**: o supervisor de atualização esperava para sempre pela linha de pronto de uma nova versão. Um painel que foi da 2.0.1 para a 2.0.2 (que nunca a imprimia) continuava em execução, mas parava de verificar atualizações. Uma versão que não imprimir a linha de pronto após duas vezes `AUTO_UPDATE_HEALTH_SECONDS` agora é revertida. O atualizador é compartilhado com o bot.
+
+### Upgrade Notes
+
+- Um painel que atualizou da 2.0.1 para a 2.0.2 pode ainda estar esperando essa linha de pronto e não estar atualizando. Reinicie o servidor do painel uma vez: ele volta à 2.0.1 e depois instala a versão mais recente.
+
+## [2.0.3] - 2026-11-27
+
+### New Features
+
+- **Classificação de Solaris** (`/solaris`, em Comunidade ao lado da classificação de masmorras): personagens classificados pelos Solaris que possuem, com números em destaque (personagens classificados, Solaris em mãos, o mais rico, mediana), busca por nome e a sua posição. Os saldos vêm das rotas de jogadores do console em uma atualização a cada 10 minutos, compartilhada pelo cache Redis, nunca uma por visitante, e apenas nomes de personagens e saldos chegam ao navegador. Saldos que não puderam ser lidos são deixados de fora e contados, em vez de mostrados como zero.
+- **Unwrapped** (`/unwrapped`, em Comunidade): a retrospectiva do ano em cartões deslizáveis, um conjunto para o servidor (versões lançadas, a maior versão, incursões em masmorras e a conclusão mais rápida, Solaris em posse, itens do roadmap lançados) e um para você (seus recordes de masmorra e recordes do servidor, sua posição em Solaris e, se seu diário de progressão estiver acompanhando, os níveis e a experiência que você ganhou). Usa apenas dados que o painel já guarda: um cartão sem nada por trás fica de fora em vez de mostrar zero, e números de todo o período ou do momento atual avisam isso no cartão.
+
+### Fixes
+
+- **As atualizações não param mais em `package-lock.json`**: o npm reescreve o lockfile sozinho (por exemplo durante uma reinstalação do egg), e o atualizador chamava isso de alteração local e se recusava a atualizar. O atualizador, compartilhado com o bot, agora sempre substitui `package-lock.json` e `npm-shrinkwrap.json` pela cópia da versão. Os arquivos que você editou continuam protegidos como antes.
+- **A inicialização é detectada**: o painel nunca imprimia a linha `Arrakis Control Dashboard is listening` que a verificação de saúde do supervisor de atualização e o egg do Pterodactyl esperam, então o painel do Pterodactyl podia ficar em "Starting" e uma atualização instalada nunca era confirmada como saudável. A linha de pronto do inicializador agora diz exatamente isso.
+- **Toda linha do console mantém o layout compartilhado**: as linhas de inicialização do próprio Next.js e as mensagens do inicializador (incluindo notas de migração do `.env`) são impressas no mesmo estilo sob `NEXT` e `STARTUP`, uma mensagem mais longa que o console (120 colunas no Pterodactyl) continua em linhas recuadas sob seu próprio escopo em vez de quebrar sob o horário, e escopos maiores que a coluna de 12 caracteres mostram um nome curto.
+
+### Upgrade Notes
+
+- Um servidor preso na 2.0.1 com `Conflict: package-lock.json` ainda executa o atualizador antigo. Exclua `package-lock.json` no Gerenciador de Arquivos do painel do Pterodactyl e reinicie uma vez; a atualização então instala a versão mais recente.
+
+## [2.0.2] - 2026-11-27
+
+### New Features
+
+- **Atualizações instantâneas**: o painel e o bot agora podem instalar uma nova versão cerca de 30 segundos após a publicação, em vez de esperar a próxima verificação agendada. Adicione um webhook do GitHub para eventos de release nos dois repositórios, apontando para `/api/v2/updates/github` e assinado com `UPDATE_WEBHOOK_SECRET`; o painel verifica a assinatura e anota a nova versão, e os supervisores de atualização do painel e do bot (`AUTO_UPDATE_SIGNAL_URL`) consultam essa nota a cada `AUTO_UPDATE_SIGNAL_SECONDS`. A nota apenas antecipa uma verificação: a versão ainda é baixada do GitHub e verificada arquivo por arquivo, e o canal, a fixação, a janela de manutenção, as versões ignoradas e a reversão continuam valendo. A verificação agendada continua ativa como reserva.
+- **Destaques da classificação de masmorras**: uma linha de números em destaque (masmorras com recorde, corridas contadas, conclusão mais rápida, a mais jogada) e os personagens com mais recordes do servidor.
+- **Filtro por tamanho do grupo** nas abas de recordes e pessoal: solo, dupla ou grupo (3+).
+- **Diferença para o recorde do servidor**: corridas recentes e melhores marcas pessoais mostram um selo "Recorde do servidor" ou o quanto estão atrás do recorde, e a aba pessoal conta os recordes do servidor que você detém.
+
+### Fixes
+
+- **Migrando um servidor 2.0.0 para atualizações automáticas**: uma instalação 2.0.0 não tem atualizador, e o `package.json` não tem as configurações de versão que o atualizador lê, então ela nunca poderia se atualizar sozinha. Reinstalar esse servidor pelo painel do Pterodactyl agora apenas adiciona os arquivos verificados do atualizador e `.arrakis/bootstrap.json` (as configurações de versão), não altera nenhum arquivo existente e imprime o comando de inicialização a definir. O atualizador então instala a versão mais recente na próxima inicialização, mantendo `.env`, certificados e seus próprios arquivos.
+
+### Upgrade Notes
+
+- Em um servidor ainda na 2.0.0: faça backup do Redis, importe o novo egg, escolha **Reinstall Server**, depois defina o comando de inicialização em **Admin → Servers → Startup** como `cd /home/container && exec node scripts/deployment/updater/supervisor.mjs` e reinicie. Importar um egg não altera o comando de inicialização de um servidor existente. Os passos estão em `docs/deployment/automatic-updates.md`.
+- Servidores que já estão na 2.0.1 com o atualizador se atualizam sozinhos.
+- Para ativar as atualizações instantâneas, defina `UPDATE_WEBHOOK_SECRET` (32 caracteres ou mais) no painel, adicione um webhook aos dois repositórios do GitHub com a URL de payload `https://<your dashboard>/api/v2/updates/github`, tipo de conteúdo `application/json`, o mesmo segredo e apenas o evento **Releases**, e depois defina `AUTO_UPDATE_SIGNAL_URL=https://<your dashboard>/api/v2/updates/signal` no bot. Sem isso, as atualizações mantêm a programação usual. Os passos estão em `docs/deployment/automatic-updates.md`.
+
+## [2.0.1] - 2026-11-26
+
+### New Features
+
+- **Classificação de masmorras** (`/dungeons`, em Comunidade): a corrida mais rápida de cada masmorra e dificuldade, corridas recentes com filtros de masmorra e dificuldade e paginação, e suas melhores marcas pessoais do personagem vinculado. Lê apenas os endpoints documentados `/api/dungeons/leaderboard` e `/api/dungeons/runs` do console, mostra quando os dados foram atualizados pela última vez, atualiza automaticamente enquanto a página está visível e mantém a última leitura válida com um rótulo claro "Em cache" quando o console está inacessível. Membros do grupo que excluíram o personagem ficam sem nome.
+- **Roadmap público** (`/roadmap`): trabalho planejado, em andamento, em testes e lançado dos dois repositórios do Arrakis Control. Só aparecem issues com o rótulo `roadmap`; qualquer coisa marcada como security, private, internal, confidential ou embargoed nunca aparece, pull requests são excluídos, e uma versão alvo ou data prevista só é mostrada quando um mantenedor a definiu no milestone da issue.
+- **Atualizações automáticas para o Pterodactyl**: o egg agora inicia um supervisor de atualização que instala versões verificadas na inicialização e de forma agendada (canal estável ou de pré-lançamento, fixação de versão, intervalo, janela de manutenção opcional em UTC, token opcional somente leitura). Cada arquivo é conferido com o checksum da versão, o digest do GitHub e um novo manifesto por arquivo; a versão é montada em uma pasta temporária antes de o painel ser parado; nenhum arquivo que você alterou ou adicionou é sobrescrito, e uma versão que não inicia é revertida e ignorada.
+
+### Improvements
+
+- Um cache Redis central agora sustenta as leituras do console compartilhadas por todos os visitantes (camadas do mapa, contagem online, totais de jogadores, histórico de reinicializações, catálogo de itens, pontos de interesse dos hubs, recordes de masmorra e o roadmap): uma requisição externa por atualização, não importa quantas pessoas estejam vendo, atualização em segundo plano de dados antigos, últimas leituras válidas durante quedas, travas distribuídas de atualização entre instâncias, entradas versionadas e validadas e suporte a Redis Cluster. Operações sensíveis à segurança nunca usam dados em cache. Veja `docs/architecture/caching.md`.
+- As leituras do Dune Console agora têm um tempo limite configurável (`DUNE_API_TIMEOUT_MS`, 20 segundos por padrão; a sondagem de status continua em no máximo 10 segundos), até duas novas tentativas com variação aleatória que respeitam `Retry-After` e um circuit breaker que falha rápido durante uma queda. Gravações nunca são repetidas.
+- O aviso `Provider network failure … /api/server/status duration ms=5001` acabou: falhas individuais recuperáveis são registradas em DEBUG, uma queda prolongada gera um aviso (mais um breve resumo no máximo a cada dez minutos) e a recuperação uma linha de informação. Gravações com falha continuam gerando aviso.
+- Páginas que se atualizam em segundo plano pausam enquanto a aba está oculta e não buscam mais novamente dados que o servidor já renderizou.
+- O egg do Pterodactyl agora oferece todas as configurações do aplicativo (chat ao vivo, TLS do RabbitMQ, cassino, Atividade de pôquer, avaliadores de eventos, tempo limite do console, configurações de masmorras e roadmap) e oculta as credenciais do RabbitMQ e do GitHub dos usuários do painel do Pterodactyl. Testes mantêm o egg, o `.env.example` e o esquema de ambiente sincronizados.
+
+- Problemas de conexão com o Redis agora são registrados com o motivo, como `ECONNREFUSED`, `ETIMEDOUT` ou `WRONGPASS`: um aviso quando a conexão cai e uma linha de informação quando se recupera, em vez de silêncio. Avisos como "Community event announcements are temporarily unavailable" e "Population sample unavailable" agora também incluem esse motivo. Strings de conexão são removidas dessas mensagens.
+- Iniciar o painel antes de existir um build de produção agora para com uma mensagem clara para executar `npm run build` (ou reconstruir o servidor Pterodactyl) em vez de um erro do Next.js.
+- Atualizações de dependências: Next.js 16.4.6, React 19.3.1, amqplib 2.4.2 e versões de correção do Vitest, Playwright, Tailwind CSS, Prettier e da configuração ESLint do Next.js.
+- Limpeza de código sem mudança de comportamento: removido código não usado (uma antiga troca de login do Discord, helpers não usados de veículos, mercado e bases e hooks apenas de teste que nada chamava), deixados de exportar valores usados só no próprio arquivo e removidos dois pacotes não usados, `@fontsource/jetbrains-mono` (a fonte é incluída localmente) e `@types/amqplib` (o amqplib traz seus próprios tipos).
+- Temporizadores em segundo plano e listeners de eventos não passam mais promises para callbacks que as ignoram, e o workflow de release só inicia para execuções de CI na `main`, então pushes em pull requests e branches de release não criam mais uma execução de release ignorada.
+
+### Fixes
+
+- As temporadas automáticas agora colocam os objetivos gerados de cada membro na categoria em que o jogo os acompanha: metas de XP e nível em Níveis, história em História, contratos em Missões secundárias, entradas do códex em Exploração e outras metas de jornada em Conquistas. Antes, todos os 100 ficavam em Conquistas e os outros cartões mostravam "0/0 No objectives configured". Categorias que uma temporada não usa ficam ocultas; Facção continua oculta porque a reputação de facção não é uma evidência de jogo verificada.
+- A sincronização do progresso da temporada não para mais de vez com um erro JSON `Unexpected token '<'` quando um proxy ou um servidor reiniciando responde com uma página web, um tempo esgotado ou um limite de taxa. Ela explica o que aconteceu, mostra o status HTTP e tenta de novo automaticamente após 30 segundos, depois 1, 2 e até 5 minutos. Recusas definitivas, como a falta de um personagem vinculado, ainda param com o motivo.
+- Logos de guilda ausentes ou que falham ao carregar agora são substituídos pelas iniciais da guilda na página e no diretório de guildas, mesmo quando a imagem falhou antes de a página terminar de carregar, em vez de mostrar uma imagem quebrada.
+
+### Upgrade Notes
+
+- Servidores Pterodactyl criados a partir de um egg antigo continuam iniciando o painel diretamente. Para receber atualizações automáticas, importe o novo egg (ou mude o comando de inicialização para `node scripts/deployment/updater/supervisor.mjs`) conforme descrito em `docs/deployment/automatic-updates.md`. **Reinstall** não sobrescreve mais uma instalação existente.
+- Novas configurações opcionais: `DUNE_API_TIMEOUT_MS`, `DUNGEON_LEADERBOARD_REFRESH_SECONDS`, `ROADMAP_REPOSITORIES`, `ROADMAP_LABEL`, `ROADMAP_REFRESH_SECONDS`, `ROADMAP_GITHUB_TOKEN` e as configurações `AUTO_UPDATE_*`. Todas têm padrões seguros.
+
+## [2.0.0] - 2026-11-25
+
+### New Features
+
+- Arrakis Hold'em: Texas Hold'em opcional com dinheiro fictício que os membros abrem como uma Atividade do Discord, iniciada pelo Discord ou pelo comando `/poker` do bot. Até quatro jogadores por sala, com jogadores de IA opcionais para quem não encontrar uma segunda pessoa. As fichas nunca são Solaris. Desativado a menos que `POKER_ACTIVITY_ENABLED=true`.
+- Páginas separadas de Arrakeen e Harko Village mostram imagens do mapa do jogo com marcadores aproximados dos personagens vinculados.
+- Arrakeen inclui marcadores comunitários de locais, serviços e contratos, filtráveis e alinhados aproximadamente, com uma lista acessível por teclado.
+- Arrakeen usa ícones de marcador específicos por categoria do atlas fornecido.
+- Os mapas de Arrakeen e Harko Village podem ser arrastados e ampliados com os botões ou a roda do mouse, como o de Hagga Basin.
+
+- Harko Village agora mostra os pontos de interesse do console (vendedores, CHOAM Exchange, Bank, Imperial Consulate, representantes das casas) como marcadores no mapa e pode posicionar o personagem vinculado.
+- Os marcadores comunitários de Arrakeen foram realinhados com os ícones do mapa do jogo e posições medidas, reduzindo o desvio típico de cerca de 8 m para cerca de 4 m.
+- Os mapas ao vivo podem usar uma posição de agente inferida, recente e inequívoca para o personagem vinculado, recorrendo às posições do console quando não há dados em tempo real.
+- O painel de ritmo do servidor no portal pode mostrar sete dias de população agregada observada por dia da semana e hora locais, incluindo contagem de amostras e estados de dados ausentes.
+- O Service status mostra a fila ativa de reinicializações do console com contagens regressivas ajustadas ao servidor e um estado explícito de indisponibilidade. Reinicializações diárias e por troca de IP não entram nessa fila.
+- O Service status mostra registros recentes de reinicialização do console quando disponíveis, sem tratar reinicializações como incidentes confirmados nem inventar causas.
+- Membros com um cargo de visualizador de backups configurado separadamente podem ver o status higienizado dos backups agendados do sistema e os inventários de banco de dados e sistema. A presença de um arquivo não é prova de sucesso nem de ensaio de restauração; resultados por arquivo e evidências de ensaio de restauração continuam indisponíveis.
+- O Service status inclui um relatório opcional somente leitura sobre 13 recursos de servidor, reinicialização, população e backup, com estados de permissão, sem suporte, queda e limite de taxa, além de horários locais do processo do último sucesso desatualizado.
+- Um calendário da comunidade reúne eventos publicados agendados, inscrições pessoais verificadas em guildas e reinicializações ativas na fila, em visualizações de agenda, semana e mês no horário local; fontes ausentes continuam visíveis.
+- O Service status registra sete dias de observações de saúde higienizadas e separa degradação observada, quedas e recuperação do histórico de reinicializações confirmadas. A caixa de entrada de ações adiciona categorias de eventos agendados e reinicializações na fila, com controles de notificação por conta.
+- Os eventos da comunidade aceitam inscrição e cancelamento privados, com vagas limitadas e listas de espera, proteção atômica da última vaga e promoção automática, além do próprio status no calendário e na caixa de entrada.
+- As galerias de eventos aceitam envios de evidências gerenciados pelo dono, com imagens validadas, análise conforme permissões e resultados de julgamento confirmados separadamente por um cargo dedicado de avaliador de eventos no Discord.
+- A assistência ao jogador adiciona pedidos de ajuda por categoria, disponibilidade de voluntários e pareamento atômico, ciclos completos de atribuição, chat privado entre participantes, denúncia de abuso e alertas de atribuições ativas na caixa de entrada.
+- Um espaço de moderação com privilégio mínimo analisa denúncias diretas de jogadores e registros de evidências de abuso na assistência, com atribuição, filtros e busca, decisões, encerramento, histórico limitado e nova verificação do cargo de moderador.
+- Navegação reorganizada: o menu Mais foi removido. Tudo agora fica na linha superior em categorias (Bens, Bases, Guildas, Cassino, Comunidade e Pessoal), e todo menu suspenso usa o mesmo painel no estilo Bases, com um cartão de introdução e grupos com título. Em larguras menores no computador, a linha vai para uma linha própria em vez de esconder destinos.
+- Ferramentas de frota em Veículos: uma caixa de manutenção ordenada por combustível e componente mais fraco, apelidos e tags privados, comparação de componentes lado a lado, um planejador de carga de viagem e um localizador de veículo pela última observação, tudo a partir de leituras com permissão verificada, mantendo explícito o que é desconhecido.
+- Página Expedições: marcadores privados no mapa, rotas salvas com estimativas de planejamento em linha reta, um diário de exploração, uma lista de verificação de partida para o Deep Desert usando o ciclo de Coriolis informado e cartões opcionais de pedido de resgate com validade, compartilhados por links de membros não listados.
+- Ferramentas de manutenção de base em `/upkeep`: uma caixa de cuidados da base com seus próprios níveis de alerta de água e gerador, gráficos de consumo de água observado com lacunas visíveis, mínimos de estoque por base, apelidos e zonas privados para recipientes, listas de inspeção, lembretes de manutenção recorrentes, uma biblioteca privada de revisões de blueprints com comparações e listas de realocação. Leituras desconhecidas continuam desconhecidas e nada executa ações no jogo.
+- O localizador universal de itens pesquisa sua mochila autorizada, os recipientes das bases e a carga dos veículos com verificação de permissões, e contadores privados de itens fixados acompanham as pilhas que importam para você.
+- O Armazenamento adiciona um planejador privado de equipamentos: conjuntos salvos de coleta, combate, construção e exploração com verificações de prontidão e listas de reabastecimento, comparação de equipamentos lado a lado, uma lista de desgaste com seus próprios limites, filtros de inventário reutilizáveis, sugestões de armazenamento a partir dos rótulos dos seus recipientes e espaços livres verificados, e o histórico de mudanças do inventário observado a partir de registros que você faz.
+- Um planejador privado de mercado adiciona listas de observação por grau com alertas de preço e intervalos, gráficos de preços observados, um carrinho de compras com estimativas de custo e de falta, listas de compras de projetos comparadas com seu armazenamento, uma verificação de orçamento com o seu saldo de Solaris somente leitura, filtros salvos e buscas recentes, preços de jogadores versus corretor e atividade de pedidos concluídos e vendas com propriedade verificada quando o console as registra.
+- Widgets personalizáveis no portal com uma visão pessoal compacta, visões de atividade salvas para diferentes atividades e um tema padrão do console com mais 66 temas e um estúdio de cores personalizadas.
+- Caixa de entrada de ações unificada para necessidades de bens, acompanhamentos de suprimentos e resumos de operações, com preferências de notificação por recurso, horários de silêncio, intervalos e controles de adiamento.
+- Um planejador de progressão privado para o seu personagem vinculado: metas fixadas no portal, metas de economia de facção e Solari, builds de habilidades comparadas com os níveis verificados, listas de pesquisa e receitas, objetivos de jornada fixados, um diário de observações opcional, um caderno e um resumo para quando você voltar ao jogo.
+- Tarefas e metas pessoais privadas ligadas a itens, veículos, bases e projetos, e uma central de privacidade para compartilhamento voluntário de perfil, localização, fabricação e suprimentos com links revogáveis.
+- Ações rápidas de campo no celular, uma paleta de comandos autorizada pelo teclado (Ctrl ou Command + K) e indicadores de atualidade e de quedas com horários explícitos do último sucesso nos painéis de monitoramento.
+- Controles de exportação e exclusão de dados pessoais para notas, planos e registros retidos que pertencem ao painel.
+- Projetos e fabricação da guilda: orçamentos de construção definidos pelos líderes com marcos e responsáveis, pedidos de recursos em falta com um clique e sem duplicatas, estoques compartilhados opcionais com reservas apenas para planejamento, atribuições de aquisição, um diário de contribuições revisado com histórico de correções, resumos separados de custos estimados por observação, manuais e entregues, um diretório de fabricação opcional e uma fila de encomendas com recibos de entrega confirmados pelo solicitante.
+- Ferramentas privadas de colaboração da guilda: mural, planejador de operações com inscrição por função, pedidos de recursos com acompanhamento de entregas, diretório compartilhado de bases, integração de recrutas e enquetes da guilda com votação por personagem verificado.
+- As operações da guilda ganham listas de espera com convites explícitos de vaga, cartões de prontidão declarada, instruções por função, pontos de referência privados ligados ao mapa ao vivo, planos de comboio e relatórios pós-ação com capturas de tela e tarefas de acompanhamento revisadas. Uma nova aba Logística adiciona modelos de operações recorrentes, um quadro de disponibilidade com fuso horário, reservas de despacho de frota para veículos publicados pelos donos com verificação de conflitos e metas de campanha do Landsraad ligadas aos objetivos informados pelo servidor.
+- As temporadas da comunidade oferecem uma trilha de recompensas de 100 níveis, progressão verificada pelo servidor e itens cosméticos de perfil permanentes.
+- As temporadas automáticas agora usam planos pessoais determinísticos criados a partir de uma base de inscrição imutável. Os objetivos se baseiam apenas em dados verificados do jogo, nunca se repetem nem são sorteados de novo, nunca se completam na hora a partir do progresso existente e informam limitações em vez de prometer conclusões impossíveis. Personagens de nível 200 recebem apenas objetivos de jornada.
+- Oito temas sazonais rotativos definem os nomes, subtítulos, descrições e focos de recompensa das temporadas sem repetir dentro de um ciclo.
+- Economia de recompensas baseada no catálogo: cada um dos 100 níveis traz um pacote de recompensas com itens, Solaris e House Credits gerado a partir do catálogo de itens do console, dentro de orçamentos por nível, por temporada e de moeda. Itens de desenvolvedor, de missão, controlados por direito de acesso e não classificados são excluídos, e planos inseguros são rejeitados antes da publicação.
+- **Resgatar recompensa** e **Resgatar todas as disponíveis** entregam as recompensas diretamente, sem aprovação de administrador: verificações no servidor de nível, propriedade, vínculo do personagem e estado offline, registros de resgate duráveis por componente, um marcador de envio persistido antes de cada chamada ao jogo, verificação exata de saldo e recibo e nenhum reenvio de entregas incertas ou interrompidas. Os resgates continuam abertos depois que a temporada termina.
+
+- Configuração do console simplificada: `DUNE_API_URL` e `DUNE_API_KEY` substituem `CONSOLE_URL`, `CONSOLE_API_KEY` e `ADMIN_CONSOLE_API_KEY`, e `ADAPTER_TOKEN` foi renomeado para `DUNE_ADAPTER_TOKEN` para o adaptador do Discord do console, que aceita apenas o próprio token. A autorização do painel, o transporte privilegiado por HTTPS/loopback e o erro de inicialização para configurações aposentadas mantêm a mesma intenção. As opções de automação e entrega de temporada foram removidas.
+
+- Adicionadas categorias de objetivos ilustradas, resumos de conclusão e filtros inspirados no Icehunter/dune-admin, com a atribuição MIT preservada e arte vetorial original.
+
+- Enquetes privadas da guilda: perguntas de escolha única publicadas por líderes, horários locais de encerramento, votação pelo personagem atual, mudança ou retirada de voto, resultados agregados e encerramento antecipado. Opções imutáveis após a publicação, revisões atômicas, prazos aplicados no momento da gravação, retenção limitada e limpeza ao dissolver a guilda protegem a votação sem expor a identidade de quem votou nas visões dos membros.
+
+- Integração de recrutas: guias privados de boas-vindas da guilda, confirmação das regras, locais úteis, atribuição de mentores e progresso de lista por personagem. Líderes verificados acompanham o progresso; regras ou itens alterados exigem nova confirmação ou conclusão, com armazenamento limitado, proteção de revisões, rascunhos mantidos e limpeza ao dissolver a guilda.
+
+- Diretório compartilhado de bases da guilda: os membros podem pesquisar locais privados e filtrar por mapa, finalidade e status de arquivamento; líderes verificados mantêm os contatos, as instruções de acesso e as notas. Armazenamento limitado, conflitos de revisão, rascunhos mantidos e limpeza ao dissolver a guilda protegem a coordenação sem mudar permissões no jogo nem publicar blueprints.
+
+- Pedidos de recursos da guilda: os membros podem pedir materiais, prometer quantidades exatas e informar entregas; o solicitante ou os líderes confirmam o recebimento separadamente. Visões privadas, acompanhamento de entregas parciais, cotas, conflitos de revisão e rascunhos mantidos protegem a coordenação sem mover itens nem moedas automaticamente.
+
+- Planejador de operações da guilda: os líderes podem agendar incursões com pontos de encontro e vagas por função, e os membros podem entrar, trocar de função ou sair antes do início. Agendas no horário local, listas privadas da equipe, proteção contra conflitos, preservação de rascunhos e controles de cancelamento e conclusão pelos líderes mantêm os planos organizados.
+
+- Mural da guilda: os membros atuais podem ler em My guild uma mensagem diária privada, prioridades e anúncios fixados. Líderes com verificação recente podem criar, editar e remover publicações, com proteção contra conflitos e rascunhos preservados após falhas ao salvar.
+
+- A nova página Service status incorpora o relatório de disponibilidade de hospedagem do HetrixTools, com ajuste automático de tamanho e um relatório direto como alternativa. Exige login.
+- A nova página Community events reúne competições, premiações, agendas, instruções de inscrição e regras. Os membros podem filtrar eventos futuros, atuais e passados; as datas aparecem no fuso de cada um.
+- A primeira Competição de Construção de Bases oferece 500.000 moedas Solaris e alguns itens novos no jogo. Datas, prêmios específicos de itens e detalhes de inscrição ou julgamento ainda serão anunciados; a lista de prêmios não concede moedas nem itens automaticamente.
+- O Arrakis Control foi reconstruído do zero como versão 2 com um novo visual "Modern Dune": fundos de obsidiana profunda, painéis em areia do deserto suave, âmbar de Spice Melange para ações e estados ativos, cantos retos e sombras planas e marcadas.
+- Nova página inicial com uma identidade própria de cordilheira de dunas, um destaque responsivo, ilustrações de recursos e seções dedicadas a jogadores, comunidades e operadores de servidor. O cabeçalho tem um selo circular V2; o rodapé simplificado mostra a marca e o aviso sobre a Funcom sem selo de versão.
+- Nova grade do Mercado: um quadro estrito de 5 × 5 com 25 anúncios por página, busca, ordenação e um filtro Meus anúncios. Os antigos módulos de inteligência e recompra foram removidos.
+- Nova página Veículos: o seletor Próprios / Compartilhados só aparece quando você tem os dois e some completamente quando você não tem acesso. Veículos contêiner (BP_ContainerVehicle) mostram a capacidade de carga e não mostram mais a barra de combustível.
+- Novo Mercado de Bases: envie seus próprios layouts de base (JSON de até 2 MiB) com título, descrição e uma imagem de capa obrigatória, e depois navegue, pesquise e filtre o que a comunidade compartilhou por mapa. Cada base tem uma página de detalhes com as peças, o download do layout e Importar para o meu personagem. Os donos podem trocar a imagem sem mudar a posição do anúncio, ou remover seus anúncios.
+- Nova página Posses com medidores de tempo de energia, água e armazenamento para cada base própria e compartilhada, download de blueprint e uma prévia 3D em tela cheia.
+- Nova página Armazenamento: pesquise seu inventário, filtre por recipiente e alterne entre grade e lista.
+- Nova página Visão geral com as condições de campo ao vivo de Hagga Basin e do Deep Desert, a contagem regressiva de Coriolis, totais da bolsa, um gráfico da população do servidor em 24 horas e o equilíbrio de poder do Landsraad.
+- Nova página Personagem com sinais vitais, reputação de facção, especializações, progresso da jornada e equipamento em uso.
+- Guilds e My Guild foram reconstruídas: navegue pelas guildas que estão recrutando, candidate-se respondendo às perguntas da própria guilda, converse em particular com os avaliadores, gerencie a lista de membros e os postos, edite os requisitos de entrada, envie um logo e avalie candidaturas. As perguntas de candidatura aceitam texto curto, parágrafos, listas suspensas, fusos horários, caixas de seleção e respostas com números decimais.
+- O Mapa ao vivo agora tem página própria para Hagga Basin e o Deep Desert, com visões 2D e 3D, marcadores pesquisáveis, bases, veículos e uma camada opcional em tempo real para jogadores online e objetos do mundo. Uma alternativa 2D continua disponível quando o WebGL2 não está disponível.
+- Anúncio automático opcional de cada nova versão implantada, enviado uma única vez mesmo quando vários servidores iniciam juntos.
+- Nova página pública Changelog para a qual os botões dos anúncios apontam, além de registros de versões legíveis por máquina em `/api/v2/changelog` e no endpoint da versão mais recente. Os anúncios do painel apontam diretamente para esse histórico de versões publicado.
+- Agora você pode entrar com e-mail e senha, além do Discord. Escolha uma senha após o primeiro login com o Discord. As sessões ficam abertas por 30 dias.
+- Os horários agora aparecem no seu fuso e idioma, por exemplo `Nov 7, 2026, 11:19 PM EST`, com o horário de verão tratado para você. Passe o mouse sobre um horário para ver as leituras completas local e UTC. Isso vale para a "Última leitura" da Visão geral, datas de publicação de bases, chat da guilda e horários de candidaturas. Contagens regressivas como o ciclo de Coriolis e o mandato do Landsraad continuam contando como durações.
+- A página Changelog e os anúncios de versões entendem o formato agrupado de Patch Notes (New Features, Improvements, Fixes e assim por diante).
+- O Chat ao vivo opcional conecta o painel ao Dune: Awakening pelo protocolo de chat do jogo compatível com o bot. Escolha um destino configurado, leia as mensagens recebidas dos jogadores e envie mensagens pela sua conta autenticada do painel sem atualizar a página.
+- O Chat ao vivo combina mensagens do jogo, do painel e retransmitidas e verificadas do Discord em uma única conversa cronológica. As retransmissões do Discord mostram o nome de quem enviou e um selo azul do Discord; mensagens genuínas de jogadores mantêm o selo Game, mesmo quando o texto imita um prefixo do Discord.
+- O histórico do chat é guardado em Redis Streams, com páginas iniciais de 50 mensagens, paginação de mensagens antigas e padrões configuráveis de sete dias e 10.000 mensagens por destino. O Redis Pub/Sub e Server-Sent Events autenticados fornecem atualizações ao vivo e recuperação de mensagens perdidas.
+- O inicializador padrão Node.js/Pterodactyl inicia e supervisiona automaticamente a Chat Bridge quando o chat está ativado. As mensagens do jogo são consumidas antes de alguém abrir o Chat ao vivo, e o worker expõe endpoints locais de saúde, prontidão e métricas sem conteúdo.
+- O TLS do RabbitMQ aceita certificados PEM completos direto no `.env`, incluindo valores em várias linhas e quebras de linha com escape. Certificados e chaves privadas de cliente opcionais permitem TLS mútuo; as configurações atuais por arquivo de certificado continuam aceitas.
+- As fotos de perfil do Discord agora são guardadas como bytes de imagem no Redis e servidas por URLs autenticadas do painel na navegação, nos perfis e no chat. Os navegadores não carregam mais imagens do CDN do Discord; as imagens ausentes são buscadas pelo servidor e salvas antes de serem servidas.
+- A Solaris Exchange adiciona um saguão de cassino temático de Dune, carteira, histórico de rodadas, ferramentas de imparcialidade e regras. Os seis jogos são The Emperor's Hand (Blackjack), The Spice Wheel (Roleta), Fate of Arrakis (Dados), Spice Harvest (Mines), Ornithopter Run (Crash) e The Great Houses (Cara ou coroa).
+- As apostas do cassino usam Solaris reais do jogo por meio de uma carteira no Redis, com saldos inteiros exatos, apostas reservadas, liquidação idempotente, sementes de servidor previamente comprometidas e limites configuráveis de aposta e pagamento. Depósitos, saques e apostas ficam desativados por padrão; a movimentação de dinheiro real exige verificação específica da implantação antes de ser ativada.
+
+### Community Contributions
+
+- O estúdio de aparência inclui 66 opções de tema do PR #298, com o crédito MIT original e os termos separados dos dados de amostras preservados.
+- As categorias ilustradas de objetivos de temporada e a arte vetorial foram inspiradas no Icehunter/dune-admin e mantêm a atribuição MIT original.
+- As integrações de reinicialização, saúde e backup usam a documentação da API do Dune Console da Red-Blink e contratos de resposta estruturados; evidências não suportadas continuam explicitamente indisponíveis.
+
+### Improvements
+
+- Os mapas ao vivo têm destinos de navegação separados e uma legenda que acompanha as camadas presentes em cada leitura.
+- `npm run env:migrate` atualiza um `.env` existente automaticamente: renomeia variáveis substituídas, remove as aposentadas, acrescenta as novas como marcadores comentados, mantém um backup com data e hora e nunca imprime valores. Também é executado antes de `npm run dev` e `npm start`.
+- Configuração do console simplificada para `DUNE_API_URL`, `DUNE_API_KEY` e `DUNE_ADAPTER_TOKEN`, substituindo `CONSOLE_URL`, `CONSOLE_API_KEY`, `ADMIN_CONSOLE_API_KEY` e `ADAPTER_TOKEN`. Em produção, a inicialização é recusada com os nomes aposentados sem substitutos. O egg do Pterodactyl expõe as novas variáveis como segredos ocultos.
+- Acabamento no estilo do console para computador e celular, com helpers compartilhados de botões, cartões, menus e controles usados nas temporadas e na personalização.
+- Cobertura de integração com Redis e recuperação de Cluster ampliada, incluindo registros de base, resgate e entrega em alvos reais autônomos e em Cluster de seis nós.
+- Toda a orientação para agentes de código agora está em um único `AGENTS.md`; as pastas de regras por ferramenta e os arquivos complementares foram removidos.
+- Cobertura de componentes, acessibilidade e responsividade ampliada nos projetos de Chromium, Safari, iPhone e Android.
+
+- A verificação do Redis Cluster roda em pushes V2 com três primários e três réplicas, mantendo os logs de teste e a topologia final. A cobertura ampliada com Redis real testa concorrência de transferências, incerteza e reconciliação, recuperação de várias páginas e liquidação de rodadas interrompidas após reconectar. As conexões de pool em Cluster não herdam mais a seleção de banco de um servidor autônomo, e o desligamento do pool agora fecha todas as conexões.
+
+- A cobertura da auditoria final de versão verifica 25 rotas de membros em seis larguras de computador, tablet e celular, automação WCAG 2.0/2.1/2.2 AA, navegação por teclado e movimento reduzido. Melhorados o envio de bases e os formulários de imparcialidade em telas pequenas, o texto secundário legível, os anúncios de carregamento e a semântica de medidores indisponíveis. Adicionadas capturas de tela higienizadas do build de produção da página inicial, visão geral, cassino, Blackjack, configurações de som e navegação.
+
+- Visitantes conectados agora veem ações Abrir o painel em vez de convites para entrar com o Discord. As barras superiores sem login mostram apenas a marca e Entrar, inclusive no celular.
+- Os anúncios de versões e de progresso no Discord agora usam o token do bot principal e contêineres Components V2 em vez de webhooks. Os eventos da comunidade publicados são anunciados automaticamente, atualizam as publicações existentes e informam corretamente resultados pendentes ou incertos.
+- Anúncios longos do registro de alterações dividem notas e categorias completas em mensagens numeradas do Discord em vez de cortar a versão em silêncio. Notas individuais grandes demais continuam em várias partes, e anúncios que passam do limite de 50 mensagens são recusados antes do envio.
+- Os anúncios de eventos recuperam falhas conhecidas por uma varredura em segundo plano sem sobreposição. Despublicar substitui o anúncio existente por um aviso de retirada sem expor alterações de rascunhos privados; salvar eventos continua separado do resultado da entrega no Discord.
+- O acompanhamento compartilhado de anúncios no Discord usa leases no Redis e intenção de envio persistida. Mensagens sem mudanças não são republicadas, limites de taxa provocam recuo, e uma primeira criação incerta não é repetida às cegas após um tempo esgotado ou reinicialização.
+- Os logs do console agora usam colunas alinhadas de severidade e serviço, cores distintas para Redis e Chat Bridge e linhas de metadados legíveis em vez de JSON em linha. As entradas de auditoria no console têm o mesmo estilo, com mensagens claras de entrada e saída, resultados coloridos e IDs de correlação. A filtragem de segredos e os registros estruturados de auditoria no Redis são preservados; coletores de logs do console precisam se adaptar ao formato legível.
+- O status da Chat Bridge agora é uma linha concisa: conexões ociosas dizem que estão aguardando mensagens; resumos ativos mostram totais recebidos e salvos, com contadores excepcionais só quando existem. Resumos idênticos ficam em silêncio, quedas e contrapressão geram avisos, e o diagnóstico completo continua disponível em DEBUG e no endpoint de métricas.
+- A configuração repetida de conexões do pool Redis agora aparece só em DEBUG, encurtando a saída normal da inicialização. Definir `NO_COLOR` desativa as cores ANSI, e a saída de inicialização redirecionada não é mais limpa como em um terminal interativo.
+- O Changelog público agora tem um diário de versões mais largo, cartões por categoria, contagens, busca em todas as notas, filtros por categoria e prévias expansíveis. Código em linha e ênfases continuam renderizados com segurança como elementos React baseados em texto.
+- Sessões já conectadas agora buscam automaticamente os apelidos de servidor do Discord que faltam, sem sair da conta. Atualizações opcionais de perfil com falha recuam por cinco minutos; as verificações normais de autorização e a revogação de sessões continuam valendo.
+- A página inicial agora usa ilustrações locais do painel, do mapa e das guildas em vez de apresentar telemetria de exemplo como dados ao vivo. As descrições de recursos levam às páginas do painel, e as ações do destaque e do final seguem a sessão atual.
+- As páginas agora são renderizadas no servidor e os dados compartilhados ficam em cache por pouco tempo, então muitos membros abrindo a mesma página custam uma única requisição ao servidor do jogo em vez de muitas.
+- Limites de leitura protegem o painel: 120 leituras por minuto por conexão e 2.400 por minuto no total (ajustável com `API_GLOBAL_READ_LIMIT`).
+- Preços, estoque e outros números muito grandes são mantidos exatos e formatados só na hora de exibir.
+- Busca, ordenação, filtros e paginação nas páginas Mercado, Mercado de Bases e Armazenamento ficam na barra de endereços, então qualquer visão pode ser salva nos favoritos e compartilhada.
+- Mais acessibilidade: um link para pular ao conteúdo, navegação amigável ao teclado, valores de medidores legíveis para leitores de tela e todas as animações desativadas quando o sistema pede movimento reduzido.
+- O Redis agora usa ioredis e pode rodar em um Redis Cluster definindo `REDIS_CLUSTER_NODES`. Todas as operações de armazenamento com várias chaves usam chaves com hash tag para funcionar em um cluster.
+- As prévias de link do painel agora vêm dos metadados da página, usando o seu `APP_URL` público.
+- As notas de versão usam o novo formato de Patch Notes, e o workflow de release publica a seção que corresponde à versão do pacote.
+- As páginas com login agora usam até 1.600 pixels de largura em vez de uma coluna estreita centralizada, e a Visão geral é uma grade responsiva: condições de especiaria e seu personagem, os quatro cartões de resumo, depois a população do servidor e o Landsraad. Os números de resumo se alinham em colunas, e os rótulos pequenos foram ampliados para facilitar a leitura.
+- O cartão de condições de especiaria agora mostra a contagem regressiva de Coriolis e a última leitura como dois números claros, e o cartão Ritmo do servidor diz em palavras quando ninguém estava online em vez de desenhar uma linha reta.
+- O rodapé agora é apenas a marca do Arrakis Control e "Fan-made. Not affiliated with Funcom.", sem links.
+- O código agora é organizado por recurso (`src/features/…`), com partes compartilhadas em `src/components`, `src/server` e `src/lib`, e testes automatizados garantem a estrutura, a fronteira entre navegador e servidor e a lista de arquivos da raiz. Os guias sobre isso estão em `docs/architecture/`.
+- Muito mais testes automatizados agora cobrem o mercado, veículos, login, endereços de clientes, comportamento do Redis Cluster e reverificações de sessão.
+- O Chat ao vivo usa um layout de mensagens responsivo com as suas à esquerda e as dos outros à direita. Os IDs de conta do painel determinam a autoria no painel. Mensagens do jogo, retransmitidas do Discord e antigas são agrupadas visualmente usando o nome do seu personagem vinculado e seu nome de usuário, nome de exibição ou apelido de servidor no Discord; a correspondência de nomes afeta apenas a apresentação e nunca autoriza operações da conta. Fotos de perfil, selos de origem, separadores de data, horários e um campo de escrita mais claro facilitam acompanhar as conversas no computador e no celular.
+- O chat mantém sua posição quando o histórico antigo é carregado, oferece um salto para as mensagens novas quando você rolou para cima e limita as mensagens retidas em uma aba aberta por muito tempo. Trocar de destino descarta o histórico, os envios e as inscrições antigas do destino anterior.
+- O status de publicação no chat público agora mostra `Sent`, `Sending`, `Not sent` ou `Unconfirmed`, sem nomes de infraestrutura na página. Sent significa que o envio foi aceito; não afirma que o jogo exibiu a mensagem.
+- Falhas confirmadas de publicação no chat recebem até três tentativas no total, com pequenos intervalos e um ID de mensagem estável. Após a falha final, a mensagem sai da conversa compartilhada e aparece só para quem a enviou, em um aviso privado `Not sent` com um botão `Dismiss message`.
+- Conexões e canais publicadores do RabbitMQ são reutilizados. A recuperação do broker e do worker usa recuo limitado, restaura os vínculos dos consumidores após reconectar e encerra junto com o painel em SIGINT ou SIGTERM.
+- O consumidor do painel usa sua própria fila exclusiva gerada pelo broker, compatível com as permissões do broker de jogo existente, sem competir com o bot do Discord nem exigir exchanges de dead-letter nomeadas. O tamanho da fila, a idade das mensagens, o prefetch e as novas tentativas de processamento são limitados.
+- O armazenamento de avatares do Discord usa um cache limitado e compatível com Cluster de até 512 imagens, com descarte das menos usadas recentemente e expiração após 30 dias de inatividade. As imagens retidas continuam disponíveis durante quedas do Discord, e mudanças no hash do avatar selecionam automaticamente uma nova imagem após a reverificação da conta.
+- A propriedade no mercado agora aceita chaves de dono baseadas em HMAC, com uma ferramenta de migração para anúncios antigos. Publicação, exclusão, contabilidade de armazenamento e verificação de cotas são atômicas no Redis.
+- As prévias de base em tela cheia e os modelos do mapa compartilham o catálogo de construção, o terreno e as transformações nativas, incluindo camadas de material e cobertura de pentashield. A renderização é limitada aos modelos próximos, com descarte quando as visões ou seleções mudam.
+- A documentação foi consolidada em `docs/`, cobrindo instalação, configuração, recursos, APIs, integrações, segurança, operações, migração e solução de problemas. Inventários do repositório, regras de organização e adaptadores de ferramentas de IA compartilham um único contrato de projeto oficial.
+- O GitHub Actions agora valida qualidade, documentação, configuração de assistentes, segurança de workflows e dependências. A verificação em navegador roda em quatro shards de CI, o teste de fumaça de produção roda em paralelo, e suítes separadas com Redis descartável cobrem o comportamento autônomo e em Cluster.
+- A automação de release exige CI bem-sucedido para uma versão estável já na `main`. Ela publica o arquivo de código-fonte exato, um checksum SHA-256 e um egg do Pterodactyl; o instalador valida o arquivo e, por padrão, falha de forma fechada se as informações de integridade estiverem ausentes ou inválidas.
+- Transferências de Solaris exigem uma nova verificação do personagem vinculado e um personagem offline. Um ajuste no console precisa confirmar a moeda exata, o valor, o estado offline e o saldo resultante esperado antes da liquidação na carteira; resultados incertos são colocados em quarentena em vez de repetidos automaticamente. A recuperação trata reservas e liquidações de rodadas interrompidas sem conceder saldo duplicado.
+
+### Fixes
+
+- As contagens de participantes nos totais da temporada agora começam na primeira atividade registrada do membro, e não quando o acompanhamento cria um registro vazio.
+- Níveis de personagem e jornadas já concluídas não completam mais uma nova temporada imediatamente.
+- As leituras de inventário são redefinidas quando o contexto da conta muda, as ações em tablet quebram linha, os recibos de chat visualizado são verificados e a navegação por comandos fica dentro dos limites de largura de computador.
+- As grades e rótulos de envio de bases não transbordam mais em telas estreitas, e a grade de armazenamento cabe em telas de celular.
+- A navegação de guilda com sete abas cabe na largura, e os dados de teste de temporada no navegador são isolados entre shards e repetições do CI.
+
+- Os contadores do changelog distinguem atualizações de versão das mudanças individuais, então a versão 2 aparece como uma atualização. O texto selecionado usa um destaque azul visível para copiar.
+- Restauradas as variáveis de cor CSS compartilhadas Obsidian, Sand e Spice, para que botões principais, anéis de foco e estilos de recursos usem as cores pretendidas.
+- Os controles e a marca do cabeçalho agora se adaptam a telas estreitas mantendo áreas de toque utilizáveis. A navegação se adapta a telas estreitas sem transbordar na horizontal.
+- Corrigidas listas de nós do Redis Cluster escritas com endereços IPv6 sendo lidas com host e porta errados.
+- Uma queda ou limite de taxa do Discord durante a reverificação de um login por senha não é mais tratada como conexão do Discord revogada.
+- A grade de carregamento do Mercado agora rola dentro da área de trabalho no celular em vez de deixar a página inteira mais larga que a tela.
+- As atualizações de entrega do chat não tentam mais acrescentar um ID de Redis Stream existente. Registros separados de estado de entrega, com expiração, são sobrepostos ao histórico, então uma mudança de estado não colide com uma mensagem guardada nem a deixa pendente para sempre.
+- Falhas de rede do navegador e confirmações de publicação perdidas agora ficam como `Unconfirmed`, em vez de informadas como falha certa. Envios incertos nunca são repetidos automaticamente; uma verificação de status intencional reutiliza a chave de idempotência original.
+- Requisições repetidas ou simultâneas para a mesma mensagem de chat não iniciam mais outra sequência de publicação. Eventos recebidos reentregues são deduplicados atomicamente antes da notificação ao vivo.
+- A reconciliação SSE atualiza estados de entrega não resolvidos, protege contra eventos antigos sobrescreverem estados mais novos, inscreve-se antes de carregar o histórico e limpa os listeners quando os clientes saem. Os Streams continuam sendo a fonte durável de recuperação quando notificações do Pub/Sub são perdidas.
+- Registros de Stream inválidos, expirados ou de outro destino são rejeitados em leituras de histórico e reconciliação, enquanto os cursores de paginação ainda avançam além deles. Eventos atrasados de um destino anterior não vazam para a conversa recém-selecionada.
+- O worker de recebimento não falha mais ao tentar declarar uma exchange de dead-letter personalizada que o broker de jogo existente não permite. Seu envelope de saída, as chaves de roteamento exatas com diferenciação de maiúsculas e as propriedades AMQP continuam compatíveis com o bot de referência.
+- As imagens de perfil autenticadas agora usam as iniciais como alternativa consistente quando o armazenamento Redis ou o carregamento de imagens está indisponível, em vez de deixar uma imagem quebrada na navegação, nos perfis ou no chat.
+
+### Security
+
+- Apenas a página da Atividade de pôquer pode ser exibida em um frame, e somente pelo Discord; todas as outras páginas continuam sem permitir frames. O login da Atividade verifica o cargo de membro e a instância da Atividade com o Discord.
+- O progresso, os resgates e as entregas da temporada são vinculados aos IDs canônicos de pawn e controller, usam registros CAS atômicos e nunca aceitam evidências, valores ou destinatários informados pelo cliente.
+- O token do adaptador do Discord é separado da chave da API do console, e o transporte privilegiado do console exige HTTPS ou loopback.
+- Os cargos de moderador, avaliador de eventos e visualizador de backups são verificados de forma independente com a participação atual no servidor do Discord e falham de forma fechada. Evidências de casos, julgamento de eventos e evidências de backup nunca herdam permissões de líder de guilda, de administrador nem umas das outras.
+
+- Membros que saem do servidor do Discord ou perdem o cargo exigido agora são desconectados em até 30 minutos. Se o Discord estiver inacessível, uma sessão continua válida por até 6 horas após a última verificação bem-sucedida.
+- O login por senha verifica de novo o servidor e o cargo do Discord todas as vezes. As senhas recebem hash com scrypt, os refresh tokens do Discord são criptografados antes de serem guardados, e só um e-mail verificado pelo Discord pode ser ligado a uma conta.
+- O login por senha é limitado por e-mail, por conexão e por par de e-mail e conexão.
+- Os limites de taxa agora confiam apenas no endereço que o seu proxy reverso acrescentou a `X-Forwarded-For`, então um cabeçalho forjado não escolhe mais outro balde de limite. Defina `TRUSTED_PROXY_COUNT` com o número de proxies na frente do painel (padrão 1, use 0 quando exposto diretamente).
+- Os envios de arquivos são contados enquanto chegam, as imagens são identificadas pelo conteúdo e não pelo nome do arquivo, e toda nova requisição de alteração verifica se vem do próprio painel.
+- As requisições de anúncio no Discord desativam menções automáticas, usam uma origem HTTPS fixa da API do Discord, recusam redirecionamentos e verificam se os canais configurados pertencem ao servidor do Discord do painel. Tokens de bot e erros brutos do provedor nunca chegam ao navegador nem às prévias de anúncios.
+- Configurações de guilda, mudanças na lista de membros e decisões sobre candidaturas exigem liderança do personagem vinculado verificada recentemente. Leases de análise, verificações de geração e idempotência protegem decisões simultâneas e recandidaturas; conversas privadas continuam restritas aos participantes previstos.
+- Os endpoints de histórico, envio e SSE do chat exigem, cada um, uma sessão e um destino configurado. Os envios aplicam verificação de mesma origem, texto limitado e limites de taxa por membro e por destino; o conteúdo do chat é renderizado como texto.
+- A verificação da cadeia de certificados e do nome do host no RabbitMQ continua ativada. O PEM em linha tem prioridade sobre caminhos de arquivo; certificados malformados, identidades de cliente incompletas e chaves incompatíveis falham com segurança sem registrar conteúdo de certificados, chaves privadas, senhas nem URLs de conexão com credenciais.
+- Os downloads de avatar usam um endpoint HTTPS fixo do Discord sem redirecionamentos, sem encaminhar credenciais de sessão, com tempo limite de cinco segundos, verificações estritas de PNG e tamanhos de imagem limitados. Falhas de cache autenticadas têm limites por membro e por implantação, e os downloads simultâneos são limitados.
+- A Content Security Policy do navegador não permite mais o CDN do Discord como origem de imagens. As respostas de imagens de perfil são privadas, no-store, protegidas por `nosniff` e restritas ao uso na mesma origem.
+- Os eventos de auditoria de segurança são ocultados em partes sensíveis e limitados, e os índices de sessão permitem revogação sem expor tokens de sessão brutos. Permissões de workflow, fixação de actions e verificações da origem das releases limitam a automação privilegiada a caminhos de release confiáveis.
+- As rotas do cassino derivam a propriedade da carteira a partir da sessão e mantêm no servidor o estado não revelado do jogo. Ajustes incertos de moeda nunca são repetidos automaticamente, e transferências incertas vão para quarentena.
+- A inicialização avisa quando `DUNE_API_URL` usa HTTP simples em um host público, porque a chave da API do console trafegaria sem criptografia. O login da Atividade de pôquer é limitado por Atividade além de por endereço, para que jogadores atrás do proxy do Discord não dividam um único limite pequeno. A auditoria de lançamento de 2026-11-26 está em `docs/security/audit-2026-11-26.md`.
+
+### Privacy
+
+- A propriedade no mercado usa uma chave opaca de publicador em vez de expor o ID da conta como chave do dono do anúncio.
+- Seu endereço de e-mail fica no servidor e nunca é enviado ao seu navegador.
+- Carregar uma foto de perfil não conecta mais o navegador do membro diretamente ao CDN do Discord. O servidor do painel baixa uma vez a imagem ausente para o cache e atende as requisições seguintes pelo Redis enquanto ela for mantida.
+- Conteúdos de chat do painel pendentes, com falha e incertos são excluídos do histórico compartilhado e do SSE. Falhas finais ficam locais na conversa aberta de quem enviou; dispensar um aviso não envia pedido de exclusão nem de nova tentativa. Registros internos limitados permanecem para idempotência e reconciliação.
+- Logs operacionais, verificações de saúde e métricas do chat omitem o corpo das mensagens e as credenciais do broker. Chaves privadas TLS em linha nunca são gravadas em arquivos temporários de certificado.
+- Rascunhos de eventos da comunidade são excluídos das páginas de membros e das APIs de leitura. O token do bot do Discord fica no servidor.
+
+### Removed
+
+- O painel não publica mais changelogs no Discord; o bot Arrakis Control é o único publicador de changelogs e lê `/api/v2/changelog`. `CHANGELOG_CHANNEL_ID` e `CHANGELOG_AUTO_ANNOUNCE` foram removidos. Os anúncios de eventos da comunidade não mudaram.
+- A página do mapa Overland, o item de navegação e a imagem: o console não informa pontos de interesse nem posição ao vivo nele.
+- O espaço de administrador, as APIs de administrador, a configuração associada e as interfaces de reconciliação manual. Workers restritos no servidor cuidam da recuperação e colocam resultados incertos em quarentena.
+- O guia de projeto específico da ferramenta e sua validação; as instruções compartilhadas para agentes de código ficam em `AGENTS.md`.
+- O menu de navegação Mais, as pastas de regras por ferramenta de agente (Cursor, Windsurf, Cline, Roo, Continue, Codex, Copilot), os arquivos complementares do Codex, Kimi e Gemini e as variáveis aposentadas `CONSOLE_*`, `ADMIN_CONSOLE_API_KEY` e `ADAPTER_TOKEN`.
+
+- Arquivos de build Docker, Compose e ignore na raiz, scripts de entrypoint do contêiner e a imagem personalizada do aplicativo. As versões usam o runtime Node.js padrão do Pterodactyl, e o chat opcional é iniciado pelo inicializador Node.js existente sem exigir outro gerenciador de processos.
+- A segunda linha de navegação que ficava abaixo da barra superior.
+- Os temas sazonais de calendário e o widget de anúncios Announcify.
+- O módulo de cartão de prévia de link do Discord, substituído pelos metadados padrão da página.
+- O portal de página única com o seletor `?view=`, substituído por páginas separadas com endereços próprios.
+- Os nomes técnicos do broker e as chaves de roteamento foram removidos da apresentação do chat público, e envios com falha não ficam mais como entradas na conversa compartilhada nem oferecem reenvio automático.
+- A entrega do changelog por webhook e a configuração da URL foram substituídas pelo token compartilhado do bot do Discord e por IDs de canal configurados. Publicações existentes feitas por webhook não são assumidas nem editadas pelo bot.
+- Os créditos de demonstração do cassino e os fluxos de recarga deles foram removidos; a Exchange usa Solaris reais e sua ativação explícita no servidor.
+
+### Upgrade Notes
+
+- Defina `MODERATOR_DISCORD_ROLE_IDS` somente para o espaço de casos dos moderadores e, separadamente, `EVENT_REVIEWER_DISCORD_ROLE_IDS` para a análise e o julgamento de envios de eventos. Cada um exige a verificação atual do cargo no servidor do Discord e não concede outros privilégios.
+- Defina `BACKUP_VIEWER_DISCORD_ROLE_IDS` com os cargos separados do Discord autorizados a ver o status dos backups e conceda à chave do console o escopo `backups:read`. O bot do Discord configurado precisa conseguir ler os membros do servidor.
+- Defina `AUTH_SECRET` com pelo menos 32 caracteres aleatórios. É obrigatório em produção.
+- No portal de desenvolvedores do Discord, mude a URI de redirecionamento OAuth2 para `<APP_URL>/api/auth/callback/discord`.
+- Com o painel parado, execute `npm run redis:rekey` para uma simulação e `npm run redis:rekey -- --apply` para renomear as chaves existentes do Redis, depois inicie a versão 2. Só mova os dados para um cluster depois disso.
+- Todos precisam entrar novamente uma vez após a atualização.
+- Para ativar os anúncios no Discord, defina `DISCORD_BOT_TOKEN`, `CHANGELOG_CHANNEL_ID` e `COMMUNITY_EVENTS_CHANNEL_ID`, somente no servidor. O bot principal existente pode ser reutilizado; não é preciso outro processo de bot nem outra sessão de Gateway. Remova a configuração obsoleta `CHANGELOG_WEBHOOK_URL`. Opcionalmente, defina `CHANGELOG_AUTO_ANNOUNCE=true`; a primeira execução registra a versão atual como base em vez de reproduzir versões antigas.
+- Dê ao bot Ver Canal, Enviar Mensagens e Ler Histórico de Mensagens nos canais de texto ou de anúncios configurados. Os dois canais precisam pertencer a `DISCORD_GUILD_ID`; um `APP_URL` HTTPS público fornece os links dos anúncios. Mantenha o token fora do Git e dos logs e informe-o pela configuração secreta oculta ao usar o egg do Pterodactyl.
+- Toda versão estável agora anexa à release do GitHub um egg do Pterodactyl pronto (`egg-arrakis-control-dashboard.json`). O egg baixa a versão mais recente e faz o build em `/home/container`; o host fornece `SERVER_PORT`.
+- Use Node.js 22 ou mais novo. Faça o build com `npm run build` e inicie com `npm start`; `npm run dev` mantém o inicializador de desenvolvimento. O Docker não é necessário.
+- Mantenha `OWNER_KEY_SECRET` estável e separado das outras credenciais antes de manter anúncios publicados no mercado. Revise `npm run marketplace:rekey` e o guia de migração antes de mudar chaves de dono existentes; as chaves antigas continuam aceitas até serem migradas.
+- Para ativar o Chat ao vivo, configure `CHAT_ENABLED=true`, `RABBITMQ_URL`, `CHAT_BRIDGE_FUNCOM_ID` e `CHAT_SERVERS` com as chaves de mapa exatas, diferenciando maiúsculas. O inicializador inicia o worker automaticamente; `npm run chat:bridge` é um comando de diagnóstico independente e não deve rodar junto com o worker supervisionado.
+- A conta do broker de chat precisa da exchange `chat.map` existente e de permissões para filas `amq.gen-*` geradas pelo broker, vínculos e publicações. `CHAT_BRIDGE_QUEUE` é mantido apenas por compatibilidade e é ignorado; não é preciso criar recursos de dead-letter nomeados do painel.
+- Para TLS no RabbitMQ, use `amqps://` com `RABBITMQ_TLS_CA` em linha, o par opcional `RABBITMQ_TLS_CERT` e `RABBITMQ_TLS_KEY`, ou as alternativas `_PATH`. `RABBITMQ_CA_FILE` continua como alternativa antiga de arquivo de CA. Confie na CA emissora ou em um certificado de servidor autoassinado explicitamente confiável; um certificado de servidor não é uma identidade de cliente. Use um nome de host que corresponda ao certificado e mantenha a verificação ativada.
+- Defina `CHAT_DISCORD_BOT_FUNCOM_ID` apenas com o Funcom ID exato do bot de retransmissão confiável para ativar a atribuição do Discord. Coloque entre aspas os valores de ambiente que contenham `#`. O Redis fornece automaticamente o cache de avatares existente; não são necessárias pasta de imagens nem novas configurações de ambiente para avatares.
+- O histórico de chat existente no Redis sobrevive a reinicializações do painel enquanto for mantido, mas a fila de recebimento exclusiva do RabbitMQ não acumula pendências offline. Mensagens enviadas sem nenhum consumidor do painel conectado não podem ser recuperadas do Redis, a menos que tenham sido persistidas antes. A confirmação do publicador não é prova de entrega no jogo.
+- Os eventos da comunidade inicializam a primeira competição uma vez por armazenamento Redis e mantêm as edições após reinicializações. Os eventos publicados são considerados para anúncios automáticos no Discord na inicialização e após salvar; configure o bot e o canal antes de ativar esse comportamento em produção.
+- Mantenha `CASINO_SOLARIS_ENABLED=false` até que o fluxo de transferência e reconciliação tenha sido verificado de forma independente na sua implantação. Revise `CASINO_MAX_WAGER` e `CASINO_MAX_PAYOUT` antes de ativar apostas reais; não há alternativa com dinheiro de demonstração.
+- Estas notas descrevem o código implementado, não uma afirmação de que toda integração foi verificada em produção. A entrega ao vivo no jogo, os scripts Redis descartáveis autônomos e em Cluster, as permissões de canal do Discord e as transferências reais de Solaris exigem as respectivas verificações de infraestrutura. Veja os guias de recursos e de progresso em `docs/` para as limitações restantes.

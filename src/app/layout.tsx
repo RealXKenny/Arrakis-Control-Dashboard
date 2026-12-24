@@ -29,6 +29,7 @@ import { holidayTheme } from '../features/advent/calendar';
 import { holidayNow } from '../features/holiday/event';
 import { ChristmasBanner } from '../features/holiday/components/christmas-banner';
 import { NewYearCountdown } from '../features/holiday/components/new-year-countdown';
+import { InboxToasts } from '../features/inbox/components/inbox-toasts';
 import { HolidayPines } from '../features/holiday/components/holiday-pines';
 import { SantaFlyover } from '../features/holiday/components/santa-flyover';
 import { DemoBanner } from '../features/demo/components/demo-banner';
@@ -198,6 +199,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
                   {/* The installed app's offline copies (#115): switches them on or clears them, and on a saved copy shows
                     the "offline, last updated" banner. */}
                   {activity ? null : <OfflineCopy owner={session?.user.id ?? null} />}
+                  {session && !activity ? <InboxToasts key={session.user.id} /> : null}
                   {activity ? null : <OutageBanner initial={outage} />}
                   <main id="main" className="flex-1">
                     {session && !activity ? <SectionTabs /> : null}

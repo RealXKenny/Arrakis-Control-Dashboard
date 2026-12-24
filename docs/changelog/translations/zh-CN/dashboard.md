@@ -2,108 +2,126 @@
 
 <!-- docs/changelog/dashboard.md 的译文。须与原文的章节和条目数量一致，否则不会使用此译文。 -->
 
+## [3.0.4] - 2026-12-23
+
+### Fixes
+
+- **德语版本说明**：3.0.3 的说明现在以德语撰写。此前显示的是英文文本。
+- **经济概览**：在数字与其下方两张表格之间增加间距。
+- **圣诞老人的雪橇**：重新绘制，有圣诞老人、一袋礼物和三头奔跑的驯鹿。
+- **图表**：悬停、点击或使用方向键选择数据点并查看其数值。
+- **雪花**：飘落的雪花现在是真正的六角雪花形状。
+- **直播分页**：可以浏览所有 Dune: Awakening 直播，每页 12 个。
+- **社区直播**：列表中的频道仅在玩 Dune: Awakening 时显示。
+- **公会徽标**：徽标加载失败时，现在在 Safari 中也会显示公会首字母。
+- **圣诞树**：现在位于右上角，不再遮挡底部的消息。
+- **弹出通知**：收件箱的新提醒会从侧边滑入，并附带收件箱链接。
+- **公会领地警告**：控制台现在会说明领地尚未就绪的原因（最多每十分钟一次），首次读取仍在生成时保持静默。
+- **服务条款和隐私政策**：已针对聊天机器人回答评价、游戏聊天提问、Twitch 直播、公告附件和弹出通知进行更新。
+- **积雪**：屏幕底部的积雪现在像真实的雪堆，起伏不平，带有阴影和闪光。
+
 ## [3.0.3] - 2026-12-23
 
 ### New Features
 
-- **Bounties on Discord**: the bot can keep a live board of active bounties, naming the target, the reward and who posted each one. The website still names posters only to themselves and staff.
+- **Discord 上的悬赏**：机器人可保持一个实时的进行中悬赏榜，列出目标、奖励和发布者。网站仍只向发布者本人和管理人员显示发布者姓名。
 
 ### Improvements
 
-- **Quieter logs**: successful calls from the Discord bot and routine chat message counts are no longer printed at the default log level. Warnings, errors and chat outages still are.
-- **Live map sidebar**: it scrolls now, so the layer toggles stay reachable.
-- **Status history**: the daily server restart no longer colours a day as degraded or down, including days already recorded.
-- **Graphs**: the staff dashboards and the bot's last 24 hours use the same smooth chart as the portal.
-- **Casino**: the tables use the same cards and rounded corners as the rest of the site.
-- **Spacing and figures**: the season showcase no longer touches the cards below it, and service uptime on the admin dashboard reads 100% instead of 1.00%.
+- **日志更安静**：默认日志级别不再打印 Discord 机器人的成功调用和常规聊天消息计数。警告、错误和聊天中断仍会打印。
+- **实时地图侧边栏**：现在可以滚动，图层开关始终可达。
+- **状态历史**：每日服务器重启不再将某天标记为降级或宕机，包括已记录的日期。
+- **图表**：管理仪表板和机器人的最近 24 小时图表使用与门户相同的平滑曲线。
+- **赌场**：牌桌使用与网站其他部分相同的卡片和圆角。
+- **间距与数字**：赛季展示区不再紧贴下方卡片，管理仪表板上的服务正常运行时间显示为 100% 而非 1.00%。
 
 ### Fixes
 
-- **Status page**: outages of five minutes or less are no longer counted against uptime or listed, since they are often one slow check. This covers days already recorded too.
-- **Layout**: space between the Plan and Compare buttons on the market, a footer that no longer presses against its edge on desktop, and an audit log that no longer scrolls sideways on phones.
-- **Pterodactyl egg**: updates now refresh the panel's egg when its description has no release number or an older one.
-- **Streaming now**: stream cards with a preview picture, title, channel description, viewers and time live, plus other Dune: Awakening streamers.
-- **Countdown**: the Christmas countdown is now a flip clock.
-- **Announcements**: attach up to 4 pictures, GIFs or videos (50 MB each), posted with the announcement. Needs bot 3.0.3.
-- **Announcements form**: the Channel and Ping a role boxes no longer overlap.
-- **Base backup converter**: what it learns from your bases is now kept. It was reading its saved library wrongly, so it stayed at the 61 placeables and 57 building pieces it shipped with. It relearns every base after the update.
-- The Discord invite link was replaced with the current one.
-- The translated release notes now include bot 3.0.2.
+- **状态页**：五分钟或更短的中断不再计入正常运行时间或列出，因为它们通常只是一次缓慢的检查。这也适用于已记录的日期。
+- **布局**：市场上 Plan 和 Compare 按钮之间增加间距，桌面端页脚不再紧贴边缘，手机上审计日志不再横向滚动。
+- **Pterodactyl egg**：当描述中没有版本号或版本号较旧时，更新现在会刷新面板的 egg。
+- **正在直播**：直播卡片带预览图、标题、频道简介、观众数和直播时长，还包括其他 Dune: Awakening 主播。
+- **倒计时**：圣诞倒计时现在是翻页时钟。
+- **公告**：最多附加 4 张图片、GIF 或视频（每个 50 MB），随公告一起发布。需要机器人 3.0.3。
+- **公告表单**：Channel 和 Ping a role 框不再重叠。
+- **基地备份转换器**：从你的基地学到的内容现在会保留。此前它错误地读取已保存的库，因此一直停留在出厂的 61 个可放置物和 57 个建筑构件。更新后它会重新学习每个基地。
+- Discord 邀请链接已替换为当前链接。
+- 翻译版版本说明现在包含机器人 3.0.2。
 
 ## [3.0.2] - 2026-12-22
 
 ### New Features
 
-- **A clearer roadmap**: progress by status at a glance, grouping by quarter, status or app, simpler filters and a detail panel for every item with its description and linked items.
-- **Every roadmap item explained**: all items now have a description and a stable eight-character ID. Votes and follows carry over, and work shipped in 3.0.1 shows as Released.
-- **Christmas countdown**: from December 1 a banner counts down to midnight Eastern Time on December 25. It can be made smaller and links to the advent calendar.
-- **A Christmas Day surprise**: on December 25 the banner offers a gift to unwrap, with a thank-you message and a keepsake card. It gives no in-game reward.
-- **Santa takes new routes**: the sleigh now appears on phones too, comes in from different places on different paths, flies above everything without blocking clicks, and sometimes has an elf peeking out.
-- **Lights that flicker one by one**: every light on the corner pines now flickers on its own.
-- **Guild checklists**: the guild leader makes shared lists, and any member can tick items off.
-- **Tickets on the dashboard**: staff read and answer support tickets under Moderation → Tickets, claim, release, close and reopen them, and see new messages without refreshing. Closed transcripts now look like a Discord conversation.
-- **Failing-request alerts**: the owner gets a direct message and the status board shows a warning when the share of failing requests rises.
-- **Snooze a kind of DM**: hold one kind of bot DM back for a week from `/notify`.
-- **Group alerts**: the inbox can group related alerts by category.
-- **Guild export**: download your guild's roster and records as a JSON file from My Guild.
-- **Jobs board**: post contracts and crafting orders, or take one on, from the new Jobs page or `/job` in Discord.
-- **Weekly owner report**: owners get a Monday message about the dashboard's health and resource use.
-- **Records and anniversaries**: the hall of fame shows weekly records, and each anniversary is marked.
-- **Announcements and community awards**: a news board, and member voting for end-of-year awards.
-- **Spotlight, rivalries and practice cases**: highlight members, score friendly rivalries, and train new moderators on made-up reports.
-- **Case evidence**: moderators can add evidence to an open case.
-- **Guild dues and activity**: record who paid this month, and see operation sign-ups per member.
-- **Builds, loans, tournaments and clips**: four new community pages, shared with Discord.
-- **Game achievements**: the bot can show a member their dungeon runs and specialization levels.
-- **Your week**: one page with what you finished and what is coming up.
-- **Guild roster posts**: the bot can keep each guild’s member list posted in a Discord channel.
-- **Resource report**: the bot can record its memory, processor and disk use to plan hosting.
-- **Season recap**: your level, points and rewards once a season ends.
-- **`/unwrapped`**: the bot can show a member their own year.
-- **Streaming now**: see which community members are live on Twitch.
-- **Base ratings**: members rate shared bases from one to five stars.
-- **Event gallery**: approved event pictures in one place.
-- **Base upkeep**: guild officers see which member bases are running low on power.
-- **Task reminders**: opt in on the Tasks page to get due tasks and your goal progress as Discord messages.
-- **Season ranking on the races**: each month's weekly top tens add up to a season table.
-- **Your money records**: Personal data can now download your bank and casino records.
-- **Translation coverage**: `npm run translations:coverage` lists page text that no language can translate yet.
-- **Unread badge**: the installed app's icon shows that you have unread notifications.
-- **New Year countdown**: from December 26 a countdown to midnight New York time sits under the top bar.
-- **Savings goal**: set your own Solari goal on the Bank page and follow the progress.
-- **What changed**: the Changelog page names the releases that came out since your last visit.
-- **Players in town**: the Service status page shows how many players are in Arrakeen and Harko Village.
-- **Journey progress**: the Journey tab shows how much of the story, contracts, codex and tutorials you have done.
-- **PvP hot spots and explorers**: see where players fight most and who has discovered the most, when a read-only game database login is set.
-- **Spice spawn estimate**: the spice panel shows about how often new Deep Desert fields have appeared, marked as an estimate.
-- **Demo Mode**: `npm run demo` opens the dashboard with sample data, cut off from every real service.
-- **Suggested goals**: the Achievements page shows the milestones you are closest to.
-- **Your race records**: the Achievements page shows your best score, best place and weeks placed.
-- **Casino statistics**: rounds, wins, amount staked and biggest win, per game, on the casino history page.
-- **Solari price index**: the Market page charts how prices move as a whole.
-- **Most wanted items**: the Market page shows which items the most members are watching.
-- **Achievement badges** can be added to your player card.
-- **Weekly guild wars report** in Discord on Mondays. Needs bot 3.0.2.
-- **Export and import the bot's settings** on the Bot page.
-- **Quicker on phones**: Market and Bank shortcuts for the installed app and larger map controls on touch screens.
-- **New guides**: setting up a new community, an owner guide and a generated list of API routes.
+- **更清晰的路线图**：一眼看到按状态划分的进度，可按季度、状态或应用分组，筛选更简单，每个项目都有包含描述和关联项目的详情面板。
+- **每个路线图项目都有说明**：所有项目现在都有描述和固定的八位 ID。投票和关注会保留，3.0.1 中交付的工作显示为 Released。
+- **圣诞倒计时**：从 12 月 1 日起，横幅倒计时到 12 月 25 日东部时间午夜。可缩小显示，并链接到降临节日历。
+- **圣诞节惊喜**：12 月 25 日横幅会提供一份待拆的礼物，附感谢留言和纪念卡。不提供游戏内奖励。
+- **圣诞老人走新路线**：雪橇现在也出现在手机上，从不同位置沿不同路径飞入，飞在所有内容之上且不阻挡点击，有时还会有精灵探头张望。
+- **逐个闪烁的灯光**：角落松树上的每盏灯现在独立闪烁。
+- **公会清单**：公会会长创建共享清单，任何成员都可勾选项目。
+- **仪表板上的工单**：管理人员在 Moderation → Tickets 下阅读和回复支持工单，认领、释放、关闭和重新打开，并无需刷新即可看到新消息。已关闭的记录现在看起来像 Discord 对话。
+- **请求失败警报**：当请求失败比例上升时，所有者会收到私信，状态面板显示警告。
+- **暂停某类私信**：可在 `/notify` 中将某一类机器人私信暂停一周。
+- **分组提醒**：收件箱可按类别将相关提醒分组。
+- **公会导出**：在 My Guild 中将公会名册和记录下载为 JSON 文件。
+- **任务板**：通过新的 Jobs 页面或 Discord 中的 `/job` 发布合同和制作订单，或承接任务。
+- **所有者周报**：所有者每周一收到有关仪表板健康状况和资源使用的消息。
+- **纪录与周年纪念**：名人堂显示每周纪录，每个周年都会标记。
+- **公告和社区奖项**：新闻板以及成员年终奖项投票。
+- **聚焦、对抗与练习案件**：突出展示成员、为友好对抗计分，并用虚构的举报培训新管理员。
+- **案件证据**：管理员可以为进行中的案件添加证据。
+- **公会会费与活跃度**：记录本月谁已缴费，并查看每位成员的行动报名情况。
+- **配装、借贷、锦标赛和剪辑**：四个新的社区页面，与 Discord 共享。
+- **游戏成就**：机器人可向成员展示其地下城挑战和专精等级。
+- **你的一周**：一个页面汇总你已完成的和即将到来的事项。
+- **公会名册帖子**：机器人可在某个 Discord 频道中持续发布各公会的成员列表。
+- **资源报告**：机器人可记录自身的内存、处理器和磁盘使用情况，便于规划托管。
+- **赛季回顾**：赛季结束后查看你的等级、点数和奖励。
+- **`/unwrapped`**：机器人可向成员展示其个人年度回顾。
+- **正在直播**：查看哪些社区成员正在 Twitch 直播。
+- **基地评分**：成员为分享的基地打一到五星。
+- **活动相册**：审核通过的活动图片集中展示。
+- **基地维护**：公会官员查看哪些成员基地电力不足。
+- **任务提醒**：在 Tasks 页面选择接收后，可通过 Discord 消息获取到期任务和目标进度。
+- **竞赛赛季排名**：每月各周前十名累积成赛季积分榜。
+- **你的资金记录**：Personal data 现在可下载你的银行和赌场记录。
+- **翻译覆盖率**：`npm run translations:coverage` 列出尚无任何语言能翻译的页面文本。
+- **未读角标**：已安装应用的图标会显示你有未读通知。
+- **新年倒计时**：从 12 月 26 日起，顶部栏下方显示到纽约时间午夜的倒计时。
+- **储蓄目标**：在 Bank 页面设定你自己的 Solari 目标并跟踪进度。
+- **有何变化**：Changelog 页面列出你上次访问以来发布的版本。
+- **城中玩家**：Service status 页面显示有多少玩家在 Arrakeen 和 Harko Village。
+- **旅程进度**：Journey 标签页显示你完成了多少剧情、合同、图鉴和教程。
+- **PvP 热点与探索者**：设置只读游戏数据库登录后，可查看玩家在何处战斗最多以及谁发现得最多。
+- **香料生成估算**：香料面板显示新的 Deep Desert 香料田大约多久出现一次，并标明为估算值。
+- **演示模式**：`npm run demo` 以示例数据打开仪表板，与所有真实服务隔离。
+- **推荐目标**：Achievements 页面显示你最接近达成的里程碑。
+- **你的竞赛纪录**：Achievements 页面显示你的最高分、最佳名次和上榜周数。
+- **赌场统计**：赌场历史页面按游戏显示局数、胜场、下注总额和最大赢额。
+- **Solari 价格指数**：Market 页面以图表显示整体价格走势。
+- **最受欢迎物品**：Market 页面显示最多成员关注的物品。
+- **成就徽章**可添加到你的玩家卡片。
+- **每周公会战报告**：每周一发布到 Discord。需要机器人 3.0.2。
+- 在 Bot 页面**导出和导入机器人设置**。
+- **手机上更快捷**：已安装应用的市场和银行快捷方式，以及触屏上更大的地图控件。
+- **新指南**：搭建新社区、所有者指南以及自动生成的 API 路由列表。
 
 ## [3.0.1] - 2026-12-21
 
 ### 新功能
 
-- **Unwrapped as a video**: your year plays as a video in your own browser, with your time played, vehicles, bank months, records and player type.
-- **Unwrapped sound and sharing**: a soundtrack you can switch off, and a share link you can stop at any time.
-- **Christmas scenery**: the lit trees stand in front of the page with the snow in front of them, and the Santa hat sits on the logo.
-- Easier to read cards: Portal and base cards no longer cut text off, the journey card shows progress bars and the season showcase is compact.
-- Fixed season rewards failing with "Discord adapter request failed": the claim now sends your Discord roles to the game server.
-- Unwrapped is a story now: unwrap a sealed card, then cards play on their own with a pause button and tap to move, with new playtime, standing and summary cards.
-- Processed Ice, builder and playtime leaderboards show the top ten as bars, and the bank page charts Solaris moved in the last 14 days.
-- The floating Ko-fi button is gone (the top bar button replaces it), Plan and Compare are no longer cut off on the phone market, and the calendar works in New York days.
-- The roadmap is now kept in a data file in the dashboard instead of GitHub issues.
-- The desktop top bar is now a solid bar across the page that stays at the top while you scroll.
-- Christmas: the snow that builds up along the bottom of the screen now lies in front of the cards.
-- All times on the site are now New York time (ET), including daily economy, price and uptime totals, audit date filters and repeating events.
+- **视频版 Unwrapped**：你的一年在自己的浏览器中以视频播放，包含游玩时长、载具、银行月度数据、纪录和玩家类型。
+- **Unwrapped 声音与分享**：可关闭的配乐，以及可随时停用的分享链接。
+- **圣诞场景**：点亮的树位于页面前方、雪花位于树前方，圣诞帽戴在徽标上。
+- 卡片更易读：门户和基地卡片不再截断文字，旅程卡片显示进度条，赛季展示区更紧凑。
+- 修复赛季奖励因 “Discord adapter request failed” 失败的问题：现在领取时会将你的 Discord 身份组发送给游戏服务器。
+- Unwrapped 现在是一个故事：拆开密封卡片，随后卡片自动播放，带暂停按钮和点击切换，新增游玩时长、排名和总结卡片。
+- Processed Ice、建造和游玩时长排行榜以条形图显示前十名，银行页面以图表显示最近 14 天转移的 Solaris。
+- 浮动的 Ko-fi 按钮已移除（由顶部栏按钮替代），手机市场上 Plan 和 Compare 不再被截断，日历按纽约日期运作。
+- 路线图现在保存在仪表板的数据文件中，而不是 GitHub issues。
+- 桌面端顶部栏现在是横跨页面的实色栏，滚动时保持在顶部。
+- 圣诞节：屏幕底部堆积的积雪现在位于卡片前方。
+- 网站上的所有时间现在均为纽约时间（ET），包括每日经济、价格和正常运行时间总计、审计日期筛选和重复活动。
 - **在 Discord 查看银行记录**：`/bank history` 列出你过去的存入和取出记录，每页十条。需要机器人 3.0.1。
 - **在 Discord 查看你的悬赏**：`/bounty mine` 显示你发布的悬赏以及已结束悬赏的结果。需要机器人 3.0.1。
 - **Discord 对决**：`/duel` 让两名成员用玩家银行中的等额赌注掷硬币或掷骰子，不抽成。需要机器人 3.0.1、银行和索拉里游戏。
@@ -112,7 +130,7 @@
 
 ### 修复
 
-- **Pterodactyl egg updates**: the panel egg now updates to the installed release after an automatic update, like the bot's. Restart the server once after updating to 3.0.1.
+- **Pterodactyl egg 更新**：自动更新后，面板 egg 现在会像机器人一样更新到已安装版本。更新到 3.0.1 后重启服务器一次。
 - **翻译版 3.0.0 说明已标注正确的机器人版本**：此前要求一个从未发布的版本，现在标注为机器人 3.0.0。
 - **领取奖励会说明游戏服务器无响应**：不再显示“Internal server error”，而是等待更久并说明没有发送任何内容。
 - **赛季页面更准确**：已领取数量与可领取奖励一致，说明文字正确，日期易读，历史记录不再列出未开始的赛季。
@@ -186,6 +204,65 @@
 ### 升级说明
 
 - 面板现在在 `package.json` 中声明需要 Node.js 22 或更高版本，与 Pterodactyl egg 和 CI 保持一致。自动更新程序不会在较旧的 Node.js 上安装新版本；egg 的标准 Node.js 22 镜像不受影响。
+
+## [2.0.46] - 2026-12-15
+
+### Improvements
+
+- **赛季通行证重新设计为战斗通行证**：**Season pass** 页面现在像真正的奖励轨道。赛季横幅旁有等级徽章、更粗的经验条和下一奖励预览。奖励轨道带进度导轨，每级有编号节点，填充到你当前位置，打开时定位到第一个待领取奖励（或你当前等级），并有 **Jump to your level** 按钮返回。奖励卡片更大，已领取（绿色对勾）、可领取（发光金色）和未解锁（锁、淡化图案）状态清晰，每第十级是更宽的 **Milestone reward** 卡片。等级章节（Levels 1–10 等）显示各章进度。**Claim All Available** 现在位于奖励轨道上，而不是下方的全宽栏；自动进度提示是一条细条；只有一个目标类别的赛季显示为一张宽卡片，而不是空行中的孤立方块。赛季页面在任何主题下都保持深色外观。
+
+### Fixes
+
+- **Claim All 不再一直显示奖励可领取**：**Claim All Available** 全部发放后，赛季通行证仍可能显示“1 reward ready to claim”。页面打开时读取赛季列表，该列表遗漏了各奖励的发放状态，因此带游戏内物品的已解锁奖励永远被算作未领取。现在列表包含该状态，奖励一发放计数即下降，奖励卡片仅在游戏内发放确认后显示 **Claimed**。当 Claim All 提前停止时（例如你仍登录在游戏中，或游戏服务器未响应），现在会显示原因，而不是“Claim All finished”。
+
+## [2.0.45] - 2026-12-15
+
+### Fixes
+
+- **赛季进度同步不再因代理页面暂停**：在 Cloudflare 或 Nginx 后面，自动赛季进度同步可能以“The dashboard answered with a web page instead of season data (HTTP 502)”停止。仪表板在 5 秒后关闭空闲连接，而 Cloudflare 会持续复用长达 15 分钟，因此同步请求可能落在正在关闭的连接上，且 Cloudflare 不会重试这类请求。仪表板现在保持空闲连接的时间长于 Cloudflare 和 Nginx 的复用时间，赛季页面在显示暂停消息前会在 3 秒后重试一次失败的同步。
+- **老角色的赛季进度同步可用了**：同步会存储角色见过的每个旅程节点，拥有数千条已完成图鉴、合同或剧情条目的角色会使赛季追踪记录超出大小限制，导致每次同步都失败。现在仅存储仍可能计数的节点（新完成的和尚未完成的）。游戏未上报的旅程组或仪表板无法读取的节点会被跳过，而不是使整个同步失败。
+- **赛季错误显示真实原因**：游戏数据问题曾以 HTTP 502 响应，Cloudflare 会用自己的错误页面替换它，因此赛季页面只能说得到“a web page instead of season data”。现在使用 Cloudflare 会透传的状态码（422 和 424），因此显示实际原因，页面按正常计划继续重试。
+- **egg 更新无法登录 Pterodactyl 时给出明确原因**：此前通过面板管理区进行的 egg 自动更新，无论出了什么问题都记录“the panel refused the admin sign-in (500); check the admin user and password”。500 表示面板出错，而非密码错误：当 reCAPTCHA 开启时（默认开启），Pterodactyl 1.x 就会这样响应。更新程序现在会读取登录页面，当 reCAPTCHA 开启时会在发送密码前停止，并提示在 **Admin → Settings → Advanced** 中将其关闭。其他故障按实际情况命名：用户名或密码错误、会话被拒绝、速率限制，或面板服务器错误（附面板的错误类型），后者与密码无关。
+
+## [2.0.44] - 2026-12-15
+
+### Improvements
+
+- **圆角进度条**：仪表板上的每个进度条现在两端完全圆角，包括外框和填充。涵盖 Character 页面的生存条（Health、Hydration、Spice addiction、Heat exhaustion 和 Cold）、成就进度、科里奥利风暴阶段、赛季等级和目标条、基地页面的建筑构件以及 Unwrapped 的剧情条。读数超过最大值的条（例如 Health 260 / 205）仍停在满格，数字按游戏报告的值显示。
+- **实时地图控件圆角化**：实时地图的按钮、缩放控件、侧边面板、图例、搜索框、标记详情和浮层现在与仪表板其他部分一样圆润。全屏地图视图仍铺满边缘。
+- **用加载占位形状代替加载文字**：公会标签页（公告板、舰队、项目、投票、申请、可用时间、行动、模板、资源请求、入会引导、基地目录和 Landsraad 战役）、公会银行、玩家卡片设置以及管理和所有者页面现在在加载时显示占位卡片，而不是单行“Loading…”，使页面保持形状。屏幕阅读器仍播报相同的加载消息。实时聊天、基地和市场加载画面使用相同的微光效果。
+- **统计网格不再留空**：当 Character 页面或基地页面的统计项数量为奇数时，最后一项现在占满整行，而不是留下空的灰色格子。
+- **细小圆角修复**：玩家卡片上的强调线现在位于卡片圆角内部，活跃度热力图的格子和图例使用更柔和的圆角。
+- **卡片、按钮和菜单更柔和的层次感**：卡片和面板带分层阴影及淡淡的顶部高光边，按钮和标签略微凸起，菜单和弹出表单浮高一层，进度条和文本框呈轻微内凹。阴影色调取自你的主题，因此浅色主题获得温暖柔和的阴影而非灰色。网站页脚现在也跟随主题，使徽标和链接在浅色主题中保持可读。
+- **文档已更新**：文档图库和 README 中的每张截图都基于本版本重新截取，新增银行和成就页面图片，名人堂、公开玩家卡片和服务器配置页面现在有各自的文档页面。
+- **已完成的路线图项目显示为已发布**：在 GitHub 上以完成状态关闭的项目现在总在路线图页面显示为 **Released**，即使仍带旧的 **Planned** 或 **Testing** 标签。
+- **玩家银行上线记录**：银行上线清单现在记录银行在正式服务器上开放的时间，并保留作为任何新服务器的清单。
+
+## [2.0.43] - 2026-12-14
+
+### New Features
+
+- **在仪表板上编辑社区规则**：管理员在 Admin 下获得新的 **Rule book** 页面。它包含前言、每个编号章节和规则、执行步骤、直接永久封禁的违规行为以及结束语，并以 Discord 机器人当前发布的规则为起点。保存时以规则编号形式显示变更（例如 **Changed rule 3.2** 或 **Added rule 8.6**），在任何规则将获得新编号前要求确认，需要管理员二次验证并写入审计日志。Discord 机器人根据每个保存版本重建规则帖子，通常在 15 秒内。需要 Discord 机器人 2.0.32。
+- **规则手册历史**：每次保存都保留一个版本，记录保存人、时间和变更的规则。页面列出最新 30 个，任何一个都可重新载入编辑器。
+- **规则变更通知**：勾选 **Post a change notice in the Discord rules channel** 并写下成员应知道的内容。机器人在规则下方发布一次通知（附变更规则编号），并删除上一条通知。
+- **机器人公告上的链接按钮**：**Discord bot** 页面的 **Announcements** 标签页新增 **Link buttons** 部分。最多添加五个按钮，各有自己的文字和 `https://` 链接，机器人会在公告下方以一行可点击按钮发布，因此帖子无需再在正文中粘贴原始链接。无按钮的公告外观不变。需要 Discord 机器人 2.0.32；旧版机器人发布不带按钮的公告。
+- **机器人公告上的翻译按钮**：从 **Announcements** 标签页发送的公告现在以 **Translate** 按钮结尾。任何成员点击后都会收到用自己 Discord 语言翻译的公告私密副本（由 Discord 机器人的 AI 模型翻译），无论多少成员点击，每种语言只翻译一次。在表单上取消勾选 **Add a Translate button** 可不添加。开启时其标签占用消息 3,500 个字符中的 33 个。需要 Discord 机器人 2.0.32。
+
+### Improvements
+
+- **每个拉取请求都检查机器人 API 契约**：新的 Bot API Contract 工作流会在每个拉取请求和推送到 `main` 时，针对 `tests/fixtures/bot-api/` 中的共享示例运行仪表板的机器人 API 契约测试和 Discord 机器人自身的契约测试。机器人在其 `main` 分支上测试，或在携带相同示例的开放机器人拉取请求头部测试，因此机器人无法处理的机器人路由请求或响应变更，现在在仪表板和机器人两边都会失败。两项测试约一分钟完成，该检查不在必需的合并门槛内，因此机器人仓库中等待中的变更绝不会阻塞无关的拉取请求。
+
+### Upgrade Notes
+
+- 在管理员首次保存规则手册之前，Discord 中不会有任何变化；在此之前机器人继续发布内置规则。旧版机器人同样保留内置规则。两端均无新设置。
+
+## [2.0.42] - 2026-12-14
+
+### New Features
+
+- **按月规划路线图**：路线图项目现在可带计划月份，显示在每张卡片上（例如 **Jan 2027**）。新的 **Target month** 筛选可显示某一月或整个季度，计划项目按月份顺序排列，因此 2027 年第一季度计划从一月开始。计划月份是计划，不是承诺。
+- **路线图页面重新设计**：路线图现在可容纳一年的计划。顶部方块显示每个季度（以及季度规划之前发布的工作）的项目数和进度条；点击即可打开该季度，按月分组。每个季度是可折叠区块，先显示前几项并带 **Show more**，页面不再是一长串卡片墙。默认为紧凑的 **List** 视图，一键切换到 **Cards** 视图。新增应用、领域和类型筛选，与状态（现为带计数的快捷按钮）、优先级和目标月份并列，可按计划顺序、票数最多或最近更新排序，并有 **Clear filters** 按钮。筛选条件保留在页面链接中，因此 **Copy link to this view** 分享的正是你所见内容。文字更大、对比度更高，手机布局不再挤三列。关注和投票照旧。
+- **更大的路线图**：路线图现在每个仓库最多读取 500 个项目，而不是最近更新的 100 个，因此较早项目不再从长计划中消失。
 
 ## [2.0.40] - 2026-12-14
 
@@ -426,26 +503,26 @@
 - **所有者后台**：所有者拥有管理员的全部功能，外加一个显示员工名单和安全评分的仪表板、一个 **Staff** 页面（为没有 Discord 角色的成员授予或收回仪表板版主和管理员权限），以及一个 **Security** 页面，可要求每个员工操作都使用身份验证器应用、将员工工具置于**紧急锁定**（解锁前只有所有者保留权限）、让所有由仪表板授予的员工退出登录，并下载审计日志。
 - **员工仪表板**：Moderation、Administration 和 Owner 页面打开时是完整的 Console 风格仪表板。**版主仪表板**显示未结、未分配和最早的案件、本周新案件、受限成员、隐藏的挂单、案件队列（最早的在前）、按类型的未结案件、14 天新案件和员工活动图表以及近期员工操作。**管理员仪表板**增加当前在线玩家及今日和本周峰值和 24 小时图表、每项服务状态检查及其 30 天可用率、近期状态变化、机器人是否在报到、每小时登录和拒绝次数、审计事件构成、仪表板内存、事件循环延迟、上游错误和后台任务、流通中的 Solaris 及最富有的角色，以及有多少转账和每周奖励在等待管理员。**所有者仪表板**增加满分 100 的安全评分及待修复清单、员工名单（以及每人是否仍在 Discord 服务器中）、各级员工角色、按天和按人的员工活动、被拒绝的员工操作，以及哪些可选功能已开启（从不显示其值）。每个仪表板末尾都有通往你级别所有工具的快捷入口，其侧边栏标签现在叫 **Dashboard**。缓慢或不可用的数据源会显示提示，而不会拖慢页面。
 - **员工仪表板上的机器人数据**：配合机器人 2.0.24，**版主仪表板**显示未关闭和未认领的 Discord 工单、每天及按类别的工单、关闭工单的中位时间、蜜罐捕获数和等待处理的员工申请。**管理员仪表板**显示 Discord 成员数及在线人数、每天归档的消息、未关闭的工单、建议、进行中的抽奖、有等级的成员、待发送的提醒和私人语音房间。机器人只发送数字，每 5 分钟一次，发送到新的机器人 API 路由 `POST /api/v1/bot/stats`（与其报到使用相同的 `BOT_API_TOKEN`）。机器人尚未发送或停止发送时，会有面板提示。
-- **Game achievements**: the bot can show a member their dungeon runs and specialization levels.
-- **Your week**: one page with what you finished and what is coming up.
-- **Guild roster posts**: the bot can keep each guild’s member list posted in a Discord channel.
-- **Resource report**: the bot can record its memory, processor and disk use to plan hosting.
-- **Season recap**: your level, points and rewards once a season ends.
-- **`/unwrapped`**: the bot can show a member their own year.
-- **Streaming now**: see which community members are live on Twitch.
-- **Base ratings**: members rate shared bases from one to five stars.
-- **Event gallery**: approved event pictures in one place.
+- **游戏成就**：机器人可向成员展示其地下城挑战和专精等级。
+- **你的一周**：一个页面汇总你已完成的和即将到来的事项。
+- **公会名册帖子**：机器人可在某个 Discord 频道中持续发布各公会的成员列表。
+- **资源报告**：机器人可记录自身的内存、处理器和磁盘使用情况，便于规划托管。
+- **赛季回顾**：赛季结束后查看你的等级、点数和奖励。
+- **`/unwrapped`**：机器人可向成员展示其个人年度回顾。
+- **正在直播**：查看哪些社区成员正在 Twitch 直播。
+- **基地评分**：成员为分享的基地打一到五星。
+- **活动相册**：审核通过的活动图片集中展示。
 - **基地照料自动检查**：你不再需要打开 **Base upkeep** 来保持它最新。仪表板每隔约 30 分钟自动检查每位已登录成员基地的水量和发电机剩余时间，因此照料收件箱一打开就已就绪（按 **Refresh readings** 立即读取），用水历史图表在你访问之间也会补全。如果某个基地的水量或发电机剩余时间降到你的提醒线（10% 水量和 24 小时发电机时间，或你在 **Base plans** 中设置的数值），Discord 机器人会发一条私信，说明哪个基地需要水或燃料以及发电机预计何时耗尽，变得危急时再发一条。在基地补充之前不会重复。在照料收件箱中取消勾选 **Send me a Discord DM when water or generator runtime gets low** 即可关闭这些私信。
 - **通过 Discord 私信接收市场价格提醒**：**Market planner** 关注列表上的价格提醒不再等你查看挂单。仪表板每隔约 10 分钟检查每个关注物品的最低挂单价，当价格跌到你的低价提醒或涨到你的高价提醒时，Discord 机器人会发一条私信，包含物品、价格和你的提醒。每次越过发送一条私信（下次之前价格必须先回到你的区间内），关注的冷却时间依然适用。在关注列表中取消勾选 **Send me a Discord DM when a watched price crosses my alert** 即可关闭。
-- **Game achievements**: the bot can show a member their dungeon runs and specialization levels.
-- **Your week**: one page with what you finished and what is coming up.
-- **Guild roster posts**: the bot can keep each guild’s member list posted in a Discord channel.
-- **Resource report**: the bot can record its memory, processor and disk use to plan hosting.
-- **Season recap**: your level, points and rewards once a season ends.
-- **`/unwrapped`**: the bot can show a member their own year.
-- **Streaming now**: see which community members are live on Twitch.
-- **Base ratings**: members rate shared bases from one to five stars.
-- **Event gallery**: approved event pictures in one place.
+- **游戏成就**：机器人可向成员展示其地下城挑战和专精等级。
+- **你的一周**：一个页面汇总你已完成的和即将到来的事项。
+- **公会名册帖子**：机器人可在某个 Discord 频道中持续发布各公会的成员列表。
+- **资源报告**：机器人可记录自身的内存、处理器和磁盘使用情况，便于规划托管。
+- **赛季回顾**：赛季结束后查看你的等级、点数和奖励。
+- **`/unwrapped`**：机器人可向成员展示其个人年度回顾。
+- **正在直播**：查看哪些社区成员正在 Twitch 直播。
+- **基地评分**：成员为分享的基地打一到五星。
+- **活动相册**：审核通过的活动图片集中展示。
 - **用 `/base` 在 Discord 查看你的基地**：机器人新的 `/base` 命令根据与 **Base upkeep** 相同的读数，显示你每个基地的水量、预计何时用完以及发电机燃料何时耗尽。
 - **更整洁的顶栏**：在桌面端，每个页面上方的栏现在是一个独立的 Console 面板，与下方页面面板有相同的边框、圆角和填充，顶边还有一小段琥珀色点缀。它在图块中显示页面的侧边栏图标，标明侧边栏分区和当前页面（例如 **World / Base Marketplace**）以及该页面自己的一行说明，而不是每页都一样的那行字，下方的页面面板也不再重复分区名称。节日彩灯挂在栏的下边缘。声音、颜色、⌘K、通知和账号按钮现在是一排风格统一的按钮，带有侧边栏的边框和紫色悬停光晕。在门户页面，Quick actions 链接变成了简洁的 Console 按钮而不是带下划线的链接，小标签使用与页面其他部分相同的标题样式，**Save current settings as activity** 在布局栏上方也有了更多空间。在长页面上，侧边栏的背景和边框现在也会一直延伸到页面底部。
 - **新年装饰**：圣诞彩灯撤下后，仪表板会在 12 月 31 日至 1 月 2 日（美国东部时间）自动换上新年装饰：沿顶栏的金色花环配金色和香槟色彩球、其下的银色、金色和紫色闪光彩屑、栏内温暖的金色光晕，以及侧边栏中的金色版本标签。与彩灯一样，它是纯 CSS，只有在你的设备允许动画时才会闪烁。
@@ -644,3 +721,449 @@
 - 以往各周从未领取的奖品（最多追溯八周）会在更新后、每位获胜者离线时自动发放。发放仍需拥有玩家写入权限的 `DUNE_API_KEY`。
 - `DUNGEON_WEEKLY_PRIZES` 是新设置，默认为空（仅排名）。更新后的第一次地下城读取只标记计数的起点，因此更新前的通关不计入。
 - Solaris 排行榜现在会读取每个角色拥有的基地，因此更新后的第一次刷新会稍慢一些。基地存储开始计入不会改变任何人的每周收益。
+
+## [2.0.12] - 2026-12-02
+
+### New Features
+
+- **整个仪表板支持德语和法语**：每个功能页面内的文字（表格、表单、卡片、筛选、按钮和消息）现在跟随页脚中选择的语言，而不仅是页面标题。浏览器只下载你正在阅读的语言。
+- **路线图标签**：每个路线图条目现在显示它是新功能、改进还是错误修复，并在发布前显示优先级（高、中或低）。状态和类别筛选旁新增 **Priority** 筛选，进行中的工作标为 **In progress**。
+
+### Fixes
+
+- **更平滑的玩家活动图**：Overview 上的 Server rhythm 曲线在某次读数缺失几分钟时不再断裂成尖刺和接缝。短间隙会被衔接，曲线经过轻微平滑，说明文字仍显示真实峰值。
+- **按日期和小时的活动**：“Activity by hour” 方块现在是按你当地星期和小时的平均在线玩家周网格，从清闲到繁忙着色，并标出最繁忙和最清闲时段。无读数的小时会标记，而不是显示“No data, 0 samples”。
+- **更简短的 Service status 页面**：每次重启显示为一行并附简明时长（例如“4 min 11 s”），有重启次数、故障和典型时长的摘要，较旧的重启折叠收起。健康和重启时间线同样紧凑，每次十条并带 **Show more**。
+
+### Upgrade Notes
+
+- 无需任何设置。新的路线图标签来自 GitHub 标签 `priority: high|medium|low` 和 `type: feature|improvement|bug`，更新后立即出现。
+
+## [2.0.11] - 2026-12-02
+
+### Security
+
+- **我们自己的登录**：仪表板不再依赖 Auth.js 测试版。现在使用 Discord 登录时，仪表板用自己的代码配合一次性、绑定浏览器的 state 和 PKCE，因此登录链接无法被重放或从另一浏览器发起。每次登录都获得全新会话，登出只能在仪表板内完成。更新期间你保持登录：现有会话继续有效。
+
+### Upgrade Notes
+
+- 无需更改：Discord 重定向地址仍为 `<APP_URL>/api/auth/callback/discord`，`AUTH_SECRET` 照旧使用。更新时正处于 Discord 画面中的登录需要重新开始。
+
+## [2.0.10] - 2026-12-02
+
+### New Features
+
+- **仪表板更多内容支持德语和法语**：每个页面的标题和介绍、首页、登录页、错误和“页面未找到”页面以及 **Try again** 等通用消息现在跟随页脚中选择的语言。功能页面内的文字（表格、表单和卡片）暂时仍为英文。
+- **在地图上实时跟随你的角色**：设置 `CONSOLE_REALTIME_STREAM=true` 后，地图通过 Console 的实时数据流跟随你自己的角色，每秒约五次，而不是每三秒检查一次。仪表板为所有人向 Console 保持单一数据流，仅向每位成员发送其自身位置，每 30 秒重新检查你的会话和角色绑定，数据流不可用时回到正常的三秒更新。需要具有 Realtime Data 和 Players 读取权限的 Console 密钥。
+- **阵营声望赛季目标**：设置 `SEASON_REPUTATION_OBJECTIVES=true` 后，自动赛季计划可包含归在 Faction 下的“Earn new faction reputation”。仅当 Console 确认该声望属于你的绑定角色时才提供，且只计入开始追踪后获得的声望。
+- **公会和队伍聊天调查**：`npm run chat:survey` 监听游戏聊天数据流几分钟，报告公会和队伍消息如何路由和布局，不记录任何消息文本、名称或 ID。分享该报告是在 Live Chat 中显示公会和队伍聊天的下一步。
+
+### Upgrade Notes
+
+- 所有新功能在开启前均为关闭：`CONSOLE_REALTIME_STREAM` 和 `SEASON_REPUTATION_OBJECTIVES` 默认均为 `false`。语言变更无需设置。
+
+## [2.0.9] - 2026-12-01
+
+### New Features
+
+- **管理员区域**：通过 `ADMINISTRATOR_DISCORD_ROLE_IDS` 给一个或多个 Discord 身份组管理员访问权限，这些成员即可打开 `/admin`（按地址访问；不在菜单中）。每个页面和操作都会向 Discord 重新核验访问权限，因此移除身份组立即生效。任何更改数据的操作首先需要最近登录，或在管理员启用后需要认证器应用的验证码（附十个一次性恢复码）。设置 `ADMIN_REQUIRE_TWO_STEP=true` 可强制使用应用验证码。每一步都记录在审计日志中。
+- **修复卡住的 Solaris 转账**：管理员在 `/admin/transfers` 上查看所有未完成的赌场存款或取款，并在于 Console 中核对玩家的 Solaris 后，将结果未知的转账结算为 **completed** 或 **failed**，须填写原因。失败取款的 Solaris 退回钱包。不会向游戏发送任何内容，转账绝不会结算两次。
+- **健康概览和更完整的指标**：`/admin/health` 一眼显示各页面请求速率和错误、Console 和 Redis 响应时间、后台任务和缓存。`/api/metrics` 现在还报告按路由的请求和延迟、Console 调用、Redis 命令时间和任务运行。
+- **定时 Redis 备份**：设置 `REDIS_BACKUP_DIR`，仪表板每天写入一份压缩并带校验和的 Redis 备份（`REDIS_BACKUP_INTERVAL_HOURS`，保留 `REDIS_BACKUP_RETENTION` 份，默认 14）。会话、缓存和其他短期数据不包含在内。`npm run redis:backup` 创建、列出、校验和恢复备份（先试运行；除非指定 `--replace`，否则只添加缺失键）。状态和文件在 `/admin/backups`。
+- **基地挂牌可过期、被举报和被审核**：设置 `MARKETPLACE_LISTING_DAYS`，挂牌在发布或续期该天数后从目录下架；所有者提前一周收到收件箱提醒，**Renew listing** 可重新上架。任何成员都可 **Report listing**，这会开启管理案件，管理员可在 `/moderation/marketplace` 上 **Hide**、**Remove** 或 **Restore** 挂牌，并附所有者可见的原因。
+- **关注路线图条目**：在 `/roadmap` 上 **Follow** 某条目，其状态变化时（例如变为 Testing 或 Released）你会收到收件箱提醒。
+- **Solaris 钱包在所有设备上实时更新**：下注、派彩、转账或充值现在会在片刻内更新你任一登录设备上每个打开的赌场标签页中的余额。只发送“有变化”信号；每个标签页自行重新读取余额。
+- **设备通知**：在收件箱设置中开启 **Device notifications** 后，新的收件箱提醒会作为该手机或电脑的系统通知出现，即使仪表板未打开。它遵循你静音的类别、冷却时间和免打扰时段，只说明哪个类别有新消息（绝不含详情），并在该设备登出时停止。服务器运营者用 `npm run push:keys` 启用一次即可。
+- **搜索全部 Live Chat 并跨浏览器静音**：**Search all history** 按名称或文本在仪表板为该地图仍保存的全部内容中查找消息，每次 50 条向更早回溯。静音的发送者现在保存在你的账户上，因此列表跟随你到每个浏览器，服务器将其从历史、搜索和实时流中排除。
+- **公会行动、投票和活动的 Discord 提醒**：公会领袖在 **Operations → Discord reminders** 下开启：每次行动前最多三次提醒（私信给所有报名者，或在频道中发布并提及他们）、行动时间或集合点变更或取消时的通知，以及投票开启和结束。报名社区活动的成员会在开始前收到私信（`EVENT_REMINDER_MINUTES`，默认 60 和 10 分钟）。由 Arrakis 机器人发送；仪表板从不直接联系 Discord。
+- **更多样的赛季计划**：自动赛季目标现在记住你最近三个赛季，使同类目标出现频率降低；当你完成上赛季计划的大部分时目标略增，完成很少时略减。
+- **地图标记平滑移动**：实时地图上你角色的标记现在在位置读数之间平滑移动而非跳跃；传送、切换世界或你偏好减少动态效果时仍直接跳到目标位置。
+- **安装前检查发布版本**：安装程序和自动更新程序现在除校验和检查外，还会依据 GitHub 签名的构建来源记录，确认发布归档由本仓库在 `main` 上的发布工作流构建，然后才安装。没有匹配签名记录的版本会被拒绝。仅当服务器无法访问 GitHub API 时才设置 `AUTO_UPDATE_ATTESTATION=off`。
+- **德语和法语**：在页脚新的 **Language** 菜单中选择 **Deutsch** 或 **Français**。导航、菜单和页脚已翻译，仪表板会在你的账户上记住选择。未选择时跟随浏览器语言。功能页面暂时仍为英文。
+
+### Fixes
+
+- **玩家活动图现在平滑了**：门户上的“Server rhythm”图表不再像尖刺条形码。读数按 15 分钟时段取平均，绘制为带浅色填充和淡辅助线的柔和曲线。曲线绝不超出或低于所经过的读数，采集缺口仍显示为断开，**Peak** 仍显示单次最高读数。
+
+### Upgrade Notes
+
+- 所有新功能在设置前均为关闭或无害。可选设置：管理区的 `ADMINISTRATOR_DISCORD_ROLE_IDS` 和 `ADMIN_REQUIRE_TWO_STEP`，备份的 `REDIS_BACKUP_DIR`（加上 `REDIS_BACKUP_INTERVAL_HOURS` 和 `REDIS_BACKUP_RETENTION`），挂牌过期的 `MARKETPLACE_LISTING_DAYS`，以及活动提醒的 `EVENT_REMINDER_MINUTES`（`0` 表示关闭）。
+- 设备通知：运行一次 `npm run push:keys`，并设置打印出的 `WEB_PUSH_PUBLIC_KEY`、`WEB_PUSH_PRIVATE_KEY`（请保密）和 `WEB_PUSH_SUBJECT`（`mailto:` 或 `https:` 联系方式）。`APP_URL` 必须是公开的 HTTPS 地址。
+- Discord 提醒需要机器人 2.0.9 或更高版本，并已设置 `DASHBOARD_URL` 和 `DASHBOARD_API_TOKEN`（仪表板的 `BOT_API_TOKEN`）。
+- 从本版本起检查构建来源（`AUTO_UPDATE_ATTESTATION=check`，默认值）。更新程序和安装程序需要访问 `api.github.com`，它们查找版本时本就如此。
+
+## [2.0.7] - 2026-11-28
+
+### New Features
+
+- **仪表板链接在 Discord 中更美观**：在 Discord 中发布仪表板链接现在显示正式卡片而不是朴素预览：Arrakis Control 标题和徽标、简短描述、可做的事（3D 实时地图、你的基地、一个工作区）以及 **Sign in**、**Open the map** 和 **What's new** 按钮。它使用 Discord 新的组件链接预览，无法显示它的客户端仍看到普通预览。
+- **面向服务器运营者的指标**：设置 `METRICS_TOKEN` 并让 Prometheus（或任何抓取器）指向 `/api/metrics`，即可跟踪仪表板的内存、运行时间、事件循环延迟以及共享缓存的运行情况。设置令牌前处于关闭状态，每个请求都需要该令牌，且绝不含成员数据。参见 `docs/administration/monitoring.md`。
+- **为路线图投票**：已登录成员现在可以在 `/roadmap` 上为计划中和进行中的条目投票（每项一票，再点一次撤回），所有人都能看到每个条目的票数，从而清楚社区最想要什么。绝不显示投票人。
+- **将仪表板安装为应用**：Chrome、Edge 和 Android 现在可从地址栏或菜单安装 Arrakis Control（**Install app** / **Add to Home Screen**），iPhone 上的 Safari 通过 **Share → Add to Home Screen**。它以独立窗口打开，带 Arrakis 图标，并有实时地图、收件箱和新内容的快捷方式。不保存任何离线内容，因此像网站一样需要联网。
+- **在 Live Chat 中搜索和静音**：按名称或文本搜索已加载的消息，并静音某发送者以在此浏览器中隐藏其消息（随时可从 **Muted** 取消静音）。静音只改变你看到的内容：不删除任何东西，其他成员仍能看到全部。
+- **你的 Solaris 钱包在标签页间保持同步**：某标签页中的下注、派彩、转账或充值现在会立即更新同一浏览器其他打开标签页中的余额，而不是等你切换回去。标签页间只传递“有变化”信号；每个标签页自行从服务器重新读取余额。其他设备仍在打开时更新。
+- **可验证的签名发布**：从 2.0.7 起的每个版本都为其归档、清单和 egg 附带签名的构建来源证明，因此你可以用 `gh attestation verify <file> --repo RealXKenny/Arrakis-Control-Dashboard` 确认下载来自本仓库的发布工作流。安装程序和自动更新程序目前仍使用校验和检查。
+- **每次变更都测试 Redis Cluster**：完整的 Redis 集成测试套件现在也在每个拉取请求上针对六节点 Redis Cluster 运行，发布前必须通过，Redis 镜像固定到确切版本。集群部署获得与单个 Redis 服务器相同的覆盖。
+
+### Fixes
+
+- **启动时控制台重新清屏且样式与机器人一致**：仪表板现在像机器人一样先清屏并显示 Arrakis Control 横幅，因此重启从干净屏幕开始。每行有一个时间戳、级别和彩色类别：仪表板自身的行不再套上第二个 `NEXT` 前缀（该前缀使时间戳重复并拆分详情行），Next.js 启动横幅合并为单行 `STARTUP`（“Next.js 16.4.6 ready in 312ms”）。Next.js 打印的其他内容仍显示在其自己的 `NEXT` 类别下。
+
+### Upgrade Notes
+
+- Discord 卡片需要将 `APP_URL` 设为仪表板的公开地址（如果登录可用则已设置）；否则 Discord 显示普通预览。Discord 将预览保留约 30 分钟，因此更新前发布的链接在此之前可能显示旧预览。
+- 可选：设置 `METRICS_TOKEN`（至少 32 个随机字符）以启用 `/api/metrics`。
+- 无需任何设置。与机器人一样，控制台仅在终端或 Pterodactyl 容器中清屏，当输出被重定向或设置了 `NO_COLOR` / `LOG_COLOR=never` 时绝不清屏。重启前打印的更新行会一并清除。
+
+## [2.0.6] - 2026-11-28
+
+### New Features
+
+- **查看你的登录位置**：新的 **Signed-in devices** 页面（Personal → Privacy，以及账户菜单中）列出登录你账户的每个浏览器和应用，带“Firefox on Windows”之类的粗略名称、登录时间和最近使用时间。**Sign out** 结束你不认识的某台设备，**Sign out everywhere**（输入 `SIGN OUT EVERYWHERE` 确认）一次结束所有登录，包括当前这个。仅保留该粗略设备名和时间：不含 IP 地址或位置。
+- **个人数据中的进度**：**Personal data** 页面现在包含你的进度规划器（目标、研究和配方清单、技能配装、旅程置顶、清单和笔记本）以及观察日志，因此可与其他数据一起导出或删除。两者都属于你当前绑定的角色；如果没有绑定角色，或当前无法确认绑定，则显示为不可用，且不读取或更改任何内容。
+
+### Upgrade Notes
+
+- 无需任何设置。2.0.6 之前的登录在再次使用后显示在设备列表中；**Sign out everywhere** 也会结束它们。
+
+## [2.0.5] - 2026-11-27
+
+### New Features
+
+- **带奖励的每周 Solaris 排行榜**：`/solaris` 上新的 **This week** 标签页按自 UTC 周一 00:00 起赚取的 Solaris 对角色排名，让每个人每周都有新机会。它自动运行：榜单每几分钟记录一次，每周自动结束并显示上周获胜者。设置 `SOLARIS_WEEKLY_PRIZES`（例如 `500000,250000,100000`）给前几名发奖；获胜者在登出游戏时于页面上用 **Collect prize** 领取，使用与赌场相同的经过核验的 Solaris 支付（绝不重复支付，游戏未确认时绝不重发）。设定金额前奖励关闭。
+- **Solaris 排行榜计入银行 Solari**：角色总额现在是其银行 Solari Credit（Character 页面的“Personal reserves”）加上携带的 Solaris 硬币，表格显示银行、硬币和总额。
+
+### Fixes
+
+- **按游戏发送方式接收附近聊天**：游戏将附近聊天重定向到 `chat.proximity`，Chat Bridge 现在通过私有 headers 交换机监听 broker 的 `chat.intercept` 数据流，仅放行发往 `chat.proximity` 的副本，因此私聊、公会和队伍聊天绝不会到达仪表板。附近聊天显示在 Live Chat 新的仅收听目的地 **Proximity (nearby)** 下，每条消息只存储一次，发言者来自经 broker 认证的用户。用 `CHAT_PROXIMITY_ENABLED=true` 开启。
+- **Solaris 排行榜显示 0 个角色**：它在 Console 玩家列表中查找 `player_id`，但 Console 中角色 ID 名为 `actor_id`，导致每个角色都被跳过并缓存了空榜单。现在读取正确的 ID，没有可用 ID 的玩家列表会被拒绝，而不是缓存为空榜单。
+- **过期的 Solaris 榜单现在在你打开页面时刷新**，页面每分钟回查直到新数字到达，而不是停留在旧读数上。
+
+### Upgrade Notes
+
+- **附近聊天需要新的 RabbitMQ 权限**：聊天用户需要对 `arrakis-chat-filter-.*` 有 configure、write 和 read 权限，对 `chat.intercept` 有 read 权限。命令见 `docs/features/live-chat.md` 中的“Proximity chat”。没有权限时地图聊天继续工作，桥接会记录哪一步被拒绝。
+- 可选：设置 `SOLARIS_WEEKLY_PRIZES` 开启每周奖励。发奖需要 Console API 密钥对玩家有写权限且 Console 地址为 HTTPS，与赛季奖励发放相同。第一周在 2.0.5 运行后立即开始计数。
+
+## [2.0.4] - 2026-11-27
+
+### New Features
+
+- **Live Chat 中的附近聊天**：设置 `CHAT_PROXIMITY_ENABLED=true` 后，在你的聊天服务器上听到的附近游戏聊天显示在 Live Chat 中并带 Proximity 徽章。只读且默认关闭；绝不显示私聊、公会和队伍聊天。你的游戏是否通过 RabbitMQ 发送附近聊天仍需实地检查（机器人的聊天桥接会记录看到的聊天类型）。
+
+### Fixes
+
+- **仪表板 2.0.3 更新日志从未在 Discord 发布**：机器人从仪表板已发布的更新日志（`docs/changelog/dashboard.md`）发布仪表板版本，而 2.0.3 被遗漏。现已添加，因此本版本运行后机器人会发布 2.0.3 说明，并有测试确保每个版本都带自己的说明。
+- **更新不再卡在等待就绪行**：更新监督程序曾永远等待新版本的就绪行。从 2.0.1 升到 2.0.2（从未打印该行）的仪表板继续运行但停止检查更新。现在超过两倍 `AUTO_UPDATE_HEALTH_SECONDS` 仍未打印就绪行的版本会回退。该更新程序与机器人共享。
+
+### Upgrade Notes
+
+- 从 2.0.1 升到 2.0.2 的仪表板可能仍在等待该就绪行而不更新。重启仪表板服务器一次：它会回到 2.0.1，然后安装最新版本。
+
+## [2.0.3] - 2026-11-27
+
+### New Features
+
+- **Solaris 排行榜**（`/solaris`，位于 Community 下地下城排行榜旁）：按持有 Solaris 对角色排名，附关键数字（上榜角色数、现有 Solaris、最富有者、中位数）、名称搜索和你自己的排名。余额来自 Console 玩家路由，每 10 分钟刷新一次并通过 Redis 缓存共享，绝不按每位查看者单独读取，且只有角色名和余额到达浏览器。无法读取的余额会略去并计数，而不显示为零。
+- **Unwrapped**（`/unwrapped`，位于 Community 下）：以可滑动卡片呈现的年度回顾，一组面向服务器（发布的版本、最大的版本、地下城挑战和最快通关、持有的 Solaris、已发布的路线图项目），一组面向你（你的地下城纪录和服务器纪录、你的 Solaris 排名，以及若进度日志在追踪时你获得的等级和经验）。仅使用仪表板已保存的数据：背后没有数据的卡片会略去而非显示为零，历史总计或实时数值会在卡片上注明。
+
+### Fixes
+
+- **更新不再因 `package-lock.json` 停止**：npm 会自行重写锁文件（例如重新安装 egg 时），更新程序将其视为本地更改而拒绝更新。与机器人共享的更新程序现在总是用发布版本替换 `package-lock.json` 和 `npm-shrinkwrap.json`。你编辑过的文件仍照旧受保护。
+- **启动可被检测到**：仪表板从未打印更新监督程序健康检查和 Pterodactyl egg 等待的 `Arrakis Control Dashboard is listening` 行，因此面板可能一直停在“Starting”，已安装的更新从未被确认为健康。启动器的就绪行现在正是这句话。
+- **每行控制台输出保持统一布局**：Next.js 自身的启动行和启动器消息（包括 `.env` 迁移说明）以相同样式打印在 `NEXT` 和 `STARTUP` 下，超过控制台宽度（Pterodactyl 内为 120 列）的消息在自身作用域下缩进续行而不是折到时间戳下方，超过 12 字符列宽的作用域显示短名称。
+
+### Upgrade Notes
+
+- 因 `Conflict: package-lock.json` 卡在 2.0.1 的服务器仍运行旧更新程序。在面板的 File Manager 中删除 `package-lock.json` 并重启一次；更新随后安装最新版本。
+
+## [2.0.2] - 2026-11-27
+
+### New Features
+
+- **即时更新**：仪表板和机器人现在可在新版本发布后约 30 秒内安装，而不必等下一次定时检查。为两个仓库添加发布事件的 GitHub webhook，指向 `/api/v2/updates/github` 并用 `UPDATE_WEBHOOK_SECRET` 签名；仪表板校验签名并记下新版本，仪表板和机器人的更新监督程序（`AUTO_UPDATE_SIGNAL_URL`）每 `AUTO_UPDATE_SIGNAL_SECONDS` 查看一次。该记录只是让检查提前开始：版本仍从 GitHub 获取并逐文件验证，频道、固定版本、维护窗口、跳过版本和回退全部照常适用。定时检查仍作为后备。
+- **地下城排行榜亮点**：一行关键数字（有纪录的地下城、统计的次数、最快通关、挑战最多）以及持有最多服务器纪录的角色。
+- 纪录和个人标签页上的**队伍人数筛选**：单人、双人或小队（3+）。
+- **与服务器纪录的差距**：最近挑战和个人最佳显示“Server record”徽章或落后纪录多少，个人标签页统计你持有的服务器纪录。
+
+### Fixes
+
+- **将 2.0.0 服务器迁移到自动更新**：2.0.0 安装没有更新程序，且其 `package.json` 缺少更新程序读取的发布设置，因此永远无法自行更新。现在从面板重新安装此类服务器只添加经验证的更新程序文件和 `.arrakis/bootstrap.json`（发布设置），不更改任何现有文件，并打印应设置的启动命令。更新程序随后在下次启动时安装最新版本，保留 `.env`、证书和你自己的文件。
+
+### Upgrade Notes
+
+- 对于仍运行 2.0.0 的服务器：备份 Redis，导入新的 egg，选择 **Reinstall Server**，然后在 **Admin → Servers → Startup** 下将启动命令设为 `cd /home/container && exec node scripts/deployment/updater/supervisor.mjs` 并重启。导入 egg 不会更改现有服务器的启动命令。步骤见 `docs/deployment/automatic-updates.md`。
+- 已在 2.0.1 且带更新程序的服务器会自行更新。
+- 要开启即时更新，在仪表板上设置 `UPDATE_WEBHOOK_SECRET`（32 个字符或更长），在两个 GitHub 仓库添加 webhook，payload URL 为 `https://<your dashboard>/api/v2/updates/github`，内容类型 `application/json`，使用相同密钥且仅选 **Releases** 事件，然后在机器人上设置 `AUTO_UPDATE_SIGNAL_URL=https://<your dashboard>/api/v2/updates/signal`。不设置时更新保持常规计划。步骤见 `docs/deployment/automatic-updates.md`。
+
+## [2.0.1] - 2026-11-26
+
+### New Features
+
+- **地下城排行榜**（`/dungeons`，位于 Community 下）：每个地下城和难度的最快记录、带地下城和难度筛选及分页的最近挑战，以及来自你绑定角色的个人最佳。它只读取 Console 文档中的 `/api/dungeons/leaderboard` 和 `/api/dungeons/runs` 端点，显示数据最后更新时间，页面可见时自动刷新，Console 无法访问时保留最后一次正常读数并清楚标注“Cached”。删除了角色的队员不显示姓名。
+- **公开路线图**（`/roadmap`）：来自两个 Arrakis Control 仓库的计划中、进行中、测试中和已发布工作。仅显示带 `roadmap` 标签的 issue；标记为 security、private、internal、confidential 或 embargoed 的永不显示，拉取请求被排除，仅当维护者在 issue 的里程碑上设置了目标版本或截止日期时才显示。
+- **Pterodactyl 的自动更新**：egg 现在启动一个更新监督程序，在启动时和定时安装经验证的版本（stable 或 prerelease 频道、固定版本、间隔、可选的 UTC 维护窗口、可选的只读令牌）。每个文件都对照版本校验和、GitHub 摘要和新的逐文件清单进行检查；版本在停止仪表板之前于暂存文件夹中构建；你更改或添加的任何文件绝不覆盖，无法启动的版本会回退并跳过。
+
+### Improvements
+
+- 中央 Redis 缓存现在支撑所有查看者共享的 Console 读取（地图图层、在线人数、玩家总数、重启历史、物品目录、枢纽兴趣点、地下城纪录和路线图）：无论多少人在看，每次刷新只发一个上游请求，过期数据后台刷新，故障期间提供最后一次正常读数，实例间分布式刷新锁，版本化并校验的条目，以及 Redis Cluster 支持。安全敏感操作绝不使用缓存数据。参见 `docs/architecture/caching.md`。
+- Dune Console 读取现在有可配置超时（`DUNE_API_TIMEOUT_MS`，默认 20 秒；状态探测最多仍为 10 秒）、最多两次遵循 `Retry-After` 的带抖动重试，以及在故障期间快速失败的熔断器。写入绝不重试。
+- `Provider network failure … /api/server/status duration ms=5001` 警告已消除：单次可恢复故障以 DEBUG 记录，持续故障产生一条警告（外加最多每十分钟一条简短摘要），恢复产生一条 info 行。失败的写入仍会警告。
+- 后台刷新的页面在标签页隐藏时暂停，且不再重新获取服务器已渲染的数据。
+- Pterodactyl egg 现在提供每项应用设置（实时聊天、RabbitMQ TLS、赌场、Poker Activity、活动审核员、Console 超时、地下城和路线图设置），并对面板用户隐藏 RabbitMQ 和 GitHub 凭据。测试保持 egg、`.env.example` 和环境变量架构同步。
+
+- Redis 连接问题现在带原因记录，例如 `ECONNREFUSED`、`ETIMEDOUT` 或 `WRONGPASS`：连接断开时一条警告，恢复时一条 info 行，而不是沉默。“Community event announcements are temporarily unavailable” 和 “Population sample unavailable” 等警告现在也包含原因。连接字符串会从这些消息中清除。
+- 在生产构建尚不存在时启动仪表板，现在会以运行 `npm run build`（或重建 Pterodactyl 服务器）的清晰提示停止，而不是 Next.js 错误。
+- 依赖更新：Next.js 16.4.6、React 19.3.1、amqplib 2.4.2，以及 Vitest、Playwright、Tailwind CSS、Prettier 和 Next.js ESLint 配置的补丁版本。
+- 不改变行为的代码清理：移除未使用代码（旧的 Discord 登录交换、未使用的载具、市场和基地辅助函数，以及无人调用的仅测试钩子），停止导出仅在本文件使用的值，并删除两个未使用的包 `@fontsource/jetbrains-mono`（字体已本地打包）和 `@types/amqplib`（amqplib 自带类型）。
+- 后台定时器和事件监听器不再向忽略 promise 的回调传递 promise，发布工作流仅针对 `main` 上的 CI 运行启动，因此推送到拉取请求和发布分支不再产生被跳过的发布运行。
+
+### Fixes
+
+- 自动赛季现在将每位成员生成的目标归入游戏追踪它们的类别：经验值和等级目标在 Levels 下，剧情在 Story 下，合同在 Side quests 下，图鉴条目在 Exploration 下，其他旅程目标在 Achievements 下。此前全部 100 个都在 Achievements 下，其他卡片显示“0/0 No objectives configured”。赛季未使用的类别会隐藏；Faction 保持隐藏，因为阵营声望不是经验证的游戏依据。
+- 当代理或重启中的服务器以网页、超时或速率限制响应时，赛季进度同步不再因 `Unexpected token '<'` JSON 错误而永久停止。它会解释发生了什么、显示 HTTP 状态，并在 30 秒后、然后 1、2 直至 5 分钟后自动重试。明确的拒绝（例如没有绑定角色）仍会停止并给出原因。
+- 缺失或加载失败的公会徽标现在在公会页面和公会目录中回退为公会首字母，即使图片在页面加载完成前就已失败，也不再显示破损图片。
+
+### Upgrade Notes
+
+- 由旧 egg 创建的 Pterodactyl 服务器继续直接启动仪表板。要获得自动更新，按 `docs/deployment/automatic-updates.md` 所述导入新 egg（或将启动命令改为 `node scripts/deployment/updater/supervisor.mjs`）。**Reinstall** 不再覆盖现有安装。
+- 新的可选设置：`DUNE_API_TIMEOUT_MS`、`DUNGEON_LEADERBOARD_REFRESH_SECONDS`、`ROADMAP_REPOSITORIES`、`ROADMAP_LABEL`、`ROADMAP_REFRESH_SECONDS`、`ROADMAP_GITHUB_TOKEN` 和 `AUTO_UPDATE_*` 设置。全部有安全的默认值。
+
+## [2.0.0] - 2026-11-25
+
+### New Features
+
+- Arrakis Hold'em：可选的虚拟货币 Texas Hold'em，成员可作为 Discord Activity 打开，从 Discord 或机器人的 `/poker` 命令启动。每个大厅最多四名玩家，找不到第二人的可选用 AI 玩家。筹码绝不是 Solaris。除非 `POKER_ACTIVITY_ENABLED=true` 否则关闭。
+- 独立的 Arrakeen 和 Harko Village 页面显示游戏地图图片及绑定角色的大致标记。
+- Arrakeen 包含可筛选、大致对齐的社区地点、服务和合同标记，附键盘可访问的列表。
+- Arrakeen 使用所提供图集中按类别区分的地图标记图标。
+- Arrakeen 和 Harko Village 地图可像 Hagga Basin 一样拖动平移，并用按钮或鼠标滚轮缩放。
+
+- Harko Village 现在将 Console 的兴趣点（商贩、CHOAM Exchange、Bank、Imperial Consulate、家族代表）显示为地图标记，并可标出绑定角色。
+- Arrakeen 社区标记依据游戏内地图图标和实测位置重新对齐，典型偏差从约 8 米降至约 4 米。
+- 实时地图可对绑定角色使用新鲜且明确的推断 agent 位置，实时数据不可用时回退到 Console 位置。
+- 门户的服务器节奏面板可按本地星期和小时显示七天的观测总人口，包括样本数和缺失数据状态。
+- 服务状态显示当前 Console 重启队列，带按服务器时间校正的倒计时和明确的不可用状态。每日和 IP 变更重启计划不包含在该队列中。
+- 服务状态在可用时显示最近的 Console 重启记录，不将重启视为确认事件，也不臆造原因。
+- 拥有单独配置的备份查看者身份组的成员可查看经过清理的定时系统备份状态以及数据库/系统清单。归档存在并不证明成功或恢复演练；逐归档结果和恢复演练证据仍不可用。
+- 服务状态包含一个可选只读报告，涵盖 13 项服务器、重启、人口和备份能力，带权限、不支持、故障和速率限制状态以及进程本地的过期最后成功时间戳。
+- 社区日历将已发布的定时活动、经核实的个人公会报名和进行中的排队重启汇总在本地时间的议程、周和月视图中；缺失的来源仍可见。
+- 服务状态记录七天经清理的健康观测，并将观测到的降级、中断和恢复与确认的重启历史区分开。可操作收件箱新增定时活动和排队重启类别，可按账户控制通知。
+- 社区活动支持私密报名和取消，带有限名额和候补名单、原子化的最后名额保护和自动递补，以及本人状态的日历和收件箱上下文。
+- 活动相册接受所有者管理的证明投稿，带经验证的图片、权限感知审核，以及由专用 Discord 活动审核员身份组分别确认的评判结果。
+- 玩家互助新增分类求助请求、志愿者可用时间和原子匹配、完整的任务生命周期、参与者私聊、滥用举报和进行中任务的收件箱提醒。
+- 最小权限的管理员工作区审核玩家直接举报和互助滥用证据快照，支持分配、筛选/搜索、裁决、结案、有限历史和实时的管理员身份组核验。
+- 导航重组：More 菜单已移除。现在所有内容以类别形式位于顶行（Assets、Bases、Guilds、Casino、Community 和 Personal），每个下拉菜单使用与 Bases 风格相同的面板，带介绍卡片和带标题的分组。较窄的桌面宽度下该行独占一行，而不是隐藏目的地。
+- Vehicles 上的舰队工具：按燃料和最薄弱部件排序的维护收件箱、私有昵称和标签、部件并排比较、行程货运规划器和最后观测到的载具定位器，均来自经权限检查的读数，未知项明确标示。
+- Expeditions 页面：私有地图书签、带直线规划估算的保存路线、侦察日志、使用游戏报告的科里奥利周期的 Deep Desert 出发清单，以及通过非公开成员链接分享、需选择启用且会过期的救援请求卡片。
+- `/upkeep` 的基地维护工具：带你自设水量和发电机警戒线的基地护理收件箱、缺口可见的观测用水图表、各基地库存最低量、私有容器别名和分区、检查清单、定期维护提醒、带对比的私有蓝图修订库以及搬迁清单。未知读数保持未知，任何操作都不会执行游戏动作。
+- 通用物品查找器在权限检查下搜索你有权访问的背包、基地容器和载具货舱，私有置顶物品计数器跟踪你在意的物品堆叠。
+- Storage 新增私有装备规划器：保存的采集、战斗、建造和探索配装附就绪检查和补给清单、装备并排比较、带自设阈值的磨损关注列表、可复用的库存筛选、基于容器标签和经核实空位的存放建议，以及来自你记录快照的观测库存变化历史。
+- 私有市场规划器新增按品级的关注列表及价格提醒和冷却时间、观测价格图表、带挂单成本和缺口估算的购物篮、与你存储对比的项目购物清单、与你只读 Solaris 余额对比的预算检查、保存的筛选和最近搜索、玩家与经纪人价格对比，以及 Console 有记录时的已完成订单活动和经所有权核实的销售。
+- 可自定义的门户小组件，带紧凑个人视图、针对不同活动的保存活动视图，以及 Console 默认主题外的 66 个主题和自定义配色工作室。
+- 统一可操作收件箱，涵盖资产需求、补给跟进和行动简报，支持按功能的通知偏好、免打扰时段、冷却时间和稍后提醒控制。
+- 面向你绑定角色的私有进度规划器：置顶到门户的目标、阵营和 Solari 储蓄目标、与经核实等级对比的技能配装、研究和配方清单、置顶的旅程目标、需选择启用的观察日志、笔记本和回归游戏简报。
+- 链接到物品、载具、基地和项目的私有个人任务和目标，以及用于自愿分享资料、位置、制作和补给（链接可撤销）的隐私中心。
+- 移动端现场快捷操作、经授权的键盘命令面板（Ctrl 或 Command + K），以及监控面板上带明确最后成功时间戳的新鲜度和故障指示。
+- 对仪表板拥有的笔记、计划和保留快照提供个人数据导出和删除控制。
+- 公会项目和制作：领袖定义的带里程碑和负责成员的建设预算、一键生成无重复的缺口资源请求、需选择启用且仅用于规划预留的共享库存、采购分工、带更正历史的经审核贡献日志、分开的观测估算/手动/已交付成本汇总、需选择启用的制作名录和带请求者确认交付回执的委托队列。
+- 私有公会协作工具：公告板、带职位报名的行动规划器、带交付跟踪的资源请求、共享基地目录、新人入会引导以及经核实角色投票的公会投票。
+- 公会行动新增带明确座位邀请的候补名单、自报就绪卡、按职位的简报、链接到实时地图的私有路径点、车队计划，以及带截图和经审核后续任务的行动后报告。新的 Logistics 标签页新增周期性行动模板、时区感知的可用时间板、带冲突检查的所有者发布载具的舰队调度预订，以及链接到服务器上报目标的 Landsraad 战役目标。
+- 社区赛季提供 100 级奖励轨道、服务器验证的进度和永久资料外观。
+- 自动赛季现在使用基于不可变报名基线构建的确定性个人计划。目标仅基于经验证的游戏数据，绝不重复或重抽，绝不因现有进度立即完成，并报告限制而不是承诺无法完成的事。200 级角色仅获得旅程目标。
+- 八个轮换的赛季主题决定赛季名称、副标题、描述和奖励侧重，且在一个周期内不重复。
+- 基于物品目录的奖励经济：全部 100 级每级都带物品、Solaris 和 House Credits 的奖励包，由 Console 物品目录在每级、每季和货币预算内生成。开发者、任务、权益控制和未分类物品被排除，不安全的计划在发布前被拒绝。
+- 手动 **Claim Reward** 和 **Claim All Available** 无需管理员批准即直接发放奖励：服务器端的等级、所有权、角色绑定和离线检查，持久的组件级领取记录，每次游戏调用前持久化发送标记，精确的余额和回执核验，且不重发不确定或中断的发放。赛季结束后仍可领取。
+
+- 简化的 Console 配置：`DUNE_API_URL` 和 `DUNE_API_KEY` 取代 `CONSOLE_URL`、`CONSOLE_API_KEY` 和 `ADMIN_CONSOLE_API_KEY`，`ADAPTER_TOKEN` 更名为 `DUNE_ADAPTER_TOKEN`，用于仅接受其自身令牌的 Console Discord adapter。仪表板授权、特权 HTTPS/回环传输和已废弃设置的启动错误在意图上不变。赛季自动化和发放开关已移除。
+
+- 新增受 Icehunter/dune-admin 启发的插图目标类别、完成汇总和筛选，保留 MIT 署名和原创矢量插图。
+
+- 私有公会投票：领袖发布的单选问题、本地截止时间、当前角色投票、改票/撤票、汇总结果和提前结束。已发布选项不可变、原子修订、提交时截止、有限保留和解散清理，在保护投票的同时不在成员视图中暴露投票者身份。
+
+- 新人入会引导：私有公会欢迎指南、规则确认、实用地点、导师分配和按角色的清单进度。经核实的领袖审核进度；规则/项目变更需重新确认/完成，带有限存储、修订保护、保留草稿和解散清理。
+
+- 共享公会基地目录：成员可搜索私有地点并按地图、用途和归档状态筛选；经核实的领袖维护联系方式、访问说明和备注。有限存储、修订冲突、保留草稿和解散清理保护协调工作，且不改变游戏内权限或发布蓝图。
+
+- 公会资源请求：成员可请求材料、承诺确切数量并报告交付；请求者或领袖分别确认收货。私有视图、部分交付跟踪、配额、修订冲突和保留草稿保护协调工作，且不自动移动物品或货币。
+
+- 公会行动规划器：领袖可安排带集合点和职位名额的行动，成员可在开始前加入、换职位或退出。本地时间安排、私有队伍名单、冲突保护、草稿保留以及领袖的取消/完成控制，使公会计划井井有条。
+
+- 公会公告板：现任成员可在 My guild 上阅读私有每日消息、优先事项和置顶公告。经即时核验的领袖可创建、编辑和删除帖子，带冲突保护，保存失败后保留草稿。
+
+- 新的 Service status 页面嵌入 HetrixTools 托管可用性报告，自动调整尺寸并有直接报告后备。需要登录。
+- 新的 Community events 页面汇集比赛、奖池、日程、报名说明和规则。成员可筛选即将、当前和过去的活动；日期按其自己的时区显示。
+- 首届基地建造比赛提供 500,000 Solaris 硬币和几件新游戏内物品。日期、具体物品奖励以及报名或评判细节尚待公布；奖品列表不会自动发放货币或物品。
+- Arrakis Control 已从零重建为版本 2，采用全新“Modern Dune”外观：深邃黑曜石背景、柔和沙漠沙色面板、用于操作和激活状态的香料琥珀色、锐利边角和扁平硬阴影。
+- 新的落地页带定制沙丘脊线标识、响应式主视觉、功能插图以及面向玩家、社区和服务器运营者的专属区块。页头有圆形 V2 徽章；简化的页脚显示品牌和 Funcom 免责声明，不带版本徽章。
+- 新的 Market 网格：严格的 5 × 5 面板，每页 25 条挂单，带搜索、排序和 My listings 筛选。旧的情报和回购模块已移除。
+- 新的 Vehicles 页面：Owned / Shared 切换器仅在两者都有时显示，无访问权限时完全消失。容器载具（BP_ContainerVehicle）显示货舱容量，不再显示燃料条。
+- 新的 Base Marketplace：上传你自己的基地布局（最大 2 MiB 的 JSON），附标题、描述和必填正面图片，然后按地图浏览、搜索和筛选社区分享内容。每个基地有详情页，含其构件、布局下载和 Import to my character。所有者可更换图片而不改变挂牌位置，或删除挂牌。
+- 新的 Holdings 页面，为每个拥有和共享的基地显示运行时间、水和存储仪表、蓝图下载和全屏 3D 预览。
+- 新的 Storage 页面：搜索库存、按容器筛选，在网格和列表间切换。
+- 新的 Overview 页面，包含 Hagga Basin 和 Deep Desert 的实时野外状况、科里奥利倒计时、交易总额、24 小时服务器人口图表和 Landsraad 势力对比。
+- 新的 Character 页面，包含生命指标、阵营声望、专精、旅程进度和已装备物品。
+- Guilds 和 My Guild 已重建：浏览招募中的公会、用公会自设问题申请、与审核者私聊、管理名册和职级、编辑入会要求、上传徽标和审核申请。申请问题支持短文本、段落、下拉框、时区、复选框和小数答案。
+- Live Map 现在为 Hagga Basin 和 Deep Desert 设有专属页面，带 2D 和 3D 视图、可搜索标记、基地、载具，以及在线玩家和世界对象的可选实时图层。WebGL2 不可用时仍提供 2D 后备。
+- 可选的每次新部署版本自动公告，即使多台服务器同时启动也只发送一次。
+- 公告按钮链接到新的公开 Changelog 页面，并提供 `/api/v2/changelog` 和最新版本端点的机器可读版本快照。仪表板公告直接链接到该已发布版本历史。
+- 现在除 Discord 外还可用邮箱和密码登录。首次 Discord 登录后设置密码。会话保持 30 天。
+- 时间现在按你自己的时区和语言显示，例如 `Nov 7, 2026, 11:19 PM EST`，夏令时自动处理。悬停时间查看完整本地和 UTC 读数。涵盖 Overview 的“Last reading”、基地发布日期、公会聊天和申请时间。科里奥利周期和 Landsraad 任期等倒计时仍以时长倒数。
+- Changelog 页面和版本公告支持分组的 Patch Notes 格式（New Features、Improvements、Fixes 等）。
+- 可选的 Live Chat 通过现有的兼容机器人的游戏聊天协议将仪表板连接到 Dune: Awakening。选择已配置的目的地，阅读传入的玩家消息，并从你已认证的仪表板账户发送消息，无需刷新页面。
+- Live Chat 将游戏、仪表板和经核实的 Discord 中继消息合并为一个按时间排序的对话。Discord 中继显示转发发送者的名称和 Discord 蓝色徽章；真实玩家消息保留 Game 徽章，即使其文本模仿 Discord 前缀。
+- 聊天历史存储在 Redis Streams 中，初始每页 50 条，支持旧消息分页，每个目的地默认可配置保留七天和 10,000 条。Redis Pub/Sub 和经认证的 Server-Sent Events 提供实时更新和遗漏消息恢复。
+- 启用聊天时，标准 Node.js/Pterodactyl 启动器自动启动并监督 Chat Bridge。在任何人打开 Live Chat 之前就消费传入的游戏消息，工作进程公开本地健康、就绪和不含内容的指标端点。
+- RabbitMQ TLS 直接在 `.env` 中接受完整 PEM 证书，包括多行值和转义换行。可选的客户端证书和私钥支持双向 TLS；现有的证书文件设置仍受支持。
+- Discord 头像现在以图像字节存储在 Redis 中，并通过经认证的仪表板 URL 在导航、资料和聊天中提供。浏览器不再从 Discord CDN 加载头像；缺失的头像由服务器获取并保存后再提供。
+- Solaris Exchange 新增 Dune 主题赌场大厅、钱包、局历史、公平性工具和规则。其六个游戏模块为 The Emperor's Hand（Blackjack）、The Spice Wheel（Roulette）、Fate of Arrakis（Dice）、Spice Harvest（Mines）、Ornithopter Run（Crash）和 The Great Houses（Coin Flip）。
+- 赌场下注通过 Redis 支撑的钱包使用真实游戏内 Solaris，带精确整数余额、预留下注、幂等结算、提交的服务器种子以及可配置的下注和派彩上限。存款、取款和下注默认仍禁用；启用实际资金流动前需针对部署进行验证。
+
+### Community Contributions
+
+- 外观工作室包含来自 PR #298 的 66 个主题选项，保留其上游 MIT 署名和单独的色板数据条款。
+- 插图赛季目标类别和矢量插图受 Icehunter/dune-admin 启发，保留上游 MIT 署名。
+- 重启、健康和备份集成使用 Red-Blink 的 Dune Console API 文档和结构化响应契约；不支持的证据仍明确标为不可用。
+
+### Improvements
+
+- 实时地图有独立的导航目的地，图例随每次读数中存在的图层变化。
+- `npm run env:migrate` 自动更新现有 `.env`：重命名被替换的变量、删除废弃变量、将新变量作为注释占位追加、保留带时间戳的备份且绝不打印值。它也在 `npm run dev` 和 `npm start` 之前运行。
+- Console 配置简化为 `DUNE_API_URL`、`DUNE_API_KEY` 和 `DUNE_ADAPTER_TOKEN`，取代 `CONSOLE_URL`、`CONSOLE_API_KEY`、`ADMIN_CONSOLE_API_KEY` 和 `ADAPTER_TOKEN`。生产环境遇到没有替代项的废弃名称时拒绝启动。Pterodactyl egg 将新变量作为隐藏机密公开。
+- Console 风格的桌面和移动端打磨，赛季和个性化中使用共享的按钮、卡片、菜单和控件辅助组件。
+- 扩展了 Redis 集成和 Cluster 恢复覆盖，包括在真实单机和六节点 Cluster 目标上的基线、领取和发放记录。
+- 所有编码代理指引现在集中在一个 `AGENTS.md` 中；按工具划分的规则文件夹和配套文件已移除。
+- 扩展了跨 Chromium、Safari、iPhone 和 Android 项目的组件、无障碍和响应式覆盖。
+
+- Redis Cluster 验证在 V2 推送上使用三主三从运行，保留测试日志和最终拓扑。扩展的真实 Redis 覆盖测试了转账并发、不确定性/对账、多页恢复以及重连后中断局的结算。Cluster 连接池不再继承单机数据库选择，连接池关闭现在关闭所有连接。
+
+- 最终发布审计覆盖在六种桌面/平板/手机宽度下检查 25 个成员路由、WCAG 2.0/2.1/2.2 AA 自动化、键盘导航和减少动态效果。改进了小屏基地上传和公平性表单、可读的次要文本、加载播报和不可用仪表语义。新增落地页、概览、赌场、Blackjack、声音设置和导航的经清理生产构建截图。
+
+- 已登录访客现在看到打开仪表板操作而非 Discord 登录提示。未登录的顶部栏仅显示品牌和登录，手机端也一样。
+- Discord 发布和进度公告现在使用主机器人令牌和 Components V2 容器而非 webhook。已发布的社区活动自动公告、更新现有帖子，并准确报告待定或不确定的结果。
+- 大型更新日志公告将完整说明和类别分到编号的 Discord 消息中，而不是悄悄截断版本。超大的单条说明跨部分延续，超过 50 条消息上限的公告在发送前被拒绝。
+- 活动公告通过不重叠的后台扫描恢复已知故障。取消发布会将现有公告替换为撤回通知，且不暴露私有草稿更改；活动保存与 Discord 投递结果相互独立。
+- 共享的 Discord 公告跟踪使用 Redis 租约和持久化发送意图。未更改的消息不重新发布，速率限制会退避，超时或重启后不盲目重试不确定的首次创建。
+- 控制台日志现在使用对齐的级别和服务列、区分的 Redis 和 Chat Bridge 颜色，以及可读的元数据行而非内联 JSON。审计控制台条目共享该样式，带清晰的登录/登出消息、彩色结果和关联 ID。保留机密过滤和结构化 Redis 审计记录；控制台日志采集器需适应可读格式。
+- Chat Bridge 状态现在是简洁的一行：空闲连接说明正在等待消息；活动摘要显示接收和保存总数，异常计数器仅在存在时显示。相同摘要保持静默，故障和背压产生警告，完整诊断仍可在 DEBUG 和指标端点获取。
+- 重复的 Redis 连接池建立现在仅在 DEBUG 记录，使常规启动输出更短。设置 `NO_COLOR` 禁用 ANSI 颜色，重定向的启动输出不再像交互终端那样清屏。
+- 公开 Changelog 现在有更宽的版本日志、类别卡片、计数、跨全部说明搜索、类别筛选和可展开预览。行内代码和强调仍作为基于文本的 React 元素安全渲染。
+- 现有登录会话现在自动获取缺失的 Discord 服务器昵称，无需登出。失败的可选资料刷新退避五分钟；仍执行正常授权检查和会话撤销。
+- 落地页现在使用本地仪表板、地图和公会插图，而不是将示例遥测呈现为实时数据。功能描述链接到对应仪表板页面，主视觉和结尾操作跟随当前会话。
+- 页面现在在服务器端渲染，共享数据短暂缓存，因此许多成员打开同一页面只向游戏服务器发一次请求而非多次。
+- 读取限制保护仪表板：每连接每分钟 120 次读取，总计每分钟 2,400 次（可用 `API_GLOBAL_READ_LIMIT` 调整）。
+- 价格、库存和其他超大数字保持精确，仅在显示时格式化。
+- Market、Base Marketplace 和 Storage 页面的搜索、排序、筛选和分页保存在地址栏中，因此每个视图都可收藏和分享。
+- 更好的无障碍：跳到内容链接、键盘友好的导航、屏幕阅读器可读的仪表数值，以及系统要求减少动态效果时关闭所有动画。
+- Redis 现在使用 ioredis，通过设置 `REDIS_CLUSTER_NODES` 可运行在 Redis Cluster 上。所有多键存储操作使用带哈希标签的键，因此在集群上可用。
+- 仪表板的链接预览现在来自页面元数据，使用你的公开 `APP_URL`。
+- 版本说明使用新的 Patch Notes 格式，发布工作流发布与软件包版本匹配的部分。
+- 已登录页面现在最多使用 1,600 像素宽度而非窄的居中列，Overview 是响应式网格：香料状况和你的角色、四张摘要卡片，然后是服务器人口和 Landsraad。摘要数字按列对齐，小标签放大以便阅读。
+- 香料状况卡片现在将科里奥利倒计时和最后读数显示为两个清晰数字，Server rhythm 卡片在无人在线时用文字说明，而不是画一条平线。
+- 页脚现在只有 Arrakis Control 标志和“Fan-made. Not affiliated with Funcom.”，没有链接。
+- 代码现在按功能组织（`src/features/…`），共享部分在 `src/components`、`src/server` 和 `src/lib` 中，自动化测试强制执行布局、浏览器/服务器边界和根文件列表。相关指南在 `docs/architecture/`。
+- 更多自动化测试现在覆盖市场、载具、登录、客户端地址、Redis Cluster 行为和会话复查。
+- Live Chat 使用响应式消息布局，你的消息在左侧，其他发送者在右侧。仪表板账户 ID 决定仪表板作者身份。游戏、Discord 中继和旧版消息按你绑定的角色名以及 Discord 用户名、显示名或服务器昵称做视觉分组；名称匹配仅影响呈现，绝不授权账户操作。头像、来源徽章、日期分隔符、时间戳和更清晰的输入框使桌面和移动端对话更易跟读。
+- 加载较早历史时聊天保持你的位置，向上滚动后提供跳到新消息，并限制长时间运行的浏览器标签页保留的消息数。切换目的地会丢弃前一目的地的过时历史、发送和订阅。
+- 公开聊天发布状态现在显示 `Sent`、`Sending`、`Not sent` 或 `Unconfirmed`，页面中不出现基础设施名称。Sent 表示提交已被接受；并不声称游戏已显示它。
+- 确认的聊天发布失败最多总共尝试三次，间隔短暂且使用同一稳定消息 ID。最后一次失败后，消息从共享对话中移除，仅向发送者显示私有的 `Not sent` 通知和 `Dismiss message` 按钮。
+- RabbitMQ 发布者连接和通道被复用。broker 和工作进程恢复使用有限退避，重连后恢复消费者绑定，并随仪表板在 SIGINT 或 SIGTERM 时关闭。
+- 仪表板消费者使用自己的 broker 生成的独占队列，匹配现有游戏 broker 的权限，不与 Discord 机器人竞争，也无需命名的死信交换机。队列数量、消息时限、预取和处理重试均有限制。
+- Discord 头像存储使用兼容 Cluster 的有界缓存，最多 512 张图片，最近最少使用淘汰，30 天不活动过期。Discord 故障期间保留的图片仍可用，头像哈希变化会在账户重新核验后自动选用新图片。
+- Marketplace 所有权现在支持基于 HMAC 的所有者键，附用于旧挂牌的迁移工具。发布、删除、存储记账和配额检查在 Redis 中是原子的。
+- 全屏基地预览和地图模型共享其建筑目录、地形和原生变换，包括材质层和五棱盾覆盖。渲染限于附近模型，视图或选择变化时释放资源。
+- 文档整合在 `docs/` 下，涵盖设置、配置、功能、API、集成、安全、运维、迁移和故障排查。仓库清单、放置规则和 AI 工具适配器共享一份权威项目约定。
+- GitHub Actions 现在验证质量、文档、助手配置、工作流安全和依赖项。浏览器验证在四个 CI 分片上运行，生产冒烟测试同时进行，独立的一次性 Redis 套件覆盖单机和 Cluster 行为。
+- 发布自动化要求已在 `main` 上的稳定版本 CI 成功。它发布确切的源码归档、SHA-256 校验和与 Pterodactyl egg；安装程序验证归档，默认在完整性信息缺失或无效时拒绝执行。
+- Solaris 转账需要新的绑定角色检查且角色离线。Console 调整必须在钱包结算前确认确切的货币、金额、离线状态和预期结果余额；不明确的结果会被隔离而非自动重试。恢复机制处理中断的预留和局结算，不会重复发放余额。
+
+### Fixes
+
+- 赛季总计中的参与者人数现在从成员首次记录活动时起算，而不是追踪创建空记录时。
+- 现有角色等级和已完成旅程不再使新赛季立即完成。
+- 账户上下文变化时库存读数重置，平板操作换行，已查看的聊天回执经过核验，命令导航保持在桌面断点范围内。
+- 基地上传网格和标签在窄屏上不再溢出，存储网格适配手机屏幕。
+- 七标签的公会导航适配其宽度，赛季浏览器测试夹具在 CI 分片和重试之间相互隔离。
+
+- 更新日志计数器区分版本更新与其单项更改，因此版本 2 显示为一次更新。选中文本使用可见的蓝色高亮便于复制。
+- 恢复共享的 Obsidian、Sand 和 Spice CSS 颜色变量，使主按钮、焦点环和功能样式一致解析为预期颜色。
+- 页头控件和品牌现在适配窄屏并保留可用的触控目标。导航适配窄屏且无横向溢出。
+- 修复以 IPv6 地址书写的 Redis Cluster 节点列表被读取为错误主机和端口的问题。
+- 重新检查密码登录时的 Discord 故障或速率限制不再被视为 Discord 连接已撤销。
+- Market 加载网格现在在移动端工作区内滚动，而不是将整个页面撑得比屏幕宽。
+- 聊天投递更新不再尝试追加已存在的 Redis Stream ID。单独的过期投递状态记录叠加在历史上，因此状态变化不会与已存储消息冲突或使其永久待定。
+- 浏览器网络故障和丢失的发布确认现在保持 `Unconfirmed`，而不是报告为确定失败。不确定的发送绝不自动重试；有意的状态检查会复用原始幂等键。
+- 同一聊天消息的重试或并发请求不再启动另一次发布序列。重新投递的传入事件在实时通知前原子去重。
+- SSE 对账刷新未决的投递状态，防止过期事件覆盖较新状态，先订阅再加载历史，并在客户端离开时清理监听器。当 Pub/Sub 通知丢失时，Streams 仍是持久恢复来源。
+- 无效、过期或跨目的地的 Stream 记录在历史和对账读取时被拒绝，分页游标仍会跳过它们前进。来自先前目的地的迟到事件无法泄漏到新选择的对话中。
+- 接收工作进程在尝试声明现有游戏 broker 不允许的自定义死信交换机时不再失败。其发出的信封、区分大小写的确切路由键和 AMQP 属性仍与参考机器人兼容。
+- 当 Redis 存储或图片加载不可用时，经认证的头像现在一致回退为首字母，而不是在导航、资料或聊天中留下破损图片。
+
+### Security
+
+- 仅扑克 Activity 页面可被嵌入框架，且仅限 Discord；其他页面一律不可嵌入。Activity 登录向 Discord 核验成员身份组和 Activity 实例。
+- 赛季进度、领取和发放绑定到规范的 pawn 和 controller ID，使用原子 CAS 记录，绝不接受客户端提供的证据、金额或接收者。
+- Discord adapter 令牌与 Console API 密钥分开，特权 Console 传输要求 HTTPS 或回环地址。
+- 管理员、活动审核员和备份查看者身份组各自对照当前 Discord 服务器成员资格独立核验，失败时默认拒绝。案件证据、活动评判和备份证据绝不继承公会领袖、管理员或彼此的权限。
+
+- 离开 Discord 服务器或失去所需身份组的成员现在在 30 分钟内被登出。如果无法连接 Discord，会话在最后一次成功检查后最长保持 6 小时有效。
+- 密码登录每次重新检查 Discord 服务器和身份组。密码用 scrypt 哈希，Discord 刷新令牌在存储前加密，只有经 Discord 验证的邮箱可关联到账户。
+- 密码登录按邮箱、按连接以及按邮箱与连接组合限流。
+- 速率限制现在仅信任你的反向代理追加到 `X-Forwarded-For` 的地址，因此伪造的请求头无法再选择不同的限流桶。将 `TRUSTED_PROXY_COUNT` 设为仪表板前方的代理数量（默认 1，直接暴露时用 0）。
+- 上传在流入时即计数，图片按内容而非文件名识别，每个新的变更请求都检查其来自仪表板本身。
+- Discord 公告请求禁用自动提及、使用固定的 HTTPS Discord API 源、拒绝重定向并核验配置的频道属于仪表板的 Discord 服务器。机器人令牌和原始提供商错误绝不进入浏览器或公告预览。
+- 公会设置、名册变更和申请决定需要经即时核验的绑定角色领导权。审核租约、代次检查和幂等性保护并发决定与重新申请；私密对话仍限于预期参与者。
+- 聊天历史、发送和 SSE 端点各自要求会话和已配置的目的地。发送执行同源检查、文本长度限制以及按成员和按目的地的速率限制；聊天内容按文本渲染。
+- RabbitMQ 证书链和主机名验证保持启用。内联 PEM 优先于文件路径；格式错误的证书、不完整的客户端身份和不兼容的密钥会安全失败，且不记录证书内容、私钥、密码或含凭据的连接 URL。
+- 头像下载使用固定的 HTTPS Discord 端点，无重定向、不转发会话凭据、五秒超时、严格 PNG 检查和图片大小限制。经认证的缓存未命中有按成员和全部署的限制，并发下载有上限。
+- 浏览器内容安全策略不再允许 Discord CDN 作为图片来源。头像响应为 private、no-store，受 `nosniff` 保护并限同源使用。
+- 安全审计事件经过脱敏且有界，会话索引支持撤销而不暴露原始会话令牌。工作流权限、action 固定和发布源检查将特权自动化限制在受信任的发布路径。
+- 赌场路由从会话推导钱包所有权，并将未揭示的游戏状态保留在服务器上。不确定的货币调整绝不自动重复，不确定的转账会被隔离。
+- 当 `DUNE_API_URL` 在公共主机上使用明文 HTTP 时启动会警告，因为 Console API 密钥将以未加密方式传输。扑克 Activity 登录按 Activity 和地址限流，因此 Discord 代理后的玩家不会共享一个很小的额度。2026-11-26 上线审计见 `docs/security/audit-2026-11-26.md`。
+
+### Privacy
+
+- Marketplace 所有权使用不透明的发布者键，而不是将账户 ID 暴露为挂牌的所有者键。
+- 你的邮箱地址保留在服务器上，绝不发送到你的浏览器。
+- 加载头像不再让成员浏览器直接连接 Discord CDN。仪表板服务器为缓存下载一次缺失图片，并在其保留期间从 Redis 提供后续请求。
+- 待定、失败和不确定的仪表板聊天内容从共享历史和 SSE 中排除。最终失败仅保留在发送者打开的对话中；关闭通知不会发送删除或重试请求。为幂等和对账保留有界的内部记录。
+- 聊天运行日志、健康检查和指标不含消息正文和 broker 凭据。内联 TLS 私钥绝不写入临时证书文件。
+- 社区活动草稿从成员页面和读取 API 中排除。Discord 机器人令牌保留在服务器端。
+
+### Removed
+
+- 仪表板不再向 Discord 发布更新日志；Arrakis Control 机器人是唯一的更新日志发布者，读取 `/api/v2/changelog`。`CHANGELOG_CHANNEL_ID` 和 `CHANGELOG_AUTO_ANNOUNCE` 已移除。社区活动公告不变。
+- 移除 Overland 地图页面、导航项和图片：Console 既不报告其兴趣点，也不报告实时位置。
+- 移除管理员工作区、管理员 API、相关配置和手动对账界面。限定范围的服务器端工作进程处理恢复并隔离不确定结果。
+- 移除针对特定工具的项目指南及其验证；共享的编码代理指引位于 `AGENTS.md`。
+- 移除 More 导航菜单、按工具划分的代理规则文件夹（Cursor、Windsurf、Cline、Roo、Continue、Codex、Copilot）、Codex、Kimi 和 Gemini 配套文件，以及废弃的 `CONSOLE_*`、`ADMIN_CONSOLE_API_KEY` 和 `ADAPTER_TOKEN` 变量。
+
+- 移除根目录 Docker 构建、Compose 和 ignore 文件、容器入口脚本和自定义应用镜像。版本使用标准 Pterodactyl Node.js 运行时，可选聊天通过现有 Node.js 启动器启动，无需额外的必需进程管理器。
+- 移除原先位于顶部栏下方的第二行导航。
+- 移除季节性日历主题和 Announcify 公告小组件。
+- 移除 Discord 链接预览卡片模块，由标准页面元数据取代。
+- 移除带 `?view=` 切换器的单页门户，由各有独立地址的单独页面取代。
+- 公开聊天界面中已移除技术性的 broker 名称和路由键，发送失败的消息不再作为共享对话条目保留或提供自动重发操作。
+- 更新日志 webhook 投递及其 URL 设置已被共享的 Discord 机器人令牌和配置的频道 ID 取代。机器人不认领或编辑现有 webhook 发布的帖子。
+- 赌场演示点数和补充流程已移除；Exchange 使用真实 Solaris 及其明确的服务器端启用开关。
+
+### Upgrade Notes
+
+- 仅为管理员案件工作区设置 `MODERATOR_DISCORD_ROLE_IDS`，为活动投稿审核和评判单独设置 `EVENT_REVIEWER_DISCORD_ROLE_IDS`。两者都需要当前 Discord 服务器身份组核验，且不授予其他权限。
+- 将 `BACKUP_VIEWER_DISCORD_ROLE_IDS` 设为允许查看备份状态的独立 Discord 身份组，并授予 Console 密钥 `backups:read` 权限范围。配置的 Discord 机器人必须能读取服务器成员。
+- 将 `AUTH_SECRET` 设为至少 32 个随机字符。生产环境必填。
+- 在 Discord 开发者门户中，将 OAuth2 重定向 URI 改为 `<APP_URL>/api/auth/callback/discord`。
+- 停止仪表板后，运行 `npm run redis:rekey` 试运行，运行 `npm run redis:rekey -- --apply` 重命名现有 Redis 键，然后启动版本 2。之后再将数据迁移到集群。
+- 升级后所有人需重新登录一次。
+- 要启用 Discord 公告，设置仅服务器端的 `DISCORD_BOT_TOKEN`、`CHANGELOG_CHANNEL_ID` 和 `COMMUNITY_EVENTS_CHANNEL_ID`。可复用现有主机器人；无需额外的机器人进程或 Gateway 会话。移除过时的 `CHANGELOG_WEBHOOK_URL` 设置。可选设置 `CHANGELOG_AUTO_ANNOUNCE=true`；首次运行将当前版本记录为基线，而不是重放旧版本。
+- 在配置的文字或公告频道中给机器人查看频道、发送消息和读取消息历史权限。两个频道都必须属于 `DISCORD_GUILD_ID`；公开的 HTTPS `APP_URL` 提供公告链接。令牌不要放入 Git 和日志，使用 Pterodactyl egg 时通过隐藏机密设置输入。
+- 现在每个稳定版本都在其 GitHub Release 上附带现成的 Pterodactyl egg（`egg-arrakis-control-dashboard.json`）。该 egg 下载最新版本并在 `/home/container` 中构建；主机提供 `SERVER_PORT`。
+- 使用 Node.js 22 或更高版本。用 `npm run build` 构建，用 `npm start` 启动；`npm run dev` 保留开发启动器。不需要 Docker。
+- 在保留已发布的市场挂牌之前，保持 `OWNER_KEY_SECRET` 稳定并与其他凭据分开。更改现有所有者键前请查看 `npm run marketplace:rekey` 和迁移指南；旧键在迁移前仍被接受。
+- 要启用 Live Chat，配置 `CHAT_ENABLED=true`、`RABBITMQ_URL`、`CHAT_BRIDGE_FUNCOM_ID` 和使用区分大小写的确切地图键的 `CHAT_SERVERS`。启动器自动启动工作进程；`npm run chat:bridge` 是独立诊断命令，不得与受监督的工作进程同时运行。
+- 聊天 broker 账户需要现有的 `chat.map` 交换机以及 broker 生成的 `amq.gen-*` 队列、绑定和发布的权限。`CHAT_BRIDGE_QUEUE` 仅为兼容而保留并被忽略；无需创建命名的仪表板死信资源。
+- 对于 RabbitMQ TLS，使用 `amqps://` 配合内联 `RABBITMQ_TLS_CA`、可选的成对 `RABBITMQ_TLS_CERT` 和 `RABBITMQ_TLS_KEY`，或其 `_PATH` 替代项。`RABBITMQ_CA_FILE` 仍为旧版 CA 文件后备。请信任签发 CA 或明确受信的自签名服务器证书；服务器证书不是客户端身份。使用与证书匹配的主机名并保持验证启用。
+- 仅将 `CHAT_DISCORD_BOT_FUNCOM_ID` 设为受信任中继机器人的确切 Funcom ID 以启用 Discord 归属。包含 `#` 的环境变量值需加引号。Redis 自动提供现有头像缓存；不需要图片目录或新的头像环境设置。
+- 现有 Redis 聊天历史在保留期内经仪表板重启后仍在，但独占 RabbitMQ 接收队列不收集离线积压。没有仪表板消费者连接时发送的消息，除非此前已持久化，否则无法从 Redis 恢复。发布确认不是游戏内送达的证明。
+- 社区活动在每个 Redis 存储中初始化首届比赛一次，并在重启间保留编辑。启动时和保存后考虑自动向 Discord 公告已发布活动；在生产环境启用此行为前请配置机器人和频道。
+- 在针对你的部署独立验证转账和对账流程之前，保持 `CASINO_SOLARIS_ENABLED=false`。启用真实下注前请检查 `CASINO_MAX_WAGER` 和 `CASINO_MAX_PAYOUT`；没有演示资金后备。
+- 这些说明描述已实现的代码，并不声称每项集成都经过生产验证。实时游戏投递、一次性单机/Cluster Redis 脚本、Discord 频道权限和真实 Solaris 转账都需要各自的基础设施检查。其余限制见 `docs/` 下的功能和进度指南。

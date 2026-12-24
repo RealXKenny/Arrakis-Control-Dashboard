@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
-import { test, expect } from '../helpers/browser-test';
+import { afterHydration, test, expect } from '../helpers/browser-test';
 import { fakeConsole } from '../helpers/fake-console-client';
 
 const axeSource = readFileSync(createRequire(import.meta.url).resolve('axe-core/axe.min.js'), 'utf8');
@@ -18,6 +18,7 @@ test('members use the shared lists on a phone', async ({ page, context }) => {
   page.on('pageerror', (error) => errors.push(error.message));
 
   await page.goto('/builds');
+  await afterHydration(page.getByLabel('Build name'));
   await page.getByLabel('Build name').fill('Scout kit');
   await page.getByLabel('One item or skill per line').fill('Stillsuit');
   await page.getByRole('button', { name: 'Save build' }).click();
@@ -25,6 +26,7 @@ test('members use the shared lists on a phone', async ({ page, context }) => {
   expect(await page.evaluate(noOverflow)).toBe(true);
 
   await page.goto('/clips');
+  await afterHydration(page.getByLabel('Title'));
   await page.getByLabel('Title').fill('Worm escape');
   await page.getByLabel('Video link').fill('https://youtu.be/abc');
   await page.getByRole('button', { name: 'Share' }).click();
@@ -32,6 +34,7 @@ test('members use the shared lists on a phone', async ({ page, context }) => {
   await expect(page.getByRole('button', { name: 'Vote (1)' })).toBeVisible();
 
   await page.goto('/loans');
+  await afterHydration(page.getByLabel('Borrower’s Discord user ID'));
   await page.getByLabel('Borrower’s Discord user ID').fill('123456789012345678');
   await page.getByLabel('Amount').fill('500');
   await page.getByRole('button', { name: 'Offer loan' }).click();

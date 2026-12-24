@@ -1,13 +1,13 @@
 import '../../../lib/assert-server';
-import { channelLogins, liveStreams, withChannels, type LiveStream, type Streams } from '../model';
+import { channelLogins, GAME, liveStreams, playingGame, withChannels, type LiveStream, type Streams } from '../model';
 
 const FRESH_MS = 60_000;
 let token: { value: string; expiresAt: number } | null = null;
 let cached: { at: number; key: string; value: Promise<Streams> } | null = null;
 let gameId: string | null = null;
 
-const GAME = 'Dune: Awakening';
-const OTHERS = 12;
+/** Twitch lists 100 streams a request; this many requests covers far more than the game ever has live. */
+const MAX_REQUESTS = 5;
 
 const demo = (login: string, name: string, title: string, viewers: number): LiveStream => ({
   login,
@@ -63,13 +63,22 @@ async function otherStreams(id: string, secret: string, community: Set<string>):
       if (typeof found !== 'string') return [];
       gameId = found;
     }
-    const body = (await helix(id, secret, `streams?first=40&game_id=${encodeURIComponent(gameId)}`)) as {
-      data?: { is_mature?: unknown }[];
-    };
-    const family = { data: body.data?.filter((row) => row.is_mature !== true) };
-    return liveStreams(family)
-      .filter((stream) => !community.has(stream.login))
-      .slice(0, OTHERS);
+    const rows: { is_mature?: unknown }[] = [];
+    let after = '';
+    for (let request = 0; request < MAX_REQUESTS; request += 1) {
+      const body = (await helix(
+        id,
+        secret,
+        `streams?first=100&game_id=${encodeURIComponent(gameId)}${after && `&after=${encodeURIComponent(after)}`}`,
+      )) as { data?: { is_mature?: unknown }[]; pagination?: { cursor?: unknown } };
+      rows.push(...(body.data ?? []));
+      after = typeof body.pagination?.cursor === 'string' ? body.pagination.cursor : '';
+      if (!after) break;
+    }
+    // Twitch can list a stream on two requests while viewer counts move; each channel is shown once.
+    const family = { data: rows.filter((row) => row.is_mature !== true) };
+    const unique = new Map(liveStreams(family).map((stream) => [stream.login, stream]));
+    return [...unique.values()].filter((stream) => !community.has(stream.login));
   } catch {
     return [];
   }
@@ -77,13 +86,18 @@ async function otherStreams(id: string, secret: string, community: Set<string>):
 
 async function fetchStreams(id: string, secret: string, channels: string[]): Promise<Streams> {
   const community = channels.length
-    ? liveStreams(await helix(id, secret, `streams?first=100&${logins('user_login', channels)}`))
+    ? playingGame(liveStreams(await helix(id, secret, `streams?first=100&${logins('user_login', channels)}`)))
     : [];
   const others = await otherStreams(id, secret, new Set(community.map((stream) => stream.login)));
   const everyone = [...community, ...others].map((stream) => stream.login);
   if (!everyone.length) return { community, others };
-  // Pictures and descriptions are extra: without them the cards still show the stream.
-  const users = await helix(id, secret, `users?${logins('login', everyone.slice(0, 100))}`).catch(() => null);
+  // Pictures and descriptions are extra: without them the cards still show the stream. Twitch takes 100 names a time.
+  const batches = Array.from({ length: Math.ceil(everyone.length / 100) }, (_, index) =>
+    everyone.slice(index * 100, (index + 1) * 100),
+  );
+  const users = await Promise.all(batches.map((batch) => helix(id, secret, `users?${logins('login', batch)}`)))
+    .then((bodies) => ({ data: bodies.flatMap((body) => (body as { data?: unknown[] }).data ?? []) }))
+    .catch(() => null);
   return users
     ? { community: withChannels(community, users), others: withChannels(others, users) }
     : { community, others };
@@ -97,6 +111,9 @@ export async function readStreams(env: NodeJS.ProcessEnv = process.env): Promise
       others: [
         demo('demo2', 'Sietch builder', 'Building a cliffside base', 310),
         demo('demo3', 'Ornithopter ace', 'Guild wars night', 87),
+        ...Array.from({ length: 14 }, (_, index) =>
+          demo(`demo${index + 4}`, `Sample streamer ${index + 4}`, 'Harvesting spice', 40 - index),
+        ),
       ],
     };
   const id = env.TWITCH_CLIENT_ID?.trim();

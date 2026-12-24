@@ -1,6 +1,7 @@
 'use client';
 import { Phrase } from '../../../lib/i18n/context';
 import { useEffect, useId, useState } from 'react';
+import { ChartPicker } from '../../../components/ui/chart-picker';
 import { formatDecimalFor } from '../../../lib/format';
 import { priceSegments, type ActivityBucket, type PricePoint } from '../planner';
 import { consecutiveRuns, summarizeDaily, type DailyPricePoint } from '../daily-prices';
@@ -103,39 +104,54 @@ export function PriceHistory({ templateId, grade, name }: { templateId: string; 
         <Phrase>{'Recent readings'}</Phrase>
       </h4>
       <figure className="min-w-0">
-        <svg
-          viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
-          role="img"
-          aria-label={`Observed lowest ask for ${name}: ${priced.length} readings from ${formatTime(priced[0]!.at, fmt.locale)} to ${formatTime(latest.at, fmt.locale)}`}
-          className="h-40 w-full text-spice-500"
-        >
-          <line x1={PAD} x2={WIDTH - PAD} y1={HEIGHT - PAD} y2={HEIGHT - PAD} className="stroke-sand-200/20" />
-          {segments.map((segment, index) => (
-            <polyline
-              key={index}
-              fill="none"
-              stroke="currentColor"
-              strokeWidth={2}
-              strokeLinejoin="round"
-              vectorEffect="non-scaling-stroke"
-              points={segment
-                .map((point) => `${x(Date.parse(point.at)).toFixed(1)},${y(plotValue(point.lowest!)).toFixed(1)}`)
-                .join(' ')}
-            />
-          ))}
-          {priced.map((point) => (
-            <circle
-              key={point.at}
-              cx={x(Date.parse(point.at))}
-              cy={y(plotValue(point.lowest!))}
-              r={4}
-              className="fill-spice-400 stroke-obsidian-950"
-              strokeWidth={2}
-            >
-              <title>{`${formatTime(point.at, fmt.locale)}: ${formatDecimalFor(fmt.locale, point.lowest)} Solaris, ${formatDecimalFor(fmt.locale, point.stock)} units listed`}</title>
-            </circle>
-          ))}
-        </svg>
+        <div className="relative">
+          <svg
+            viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
+            role="img"
+            aria-label={`Observed lowest ask for ${name}: ${priced.length} readings from ${formatTime(priced[0]!.at, fmt.locale)} to ${formatTime(latest.at, fmt.locale)}`}
+            className="block h-40 w-full text-spice-500"
+          >
+            <line x1={PAD} x2={WIDTH - PAD} y1={HEIGHT - PAD} y2={HEIGHT - PAD} className="stroke-sand-200/20" />
+            {segments.map((segment, index) => (
+              <polyline
+                key={index}
+                fill="none"
+                stroke="currentColor"
+                strokeWidth={2}
+                strokeLinejoin="round"
+                vectorEffect="non-scaling-stroke"
+                points={segment
+                  .map((point) => `${x(Date.parse(point.at)).toFixed(1)},${y(plotValue(point.lowest!)).toFixed(1)}`)
+                  .join(' ')}
+              />
+            ))}
+            {priced.map((point) => (
+              <circle
+                key={point.at}
+                cx={x(Date.parse(point.at))}
+                cy={y(plotValue(point.lowest!))}
+                r={4}
+                className="fill-spice-400 stroke-obsidian-950"
+                strokeWidth={2}
+              >
+                <title>{`${formatTime(point.at, fmt.locale)}: ${formatDecimalFor(fmt.locale, point.lowest)} Solaris, ${formatDecimalFor(fmt.locale, point.stock)} units listed`}</title>
+              </circle>
+            ))}
+          </svg>
+          <ChartPicker
+            fit
+            width={WIDTH}
+            height={HEIGHT}
+            label={`Observed lowest ask for ${name}`}
+            points={priced.map((point) => ({
+              x: x(Date.parse(point.at)),
+              y: y(plotValue(point.lowest!)),
+              title: formatTime(point.at, fmt.locale),
+              value: formatDecimalFor(fmt.locale, point.lowest),
+              unit: 'Solaris',
+            }))}
+          />
+        </div>
         <figcaption className="mt-2 flex flex-wrap gap-x-6 gap-y-1 font-mono text-[0.6875rem] uppercase tracking-widest text-sand-400">
           <span>
             <Phrase>{'Latest'}</Phrase> {formatDecimalFor(fmt.locale, latest.lowest)}
@@ -240,53 +256,68 @@ function DailyPriceChart({ days, available, name }: { days: DailyPricePoint[]; a
   return (
     <section aria-labelledby={headingId} className="grid min-w-0 gap-2">
       {heading}
-      <svg
-        viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
-        role="img"
-        aria-labelledby={headingId}
-        aria-describedby={summaryId}
-        className="h-40 w-full text-spice-500"
-      >
-        <line x1={PAD} x2={WIDTH - PAD} y1={HEIGHT - PAD} y2={HEIGHT - PAD} className="stroke-sand-200/20" />
-        {runs.map((run, index) =>
-          run.length > 1 ? (
-            <polyline
-              key={`average-${index}`}
-              fill="none"
-              className="stroke-sand-300"
+      <div className="relative">
+        <svg
+          viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
+          role="img"
+          aria-labelledby={headingId}
+          aria-describedby={summaryId}
+          className="block h-40 w-full text-spice-500"
+        >
+          <line x1={PAD} x2={WIDTH - PAD} y1={HEIGHT - PAD} y2={HEIGHT - PAD} className="stroke-sand-200/20" />
+          {runs.map((run, index) =>
+            run.length > 1 ? (
+              <polyline
+                key={`average-${index}`}
+                fill="none"
+                className="stroke-sand-300"
+                strokeWidth={1.5}
+                strokeDasharray="6 4"
+                vectorEffect="non-scaling-stroke"
+                points={line(run, (entry) => entry.average)}
+              />
+            ) : null,
+          )}
+          {runs.map((run, index) =>
+            run.length > 1 ? (
+              <polyline
+                key={`low-${index}`}
+                fill="none"
+                stroke="currentColor"
+                strokeWidth={2}
+                strokeLinejoin="round"
+                vectorEffect="non-scaling-stroke"
+                points={line(run, (entry) => entry.low)}
+              />
+            ) : null,
+          )}
+          {days.map((entry) => (
+            <circle
+              key={entry.day}
+              cx={x(entry.day)}
+              cy={y(entry.low)}
+              r={3.5}
+              className="fill-spice-400 stroke-obsidian-950"
               strokeWidth={1.5}
-              strokeDasharray="6 4"
-              vectorEffect="non-scaling-stroke"
-              points={line(run, (entry) => entry.average)}
-            />
-          ) : null,
-        )}
-        {runs.map((run, index) =>
-          run.length > 1 ? (
-            <polyline
-              key={`low-${index}`}
-              fill="none"
-              stroke="currentColor"
-              strokeWidth={2}
-              strokeLinejoin="round"
-              vectorEffect="non-scaling-stroke"
-              points={line(run, (entry) => entry.low)}
-            />
-          ) : null,
-        )}
-        {days.map((entry) => (
-          <circle
-            key={entry.day}
-            cx={x(entry.day)}
-            cy={y(entry.low)}
-            r={3.5}
-            className="fill-spice-400 stroke-obsidian-950"
-            strokeWidth={1.5}
-          >
-            <title>{`${entry.day}: ${formatDecimalFor(fmt.locale, entry.low)} Solaris, 7-day average ${formatDecimalFor(fmt.locale, entry.average)}`}</title>
-          </circle>
-        ))}
-      </svg>
+            >
+              <title>{`${entry.day}: ${formatDecimalFor(fmt.locale, entry.low)} Solaris, 7-day average ${formatDecimalFor(fmt.locale, entry.average)}`}</title>
+            </circle>
+          ))}
+        </svg>
+        <ChartPicker
+          fit
+          width={WIDTH}
+          height={HEIGHT}
+          label={`30-day lowest ask for ${name}`}
+          points={days.map((entry) => ({
+            x: x(entry.day),
+            y: y(entry.low),
+            title: entry.day,
+            value: formatDecimalFor(fmt.locale, entry.low),
+            unit: 'Solaris',
+          }))}
+        />
+      </div>
       <p className="flex flex-wrap gap-x-4 gap-y-1 font-mono text-[0.6875rem] uppercase tracking-widest text-sand-400">
         <span className="flex items-center gap-1.5">
           <span aria-hidden="true" className="inline-block h-0.5 w-4 bg-spice-500" />
@@ -320,30 +351,45 @@ export function ActivityChart({ buckets, hours }: { buckets: ActivityBucket[]; h
     );
   return (
     <figure className="min-w-0">
-      <svg
-        viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
-        role="img"
-        aria-label={`Completed orders per ${hours <= 24 ? 'hour' : 'day'}, peaking at ${peak}`}
-        className="h-40 w-full"
-      >
-        <line x1={PAD} x2={WIDTH - PAD} y1={HEIGHT - PAD} y2={HEIGHT - PAD} className="stroke-sand-200/20" />
-        {buckets.map((bucket, index) => {
-          const height = (bucket.trades / peak) * (HEIGHT - PAD * 2);
-          return (
-            <rect
-              key={bucket.start}
-              x={PAD + index * slot + 1}
-              y={HEIGHT - PAD - height}
-              width={bar}
-              height={Math.max(0, height)}
-              rx={Math.min(4, bar / 2)}
-              className="fill-spice-500"
-            >
-              <title>{`${label(bucket.start)}: ${bucket.trades} orders, ${formatDecimalFor(fmt.locale, bucket.units)} units, ${formatDecimalFor(fmt.locale, bucket.value)} Solaris`}</title>
-            </rect>
-          );
-        })}
-      </svg>
+      <div className="relative">
+        <svg
+          viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
+          role="img"
+          aria-label={`Completed orders per ${hours <= 24 ? 'hour' : 'day'}, peaking at ${peak}`}
+          className="block h-40 w-full"
+        >
+          <line x1={PAD} x2={WIDTH - PAD} y1={HEIGHT - PAD} y2={HEIGHT - PAD} className="stroke-sand-200/20" />
+          {buckets.map((bucket, index) => {
+            const height = (bucket.trades / peak) * (HEIGHT - PAD * 2);
+            return (
+              <rect
+                key={bucket.start}
+                x={PAD + index * slot + 1}
+                y={HEIGHT - PAD - height}
+                width={bar}
+                height={Math.max(0, height)}
+                rx={Math.min(4, bar / 2)}
+                className="fill-spice-500"
+              >
+                <title>{`${label(bucket.start)}: ${bucket.trades} orders, ${formatDecimalFor(fmt.locale, bucket.units)} units, ${formatDecimalFor(fmt.locale, bucket.value)} Solaris`}</title>
+              </rect>
+            );
+          })}
+        </svg>
+        <ChartPicker
+          fit
+          width={WIDTH}
+          height={HEIGHT}
+          label="Completed orders"
+          points={buckets.map((bucket, index) => ({
+            x: PAD + index * slot + 1 + bar / 2,
+            y: HEIGHT - PAD - (bucket.trades / peak) * (HEIGHT - PAD * 2),
+            title: label(bucket.start),
+            value: String(bucket.trades),
+            unit: 'orders',
+          }))}
+        />
+      </div>
       <details className="mt-2 text-sm">
         <summary className="cursor-pointer text-sand-300">
           <Phrase>{'Table view'}</Phrase>

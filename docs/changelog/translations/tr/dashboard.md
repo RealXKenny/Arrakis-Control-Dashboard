@@ -2,108 +2,126 @@
 
 <!-- docs/changelog/dashboard.md çevirisi. Orijinalle aynı bölümler ve aynı sayıda madde olmalı; yoksa çeviri kullanılmaz. -->
 
+## [3.0.4] - 2026-12-23
+
+### Fixes
+
+- **Almanca sürüm notları**: 3.0.3 notları artık Almanca yazılmış durumda. Önceden İngilizce metin gösteriliyordu.
+- **Ekonomi genel bakışı**: rakamlar ile altlarındaki iki tablo arasına boşluk eklendi.
+- **Noel Baba'nın kızağı**: Noel Baba, bir hediye çuvalı ve dörtnala koşan üç ren geyiğiyle yeniden çizildi.
+- **Grafikler**: bir nokta seçip değerini okumak için üzerine gelin, dokunun veya ok tuşlarını kullanın.
+- **Kar**: kar taneleri artık altı kollu gerçek kar tanelerine benziyor.
+- **Yayın sayfaları**: tüm Dune: Awakening yayınlarına sayfa başına 12 olacak şekilde göz atılabilir.
+- **Topluluk yayınları**: listedeki bir kanal yalnızca Dune: Awakening oynarken gösterilir.
+- **Lonca logoları**: bir logo yüklenmezse artık Safari’de de loncanın baş harfleri görünür.
+- **Noel ağaçları**: artık alttaki mesajları kapatmak yerine sağ üst köşede duruyor.
+- **Açılır bildirimler**: gelen kutusundaki yeni uyarılar yandan kayarak gelir ve gelen kutusu bağlantısı içerir.
+- **Lonca bölgesi uyarıları**: konsol artık bölgelerin neden hazır olmadığını en fazla on dakikada bir belirtir ve ilk okuma hazırlanırken sessiz kalır.
+- **Koşullar ve Gizlilik Politikası**: sohbet botu yanıt değerlendirmeleri, oyun içi sohbet soruları, Twitch yayınları, duyuru dosyaları ve açılır bildirimler için güncellendi.
+- **Kar yığını**: alttaki kar artık düzensiz tepeleri, gölgeleri ve parıltılarıyla gerçek kar yığınlarına benziyor.
+
 ## [3.0.3] - 2026-12-23
 
 ### New Features
 
-- **Bounties on Discord**: the bot can keep a live board of active bounties, naming the target, the reward and who posted each one. The website still names posters only to themselves and staff.
+- **Discord'da ödüller**: bot, hedefi, ödülü ve her birini kimin koyduğunu belirten canlı bir aktif ödül panosu tutabiliyor. Web sitesi ilanı verenleri yine yalnızca kendilerine ve yetkililere gösteriyor.
 
 ### Improvements
 
-- **Quieter logs**: successful calls from the Discord bot and routine chat message counts are no longer printed at the default log level. Warnings, errors and chat outages still are.
-- **Live map sidebar**: it scrolls now, so the layer toggles stay reachable.
-- **Status history**: the daily server restart no longer colours a day as degraded or down, including days already recorded.
-- **Graphs**: the staff dashboards and the bot's last 24 hours use the same smooth chart as the portal.
-- **Casino**: the tables use the same cards and rounded corners as the rest of the site.
-- **Spacing and figures**: the season showcase no longer touches the cards below it, and service uptime on the admin dashboard reads 100% instead of 1.00%.
+- **Daha sessiz kayıtlar**: Discord botundan gelen başarılı çağrılar ve olağan sohbet mesajı sayıları artık varsayılan kayıt düzeyinde yazdırılmıyor. Uyarılar, hatalar ve sohbet kesintileri yazdırılmaya devam ediyor.
+- **Canlı harita kenar çubuğu**: artık kaydırılıyor, böylece katman anahtarlarına hep ulaşılabiliyor.
+- **Durum geçmişi**: günlük sunucu yeniden başlatması artık bir günü bozulmuş veya kapalı olarak renklendirmiyor; daha önce kaydedilen günler dahil.
+- **Grafikler**: yetkili panoları ve botun son 24 saati, portalla aynı yumuşak grafiği kullanıyor.
+- **Kumarhane**: masalar sitenin geri kalanıyla aynı kartları ve yuvarlatılmış köşeleri kullanıyor.
+- **Boşluklar ve rakamlar**: sezon vitrini artık altındaki kartlara değmiyor ve yönetici panosundaki hizmet çalışma süresi %1,00 yerine %100 olarak okunuyor.
 
 ### Fixes
 
-- **Status page**: outages of five minutes or less are no longer counted against uptime or listed, since they are often one slow check. This covers days already recorded too.
-- **Layout**: space between the Plan and Compare buttons on the market, a footer that no longer presses against its edge on desktop, and an audit log that no longer scrolls sideways on phones.
-- **Pterodactyl egg**: updates now refresh the panel's egg when its description has no release number or an older one.
-- **Streaming now**: stream cards with a preview picture, title, channel description, viewers and time live, plus other Dune: Awakening streamers.
-- **Countdown**: the Christmas countdown is now a flip clock.
-- **Announcements**: attach up to 4 pictures, GIFs or videos (50 MB each), posted with the announcement. Needs bot 3.0.3.
-- **Announcements form**: the Channel and Ping a role boxes no longer overlap.
-- **Base backup converter**: what it learns from your bases is now kept. It was reading its saved library wrongly, so it stayed at the 61 placeables and 57 building pieces it shipped with. It relearns every base after the update.
-- The Discord invite link was replaced with the current one.
-- The translated release notes now include bot 3.0.2.
+- **Durum sayfası**: beş dakika veya daha kısa kesintiler genellikle tek bir yavaş denetim olduğundan artık çalışma süresinden düşülmüyor ve listelenmiyor. Bu, daha önce kaydedilen günleri de kapsıyor.
+- **Düzen**: pazardaki Planla ve Karşılaştır düğmeleri arasına boşluk, masaüstünde artık kenarına yapışmayan bir alt bilgi ve telefonlarda artık yana kaymayan bir denetim kaydı.
+- **Pterodactyl egg'i**: güncellemeler artık açıklamasında sürüm numarası olmayan veya eski bir numara olan panel egg'ini yeniliyor.
+- **Şu an yayında**: önizleme görseli, başlık, kanal açıklaması, izleyici ve yayın süresi içeren yayın kartları ve diğer Dune: Awakening yayıncıları.
+- **Geri sayım**: Noel geri sayımı artık bir çevirmeli saat.
+- **Duyurular**: duyuruyla birlikte paylaşılan en fazla 4 resim, GIF veya video (her biri 50 MB) ekleyin. 3.0.3 sürümü bot gerektirir.
+- **Duyuru formu**: Kanal ve Rol etiketle kutuları artık üst üste binmiyor.
+- **Üs yedeği dönüştürücü**: üslerinizden öğrendikleri artık saklanıyor. Kayıtlı kütüphanesini yanlış okuduğu için birlikte geldiği 61 yerleştirilebilir nesne ve 57 yapı parçasında kalıyordu. Güncellemeden sonra her üssü yeniden öğrenir.
+- Discord davet bağlantısı güncel olanla değiştirildi.
+- Çevrilmiş sürüm notları artık bot 3.0.2'yi de içeriyor.
 
 ## [3.0.2] - 2026-12-22
 
 ### New Features
 
-- **A clearer roadmap**: progress by status at a glance, grouping by quarter, status or app, simpler filters and a detail panel for every item with its description and linked items.
-- **Every roadmap item explained**: all items now have a description and a stable eight-character ID. Votes and follows carry over, and work shipped in 3.0.1 shows as Released.
-- **Christmas countdown**: from December 1 a banner counts down to midnight Eastern Time on December 25. It can be made smaller and links to the advent calendar.
-- **A Christmas Day surprise**: on December 25 the banner offers a gift to unwrap, with a thank-you message and a keepsake card. It gives no in-game reward.
-- **Santa takes new routes**: the sleigh now appears on phones too, comes in from different places on different paths, flies above everything without blocking clicks, and sometimes has an elf peeking out.
-- **Lights that flicker one by one**: every light on the corner pines now flickers on its own.
-- **Guild checklists**: the guild leader makes shared lists, and any member can tick items off.
-- **Tickets on the dashboard**: staff read and answer support tickets under Moderation → Tickets, claim, release, close and reopen them, and see new messages without refreshing. Closed transcripts now look like a Discord conversation.
-- **Failing-request alerts**: the owner gets a direct message and the status board shows a warning when the share of failing requests rises.
-- **Snooze a kind of DM**: hold one kind of bot DM back for a week from `/notify`.
-- **Group alerts**: the inbox can group related alerts by category.
-- **Guild export**: download your guild's roster and records as a JSON file from My Guild.
-- **Jobs board**: post contracts and crafting orders, or take one on, from the new Jobs page or `/job` in Discord.
-- **Weekly owner report**: owners get a Monday message about the dashboard's health and resource use.
-- **Records and anniversaries**: the hall of fame shows weekly records, and each anniversary is marked.
-- **Announcements and community awards**: a news board, and member voting for end-of-year awards.
-- **Spotlight, rivalries and practice cases**: highlight members, score friendly rivalries, and train new moderators on made-up reports.
-- **Case evidence**: moderators can add evidence to an open case.
-- **Guild dues and activity**: record who paid this month, and see operation sign-ups per member.
-- **Builds, loans, tournaments and clips**: four new community pages, shared with Discord.
-- **Game achievements**: the bot can show a member their dungeon runs and specialization levels.
-- **Your week**: one page with what you finished and what is coming up.
-- **Guild roster posts**: the bot can keep each guild’s member list posted in a Discord channel.
-- **Resource report**: the bot can record its memory, processor and disk use to plan hosting.
-- **Season recap**: your level, points and rewards once a season ends.
-- **`/unwrapped`**: the bot can show a member their own year.
-- **Streaming now**: see which community members are live on Twitch.
-- **Base ratings**: members rate shared bases from one to five stars.
-- **Event gallery**: approved event pictures in one place.
-- **Base upkeep**: guild officers see which member bases are running low on power.
-- **Task reminders**: opt in on the Tasks page to get due tasks and your goal progress as Discord messages.
-- **Season ranking on the races**: each month's weekly top tens add up to a season table.
-- **Your money records**: Personal data can now download your bank and casino records.
-- **Translation coverage**: `npm run translations:coverage` lists page text that no language can translate yet.
-- **Unread badge**: the installed app's icon shows that you have unread notifications.
-- **New Year countdown**: from December 26 a countdown to midnight New York time sits under the top bar.
-- **Savings goal**: set your own Solari goal on the Bank page and follow the progress.
-- **What changed**: the Changelog page names the releases that came out since your last visit.
-- **Players in town**: the Service status page shows how many players are in Arrakeen and Harko Village.
-- **Journey progress**: the Journey tab shows how much of the story, contracts, codex and tutorials you have done.
-- **PvP hot spots and explorers**: see where players fight most and who has discovered the most, when a read-only game database login is set.
-- **Spice spawn estimate**: the spice panel shows about how often new Deep Desert fields have appeared, marked as an estimate.
-- **Demo Mode**: `npm run demo` opens the dashboard with sample data, cut off from every real service.
-- **Suggested goals**: the Achievements page shows the milestones you are closest to.
-- **Your race records**: the Achievements page shows your best score, best place and weeks placed.
-- **Casino statistics**: rounds, wins, amount staked and biggest win, per game, on the casino history page.
-- **Solari price index**: the Market page charts how prices move as a whole.
-- **Most wanted items**: the Market page shows which items the most members are watching.
-- **Achievement badges** can be added to your player card.
-- **Weekly guild wars report** in Discord on Mondays. Needs bot 3.0.2.
-- **Export and import the bot's settings** on the Bot page.
-- **Quicker on phones**: Market and Bank shortcuts for the installed app and larger map controls on touch screens.
-- **New guides**: setting up a new community, an owner guide and a generated list of API routes.
+- **Daha anlaşılır bir yol haritası**: duruma göre ilerleme bir bakışta, çeyrek, durum veya uygulamaya göre gruplama, daha sade filtreler ve her madde için açıklaması ve bağlantılı maddeleriyle bir ayrıntı paneli.
+- **Her yol haritası maddesi açıklandı**: artık tüm maddelerin bir açıklaması ve sabit sekiz karakterli bir kimliği var. Oylar ve takipler korunuyor, 3.0.1'de yayınlanan işler Yayınlandı olarak görünüyor.
+- **Noel geri sayımı**: 1 Aralık'tan itibaren bir afiş 25 Aralık'ta Doğu Saati ile gece yarısına geri sayar. Küçültülebilir ve advent takvimine bağlantı verir.
+- **Noel Günü sürprizi**: 25 Aralık'ta afiş, teşekkür mesajı ve hatıra kartı içeren açılacak bir hediye sunar. Oyun içi ödül vermez.
+- **Noel Baba yeni rotalar izliyor**: kızak artık telefonlarda da görünüyor, farklı yerlerden farklı yollarla geliyor, tıklamaları engellemeden her şeyin üzerinden uçuyor ve bazen bir elf kafasını uzatıyor.
+- **Tek tek yanıp sönen ışıklar**: köşe çamlarındaki her ışık artık kendi başına titriyor.
+- **Lonca kontrol listeleri**: lonca lideri ortak listeler oluşturur, her üye maddeleri işaretleyebilir.
+- **Panelde destek talepleri**: yetkililer Moderasyon → Destek Talepleri altında talepleri okur ve yanıtlar, üstlenir, bırakır, kapatır ve yeniden açar, yeni mesajları sayfayı yenilemeden görür. Kapanan dökümler artık bir Discord konuşması gibi görünüyor.
+- **Başarısız istek uyarıları**: başarısız isteklerin oranı yükseldiğinde sahip özel mesaj alır ve durum panosu uyarı gösterir.
+- **Bir özel mesaj türünü erteleyin**: `/notify` üzerinden botun bir tür özel mesajını bir hafta bekletin.
+- **Grup uyarıları**: gelen kutusu ilgili uyarıları kategoriye göre gruplayabiliyor.
+- **Lonca dışa aktarımı**: loncanızın üye listesini ve kayıtlarını Loncam sayfasından JSON dosyası olarak indirin.
+- **İş panosu**: yeni İşler sayfasından veya Discord'da `/job` ile sözleşme ve üretim siparişi yayınlayın ya da birini üstlenin.
+- **Haftalık sahip raporu**: sahipler pazartesi günü panelin sağlığı ve kaynak kullanımı hakkında bir mesaj alır.
+- **Rekorlar ve yıl dönümleri**: onur listesi haftalık rekorları gösterir ve her yıl dönümü işaretlenir.
+- **Duyurular ve topluluk ödülleri**: bir haber panosu ve yıl sonu ödülleri için üye oylaması.
+- **Öne çıkanlar, rekabetler ve alıştırma vakaları**: üyeleri öne çıkarın, dostça rekabetleri puanlayın ve yeni moderatörleri uydurma raporlarla eğitin.
+- **Vaka kanıtları**: moderatörler açık bir vakaya kanıt ekleyebilir.
+- **Lonca aidatları ve etkinliği**: bu ay kimin ödediğini kaydedin ve üye başına operasyon kayıtlarını görün.
+- **Yapılar, borçlar, turnuvalar ve klipler**: Discord ile ortak dört yeni topluluk sayfası.
+- **Oyun başarımları**: bot bir üyeye zindan turlarını ve uzmanlık seviyelerini gösterebiliyor.
+- **Haftanız**: bitirdiklerinizi ve sırada olanları içeren tek sayfa.
+- **Lonca üye listesi gönderileri**: bot her loncanın üye listesini bir Discord kanalında yayınlanmış tutabiliyor.
+- **Kaynak raporu**: bot, barındırmayı planlamak için bellek, işlemci ve disk kullanımını kaydedebiliyor.
+- **Sezon özeti**: sezon bittiğinde seviyeniz, puanlarınız ve ödülleriniz.
+- **`/unwrapped`**: bot bir üyeye kendi yılını gösterebiliyor.
+- **Şu an yayında**: hangi topluluk üyelerinin Twitch'te canlı yayında olduğunu görün.
+- **Üs puanlamaları**: üyeler paylaşılan üslere bir ile beş yıldız arası puan verir.
+- **Etkinlik galerisi**: onaylı etkinlik görselleri tek yerde.
+- **Üs bakımı**: lonca subayları hangi üye üslerinin gücünün azaldığını görür.
+- **Görev hatırlatmaları**: vadesi gelen görevlerinizi ve hedef ilerlemenizi Discord mesajı olarak almak için Görevler sayfasından katılın.
+- **Yarışlarda sezon sıralaması**: her ayın haftalık ilk onları toplanıp bir sezon tablosu oluşturur.
+- **Para kayıtlarınız**: Kişisel veriler artık banka ve kumarhane kayıtlarınızı indirebiliyor.
+- **Çeviri kapsamı**: `npm run translations:coverage` henüz hiçbir dilin çeviremediği sayfa metinlerini listeler.
+- **Okunmamış rozeti**: kurulu uygulamanın simgesi okunmamış bildiriminiz olduğunu gösterir.
+- **Yılbaşı geri sayımı**: 26 Aralık'tan itibaren üst çubuğun altında New York saatiyle gece yarısına geri sayım yer alır.
+- **Birikim hedefi**: Banka sayfasında kendi Solari hedefinizi belirleyin ve ilerlemeyi takip edin.
+- **Neler değişti**: Değişiklik günlüğü sayfası son ziyaretinizden beri çıkan sürümleri belirtir.
+- **Şehirdeki oyuncular**: Hizmet durumu sayfası Arrakeen ve Harko Village'da kaç oyuncu olduğunu gösterir.
+- **Yolculuk ilerlemesi**: Yolculuk sekmesi hikâye, sözleşmeler, kodeks ve eğitimlerin ne kadarını yaptığınızı gösterir.
+- **PvP sıcak noktaları ve kâşifler**: salt okunur oyun veritabanı girişi ayarlandığında oyuncuların en çok nerede dövüştüğünü ve en çok yeri kimin keşfettiğini görün.
+- **Baharat oluşum tahmini**: baharat paneli yeni Deep Desert alanlarının yaklaşık ne sıklıkta belirdiğini, tahmin olarak işaretli gösterir.
+- **Demo Modu**: `npm run demo` paneli örnek verilerle, tüm gerçek hizmetlerden kopuk olarak açar.
+- **Önerilen hedefler**: Başarımlar sayfası en çok yaklaştığınız kilometre taşlarını gösterir.
+- **Yarış rekorlarınız**: Başarımlar sayfası en iyi puanınızı, en iyi sıranızı ve sıralamaya girdiğiniz haftaları gösterir.
+- **Kumarhane istatistikleri**: kumarhane geçmişi sayfasında oyun başına tur, galibiyet, yatırılan miktar ve en büyük kazanç.
+- **Solari fiyat endeksi**: Pazar sayfası fiyatların bütün olarak nasıl hareket ettiğini grafikle gösterir.
+- **En çok aranan eşyalar**: Pazar sayfası en çok üyenin izlediği eşyaları gösterir.
+- **Başarım rozetleri** oyuncu kartınıza eklenebiliyor.
+- Discord'da pazartesi günleri **haftalık lonca savaşları raporu**. 3.0.2 sürümü bot gerektirir.
+- Bot sayfasında **botun ayarlarını dışa ve içe aktarın**.
+- **Telefonlarda daha hızlı**: kurulu uygulama için Pazar ve Banka kısayolları ve dokunmatik ekranlarda daha büyük harita kontrolleri.
+- **Yeni rehberler**: yeni bir topluluk kurma, sahip rehberi ve otomatik üretilen API rota listesi.
 
 ## [3.0.1] - 2026-12-21
 
 ### Yeni Özellikler
 
-- **Unwrapped as a video**: your year plays as a video in your own browser, with your time played, vehicles, bank months, records and player type.
-- **Unwrapped sound and sharing**: a soundtrack you can switch off, and a share link you can stop at any time.
-- **Christmas scenery**: the lit trees stand in front of the page with the snow in front of them, and the Santa hat sits on the logo.
-- Easier to read cards: Portal and base cards no longer cut text off, the journey card shows progress bars and the season showcase is compact.
-- Fixed season rewards failing with "Discord adapter request failed": the claim now sends your Discord roles to the game server.
-- Unwrapped is a story now: unwrap a sealed card, then cards play on their own with a pause button and tap to move, with new playtime, standing and summary cards.
-- Processed Ice, builder and playtime leaderboards show the top ten as bars, and the bank page charts Solaris moved in the last 14 days.
-- The floating Ko-fi button is gone (the top bar button replaces it), Plan and Compare are no longer cut off on the phone market, and the calendar works in New York days.
-- The roadmap is now kept in a data file in the dashboard instead of GitHub issues.
-- The desktop top bar is now a solid bar across the page that stays at the top while you scroll.
-- Christmas: the snow that builds up along the bottom of the screen now lies in front of the cards.
-- All times on the site are now New York time (ET), including daily economy, price and uptime totals, audit date filters and repeating events.
+- **Video olarak Unwrapped**: yılınız, oynama süreniz, araçlarınız, banka aylarınız, rekorlarınız ve oyuncu tipinizle kendi tarayıcınızda video olarak oynar.
+- **Unwrapped sesi ve paylaşımı**: kapatabileceğiniz bir müzik ve istediğiniz zaman durdurabileceğiniz bir paylaşım bağlantısı.
+- **Noel manzarası**: ışıklı ağaçlar sayfanın önünde, kar da onların önünde duruyor ve Noel Baba şapkası logonun üzerinde.
+- Daha kolay okunan kartlar: Portal ve üs kartları artık metni kesmiyor, yolculuk kartı ilerleme çubukları gösteriyor ve sezon vitrini daha kompakt.
+- Sezon ödüllerinin "Discord adapter request failed" hatasıyla başarısız olması düzeltildi: talep artık Discord rollerinizi oyun sunucusuna gönderiyor.
+- Unwrapped artık bir hikâye: mühürlü bir kartı açın, ardından kartlar duraklat düğmesi ve dokunarak ilerlemeyle kendiliğinden oynar; yeni oynama süresi, sıralama ve özet kartlarıyla.
+- Processed Ice, inşaatçı ve oynama süresi sıralamaları ilk onu çubuklarla gösteriyor, banka sayfası da son 14 günde taşınan Solaris'i grafikle gösteriyor.
+- Yüzen Ko-fi düğmesi kaldırıldı (yerini üst çubuk düğmesi aldı), Planla ve Karşılaştır artık telefondaki pazarda kesilmiyor ve takvim New York günleriyle çalışıyor.
+- Yol haritası artık GitHub sorun kayıtları yerine paneldeki bir veri dosyasında tutuluyor.
+- Masaüstü üst çubuğu artık sayfa boyunca uzanan ve kaydırırken üstte kalan dolu bir çubuk.
+- Noel: ekranın alt kenarında biriken kar artık kartların önünde duruyor.
+- Sitedeki tüm saatler artık New York saati (ET); günlük ekonomi, fiyat ve çalışma süresi toplamları, denetim tarih filtreleri ve yinelenen etkinlikler dahil.
 - **Discord’da banka geçmişi**: `/bank history` geçmiş yatırma ve çekme işlemlerini sayfa başına on tane listeler. Bot 3.0.1 gerekir.
 - **Discord’da ödüllerin**: `/bounty mine` koyduğun ödülleri ve biten her birinin nasıl sonuçlandığını gösterir. Bot 3.0.1 gerekir.
 - **Discord'da düellolar**: `/duel`, iki üye arasında oyuncu bankalarından eşit bahisle yazı tura veya zar atışı oynatır; kesinti yoktur. Bot 3.0.1, banka ve Solari oyunu gerekir.
@@ -112,7 +130,7 @@
 
 ### Düzeltmeler
 
-- **Pterodactyl egg updates**: the panel egg now updates to the installed release after an automatic update, like the bot's. Restart the server once after updating to 3.0.1.
+- **Pterodactyl egg güncellemeleri**: panel egg'i artık botunki gibi otomatik güncellemeden sonra kurulan sürüme güncelleniyor. 3.0.1'e güncelledikten sonra sunucuyu bir kez yeniden başlatın.
 - **Çevrilmiş 3.0.0 notları doğru bot sürümünü belirtiyor**: hiç yayımlanmamış bir sürüm isteniyordu; artık bot 3.0.0 yazıyor.
 - **Ödül alma, yanıt vermeyen oyun sunucusunu açıklar**: "Internal server error" yerine daha uzun bekler ve hiçbir şey gönderilmediğini söyler.
 - **Doğru sezon sayfası**: alınan ödül sayısı alınabilecek olanlarla uyuşur, metin doğrudur, tarihler okunur ve geçmiş başlamamış sezonları göstermez.
@@ -186,6 +204,65 @@
 ### Yükseltme notları
 
 - Panel artık `package.json` içinde Pterodactyl egg'i ve CI ile uyumlu olarak Node.js 22 veya daha yenisini belirtiyor. Otomatik güncelleyici daha eski bir Node.js üzerine sürüm kurmaz; egg'in standart Node.js 22 imajı bundan etkilenmez.
+
+## [2.0.46] - 2026-12-15
+
+### Improvements
+
+- **Sezon bileti savaş bileti olarak yeniden tasarlandı**: **Sezon bileti** sayfası artık gerçek bir ödül yolu gibi okunuyor. Sezon afişinin yanında bir seviye rozeti, daha kalın bir XP çubuğu ve sıradaki ödülünüzün önizlemesi var. Ödül yolunda her seviye için numaralı düğümlü, bulunduğunuz yere kadar dolu bir ilerleme rayı bulunur; yol sizi bekleyen ilk ödülde (veya mevcut seviyenizde) açılır ve oraya dönmek için bir **Seviyene atla** düğmesi vardır. Ödül kartları daha büyük; alındı (yeşil tik), alınmaya hazır (parlayan altın) ve kilitli (kilit, soluk görsel) durumları net ve her onuncu seviye daha geniş bir **Kilometre taşı ödülü** kartı. Seviye bölümleri (Seviye 1–10 vb.) her birinde ne kadar ilerlediğinizi gösterir. **Mevcutların Tümünü Al** artık aşağıdaki tam genişlikte çubuk yerine ödül yolunun üzerinde, otomatik ilerleme notu ince bir şerit ve tek hedef kategorili sezon, boş bir sırada yalnız bir kutu yerine tek geniş kart olarak gösteriyor. Sezon sayfaları her temada koyu görünümünü koruyor.
+
+### Fixes
+
+- **Tümünü Al artık ödüller hazır demeye devam etmiyor**: **Mevcutların Tümünü Al** her şeyi teslim ettikten sonra sezon bileti hâlâ "alınmaya hazır 1 ödül" diyebiliyordu. Sayfa, her ödülün teslim durumunu dışarıda bırakan sezon listesiyle açıldığından oyun içi eşyalı her açılmış ödül sonsuza kadar alınmamış sayılıyordu. Liste artık bunu içeriyor, böylece ödüller teslim edilir edilmez sayı düşüyor ve ödül kartı ancak oyun içi teslimat onaylanınca **Alındı** gösteriyor. Tümünü Al erken durduğunda (örneğin hâlâ oyuna giriş yapmış olduğunuz veya oyun sunucusu yanıt vermediği için) artık "Claim All finished" yerine bu nedeni gösteriyor.
+
+## [2.0.45] - 2026-12-15
+
+### Fixes
+
+- **Sezon ilerlemesi eşitlemesi artık vekil sunucu sayfasında duraklamıyor**: Cloudflare veya Nginx arkasında otomatik sezon ilerlemesi eşitlemesi "The dashboard answered with a web page instead of season data (HTTP 502)" hatasıyla durabiliyordu. Panel boştaki bağlantıları 5 saniye sonra kapatıyordu, Cloudflare ise onları 15 dakikaya kadar yeniden kullanıyor; böylece bir eşitleme isteği tam kapanmakta olan bir bağlantıya düşebiliyordu ve Cloudflare bu tür isteği yeniden denemiyor. Panel artık boştaki bağlantıları Cloudflare ve Nginx'in yeniden kullanma süresinden daha uzun açık tutuyor, sezon sayfası da duraklama mesajı göstermeden önce başarısız eşitlemeyi 3 saniye sonra bir kez yeniden deniyor.
+- **Sezon ilerlemesi eşitlemesi kıdemli karakterlerde de çalışıyor**: eşitleme bir karakterin gördüğü her yolculuk düğümünü saklıyordu; binlerce tamamlanmış kodeks, sözleşme veya hikâye kaydı olan karakter sezon takip kaydını boyut sınırının üzerine çıkarıyor ve her eşitleme başarısız oluyordu. Artık yalnızca hâlâ sayılabilecek düğümler saklanıyor (yeni tamamlananlar ve henüz bitmeyenler). Oyunun bildirmediği bir yolculuk grubu veya panelin okuyamadığı bir düğüm, tüm eşitlemeyi başarısız kılmak yerine atlanıyor.
+- **Sezon hataları gerçek nedenlerini gösteriyor**: oyun verisi sorunları HTTP 502 ile yanıtlanıyordu; Cloudflare bunu kendi hata sayfasıyla değiştirdiği için sezon sayfası yalnızca "sezon verisi yerine bir web sayfası" aldığını söyleyebiliyordu. Artık Cloudflare'in geçirdiği durum kodları (422 ve 424) kullanılıyor, böylece asıl neden görünüyor ve sayfa normal zamanlamasıyla yeniden denemeyi sürdürüyor.
+- **Egg güncellemesi Pterodactyl'e giriş yapamadığında net bir neden**: panelin yönetici alanı üzerinden yapılan otomatik egg güncellemesi, ne ters giderse gitsin "the panel refused the admin sign-in (500); check the admin user and password" kaydı düşüyordu. 500, panelin hata vermesidir, yanlış parola değildir: Pterodactyl 1.x, varsayılan olarak açık olan reCAPTCHA etkinken bu şekilde yanıt verir. Güncelleyici artık giriş sayfasını okuyor ve reCAPTCHA açıksa parolayı göndermeden durup **Admin → Settings → Advanced** altından kapatılmasını söylüyor. Diğer hatalar da ne oldukları ile adlandırılıyor: yanlış kullanıcı veya parola, reddedilen oturum, hız sınırlaması veya parola hakkında hiçbir şey söylemeyen bir panel sunucu hatası (panelin hata türüyle).
+
+## [2.0.44] - 2026-12-15
+
+### Improvements
+
+- **Yuvarlak ilerleme çubukları**: paneldeki her ilerleme çubuğunun artık hem çubukta hem dolgusunda tamamen yuvarlak uçları var. Bu, Karakter sayfasındaki Hayatta Kalma çubuklarını (Can, Su, Baharat bağımlılığı, Sıcak bitkinliği ve Soğuk), başarım ilerlemesini, Coriolis fırtınası aşamalarını, sezon seviye ve hedef çubuklarını, üs sayfasındaki yapı parçalarını ve Unwrapped'teki hikâye çubuğunu kapsar. Can 260 / 205 gibi azami değeri aşan bir çubuk yine tam dolulukta durur ve sayılar oyunun bildirdiği gibi gösterilir.
+- **Yuvarlak canlı harita kontrolleri**: canlı haritanın düğmeleri, yakınlaştırma kontrolleri, yan paneli, açıklaması, arama kutusu, işaretçi ayrıntıları ve katmanları artık panelin geri kalanıyla aynı yumuşak köşelere sahip. Tam ekran harita görünümü kenardan kenara kalıyor.
+- **Yükleme metni yerine yükleme şekilleri**: lonca sekmeleri (ilan panosu, filo, projeler, anketler, başvurular, uygunluk, operasyonlar, şablonlar, kaynak istekleri, alıştırma, üs dizini ve Landsraad kampanyası), lonca bankası, oyuncu kartı ayarları ile yönetici ve sahip sayfaları artık yüklenirken tek bir "Yükleniyor…" satırı yerine yer tutucu kartlar gösteriyor, böylece sayfa şeklini koruyor. Ekran okuyucular yine aynı yükleme mesajını duyar. Canlı sohbet, üsler ve pazar yükleme ekranları da aynı parıltıyı kullanıyor.
+- **İstatistik ızgaralarında boşluk yok**: Karakter sayfasında veya üs sayfasında tek sayıda istatistik olduğunda sonuncusu artık boş gri bir hücre bırakmak yerine tüm satırı kaplıyor.
+- **Küçük köşe düzeltmeleri**: oyuncu kartlarındaki vurgu çizgisi artık kartın yuvarlak köşelerinin içinde, etkinlik ısı haritasının hücreleri ve açıklaması da daha yumuşak köşeli.
+- **Kartlarda, düğmelerde ve menülerde daha yumuşak derinlik**: kartlar ve paneller hafif aydınlık bir üst kenarlı katmanlı gölge alıyor, düğmeler ve sekmeler hafif kabarık duruyor, menüler ve açılır formlar bir basamak yukarıda süzülüyor, ilerleme çubukları ve metin alanları hafifçe içe basılmış görünüyor. Gölgeler rengini temanızdan alır, böylece açık temalar gri yerine sıcak ve yumuşak gölgeler alır. Site alt bilgisi de artık temanızı izliyor, böylece logosu ve bağlantıları açık temalarda okunaklı kalıyor.
+- **Güncel belgeler**: belge galerisindeki ve README'deki her ekran görüntüsü bu sürümden yeniden alındı; banka ve başarımlar sayfalarının yeni görselleri eklendi ve onur listesi, herkese açık oyuncu kartları ve sunucu yapılandırması sayfalarının artık kendi belge sayfaları var.
+- **Tamamlanan yol haritası maddeleri yayınlandı görünüyor**: GitHub'da tamamlandı olarak kapatılan bir madde, üzerinde eski **Planlandı** veya **Test ediliyor** etiketi kalmış olsa bile artık yol haritası sayfasında her zaman **Yayınlandı** görünüyor.
+- **Oyuncu bankası açılış kaydı**: banka açılış kontrol listesi artık bankanın canlı sunucuda ne zaman açıldığını kaydediyor ve yeni sunucular için kontrol listesi olarak kalıyor.
+
+## [2.0.43] - 2026-12-14
+
+### New Features
+
+- **Topluluk kurallarını panelde düzenleyin**: yöneticiler Admin altında yeni bir **Kural kitabı** sayfasına sahip. Giriş, numaralı her bölüm ve kural, yaptırım adımları, doğrudan kalıcı yasaklamaya giden ihlaller ve kapanış sözleri buradadır ve Discord botunun bugün paylaştığı kurallardan başlar. Kaydetme, neyin değiştiğini kural numaraları üzerinden gösterir (örneğin **Kural 3.2 değişti** veya **Kural 8.6 eklendi**), herhangi bir kural yeni numara alacaksa önce onay ister, yönetici ek doğrulaması gerektirir ve denetim kaydına yazılır. Discord botu her kaydedilen sürümden kurallar gönderisini genellikle 15 saniye içinde yeniden oluşturur. Discord botu 2.0.32 gerektirir.
+- **Kural kitabı geçmişi**: her kayıt, kimin, ne zaman kaydettiğini ve hangi kuralların değiştiğini içeren bir sürüm tutar. En yeni 30'u sayfada listelenir ve herhangi biri düzenleyiciye geri yüklenebilir.
+- **Kural değişikliği bildirimleri**: **Discord kurallar kanalında değişiklik bildirimi paylaş** kutusunu işaretleyin ve üyelerin bilmesi gerekenleri yazın. Bot bildirimi değişen kural numaralarıyla kuralların altında bir kez paylaşır ve önceki bildirimi kaldırır.
+- **Bot duyurularında bağlantı düğmeleri**: **Discord bot** sayfasının **Duyurular** sekmesinde yeni bir **Bağlantı düğmeleri** bölümü var. Her biri kendi metni ve `https://` bağlantısıyla en fazla beş düğme ekleyin; bot bunları duyurunun altında tek sırada tıklanabilir düğmeler olarak paylaşır, böylece gönderi metnine ham bağlantı yapıştırmaya gerek kalmaz. Düğmesiz duyurular eskisi gibi görünür. Discord botu 2.0.32 gerektirir; eski bot duyuruyu düğmeler olmadan paylaşır.
+- **Bot duyurularında Çevir düğmesi**: **Duyurular** sekmesinden gönderilen duyurular artık bir **Çevir** düğmesiyle bitiyor. Basan her üye, duyurunun Discord botunun yapay zekâ modeli tarafından kendi Discord diline çevrilmiş gizli bir kopyasını alır ve kaç üye basarsa bassın her dil bir kez çevrilir. Düğmeyi kapatmak için formdaki **Çevir düğmesi ekle** işaretini kaldırın. Açıkken etiketi mesajın 3.500 karakterinin 33'ünü kullanır. Discord botu 2.0.32 gerektirir.
+
+### Improvements
+
+- **Bot API sözleşmesi her çekme isteğinde denetleniyor**: yeni bir Bot API Contract iş akışı, her çekme isteğinde ve `main` dalına yapılan gönderimlerde panelin bot API sözleşme testini ve Discord botunun kendi sözleşme testini `tests/fixtures/bot-api/` içindeki ortak örneklere karşı çalıştırıyor. Bot `main` dalında veya aynı örnekleri taşıyan açık bir bot çekme isteğinin ucunda test edilir; böylece bir bot rotasının isteğinde ya da yanıtında botun işleyemeyeceği bir değişiklik artık botta olduğu gibi panelde de başarısız olur. İki test yaklaşık bir dakikada biter ve denetim zorunlu birleştirme kapısının dışında kalır, böylece bot deposunda bekleyen bir değişiklik ilgisiz çekme isteklerini asla engellemez.
+
+### Upgrade Notes
+
+- Bir yönetici kural kitabını ilk kez kaydedene kadar Discord'da hiçbir şey değişmez; o zamana kadar bot yerleşik kurallarını paylaşmayı sürdürür. Eski bot da yerleşik kurallarını korur. İki tarafta da yeni ayar yok.
+
+## [2.0.42] - 2026-12-14
+
+### New Features
+
+- **Aylara göre yol haritası planları**: yol haritası maddeleri artık her kartta gösterilen planlanan bir ay taşıyabiliyor (örneğin **Oca 2027**). Yeni bir **Hedef ay** filtresi tek bir ayı veya bütün bir çeyreği gösterir ve planlanan maddeler ay sırasıyla listelenir, böylece 2027 1. çeyrek planı ocaktan başlar. Planlanan ay bir plandır, söz değil.
+- **Yol haritası sayfası yeniden tasarlandı**: yol haritası artık bir yıllık planlar için kurgulandı. Üstteki kutular her çeyreği (ve çeyrek planlamasından önce yayınlanan işleri) madde sayısı ve ilerleme çubuğuyla gösterir; birine tıklayınca o çeyrek aylara göre gruplanmış açılır. Her çeyrek, ilk maddelerini **Daha fazla göster** ile sunan daraltılabilir bir bölümdür; böylece sayfa artık uzun bir kart duvarına dönüşmüyor. Sade **Liste** görünümü varsayılandır, **Kartlar** görünümü bir tık uzakta. Duruma (artık sayılı hızlı düğmeler), önceliğe ve hedef aya yeni uygulama, alan ve tür filtreleri, plan sırasına, en çok oya veya son güncellemeye göre sıralama ve bir **Filtreleri temizle** düğmesi eklendi. Filtreler sayfa bağlantısında tutulur, böylece **Bu görünümün bağlantısını kopyala** tam gördüğünüzü paylaşır. Daha büyük, daha yüksek karşıtlıklı metin ve artık üç sütunu sıkıştırmayan bir telefon düzeni. Takip ve oy eskisi gibi çalışır.
+- **Daha büyük yol haritaları**: yol haritası artık en son güncellenen 100 madde yerine depo başına 500 maddeye kadar okuyor, böylece eski maddeler uzun bir plandan düşmüyor.
 
 ## [2.0.40] - 2026-12-14
 
@@ -426,26 +503,26 @@
 - **Sahip arka ucu**: sahipler yöneticilerin sahip olduğu her şeyi ve ek olarak kimin yetkili olduğunu bir güvenlik puanıyla gösteren bir panel, Discord rolü olmayan bir üyeye panelde moderatör ve yönetici erişimi vermek veya almak için bir **Staff** sayfası ve her yetkili eylemi için kimlik doğrulama uygulaması zorunlu kılmak, yetkili araçlarını **acil kilitlemeye** almak (kilit açılana kadar yalnızca sahipler erişebilir), panelde yetki verilen tüm yetkilileri çıkış yaptırmak ve denetim kaydını indirmek için bir **Security** sayfası alır.
 - **Yetkili panelleri**: Moderation, Administration ve Owner sayfaları Console görünümünde tam bir panelle açılıyor. **Moderatör paneli** açık, atanmamış ve en eski vakaları, bu haftaki yeni vakaları, kısıtlanan üyeleri, gizlenen ilanları, vaka kuyruğunu (en eskisi önce), türe göre açık vakaları, yeni vakaların ve yetkili etkinliğinin 14 günlük grafiğini ve son yetkili eylemlerini gösterir. **Yönetici paneli** buna şu an çevrimiçi oyuncuları bugünün ve bu haftanın zirveleri ve 24 saatlik bir grafikle, her hizmet durumu kontrolünü 30 günlük erişilebilirliğiyle, son durum değişikliklerini, botun bildirim gönderip göndermediğini, saatlik giriş ve retleri, denetim olaylarının dağılımını, panel belleğini, olay döngüsü gecikmesini, dış hizmet hatalarını ve arka plan işçilerini, en zengin karakterlerle birlikte dolaşımdaki Solaris'i ve kaç transfer ile haftalık ödülün bir yönetici beklediğini ekler. **Sahip paneli** düzeltilecekler kontrol listesiyle 100 üzerinden bir güvenlik puanı, yetkili kadrosu (ve her kişinin hâlâ Discord sunucusunda olup olmadığı), kademe başına yetkili rolleri, günlük ve kişi başına yetkili etkinliği, reddedilen yetkili eylemleri ve hangi isteğe bağlı özelliklerin açık olduğunu (asla değerlerini değil) ekler. Her panel kademendeki her araç için bir başlatıcıyla biter ve kenar çubuğundaki sekmesinin adı artık **Dashboard**. Yavaş veya erişilemeyen bir kaynak sayfayı bekletmek yerine bir not gösterir.
 - **Yetkili panellerinde bot sayıları**: bot 2.0.24 ile **Moderatör paneli** açık ve sahiplenilmemiş Discord biletlerini, günlük ve kategoriye göre biletleri, kapanma süresinin medyanını, honeypot yakalamalarını ve bekleyen yetkili başvurularını gösterir. **Yönetici paneli** Discord üyelerini ve kaçının çevrimiçi olduğunu, günlük arşivlenen mesajları, açık biletleri, önerileri, süren çekilişleri, seviyesi olan üyeleri, bekleyen hatırlatmaları ve özel ses odalarını gösterir. Bot yalnızca sayıları, her 5 dakikada bir, yeni bot API rotası `POST /api/v1/bot/stats`'a gönderir (bildirimiyle aynı `BOT_API_TOKEN`). Bot bunları henüz göndermediğinde veya durduğunda bir panel bunu söyler.
-- **Game achievements**: the bot can show a member their dungeon runs and specialization levels.
-- **Your week**: one page with what you finished and what is coming up.
-- **Guild roster posts**: the bot can keep each guild’s member list posted in a Discord channel.
-- **Resource report**: the bot can record its memory, processor and disk use to plan hosting.
-- **Season recap**: your level, points and rewards once a season ends.
-- **`/unwrapped`**: the bot can show a member their own year.
-- **Streaming now**: see which community members are live on Twitch.
-- **Base ratings**: members rate shared bases from one to five stars.
-- **Event gallery**: approved event pictures in one place.
+- **Oyun başarımları**: bot bir üyeye zindan turlarını ve uzmanlık seviyelerini gösterebiliyor.
+- **Haftanız**: bitirdiklerinizi ve sırada olanları içeren tek sayfa.
+- **Lonca üye listesi gönderileri**: bot her loncanın üye listesini bir Discord kanalında yayınlanmış tutabiliyor.
+- **Kaynak raporu**: bot, barındırmayı planlamak için bellek, işlemci ve disk kullanımını kaydedebiliyor.
+- **Sezon özeti**: sezon bittiğinde seviyeniz, puanlarınız ve ödülleriniz.
+- **`/unwrapped`**: bot bir üyeye kendi yılını gösterebiliyor.
+- **Şu an yayında**: hangi topluluk üyelerinin Twitch'te canlı yayında olduğunu görün.
+- **Üs puanlamaları**: üyeler paylaşılan üslere bir ile beş yıldız arası puan verir.
+- **Etkinlik galerisi**: onaylı etkinlik görselleri tek yerde.
 - **Üs bakımı kendini kontrol ediyor**: güncel tutmak için artık **Base upkeep**'i açman gerekmiyor. Panel, giriş yapmış her üyenin üslerinin suyunu ve jeneratör süresini yaklaşık 30 dakikada bir kendisi kontrol eder; böylece bakım kutusu açtığın anda hazırdır (anında okuma için **Refresh readings**'e bas) ve su geçmişi grafiği ziyaretlerin arasında da dolar. Bir üssün suyu veya jeneratör süresi uyarı seviyene düşerse (%10 su ve 24 saat jeneratör süresi ya da **Base plans**'taki kendi seviyelerin), Discord botu sana hangi üssün suya veya yakıta ihtiyacı olduğunu ve jeneratörün ne zaman bitmesinin beklendiğini söyleyen bir DM, kritikleşirse bir DM daha gönderir. Üs doldurulana kadar hiçbir şey tekrarlanmaz. DM'leri kapatmak için bakım kutusunda **Send me a Discord DM when water or generator runtime gets low** işaretini kaldır.
 - **Discord DM ile pazar fiyat uyarıları**: **Market planner** izleme listesindeki fiyat uyarıları artık ilanları kontrol etmeni beklemiyor. Panel yaklaşık 10 dakikada bir izlenen her eşyanın en düşük satış fiyatını kontrol eder ve fiyat alt uyarına düştüğünde veya üst uyarına çıktığında Discord botu sana eşya, fiyat ve uyarınla bir DM gönderir. Her geçiş bir DM gönderir (bir sonrakinden önce fiyatın aralığına geri dönmesi gerekir) ve izlemenin bekleme süresi yine geçerlidir. Kapatmak için izleme listesinde **Send me a Discord DM when a watched price crosses my alert** işaretini kaldır.
-- **Game achievements**: the bot can show a member their dungeon runs and specialization levels.
-- **Your week**: one page with what you finished and what is coming up.
-- **Guild roster posts**: the bot can keep each guild’s member list posted in a Discord channel.
-- **Resource report**: the bot can record its memory, processor and disk use to plan hosting.
-- **Season recap**: your level, points and rewards once a season ends.
-- **`/unwrapped`**: the bot can show a member their own year.
-- **Streaming now**: see which community members are live on Twitch.
-- **Base ratings**: members rate shared bases from one to five stars.
-- **Event gallery**: approved event pictures in one place.
+- **Oyun başarımları**: bot bir üyeye zindan turlarını ve uzmanlık seviyelerini gösterebiliyor.
+- **Haftanız**: bitirdiklerinizi ve sırada olanları içeren tek sayfa.
+- **Lonca üye listesi gönderileri**: bot her loncanın üye listesini bir Discord kanalında yayınlanmış tutabiliyor.
+- **Kaynak raporu**: bot, barındırmayı planlamak için bellek, işlemci ve disk kullanımını kaydedebiliyor.
+- **Sezon özeti**: sezon bittiğinde seviyeniz, puanlarınız ve ödülleriniz.
+- **`/unwrapped`**: bot bir üyeye kendi yılını gösterebiliyor.
+- **Şu an yayında**: hangi topluluk üyelerinin Twitch'te canlı yayında olduğunu görün.
+- **Üs puanlamaları**: üyeler paylaşılan üslere bir ile beş yıldız arası puan verir.
+- **Etkinlik galerisi**: onaylı etkinlik görselleri tek yerde.
 - **`/base` ile Discord'da üslerin**: botun yeni `/base` komutu her üssünün suyunu, suyun ne zaman bitmesinin beklendiğini ve jeneratör yakıtının ne zaman bittiğini **Base upkeep** ile aynı okumalardan gösterir.
 - **Daha düzenli bir üst çubuk**: masaüstünde her sayfanın üstündeki çubuk artık kendi başına bir Console paneli; altındaki sayfa paneliyle aynı kenarlık, köşeler ve dolguya ve üst kenarında kısa bir kehribar vurguya sahip. Sayfanın kenar çubuğu simgesini bir karoda gösterir, kenar çubuğu bölümünü ve bulunduğun sayfayı (örneğin **World / Base Marketplace**) her sayfada aynı satır yerine o sayfanın kendi tek satırlık açıklamasıyla adlandırır ve alttaki sayfa paneli bölüm adını artık tekrarlamaz. Bayram ışıkları çubuğun alt kenarından sarkar. Ses, renkler, ⌘K, bildirimler ve hesap düğmeleri artık kenar çubuğunun kenarlığına ve mor üzerine gelme parıltısına sahip, birbirine uyan tek sıra düğme. Portal'da Quick actions bağlantıları altı çizili bağlantılar yerine sade Console düğmeleri, küçük etiketler sayfanın geri kalanıyla aynı başlık stilini kullanıyor ve **Save current settings as activity** düzen çubuğunun üstünde daha fazla nefes alıyor. Kenar çubuğunun arka planı ve kenarlığı uzun sayfalarda da sayfanın sonuna kadar uzanıyor.
 - **Yılbaşı görünümü**: Noel ışıkları indirildikten sonra panel 31 Aralık'tan 2 Ocak'a kadar (ABD Doğu saati) kendiliğinden bir yılbaşı görünümüne geçer: üst çubuk boyunca altın ve şampanya renkli toplarla altın bir çelenk, altında gümüş, altın ve mor konfeti pırıltıları, çubukta sıcak altın bir parıltı ve kenar çubuğunda altın bir sürüm etiketi. Işıklar gibi tamamen CSS'tir ve yalnızca cihazın hareketlere izin verdiğinde parıldar.
@@ -644,3 +721,449 @@
 - Önceki haftalardan hiç alınmamış ödüller (sekiz haftaya kadar geriye) güncellemeden sonra, her kazanan çevrimdışı olduğunda otomatik ödenir. Ödemeler, önceden olduğu gibi oyuncular için yazma erişimine sahip `DUNE_API_KEY` gerektirir.
 - `DUNGEON_WEEKLY_PRIZES` yenidir ve varsayılan olarak boştur (yalnızca sıralama). Güncellemeden sonraki ilk zindan okuması yalnızca saymanın başladığı yeri işaretler, bu yüzden güncellemeden önceki koşular sayılmaz.
 - Solaris sıralaması artık her karakterin sahip olduğu üsleri okuyor, bu yüzden güncellemeden sonraki ilk yenilemesi biraz daha uzun sürer. Üs deposunun sayılmaya başlaması kimsenin haftalık kazancını değiştirmez.
+
+## [2.0.12] - 2026-12-02
+
+### New Features
+
+- **Tüm panel Almanca ve Fransızca**: her özellik sayfasının içindeki metinler (tablolar, formlar, kartlar, filtreler, düğmeler ve mesajlar) artık yalnızca sayfa başlıkları değil, alt bilgide seçtiğiniz dili izliyor. Tarayıcınız yalnızca okuduğunuz dili indirir.
+- **Yol haritası etiketleri**: her yol haritası maddesi artık bir özellik mi, iyileştirme mi yoksa hata düzeltmesi mi olduğunu ve yayınlanana kadar önceliğinin ne kadar yüksek olduğunu (yüksek, orta veya düşük) gösteriyor. Durum ve kategori filtrelerinin yanında yeni bir **Öncelik** filtresi var ve devam eden işler **Devam ediyor** olarak etiketleniyor.
+
+### Fixes
+
+- **Daha akıcı oyuncu etkinliği grafiği**: Genel Bakış'taki Sunucu ritmi çizgisi, birkaç dakika bir okuma kaçtığında artık sivri uçlara ve kopukluklara bölünmüyor. Kısa boşluklar köprüleniyor ve çizgi hafifçe yumuşatılıyor; alt yazı yine gerçek zirveyi gösteriyor.
+- **Güne ve saate göre etkinlik**: "Saate göre etkinlik" kutuları artık yerel gün ve saatinize göre ortalama çevrimiçi oyuncu sayısının haftalık ızgarası; sakinden yoğuna renklendirilmiş, en yoğun ve en sakin zamanlar belirtilmiş. Okuması olmayan saatler "Veri yok, 0 örnek" göstermek yerine işaretlenir.
+- **Daha kısa Hizmet durumu sayfası**: yeniden başlatmalar "4 min 11 s" gibi sade bir süreyle tek satır olarak, yeniden başlatma, hata ve tipik süre özetiyle ve eski yeniden başlatmalar katlanmış şekilde gösteriliyor. Sağlık ve yeniden başlatma zaman çizelgesi de sade, her seferinde on kayıt ve **Daha fazla göster** ile.
+
+### Upgrade Notes
+
+- Kurulacak bir şey yok. Yeni yol haritası etiketleri `priority: high|medium|low` ve `type: feature|improvement|bug` GitHub etiketlerinden gelir ve güncellemeden hemen sonra görünür.
+
+## [2.0.11] - 2026-12-02
+
+### Security
+
+- **Kendi oturum açma sistemimiz**: panel artık Auth.js beta sürümüne bağımlı değil. Discord ile giriş artık tek kullanımlık, tarayıcıya bağlı state ve PKCE içeren panelin kendi kodunu kullanıyor; böylece bir giriş bağlantısı yeniden oynatılamaz veya başka bir tarayıcıdan başlatılamaz. Her giriş yepyeni bir oturum alır ve çıkış yalnızca panelin kendisinden çalışır. Güncelleme boyunca girişiniz açık kalır: mevcut oturumlar çalışmaya devam eder.
+
+### Upgrade Notes
+
+- Değiştirilecek bir şey yok: Discord yönlendirme adresi `<APP_URL>/api/auth/callback/discord` olarak kalıyor ve `AUTH_SECRET` eskisi gibi kullanılıyor. Güncelleme sırasında Discord ekranının ortasında kalan bir girişin yeniden başlatılması gerekir.
+
+## [2.0.10] - 2026-12-02
+
+### New Features
+
+- **Panelin daha fazlası Almanca ve Fransızca**: her sayfanın başlığı ve girişi, ana sayfa, giriş sayfası, hata ve "sayfa bulunamadı" sayfaları ve **Tekrar dene** gibi ortak mesajlar artık alt bilgide seçtiğiniz dili izliyor. Özellik sayfalarının içindeki metinler (tablolar, formlar ve kartlar) şimdilik hâlâ İngilizce.
+- **Karakterinizi haritada canlı izleyin**: `CONSOLE_REALTIME_STREAM=true` ile harita, her üç saniyede bir denetlemek yerine kendi karakterinizi Console'un gerçek zamanlı akışından saniyede yaklaşık beş kez izler. Panel Console'a herkes için tek bir akış tutar, her üyeye yalnızca kendi konumunu gönderir, oturumunuzu ve karakter bağlantınızı her 30 saniyede bir yeniden denetler ve akış kullanılamadığında normal üç saniyelik güncellemelere döner. Realtime Data ve Players okuma izinli bir Console anahtarı gerektirir.
+- **Hizip itibarı sezon hedefleri**: `SEASON_REPUTATION_OBJECTIVES=true` ile otomatik sezon planları, Hizip altında yer alan "Yeni hizip itibarı kazan" hedefini içerebilir. Yalnızca Console itibarın bağlı karakterinize ait olduğunu doğruladığında sunulur ve yalnızca izleme başladıktan sonra kazanılan itibar sayılır.
+- **Lonca ve parti sohbeti taraması**: `npm run chat:survey` oyunun sohbet akışını birkaç dakika dinler ve lonca ile parti mesajlarının nasıl yönlendirildiğini ve düzenlendiğini hiçbir mesaj metni, ad veya kimlik kaydetmeden bildirir. Bu raporu paylaşmak, Canlı Sohbet'te lonca ve parti sohbetini göstermeye doğru bir sonraki adımdır.
+
+### Upgrade Notes
+
+- Yeni olan her şey siz açana kadar kapalıdır: `CONSOLE_REALTIME_STREAM` ve `SEASON_REPUTATION_OBJECTIVES` varsayılan olarak `false`. Dil değişiklikleri kurulum gerektirmez.
+
+## [2.0.9] - 2026-12-01
+
+### New Features
+
+- **Yönetici alanı**: bir veya daha fazla Discord rolüne `ADMINISTRATOR_DISCORD_ROLE_IDS` ile yönetici erişimi verin; bu üyeler `/admin` sayfasını açabilir (adresiyle; menüde değil). Erişim her sayfada ve işlemde Discord'dan yeniden denetlenir, bu yüzden rolü almak erişimi hemen kaldırır. Veri değiştiren her şey önce yakın tarihli bir giriş veya yönetici bunu açtıysa kimlik doğrulama uygulamasından bir kod ister (on tek kullanımlık kurtarma koduyla). Uygulama kodunu zorunlu kılmak için `ADMIN_REQUIRE_TWO_STEP=true` ayarlayın. Her adım denetim kaydındadır.
+- **Takılan Solaris aktarımlarını düzeltin**: yöneticiler `/admin/transfers` sayfasında bitmemiş her kumarhane yatırma veya çekme işlemini görür ve sonucu bilinmeyen birini, oyuncunun Solaris'ini Console'da denetledikten sonra zorunlu bir gerekçeyle **tamamlandı** veya **başarısız** olarak kapatabilir. Başarısız bir çekmenin Solaris'i cüzdana döner. Oyuna hiçbir şey gönderilmez ve bir aktarım asla iki kez kapatılamaz.
+- **Sağlık genel bakışı ve daha kapsamlı ölçümler**: `/admin/health` sayfa başına istek oranları ve hatalarını, Console ve Redis yanıt sürelerini, arka plan işlerini ve önbellekleri bir bakışta gösterir. `/api/metrics` artık rota başına istek ve gecikmeyi, Console çağrılarını, Redis komut sürelerini ve iş çalışmalarını da bildirir.
+- **Zamanlanmış Redis yedekleri**: `REDIS_BACKUP_DIR` ayarlayın; panel her gün Redis'inin sıkıştırılmış, sağlama toplamlı bir yedeğini yazar (`REDIS_BACKUP_INTERVAL_HOURS`, `REDIS_BACKUP_RETENTION` kadarını tutar, varsayılan 14). Oturumlar, önbellekler ve diğer kısa ömürlü veriler dışarıda bırakılır. `npm run redis:backup` yedekleri oluşturur, listeler, doğrular ve geri yükler (önce deneme çalışması; `--replace` demediğiniz sürece yalnızca eksik anahtarları ekler). Durum ve dosyalar `/admin/backups` sayfasındadır.
+- **Üs ilanlarının süresi dolabilir, bildirilebilir ve denetlenebilir**: `MARKETPLACE_LISTING_DAYS` ayarlayın; ilanlar yayınlanmalarından veya yenilenmelerinden bu kadar gün sonra katalogdan çıkar; sahipler bir hafta önce gelen kutusu hatırlatması alır ve **İlanı yenile** onu geri koyar. Her üye **İlanı bildir** diyebilir; bu bir moderatör vakası açar. Moderatörler ve yöneticiler `/moderation/marketplace` sayfasında sahibin göreceği bir gerekçeyle bir ilanı **Gizle**, **Kaldır** veya **Geri yükle** yapabilir.
+- **Yol haritası maddelerini takip edin**: `/roadmap` üzerinde bir maddeyi **Takip et**, durumu değiştiğinde (örneğin Test ediliyor veya Yayınlandı) gelen kutunuza uyarı gelsin.
+- **Solaris cüzdanı her cihazda canlı güncelleniyor**: bahis, ödeme, aktarım veya yükleme artık giriş yaptığınız her cihazdaki her açık kumarhane sekmesinde bakiyeyi kısa sürede güncelliyor. Yalnızca "bir şey değişti" sinyali gönderilir; her sekme kendi bakiyesini yeniden yükler.
+- **Cihaz bildirimleri**: gelen kutusu ayarlarında **Cihaz bildirimleri**'ni açın; yeni uyarılar, panel açık olmasa bile o telefonda veya bilgisayarda sistem bildirimi olarak görünür. Sessize aldığınız kategorilere, bekleme sürelerine ve sessiz saatlere uyar, yalnızca hangi kategoride haber olduğunu söyler (asla ayrıntıyı değil) ve o cihaz çıkış yapınca durur. Sunucu işletmecisi bunu `npm run push:keys` ile bir kez açar.
+- **Tüm Canlı Sohbet'te arama ve tarayıcılar arası sessize alma**: **Tüm geçmişte ara**, panelin o harita için hâlâ sakladığı her şeyde adla veya metinle mesaj bulur, her seferinde 50 adet daha geriye gider. Sessize alınan gönderenler artık hesabınıza kaydediliyor, böylece liste her tarayıcıda sizinle gelir ve sunucu onları geçmişten, aramadan ve canlı akıştan çıkarır.
+- **Lonca operasyonları, anketler ve etkinlikler için Discord hatırlatmaları**: lonca liderleri bunları **Operasyonlar → Discord hatırlatmaları** altında açar: her operasyondan önce en fazla üç hatırlatma (kaydolan herkese özel mesajla veya bir kanalda onları etiketleyerek), operasyonun zamanı veya buluşma noktası değiştiğinde ya da iptal edildiğinde bildirimler ve anket açılış ve kapanışları. Bir topluluk etkinliğine kaydolan üyeler başlamadan önce özel mesaj alır (`EVENT_REMINDER_MINUTES`, varsayılan 60 ve 10 dakika). Bunları Arrakis botu gönderir; panel Discord'a asla kendisi bağlanmaz.
+- **Daha çeşitli sezon planları**: otomatik sezon hedefleri artık son üç sezonunuzu hatırlıyor, böylece aynı türler daha seyrek çıkıyor ve geçen sezon planının çoğunu bitirdiyseniz hedefler biraz büyüyor, azını bitirdiyseniz küçülüyor.
+- **Harita işaretçiniz süzülüyor**: canlı haritadaki karakter işaretçiniz artık konum okumaları arasında zıplamak yerine yumuşakça hareket ediyor; ışınlanma, dünya değişimi veya azaltılmış hareketi tercih ettiğinizde yine doğrudan oraya atlıyor.
+- **Sürümler kurulmadan önce denetleniyor**: kurulum aracı ve otomatik güncelleyici artık sağlama toplamı denetimine ek olarak, GitHub'ın imzalı derleme kaynağı kaydından, sürüm arşivinin bu deponun `main` üzerindeki sürüm iş akışı tarafından derlendiğini kurmadan önce doğruluyor. Eşleşen imzalı kaydı olmayan sürüm reddedilir. `AUTO_UPDATE_ATTESTATION=off` ayarını yalnızca sunucunuz GitHub API'sine erişemiyorsa yapın.
+- **Almanca ve Fransızca**: alt bilgideki yeni **Dil** menüsünden **Deutsch** veya **Français** seçin. Gezinme, menüler ve alt bilgi çevrildi ve panel seçiminizi hesabınızda hatırlar. Seçim yoksa tarayıcınızın dilini izler. Özellik sayfaları şimdilik İngilizce.
+
+### Fixes
+
+- **Oyuncu etkinliği grafiği artık akıcı**: portaldaki "Sunucu ritmi" grafiği artık dikenli bir barkod gibi görünmüyor. Okumalar 15 dakikalık dilimlerde ortalanıp hafif dolgulu ve soluk kılavuz çizgili yumuşak bir eğri olarak çiziliyor. Eğri geçtiği okumaların üstüne veya altına taşmaz, veri toplamadaki boşluklar yine kopukluk olarak görünür ve **Zirve** yine en yüksek tekil okumayı gösterir.
+
+### Upgrade Notes
+
+- Yeni olan her şey siz kurana kadar kapalı veya zararsızdır. İsteğe bağlı ayarlar: yönetici alanı için `ADMINISTRATOR_DISCORD_ROLE_IDS` ve `ADMIN_REQUIRE_TWO_STEP`, yedekler için `REDIS_BACKUP_DIR` (ayrıca `REDIS_BACKUP_INTERVAL_HOURS` ve `REDIS_BACKUP_RETENTION`), ilan süresi için `MARKETPLACE_LISTING_DAYS` ve etkinlik hatırlatmaları için `EVENT_REMINDER_MINUTES` (`0` kapatır).
+- Cihaz bildirimleri: `npm run push:keys` komutunu bir kez çalıştırın ve yazdırılan `WEB_PUSH_PUBLIC_KEY`, `WEB_PUSH_PRIVATE_KEY` (gizli tutun) ve `WEB_PUSH_SUBJECT` (bir `mailto:` veya `https:` iletişim adresi) değerlerini ayarlayın. `APP_URL` herkese açık HTTPS adresi olmalıdır.
+- Discord hatırlatmaları için bot 2.0.9 veya üzeri olmalı ve `DASHBOARD_URL` ile `DASHBOARD_API_TOKEN` (panelin `BOT_API_TOKEN` değeri) ayarlanmış olmalıdır.
+- Derleme kaynağı bu sürümden itibaren denetlenir (`AUTO_UPDATE_ATTESTATION=check`, varsayılan). Güncelleyici ve kurulum aracının `api.github.com` adresine erişmesi gerekir; sürümleri bulmak için zaten erişiyorlar.
+
+## [2.0.7] - 2026-11-28
+
+### New Features
+
+- **Panel bağlantıları Discord'da daha iyi görünüyor**: Discord'da panelin bağlantısını paylaşmak artık sade önizleme yerine düzgün bir kart gösteriyor: Arrakis Control başlığı ve logosu, kısa bir açıklama, neler yapabileceğiniz (3B canlı haritalar, üsleriniz, tek çalışma alanı) ve **Giriş yap**, **Haritayı aç** ve **Yenilikler** düğmeleri. Discord'un yeni bileşen bağlantı önizlemelerini kullanır; bunları gösteremeyen yerler yine normal önizlemeyi alır.
+- **Sunucu işletmecileri için ölçümler**: `METRICS_TOKEN` ayarlayıp Prometheus'u (veya herhangi bir toplayıcıyı) `/api/metrics` adresine yönlendirerek panelin belleğini, çalışma süresini, olay döngüsü gecikmesini ve ortak önbelleğin ne kadar iyi çalıştığını izleyin. Token ayarlayana kadar kapalıdır, her istekte o token'ı ister ve asla üye verisi içermez. Bkz. `docs/administration/monitoring.md`.
+- **Yol haritasında oy verin**: giriş yapmış üyeler artık `/roadmap` üzerinde planlanan ve devam eden maddelere oy verebilir (kişi başı bir oy, geri almak için tekrar tıklayın) ve herkes her maddenin kaç oyu olduğunu görür; böylece topluluğun en çok neyi istediği anlaşılır. Kimin oy verdiği asla gösterilmez.
+- **Paneli uygulama olarak kurun**: Chrome, Edge ve Android artık Arrakis Control'ü adres çubuğundan veya menüden kurabilir (**Uygulamayı yükle** / **Ana ekrana ekle**), iPhone'da Safari ise **Paylaş → Ana Ekrana Ekle** ile. Arrakis simgesiyle kendi penceresinde açılır ve canlı harita, gelen kutunuz ve yenilikler için kısayolları vardır. Çevrimdışı kullanım için hiçbir şey kaydedilmez, bu yüzden site gibi bağlantı gerektirir.
+- **Canlı Sohbet'te arama ve sessize alma**: yüklenen mesajları adla veya metinle arayın ve bir göndereni sessize alarak mesajlarını bu tarayıcıda gizleyin (istediğiniz zaman **Sessize alınanlar** üzerinden açın). Sessize alma yalnızca sizin gördüğünüzü değiştirir: hiçbir şey silinmez ve diğer üyeler yine her şeyi görür.
+- **Solaris cüzdanınız sekmeler arasında eşit kalıyor**: bir sekmedeki bahis, ödeme, aktarım veya yükleme artık aynı tarayıcının diğer açık sekmelerindeki bakiyenizi, onlara dönmenizi beklemeden hemen güncelliyor. Sekmeler arasında yalnızca "bir şey değişti" sinyali geçer; her sekme kendi bakiyesini sunucudan yeniden yükler. Diğer cihazlar yine açtığınızda güncellenir.
+- **Denetleyebileceğiniz imzalı sürümler**: 2.0.7'den itibaren her sürüm, arşivi, bildirimi ve egg'i için imzalı bir derleme kaynağı kanıtı taşır; böylece bir indirmenin bu deponun sürüm iş akışından geldiğini `gh attestation verify <file> --repo RealXKenny/Arrakis-Control-Dashboard` ile doğrulayabilirsiniz. Kurulum aracı ve otomatik güncelleyici şimdilik sağlama toplamı denetimini kullanmaya devam ediyor.
+- **Redis Cluster her değişiklikte test ediliyor**: tam Redis entegrasyon paketi artık her çekme isteğinde altı düğümlü bir Redis Cluster üzerinde de çalışıyor ve sürümden önce geçmesi gerekiyor; Redis imajı kesin bir sürüme sabitlendi. Cluster kurulumları tek Redis sunucusuyla aynı kapsamı alıyor.
+
+### Fixes
+
+- **Konsol başlangıçta yeniden temizleniyor ve botunki gibi okunuyor**: panel artık botta olduğu gibi konsolu temizleyip önce Arrakis Control afişini gösteriyor, böylece yeniden başlatma temiz ekranda başlıyor. Her satırın tek bir zaman damgası, düzeyi ve renkli kategorisi var: panelin kendi satırları artık ikinci bir `NEXT` önekine sarılmıyor (bu zaman damgasını ikiliyor ve ayrıntı satırlarını ayırıyordu) ve Next.js başlangıç afişi tek bir `STARTUP` satırına indirildi ("Next.js 16.4.6 ready in 312ms"). Next.js'in yazdırdığı diğer her şey yine kendi `NEXT` kategorisinde görünür.
+
+### Upgrade Notes
+
+- Discord kartı için `APP_URL` panelin herkese açık adresine ayarlanmış olmalı (giriş çalışıyorsa zaten ayarlıdır); olmadan Discord normal önizlemeyi gösterir. Discord bir önizlemeyi yaklaşık 30 dakika tutar, bu yüzden güncellemeden önce paylaşılan bir bağlantı o zamana kadar eski önizlemeyi gösterebilir.
+- İsteğe bağlı: `/api/metrics` özelliğini açmak için `METRICS_TOKEN` ayarlayın (en az 32 rastgele karakter).
+- Kurulacak bir şey yok. Botta olduğu gibi konsol yalnızca terminalde veya Pterodactyl kapsayıcısında temizlenir; çıktı yönlendirildiğinde veya `NO_COLOR` / `LOG_COLOR=never` ayarlandığında asla temizlenmez. Yeniden başlatmadan önce yazdırılan güncelleme satırları da onunla temizlenir.
+
+## [2.0.6] - 2026-11-28
+
+### New Features
+
+- **Nerede oturum açtığınızı görün**: yeni **Oturum açılmış cihazlar** sayfası (Kişisel → Gizlilik ve hesap menüsünde) hesabınızda oturum açmış her tarayıcı ve uygulamayı "Firefox on Windows" gibi kaba bir adla, ne zaman giriş yaptığı ve en son ne zaman kullanıldığıyla listeler. **Çıkış yap** tanımadığınız tek bir cihazı kapatır, **Her yerden çıkış yap** (onaylamak için `SIGN OUT EVERYWHERE` yazın) bulunduğunuz dahil tüm oturumları bir kerede kapatır. Yalnızca o kaba cihaz adı ve zamanlar saklanır: IP adresi veya konum yok.
+- **Kişisel verilerinizde ilerleme**: **Kişisel veriler** sayfası artık ilerleme planlayıcınızı (hedefler, araştırma ve tarif listeleri, yetenek yapıları, yolculuk işaretleri, kontrol listesi ve defter) ve gözlem günlüğünüzü içeriyor; bunları diğer verilerinizle dışa aktarabilir veya silebilirsiniz. İkisi de şu an bağlı karakterinize aittir; bağlı karakter yoksa veya bağlantı şu an doğrulanamıyorsa kullanılamıyor olarak görünür ve hiçbir şey okunmaz ya da değiştirilmez.
+
+### Upgrade Notes
+
+- Kurulacak bir şey yok. 2.0.6'dan önce yapılan girişler yeniden kullanıldığında cihaz listesinde görünür; **Her yerden çıkış yap** onları da sonlandırır.
+
+## [2.0.5] - 2026-11-27
+
+### New Features
+
+- **Ödüllü haftalık Solaris sıralaması**: `/solaris` sayfasındaki yeni **Bu hafta** sekmesi karakterleri pazartesi 00:00 UTC'den beri kazandıkları Solaris'e göre sıralar, böylece her hafta herkesin yeni bir şansı olur. Kendi kendine çalışır: tablo birkaç dakikada bir kaydedilir, hafta otomatik kapanır ve geçen haftanın kazananları gösterilir. İlk sıralara ödül ödemek için `SOLARIS_WEEKLY_PRIZES` ayarlayın (örneğin `500000,250000,100000`); kazananlar oyundan çıkmışken sayfadaki **Ödülü al** ile alır, kumarhaneyle aynı denetimli Solaris ödemesi kullanılır (asla iki kez ödenmez, oyun onaylamadığında asla yeniden gönderilmez). Tutarları ayarlayana kadar ödüller kapalıdır.
+- **Solaris sıralamasında bankadaki Solari**: bir karakterin toplamı artık bankadaki Solari Credit'i (Karakter sayfasındaki "Personal reserves") ile üzerinde taşıdığı Solaris paralarının toplamı ve tablo banka, para ve toplamı gösteriyor.
+
+### Fixes
+
+- **Yakınlık sohbeti oyunun gönderdiği şekilde alınıyor**: oyun yakınlık sohbetini `chat.proximity` adresine yönlendiriyor ve Sohbet Köprüsü artık aracının `chat.intercept` akışına, yalnızca `chat.proximity` hedefli kopyaları geçiren özel bir headers exchange üzerinden bağlanıyor; böylece fısıltılar, lonca ve parti sohbeti panele asla ulaşmıyor. Yakınlık sohbeti Canlı Sohbet'te yalnızca dinlenen yeni bir **Yakınlık (yakındakiler)** hedefi altında görünür, her mesaj bir kez saklanır ve konuşan kişi aracının doğruladığı kullanıcıdan gelir. `CHAT_PROXIMITY_ENABLED=true` ile açın.
+- **Solaris sıralaması 0 karakter gösteriyordu**: Console'un oyuncu listesinde `player_id` arıyordu, oysa Console karakter kimliğine `actor_id` diyor; bu yüzden her karakter atlanıyor ve boş bir tablo önbelleğe alınıyordu. Artık doğru kimliği okuyor ve kullanılabilir kimliği olmayan bir oyuncu listesi boş tablo olarak önbelleğe alınmak yerine reddediliyor.
+- **Bayat Solaris tablosu artık sayfayı açtığınızda yenileniyor** ve sayfa eski bir okumada beklemek yerine yeni sayılar gelene kadar her dakika tekrar bakıyor.
+
+### Upgrade Notes
+
+- **Yakınlık sohbeti yeni RabbitMQ izinleri gerektiriyor**: sohbet kullanıcısına `arrakis-chat-filter-.*` üzerinde yapılandırma, yazma ve okuma, `chat.intercept` üzerinde okuma izni gerekir. Komut `docs/features/live-chat.md` içindeki "Proximity chat" altındadır. İzin olmadan harita sohbeti çalışmaya devam eder ve köprü hangi adımın reddedildiğini kaydeder.
+- İsteğe bağlı: haftalık ödülleri açmak için `SOLARIS_WEEKLY_PRIZES` ayarlayın. Ödül ödemek, sezon ödülü teslimatı gibi, Console API anahtarının oyunculara yazma izni olmasını ve HTTPS Console adresi gerektirir. İlk hafta 2.0.5 çalışır çalışmaz saymaya başlar.
+
+## [2.0.4] - 2026-11-27
+
+### New Features
+
+- **Canlı Sohbet'te yakınlık sohbeti**: `CHAT_PROXIMITY_ENABLED=true` ayarlayın; sohbet sunucularınızda duyulan yakın oyun sohbeti Canlı Sohbet'te Yakınlık rozetiyle görünür. Salt okunurdur ve varsayılan olarak kapalıdır; fısıltılar, lonca ve parti sohbeti asla gösterilmez. Oyununuzun yakınlık sohbetini RabbitMQ üzerinden gönderip göndermediğinin hâlâ canlı olarak denetlenmesi gerekir (botun sohbet köprüsü gördüğü sohbet türlerini kaydeder).
+
+### Fixes
+
+- **Panelin 2.0.3 değişiklik günlüğü Discord'da hiç paylaşılmamıştı**: bot panel sürümlerini panelin yayınlanmış değişiklik günlüğünden (`docs/changelog/dashboard.md`) paylaşır ve 2.0.3 orada yoktu. Şimdi eklendi, böylece bu sürüm çalışır çalışmaz bot 2.0.3 notlarını paylaşır ve bir test her sürümün kendi notlarını taşıdığından emin olur.
+- **Güncellemeler artık hazır satırını beklerken takılmıyor**: güncelleme denetleyicisi yeni sürümün hazır satırını sonsuza kadar bekliyordu. 2.0.1'den 2.0.2'ye geçen bir panel (bu satırı hiç yazmamıştı) çalışmaya devam ediyor ama güncelleme denetlemeyi bırakıyordu. `AUTO_UPDATE_HEALTH_SECONDS` süresinin iki katı sonra hazır satırını yazmayan sürüm artık geri alınıyor. Güncelleyici botla ortaktır.
+
+### Upgrade Notes
+
+- 2.0.1'den 2.0.2'ye güncellenen bir panel hâlâ o hazır satırını bekliyor ve güncellenmiyor olabilir. Panel sunucusunu bir kez yeniden başlatın: 2.0.1'e döner ve ardından en yeni sürümü kurar.
+
+## [2.0.3] - 2026-11-27
+
+### New Features
+
+- **Solaris sıralaması** (`/solaris`, Topluluk altında zindan sıralamasının yanında): karakterler sahip oldukları Solaris'e göre sıralanır; manşet sayılar (sıralanan karakterler, eldeki Solaris, en zengin, medyan), ad araması ve kendi sıranız. Bakiyeler, izleyici başına değil, Redis önbelleği üzerinden paylaşılan her 10 dakikada bir yenilemeyle Console'un oyuncu rotalarından gelir ve tarayıcıya yalnızca karakter adları ve bakiyeler ulaşır. Okunamayan bakiyeler sıfır gösterilmek yerine dışarıda bırakılıp sayılır.
+- **Unwrapped** (`/unwrapped`, Topluluk altında): kaydırılabilir kartlar halinde yıl özeti; bir set sunucu için (yayınlanan sürümler, en büyük sürüm, zindan turları ve en hızlı bitiriş, elde tutulan Solaris, yayınlanan yol haritası maddeleri) ve bir set sizin için (zindan rekorlarınız ve sunucu rekorlarınız, Solaris sıranız ve ilerleme günlüğünüz izliyorsa kazandığınız seviye ve deneyim). Yalnızca panelin zaten sakladığı verileri kullanır: arkasında veri olmayan kart sıfır gösterilmek yerine çıkarılır ve tüm zamanlar ya da şu anki rakamlar kartta bunu belirtir.
+
+### Fixes
+
+- **Güncellemeler artık `package-lock.json` yüzünden durmuyor**: npm kilit dosyasını kendisi yeniden yazar (örneğin egg yeniden kurulumunda), güncelleyici de buna yerel değişiklik deyip güncellemeyi reddediyordu. Botla ortak güncelleyici artık `package-lock.json` ve `npm-shrinkwrap.json` dosyalarını her zaman sürümdeki kopyayla değiştiriyor. Düzenlediğiniz dosyalar eskisi gibi korunur.
+- **Başlangıç algılanıyor**: panel, güncelleme denetleyicisinin sağlık denetiminin ve Pterodactyl egg'inin beklediği `Arrakis Control Dashboard is listening` satırını hiç yazdırmıyordu, bu yüzden panel "Starting" durumunda kalabiliyor ve kurulan güncelleme asla sağlıklı olarak onaylanmıyordu. Başlatıcının hazır satırı artık tam olarak bunu söylüyor.
+- **Her konsol satırı ortak düzeni koruyor**: Next.js'in kendi başlangıç satırları ve başlatıcının mesajları (`.env` taşıma notları dahil) aynı stilde `NEXT` ve `STARTUP` altında yazdırılır, konsoldan uzun bir mesaj (Pterodactyl içinde 120 sütun) zaman damgasının altına sarmak yerine kendi kapsamının altında girintili satırlarda devam eder ve 12 karakterlik sütundan uzun kapsamlar kısa bir ad yazdırır.
+
+### Upgrade Notes
+
+- `Conflict: package-lock.json` ile 2.0.1'de takılan sunucu hâlâ eski güncelleyiciyi çalıştırır. Panelin Dosya Yöneticisinde `package-lock.json` dosyasını silip bir kez yeniden başlatın; güncelleme ardından en yeni sürümü kurar.
+
+## [2.0.2] - 2026-11-27
+
+### New Features
+
+- **Anında güncellemeler**: panel ve bot artık bir sonraki zamanlanmış denetimi beklemek yerine yeni bir sürümü yayınlandıktan yaklaşık 30 saniye içinde kurabiliyor. İki depoya da sürüm olayları için `/api/v2/updates/github` adresine yönelen ve `UPDATE_WEBHOOK_SECRET` ile imzalanan bir GitHub webhook'u ekleyin; panel imzayı denetleyip yeni sürümü not eder, panel ve botun güncelleme denetleyicileri (`AUTO_UPDATE_SIGNAL_URL`) her `AUTO_UPDATE_SIGNAL_SECONDS` saniyede buna bakar. Bu not yalnızca denetimi erken başlatır: sürüm yine GitHub'dan alınıp dosya dosya doğrulanır ve kanal, sabitleme, bakım penceresi, atlanan sürümler ve geri alma yine geçerlidir. Zamanlanmış denetim yedek olarak açık kalır.
+- **Zindan sıralaması öne çıkanları**: bir sıra manşet sayı (rekoru olan zindanlar, sayılan turlar, en hızlı bitiriş, en çok yapılan) ve en çok sunucu rekoruna sahip karakterler.
+- Rekorlar ve kişisel sekmelerde **parti boyutu filtresi**: tek, ikili veya grup (3+).
+- **Sunucu rekoruna fark**: son turlar ve kişisel en iyiler "Sunucu rekoru" rozeti veya rekorun ne kadar gerisinde olduklarını gösterir; kişisel sekme sahip olduğunuz sunucu rekorlarını sayar.
+
+### Fixes
+
+- **2.0.0 sunucusunu otomatik güncellemelere taşıma**: 2.0.0 kurulumunda güncelleyici yok ve `package.json` dosyasında güncelleyicinin okuduğu sürüm ayarları eksik, bu yüzden kendini asla güncelleyemiyordu. Böyle bir sunucuyu panelden yeniden kurmak artık yalnızca doğrulanmış güncelleyici dosyalarını ve `.arrakis/bootstrap.json` dosyasını (sürüm ayarları) ekler, mevcut hiçbir dosyayı değiştirmez ve ayarlanacak başlangıç komutunu yazdırır. Güncelleyici ardından bir sonraki başlangıçta en yeni sürümü kurar; `.env`, sertifikalar ve kendi dosyalarınız korunur.
+
+### Upgrade Notes
+
+- Hâlâ 2.0.0 çalıştıran bir sunucuda: Redis'i yedekleyin, yeni egg'i içe aktarın, **Reinstall Server** seçin, ardından **Admin → Servers → Startup** altından başlangıç komutunu `cd /home/container && exec node scripts/deployment/updater/supervisor.mjs` yapıp yeniden başlatın. Egg içe aktarmak mevcut bir sunucunun başlangıç komutunu değiştirmez. Adımlar `docs/deployment/automatic-updates.md` içindedir.
+- Güncelleyicili 2.0.1'de olan sunucular kendiliğinden güncellenir.
+- Anında güncellemeleri açmak için panelde `UPDATE_WEBHOOK_SECRET` (32 karakter veya daha fazla) ayarlayın, iki GitHub deposuna da payload URL'si `https://<your dashboard>/api/v2/updates/github`, içerik türü `application/json`, aynı gizli anahtar ve yalnızca **Releases** olayı olan bir webhook ekleyin, ardından botta `AUTO_UPDATE_SIGNAL_URL=https://<your dashboard>/api/v2/updates/signal` ayarlayın. Bunlar olmadan güncellemeler olağan zamanlamasında kalır. Adımlar `docs/deployment/automatic-updates.md` içindedir.
+
+## [2.0.1] - 2026-11-26
+
+### New Features
+
+- **Zindan sıralaması** (`/dungeons`, Topluluk altında): her zindan ve zorluk için en hızlı tur, zindan ve zorluk filtreli ve sayfalı son turlar ve bağlı karakterinizden kişisel en iyileriniz. Yalnızca Console'un belgelenmiş `/api/dungeons/leaderboard` ve `/api/dungeons/runs` uç noktalarını okur, verinin en son ne zaman güncellendiğini gösterir, sayfa görünürken otomatik yenilenir ve Console'a erişilemediğinde son iyi okumayı net bir "Cached" etiketiyle tutar. Karakterini silen parti üyeleri adsız kalır.
+- **Herkese açık yol haritası** (`/roadmap`): iki Arrakis Control deposundan planlanan, devam eden, test edilen ve yayınlanan işler. Yalnızca `roadmap` etiketli sorun kayıtları görünür; security, private, internal, confidential veya embargoed etiketli hiçbir şey görünmez, çekme istekleri hariç tutulur ve hedef sürüm veya bitiş tarihi yalnızca bir bakımcı sorunun kilometre taşında ayarladıysa gösterilir.
+- **Pterodactyl için otomatik güncellemeler**: egg artık başlangıçta ve zamanlamaya göre doğrulanmış sürümleri kuran bir güncelleme denetleyicisi başlatıyor (kararlı veya ön sürüm kanalı, sürüm sabitleme, aralık, isteğe bağlı UTC bakım penceresi, isteğe bağlı salt okunur token). Her dosya sürümün sağlama toplamına, GitHub özetine ve dosya bazlı yeni bir bildirime karşı denetlenir; panel durdurulmadan önce sürüm hazırlık klasöründe derlenir; değiştirdiğiniz veya eklediğiniz hiçbir dosyanın üzerine yazılmaz ve başlamayan sürüm geri alınıp atlanır.
+
+### Improvements
+
+- Merkezi bir Redis önbelleği artık her izleyicinin paylaştığı Console okumalarını (harita katmanları, çevrimiçi sayısı, oyuncu toplamları, yeniden başlatma geçmişi, eşya kataloğu, merkez ilgi noktaları, zindan rekorları ve yol haritası) destekliyor: kaç kişi izlerse izlesin yenileme başına tek üst hizmet isteği, bayat verinin arka planda yenilenmesi, kesintilerde son iyi okumalar, örnekler arasında dağıtık yenileme kilitleri, sürümlü ve doğrulanmış kayıtlar ve Redis Cluster desteği. Güvenlik açısından hassas işlemler asla önbellekteki veriyi kullanmaz. Bkz. `docs/architecture/caching.md`.
+- Dune Console okumalarının artık yapılandırılabilir bir zaman aşımı (`DUNE_API_TIMEOUT_MS`, varsayılan 20 saniye; durum yoklaması en fazla 10 saniye kalır), `Retry-After` değerine uyan en fazla iki rastgele gecikmeli yeniden denemesi ve kesinti sırasında hızlı başarısız olan bir devre kesicisi var. Yazmalar asla yeniden denenmez.
+- `Provider network failure … /api/server/status duration ms=5001` uyarısı kalktı: tek tek kurtarılabilir hatalar DEBUG düzeyinde kaydedilir, süren kesinti tek bir uyarı (ve en fazla on dakikada bir kısa özet), toparlanma ise tek bilgi satırı üretir. Başarısız yazmalar için yine uyarılır.
+- Arka planda yenilenen sayfalar sekme gizliyken duraklıyor ve sunucunun zaten işlediği veriyi yeniden getirmiyor.
+- Pterodactyl egg'i artık her uygulama ayarını (canlı sohbet, RabbitMQ TLS, kumarhane, Poker Activity, etkinlik inceleyicileri, Console zaman aşımı, zindan ve yol haritası ayarları) sunuyor ve RabbitMQ ile GitHub kimlik bilgilerini panel kullanıcılarından gizliyor. Testler egg'i, `.env.example` dosyasını ve ortam şemasını eşit tutuyor.
+
+- Redis bağlantı sorunları artık nedeniyle birlikte kaydediliyor (`ECONNREFUSED`, `ETIMEDOUT` veya `WRONGPASS` gibi): sessizlik yerine bağlantı koptuğunda bir uyarı ve toparlandığında bir bilgi satırı. "Topluluk etkinliği duyuruları geçici olarak kullanılamıyor" ve "Nüfus örneği kullanılamıyor" gibi uyarılar da artık bu nedeni içeriyor. Bağlantı dizeleri bu mesajlardan temizleniyor.
+- Üretim derlemesi yokken paneli başlatmak artık bir Next.js hatası yerine `npm run build` çalıştırmanızı (veya Pterodactyl sunucusunu yeniden derlemenizi) söyleyen açık bir mesajla duruyor.
+- Bağımlılık güncellemeleri: Next.js 16.4.6, React 19.3.1, amqplib 2.4.2 ve Vitest, Playwright, Tailwind CSS, Prettier ile Next.js ESLint yapılandırmasının yama sürümleri.
+- Davranışta değişiklik olmadan kod temizliği: kullanılmayan kod kaldırıldı (eski bir Discord giriş takası, kullanılmayan araç, pazar ve üs yardımcıları ve hiçbir şeyin çağırmadığı yalnızca teste özel kancalar), yalnızca kendi dosyasında kullanılan değerlerin dışa aktarımı durduruldu ve kullanılmayan iki paket, `@fontsource/jetbrains-mono` (yazı tipi yerel olarak paketli) ve `@types/amqplib` (amqplib kendi türleriyle gelir), bırakıldı.
+- Arka plan zamanlayıcıları ve olay dinleyicileri artık onları yok sayan geri çağırmalara promise vermiyor ve sürüm iş akışı yalnızca `main` üzerindeki CI çalışmaları için başlıyor, böylece çekme isteklerine ve sürüm dallarına yapılan gönderimler artık atlanan bir sürüm çalışması oluşturmuyor.
+
+### Fixes
+
+- Otomatik sezonlar artık her üyenin üretilen hedeflerini oyunun izlediği kategoriye yerleştiriyor: XP ve seviye hedefleri Seviyeler, hikâye Hikâye, sözleşmeler Yan görevler, kodeks kayıtları Keşif, diğer yolculuk hedefleri Başarımlar altında. Önceden 100'ün tamamı Başarımlar altındaydı ve diğer kartlar "0/0 Hedef yapılandırılmadı" yazıyordu. Sezonun kullanmadığı kategoriler gizlenir; hizip itibarı doğrulanmış oyun kanıtı olmadığı için Hizip gizli kalır.
+- Sezon ilerlemesi eşitlemesi, bir vekil sunucu veya yeniden başlayan sunucu web sayfası, zaman aşımı veya hız sınırı ile yanıt verdiğinde artık `Unexpected token '<'` JSON hatasıyla kalıcı olarak durmuyor. Ne olduğunu açıklar, HTTP durumunu gösterir ve 30 saniye, ardından 1, 2 ve en fazla 5 dakika sonra otomatik yeniden dener. Bağlı karakter olmaması gibi kesin retler yine nedenleriyle durur.
+- Eksik veya yüklenemeyen lonca logoları, görsel sayfa yüklenmeden önce başarısız olsa bile, lonca sayfasında ve lonca dizininde bozuk görsel yerine loncanın baş harflerine dönüyor.
+
+### Upgrade Notes
+
+- Eski bir egg'den oluşturulan Pterodactyl sunucuları paneli doğrudan başlatmaya devam eder. Otomatik güncellemeler için `docs/deployment/automatic-updates.md` dosyasında anlatıldığı gibi yeni egg'i içe aktarın (veya başlangıç komutunu `node scripts/deployment/updater/supervisor.mjs` yapın). **Reinstall** artık mevcut kurulumun üzerine yazmıyor.
+- Yeni isteğe bağlı ayarlar: `DUNE_API_TIMEOUT_MS`, `DUNGEON_LEADERBOARD_REFRESH_SECONDS`, `ROADMAP_REPOSITORIES`, `ROADMAP_LABEL`, `ROADMAP_REFRESH_SECONDS`, `ROADMAP_GITHUB_TOKEN` ve `AUTO_UPDATE_*` ayarları. Hepsinin güvenli varsayılanları var.
+
+## [2.0.0] - 2026-11-25
+
+### New Features
+
+- Arrakis Hold'em: üyelerin Discord'dan veya botun `/poker` komutuyla başlatılan bir Discord Activity olarak açtığı isteğe bağlı oyun paralı Texas Hold'em. Lobi başına en fazla dört oyuncu; ikinci bir kişi bulamayanlar için isteğe bağlı yapay zekâ oyuncuları. Fişler asla Solaris değildir. `POKER_ACTIVITY_ENABLED=true` olmadıkça kapalıdır.
+- Ayrı Arrakeen ve Harko Village sayfaları, yaklaşık bağlı karakter işaretçileriyle oyun haritası görsellerini gösteriyor.
+- Arrakeen, klavyeyle erişilebilir bir listeyle filtrelenebilir, yaklaşık hizalanmış topluluk konumu, hizmet ve sözleşme işaretçileri içeriyor.
+- Arrakeen, sağlanan atlastaki kategoriye özel harita işaretçisi simgelerini kullanıyor.
+- Arrakeen ve Harko Village haritaları, Hagga Basin gibi sürüklenerek kaydırılabilir ve düğmelerle veya fare tekerleğiyle yakınlaştırılabilir.
+
+- Harko Village artık Console'un ilgi noktalarını (satıcılar, CHOAM Exchange, Bank, Imperial Consulate, hane temsilcileri) harita işaretçisi olarak gösteriyor ve bağlı karakteri yerleştirebiliyor.
+- Arrakeen topluluk işaretçileri oyun içi harita simgelerine ve ölçülen konumlara göre yeniden hizalandı; tipik sapma yaklaşık 8 m'den 4 m'ye indi.
+- Canlı haritalar bağlı karakter için taze ve belirsiz olmayan, çıkarılmış bir ajan konumu kullanabiliyor; gerçek zamanlı veri yoksa Console konumlarına dönüyor.
+- Portalın sunucu ritmi paneli, gözlenen toplam nüfusun yedi günlük değerlerini yerel gün ve saate göre, örnek sayıları ve eksik veri durumlarıyla gösterebiliyor.
+- Hizmet durumu, etkin Console yeniden başlatma kuyruğunu sunucuya göre ayarlanmış geri sayımlarla ve açık bir kullanılamıyor durumuyla gösteriyor. Günlük ve IP değişikliği yeniden başlatma programları bu kuyruğa dahil değil.
+- Hizmet durumu, varsa son Console yeniden başlatma kayıtlarını, yeniden başlatmaları doğrulanmış olay saymadan veya neden uydurmadan gösteriyor.
+- Ayrıca yapılandırılmış bir yedek görüntüleyici rolü olan üyeler, temizlenmiş zamanlanmış sistem yedeği durumunu ve veritabanı/sistem envanterlerini görebiliyor. Arşivin varlığı başarının veya geri yükleme provasının kanıtı değildir; arşiv başına sonuçlar ve geri yükleme provası kanıtı henüz yok.
+- Hizmet durumu, izin, desteklenmiyor, kesinti ve hız sınırı durumları ile sürece özel bayat son başarı zaman damgalarıyla 13 sunucu, yeniden başlatma, nüfus ve yedek yeteneğini kapsayan isteğe bağlı salt okunur bir rapor içeriyor.
+- Topluluk takvimi, zamanlanmış yayınlanmış etkinlikleri, doğrulanmış kişisel lonca kayıtlarını ve kuyruktaki etkin yeniden başlatmaları yerel saatli ajanda, hafta ve ay görünümlerinde bir araya getiriyor; eksik kaynaklar görünür kalıyor.
+- Hizmet durumu yedi günlük temizlenmiş sağlık gözlemi kaydediyor ve gözlenen bozulma, kesinti ve toparlanmayı doğrulanmış yeniden başlatma geçmişinden ayırıyor. Eyleme dönük gelen kutusu, hesap başına bildirim ayarlarıyla zamanlanmış etkinlik ve kuyruktaki yeniden başlatma kategorileri ekliyor.
+- Topluluk etkinlikleri; sınırlı katılımcı koltukları ve bekleme listeleri, son koltuk için atomik koruma ve otomatik terfi ile gizli kayıt ve iptali, ayrıca kendi durumunuzu gösteren takvim ve gelen kutusu bağlamını destekliyor.
+- Etkinlik galerileri, doğrulanmış görseller, izne duyarlı inceleme ve özel bir Discord etkinlik inceleyici rolü altında ayrıca onaylanan jüri sonuçlarıyla sahibinin yönettiği kanıt gönderimlerini kabul ediyor.
+- Oyuncu yardımı; kategorili yardım istekleri, gönüllü uygunluğu ve atomik eşleştirme, tam görev yaşam döngüleri, gizli katılımcı sohbeti, kötüye kullanım bildirimi ve etkin görev gelen kutusu uyarıları ekliyor.
+- En az yetkili bir moderatör çalışma alanı, doğrudan oyuncu raporlarını ve yardım kötüye kullanımı kanıt görüntülerini atama, filtreleme/arama, karar, kapatma, sınırlı geçmiş ve taze moderatör rolü doğrulamasıyla inceliyor.
+- Gezinme yeniden düzenlendi: Daha fazla menüsü kaldırıldı. Her şey artık üst sırada kategoriler halinde (Varlıklar, Üsler, Loncalar, Kumarhane, Topluluk ve Kişisel) ve her açılır menü, giriş kartı ve başlıklı gruplarla aynı Üsler tarzı paneli kullanıyor. Daha dar masaüstü genişliklerinde hedefler gizlenmek yerine sıra ayrı bir satıra alınıyor.
+- Araçlar sayfasında filo araçları: yakıt ve en zayıf parçaya göre sıralı bir bakım kutusu, gizli takma adlar ve etiketler, yan yana parça karşılaştırması, yolculuk kargo planlayıcısı ve son görülen araç konumlayıcısı; hepsi izin denetimli okumalardan, bilinmeyenler açıkça belirtilerek.
+- Seferler sayfası: gizli harita yer imleri, düz çizgi planlama tahminli kayıtlı rotalar, keşif günlüğü, bildirilen Coriolis döngüsünü kullanan Deep Desert yola çıkış kontrol listesi ve listelenmeyen üye bağlantılarıyla paylaşılan, süresi dolan isteğe bağlı kurtarma isteği kartları.
+- `/upkeep` adresinde üs bakım araçları: kendi su ve jeneratör uyarı düzeylerinizle üs bakım kutusu, boşlukları görünür gözlenen su kullanımı grafikleri, üs başına asgari stoklar, gizli konteyner takma adları ve bölgeleri, denetim kontrol listeleri, yinelenen bakım hatırlatmaları, karşılaştırmalı gizli plan sürüm kütüphanesi ve taşınma kontrol listeleri. Bilinmeyen okumalar bilinmeyen kalır ve hiçbir şey oyunda işlem yapmaz.
+- Evrensel eşya bulucu yetkili olduğunuz sırt çantasını, üs konteynerlerini ve araç kargosunu izin denetimiyle arar; gizli sabitlenmiş eşya sayaçları önem verdiğiniz yığınları takip eder.
+- Depo sayfasına gizli bir ekipman planlayıcısı eklendi: hazırlık denetimli ve ikmal kontrol listeli kayıtlı toplama, savaş, inşa ve keşif donanımları, yan yana ekipman karşılaştırması, kendi eşiklerinizle aşınma izleme listesi, yeniden kullanılabilir envanter filtreleri, konteyner etiketlerinizden ve doğrulanmış boş yuvalardan depolama önerileri ve kaydettiğiniz anlık görüntülerden gözlenen envanter değişiklik geçmişi.
+- Gizli bir pazar planlayıcısı; fiyat uyarılı ve bekleme süreli kalite bazlı izleme listeleri, gözlenen fiyat grafikleri, listelenen maliyet ve eksik tahminli alışveriş sepeti, deponuzla karşılaştırılan proje alışveriş listeleri, salt okunur Solaris bakiyenize göre bütçe denetimi, kayıtlı filtreler ve son aramalar, oyuncu ve aracı fiyatları ve Console'un kaydettiği yerlerde tamamlanan sipariş etkinliği ile sahipliği doğrulanmış satışlar ekliyor.
+- Kompakt kişisel görünümlü özelleştirilebilir portal bileşenleri, farklı etkinlikler için kayıtlı etkinlik görünümleri ve 66 ek temalı Console varsayılan teması ile özel renk stüdyosu.
+- Varlık ihtiyaçları, ikmal takipleri ve operasyon brifingleri için birleşik, eyleme dönük gelen kutusu; özellik bazlı bildirim tercihleri, sessiz saatler, bekleme süreleri ve erteleme kontrolleriyle.
+- Bağlı karakteriniz için gizli bir ilerleme planlayıcısı: portala sabitlenen hedefler, hizip ve Solari birikim hedefleri, doğrulanmış rütbelerle karşılaştırılan yetenek yapıları, araştırma ve tarif kontrol listeleri, sabitlenmiş yolculuk hedefleri, isteğe bağlı gözlem günlüğü, defter ve oyuna dönüş brifingi.
+- Eşyalar, araçlar, üsler ve projelere bağlı gizli kişisel görevler ve hedefler; gönüllü profil, konum, üretim ve ikmal paylaşımı için iptal edilebilir bağlantılı bir gizlilik merkezi.
+- Mobil saha hızlı işlemleri, yetkili bir klavye komut paleti (Ctrl veya Command + K) ve izleme panellerinde açık son başarı zaman damgalı tazelik ve kesinti göstergeleri.
+- Panele ait notlar, planlar ve saklanan anlık görüntüler için kişisel veri dışa aktarma ve silme kontrolleri.
+- Lonca projeleri ve üretim: kilometre taşlı ve sorumlu üyeli, liderin tanımladığı inşaat bütçeleri, yinelemesiz tek tıkla eksik kaynak istekleri, yalnızca planlama amaçlı rezervasyonlu isteğe bağlı ortak stoklar, tedarik görevleri, düzeltme geçmişli incelenen bir katkı günlüğü, gözlenen tahmin/elle/teslim edilen maliyet özetleri, isteğe bağlı bir üretim dizini ve isteyenin onayladığı teslim makbuzlu sipariş kuyruğu.
+- Gizli lonca işbirliği araçları: ilan panosu, rol kayıtlı operasyon planlayıcısı, teslimat takipli kaynak istekleri, ortak üs dizini, yeni üye alıştırması ve doğrulanmış karakterle oylanan lonca anketleri.
+- Lonca operasyonlarına açık koltuk davetli bekleme listeleri, kendi bildirilen hazırlık kartları, role özel brifingler, canlı haritaya bağlı gizli yol noktaları, konvoy planları ve ekran görüntülü ile incelenen takip görevli operasyon sonrası raporları eklendi. Yeni bir Lojistik sekmesi yinelenen operasyon şablonları, saat dilimine duyarlı uygunluk panosu, sahibinin yayınladığı araçlar için çakışma denetimli filo rezervasyonları ve sunucunun bildirdiği hedeflere bağlı Landsraad kampanya hedefleri ekliyor.
+- Topluluk sezonları 100 seviyelik bir ödül yolu, sunucu doğrulamalı ilerleme ve kalıcı profil kozmetikleri sunuyor.
+- Otomatik sezonlar artık değişmez bir kayıt temelinden oluşturulan belirlenimci kişisel planlar kullanıyor. Hedefler yalnızca doğrulanmış oyun verisine dayanır, asla tekrarlanmaz veya yeniden çekilmez, mevcut ilerlemeden anında tamamlanmaz ve imkânsız tamamlama vaat etmek yerine sınırlamaları bildirir. 200. seviye karakterler yalnızca yolculuk hedefleri alır.
+- Sekiz dönüşümlü mevsim teması, bir döngü içinde tekrarlanmadan sezon adlarını, alt başlıklarını, açıklamalarını ve ödül odağını belirliyor.
+- Katalog destekli ödül ekonomisi: 100 seviyenin her biri, Console eşya kataloğundan seviye başına, sezon başına ve para bütçeleri içinde üretilen eşya, Solaris ve House Credits ödül paketi taşır. Geliştirici, görev, yetki kontrollü ve sınıflandırılmamış eşyalar dışarıda bırakılır ve güvensiz planlar yayınlanmadan reddedilir.
+- Elle **Ödülü Al** ve **Mevcutların Tümünü Al**, ödülleri yönetici onayı olmadan doğrudan teslim eder: sunucu tarafında seviye, sahiplik, karakter bağı ve çevrimdışı denetimleri, kalıcı bileşen düzeyinde talep kayıtları, her oyun çağrısından önce kaydedilen gönderim işareti, tam bakiye ve makbuz doğrulaması ve belirsiz veya kesilen teslimatların yeniden gönderilmemesi. Talepler sezon bittikten sonra da açık kalır.
+
+- Basitleştirilmiş Console yapılandırması: `DUNE_API_URL` ve `DUNE_API_KEY`, `CONSOLE_URL`, `CONSOLE_API_KEY` ve `ADMIN_CONSOLE_API_KEY` yerine geçiyor; `ADAPTER_TOKEN`, Console'un yalnızca kendi token'ını kabul eden Discord adaptörü için `DUNE_ADAPTER_TOKEN` olarak yeniden adlandırıldı. Panel yetkilendirmesi, ayrıcalıklı HTTPS/loopback aktarımı ve kaldırılan ayar başlangıç hatası amaç olarak değişmedi. Sezon otomasyonu ve teslimat anahtarları kaldırıldı.
+
+- Icehunter/dune-admin'den esinlenen resimli hedef kategorileri, tamamlanma özetleri ve filtreleme eklendi; MIT atfı korundu ve özgün vektör çizimleri kullanıldı.
+
+- Gizli lonca anketleri: liderin yayınladığı tek seçimli sorular, yerel kapanış saatleri, mevcut karakterle oylama, oy değiştirme/geri çekme, toplu sonuçlar ve erken kapatma. Değişmez yayınlanmış seçenekler, atomik revizyonlar, işleme anında son tarihler, sınırlı saklama ve dağıtma temizliği, üye görünümlerinde oy verenlerin kimliğini açığa çıkarmadan oylamayı korur.
+
+- Yeni üye alıştırması: gizli lonca karşılama rehberleri, kural onayları, faydalı konumlar, rehber atamaları ve karakter başına kontrol listesi ilerlemesi. Doğrulanmış liderler ilerlemeyi inceler; değişen kurallar/maddeler yeniden onay/tamamlama ister; sınırlı depolama, revizyon koruması, saklanan taslaklar ve dağıtma temizliği vardır.
+
+- Ortak lonca üs dizini: üyeler gizli konumları arayıp harita, amaç ve arşiv durumuna göre filtreleyebilir; doğrulanmış liderler iletişim bilgilerini, erişim talimatlarını ve notları yönetir. Sınırlı depolama, revizyon çakışmaları, saklanan taslaklar ve dağıtma temizliği, oyun içi izinleri değiştirmeden veya plan yayınlamadan koordinasyonu korur.
+
+- Lonca kaynak istekleri: üyeler malzeme isteyebilir, tam miktar taahhüt edebilir ve teslimatları bildirebilir; isteyenler veya liderler alındığını ayrıca onaylar. Gizli görünümler, kısmi teslimat takibi, kotalar, revizyon çakışmaları ve saklanan taslaklar, eşya veya para birimini otomatik taşımadan koordinasyonu korur.
+
+- Lonca operasyon planlayıcısı: liderler buluşma noktaları ve rol kapasiteleriyle turlar planlayabilir, üyeler başlamadan önce katılabilir, rol değiştirebilir veya çekilebilir. Yerel saatli programlar, gizli takım listeleri, çakışma koruması, taslak saklama ve lider iptal/tamamlama kontrolleri lonca planlarını düzenli tutar.
+
+- Lonca ilan panosu: mevcut üyeler Loncam sayfasında gizli günlük mesajı, öncelikleri ve sabitlenmiş duyuruları okuyabilir. Taze doğrulanmış liderler gönderi oluşturabilir, düzenleyebilir ve kaldırabilir; çakışma koruması ve başarısız kayıtlarda korunan taslaklar vardır.
+
+- Yeni Hizmet durumu sayfası, HetrixTools barındırma erişilebilirlik raporunu otomatik boyutlandırma ve doğrudan rapor yedeğiyle gömüyor. Giriş gerektirir.
+- Yeni Topluluk etkinlikleri sayfası yarışmaları, ödül havuzlarını, programları, katılım talimatlarını ve kuralları bir araya getiriyor. Üyeler yaklaşan, güncel ve geçmiş etkinlikleri filtreleyebilir; tarihler kendi saat dilimlerinde gösterilir.
+- İlk Üs İnşa Yarışması 500.000 Solaris parası ve birkaç yeni oyun içi eşya sunuyor. Tarihler, belirli eşya ödülleri ve katılım veya jüri ayrıntıları ileride duyurulacak; ödül listeleri otomatik olarak para veya eşya vermez.
+- Arrakis Control, yeni "Modern Dune" görünümüyle sıfırdan 2. sürüm olarak yeniden inşa edildi: derin obsidyen arka planlar, soluk çöl kumu panelleri, işlemler ve etkin durumlar için Spice Melange kehribarı, keskin köşeler ve düz, sert gölgeler.
+- Özel kum tepesi kimliği, duyarlı bir ana bölüm, özellik çizimleri ve oyuncular, topluluklar ve sunucu işletmecileri için ayrı bölümlerle yeni açılış sayfası. Başlıkta yuvarlak bir V2 rozeti var; sadeleşen alt bilgi sürüm rozeti olmadan markayı ve Funcom feragatnamesini gösteriyor.
+- Yeni Pazar ızgarası: sayfa başına 25 ilanlı, sıkı 5 × 5 bir tahta; arama, sıralama ve İlanlarım filtresi. Eski istihbarat ve geri alım modülleri kaldırıldı.
+- Yeni Araçlar sayfası: Sahip olunan / Paylaşılan geçişi yalnızca ikisi de varsa görünür, erişiminiz yoksa tamamen kaybolur. Konteyner araçları (BP_ContainerVehicle) kargo kapasitesini gösterir ve artık yakıt çubuğu göstermez.
+- Yeni Üs Pazarı: kendi üs düzenlerinizi (2 MiB'a kadar JSON) başlık, açıklama ve zorunlu bir ön görselle yükleyin, ardından topluluğun paylaştıklarını haritaya göre gezin, arayın ve filtreleyin. Her üssün parçalarını, düzen indirmesini ve Karakterime aktar seçeneğini içeren bir ayrıntı sayfası vardır. Sahipler ilanın sırasını değiştirmeden görseli değiştirebilir veya ilanlarını kaldırabilir.
+- Sahip olunan ve paylaşılan her üs için çalışma süresi, su ve depolama göstergeleri, plan indirme ve tam ekran 3B önizleme içeren yeni Varlıklar sayfası.
+- Yeni Depo sayfası: envanterinizde arayın, konteynere göre filtreleyin ve ızgara ile liste arasında geçiş yapın.
+- Hagga Basin ve Deep Desert için canlı saha koşulları, Coriolis geri sayımı, borsa toplamları, 24 saatlik sunucu nüfusu grafiği ve Landsraad güç dengesiyle yeni Genel Bakış sayfası.
+- Yaşamsal değerler, hizip durumu, uzmanlıklar, yolculuk ilerlemesi ve kuşanılan ekipmanla yeni Karakter sayfası.
+- Loncalar ve Loncam yeniden inşa edildi: üye alan loncalara göz atın, loncanın kendi sorularıyla başvurun, inceleyicilerle gizli sohbet edin, üye listesini ve rütbeleri yönetin, katılım koşullarını düzenleyin, logo yükleyin ve başvuruları inceleyin. Başvuru soruları kısa metin, paragraf, açılır liste, saat dilimi, onay kutusu ve ondalık sayı yanıtlarını destekler.
+- Canlı Harita artık Hagga Basin ve Deep Desert için kendi sayfasında; 2B ve 3B görünümler, aranabilir işaretçiler, üsler, araçlar ve çevrimiçi oyuncular ile dünya nesneleri için isteğe bağlı gerçek zamanlı katman. WebGL2 yoksa 2B yedek kullanılabilir.
+- Dağıtılan her yeni sürümün isteğe bağlı otomatik duyurusu; birkaç sunucu birlikte başlasa bile bir kez gönderilir.
+- Duyuru düğmelerinin bağlandığı yeni herkese açık Değişiklik günlüğü sayfası ile `/api/v2/changelog` ve son sürüm uç noktasında makine tarafından okunabilir sürüm görüntüleri. Panel duyuruları doğrudan bu yayınlanmış sürüm geçmişine bağlanır.
+- Artık Discord'un yanı sıra e-posta ve parolayla da giriş yapabilirsiniz. İlk Discord girişinizden sonra bir parola belirleyin. Oturumlar 30 gün açık kalır.
+- Saatler artık kendi saat diliminizde ve dilinizde gösteriliyor, örneğin `Nov 7, 2026, 11:19 PM EST`; yaz saati sizin için hesaplanır. Yerel ve UTC okumalarının tamamını görmek için bir saatin üzerine gelin. Buna Genel Bakış "Son okuma", üs yayın tarihleri, lonca sohbeti ve başvuru saatleri dahildir. Coriolis döngüsü ve Landsraad dönemi gibi geri sayımlar yine süre olarak sayar.
+- Değişiklik günlüğü sayfası ve sürüm duyuruları gruplanmış Yama Notları biçimini (Yeni Özellikler, İyileştirmeler, Düzeltmeler vb.) anlıyor.
+- İsteğe bağlı Canlı Sohbet, mevcut botla uyumlu oyun sohbeti protokolü üzerinden paneli Dune: Awakening'e bağlar. Yapılandırılmış bir hedef seçin, gelen oyuncu mesajlarını okuyun ve kimliği doğrulanmış panel hesabınızdan sayfayı yenilemeden mesaj gönderin.
+- Canlı Sohbet oyun, panel ve doğrulanmış Discord aktarma mesajlarını tek bir kronolojik konuşmada birleştirir. Discord aktarmaları, aktarılan gönderenin adını ve Discord mavisi bir rozet gösterir; gerçek oyuncu mesajları, metinleri bir Discord önekini taklit etse bile Oyun rozetini korur.
+- Sohbet geçmişi Redis Streams içinde saklanır; 50 mesajlık ilk sayfalar, eski mesaj sayfalaması ve varsayılan olarak hedef başına yedi gün ve 10.000 mesaj (yapılandırılabilir). Redis Pub/Sub ve kimlik doğrulamalı Server-Sent Events canlı güncellemeler ve kaçan mesajların kurtarılmasını sağlar.
+- Standart Node.js/Pterodactyl başlatıcısı, sohbet açıkken Sohbet Köprüsü'nü otomatik başlatır ve denetler. Gelen oyun mesajları biri Canlı Sohbet'i açmadan önce tüketilir ve işçi yerel sağlık, hazırlık ve içerik barındırmayan ölçüm uç noktaları sunar.
+- RabbitMQ TLS, çok satırlı değerler ve kaçışlı satır sonları dahil tam PEM sertifikalarını doğrudan `.env` içinde kabul ediyor. İsteğe bağlı istemci sertifikaları ve özel anahtarlar karşılıklı TLS'yi destekliyor; mevcut sertifika dosyası ayarları desteklenmeye devam ediyor.
+- Discord profil resimleri artık Redis'te görsel baytları olarak saklanıyor ve gezinme, profiller ve sohbette kimlik doğrulamalı panel URL'leri üzerinden sunuluyor. Tarayıcılar artık Discord'un CDN'inden resim yüklemiyor; eksik resimler sunucu tarafından alınıp sunulmadan önce kaydediliyor.
+- Solaris Borsası, Dune temalı bir kumarhane lobisi, cüzdan, tur geçmişi, adillik araçları ve kurallar ekliyor. Altı oyun modülü The Emperor's Hand (Blackjack), The Spice Wheel (Rulet), Fate of Arrakis (Zar), Spice Harvest (Mayınlar), Ornithopter Run (Crash) ve The Great Houses (Yazı Tura).
+- Kumarhane bahisleri, tam tamsayı bakiyeli, ayrılmış bahisli, tekrarsız ödemeli, taahhütlü sunucu tohumlu ve yapılandırılabilir bahis ve ödeme tavanlı, Redis destekli bir cüzdan üzerinden gerçek oyun içi Solaris kullanır. Yatırma, çekme ve bahis varsayılan olarak kapalıdır; canlı para hareketi açılmadan önce kuruluma özel doğrulama gerektirir.
+
+### Community Contributions
+
+- Görünüm stüdyosu PR #298'den 66 tema seçeneği içeriyor; üst projenin MIT atfı ve ayrı renk örneği veri koşulları korunuyor.
+- Resimli sezon hedefi kategorileri ve vektör çizimleri Icehunter/dune-admin'den esinlendi ve üst projenin MIT atfını koruyor.
+- Yeniden başlatma, sağlık ve yedek entegrasyonları Red-Blink'in Dune Console API belgelerini ve yapılandırılmış yanıt sözleşmelerini kullanıyor; desteklenmeyen kanıtlar açıkça kullanılamıyor olarak kalıyor.
+
+### Improvements
+
+- Canlı haritaların ayrı gezinme hedefleri ve her okumada bulunan katmanları izleyen bir açıklaması var.
+- `npm run env:migrate` mevcut `.env` dosyasını otomatik günceller: değiştirilen değişkenleri yeniden adlandırır, kaldırılanları siler, yenilerini yorumlanmış yer tutucular olarak ekler, zaman damgalı bir yedek tutar ve değerleri asla yazdırmaz. `npm run dev` ve `npm start` öncesinde de çalışır.
+- Console yapılandırması `DUNE_API_URL`, `DUNE_API_KEY` ve `DUNE_ADAPTER_TOKEN` olarak basitleştirildi; `CONSOLE_URL`, `CONSOLE_API_KEY`, `ADMIN_CONSOLE_API_KEY` ve `ADAPTER_TOKEN` yerine geçiyor. Üretim ortamı, karşılıkları olmadan kaldırılan adlarla başlamayı reddeder. Pterodactyl egg'i yeni değişkenleri gizli sırlar olarak sunar.
+- Sezonlar ve kişiselleştirmede ortak düğme, kart, menü ve kontrol yardımcılarıyla Console tarzı masaüstü ve mobil cilası.
+- Redis entegrasyonu ve Cluster kurtarma kapsamı genişletildi; gerçek tekil ve altı düğümlü Cluster hedeflerinde temel, talep ve teslimat kayıtları dahil.
+- Tüm kodlama ajanı yönergeleri artık tek bir `AGENTS.md` içinde; araç başına kural klasörleri ve eşlik eden dosyalar kaldırıldı.
+- Bileşen, erişilebilirlik ve duyarlı tasarım kapsamı Chromium, Safari, iPhone ve Android projelerinde genişletildi.
+
+- Redis Cluster doğrulaması V2 gönderimlerinde üç ana ve üç kopya ile çalışır, test kayıtlarını ve son topolojiyi saklar. Genişletilmiş gerçek Redis kapsamı aktarım eşzamanlılığını, belirsizlik/mutabakatı, çok sayfalı kurtarmayı ve yeniden bağlanmadan sonra kesilen tur ödemesini sınar. Cluster havuz bağlantıları artık tekil bir veritabanı seçimini devralmaz ve havuz kapanışı her bağlantıyı kapatır.
+
+- Son sürüm denetimi kapsamı altı masaüstü/tablet/mobil genişliğinde 25 üye rotasını, WCAG 2.0/2.1/2.2 AA otomasyonunu, klavyeyle gezinmeyi ve azaltılmış hareketi denetliyor. Küçük ekranda üs yükleme ve adillik formları, okunaklı ikincil metin, yükleme duyuruları ve kullanılamayan gösterge anlamları iyileştirildi. Açılış sayfası, genel bakış, kumarhane, Blackjack, ses ayarları ve gezinme için temizlenmiş üretim derlemesi ekran görüntüleri eklendi.
+
+- Giriş yapmış ziyaretçiler artık Discord giriş istemleri yerine Paneli aç eylemlerini görüyor. Çıkış yapılmış üst çubuklar, mobil dahil yalnızca markayı ve Giriş yap'ı gösteriyor.
+- Discord sürüm ve ilerleme duyuruları artık webhook yerine ana bot token'ını ve Components V2 kapsayıcılarını kullanıyor. Yayınlanan topluluk etkinlikleri otomatik duyuruluyor, mevcut gönderilerini güncelliyor ve bekleyen veya belirsiz sonuçları doğru bildiriyor.
+- Büyük değişiklik günlüğü duyuruları, sürümü sessizce kırpmak yerine tam notları ve kategorileri numaralı Discord mesajlarına bölüyor. Aşırı uzun tek notlar bölümler arasında devam ediyor; 50 mesaj sınırını aşan duyurular gönderilmeden reddediliyor.
+- Etkinlik duyuruları bilinen hataları üst üste binmeyen bir arka plan taramasıyla kurtarır. Yayından kaldırma, gizli taslak değişikliklerini açığa çıkarmadan mevcut duyuruyu geri çekildi bildirimiyle değiştirir; etkinlik kayıtları Discord teslimat sonuçlarından ayrı kalır.
+- Ortak Discord duyuru takibi Redis kiralamalarını ve kalıcı gönderim niyetini kullanır. Değişmeyen mesajlar yeniden paylaşılmaz, hız sınırlarında geri çekilinir ve belirsiz bir ilk oluşturma, zaman aşımı veya yeniden başlatma sonrası körlemesine yeniden denenmez.
+- Konsol kayıtları artık satır içi JSON yerine hizalı önem ve hizmet sütunları, ayrı Redis ve Sohbet Köprüsü renkleri ve okunaklı üst veri satırları kullanıyor. Denetim konsol kayıtları aynı stili paylaşıyor; açık giriş/çıkış mesajları, renkli sonuçlar ve ilişkilendirme kimlikleriyle. Sır filtreleme ve yapılandırılmış Redis denetim kayıtları korunuyor; konsol kayıt aktarıcıları okunaklı biçime uyarlanmalı.
+- Sohbet Köprüsü durumu artık tek ve kısa bir satır: boştaki bağlantılar mesaj beklediğini söyler; etkin özetler alınan ve kaydedilen toplamları, istisnai sayaçları yalnızca varsa gösterir. Aynı özetler sessiz kalır, kesintiler ve geri basınç uyarı üretir, tam tanılama DEBUG'da ve ölçüm uç noktasında kullanılabilir.
+- Yinelenen Redis havuz bağlantı kurulumu artık yalnızca DEBUG'da; olağan başlangıç çıktısı kısaldı. `NO_COLOR` ayarlamak ANSI renklerini kapatır ve yönlendirilen başlangıç çıktısı artık etkileşimli terminal gibi temizlenmez.
+- Herkese açık Değişiklik günlüğünde artık daha geniş bir sürüm günlüğü, kategori kartları, sayılar, tüm notlarda arama, kategori filtreleri ve genişletilebilir önizlemeler var. Satır içi kod ve vurgular yine güvenle metin tabanlı React öğeleri olarak işleniyor.
+- Mevcut oturumlar eksik Discord sunucu takma adlarını artık çıkış yapmadan otomatik alıyor. Başarısız isteğe bağlı profil yenilemeleri beş dakika geri çekiliyor; olağan yetki denetimleri ve oturum iptali yürürlükte kalıyor.
+- Açılış sayfası artık örnek telemetriyi canlı veri gibi sunmak yerine yerel panel, harita ve lonca çizimleri kullanıyor. Özellik açıklamaları panel sayfalarına bağlanıyor; ana bölüm ve kapanış eylemleri mevcut oturuma göre değişiyor.
+- Sayfalar artık sunucuda işleniyor ve ortak veriler kısa süre önbelleğe alınıyor; böylece aynı sayfayı açan birçok üye oyun sunucusuna çok yerine tek istek maliyeti oluşturuyor.
+- Okuma sınırları paneli koruyor: bağlantı başına dakikada 120, toplamda dakikada 2.400 okuma (`API_GLOBAL_READ_LIMIT` ile ayarlanabilir).
+- Fiyatlar, stok ve diğer çok büyük sayılar tam tutuluyor ve yalnızca gösterilirken biçimlendiriliyor.
+- Pazar, Üs Pazarı ve Depo sayfalarındaki arama, sıralama, filtreler ve sayfalama adres çubuğunda tutuluyor; böylece her görünüm yer imlerine eklenip paylaşılabiliyor.
+- Daha iyi erişilebilirlik: içeriğe atla bağlantısı, klavye dostu gezinme, ekran okuyucular için okunabilir gösterge değerleri ve sisteminiz azaltılmış hareket istediğinde tüm animasyonların kapatılması.
+- Redis artık ioredis kullanıyor ve `REDIS_CLUSTER_NODES` ayarlanarak bir Redis Cluster üzerinde çalışabiliyor. Tüm çok anahtarlı depolama işlemleri, cluster'da çalışsınlar diye hash etiketli anahtarlar kullanıyor.
+- Panelin bağlantı önizlemeleri artık herkese açık `APP_URL` kullanılarak sayfa üst verisinden geliyor.
+- Sürüm notları yeni Yama Notları biçimini kullanıyor ve sürüm iş akışı paket sürümüyle eşleşen bölümü yayınlıyor.
+- Giriş yapılan sayfalar artık dar ortalanmış bir sütun yerine 1.600 piksele kadar genişlik kullanıyor ve Genel Bakış duyarlı bir ızgara: baharat koşulları ve karakteriniz, dört özet kartı, ardından sunucu nüfusu ve Landsraad. Özet sayılar sütunlarda hizalanıyor ve küçük etiketler okunabilirlik için büyütüldü.
+- Baharat koşulları kartı artık Coriolis geri sayımını ve son okumayı iki net rakam olarak gösteriyor; Sunucu ritmi kartı da düz bir çizgi çizmek yerine kimsenin çevrimiçi olmadığını yazıyla söylüyor.
+- Alt bilgi artık yalnızca Arrakis Control işareti ve bağlantısız "Hayran yapımı. Funcom ile bağlantılı değildir." ifadesinden ibaret.
+- Kod artık özelliğe göre düzenlendi (`src/features/…`), ortak parçalar `src/components`, `src/server` ve `src/lib` içinde; otomatik testler düzeni, tarayıcı/sunucu sınırını ve kök dosya listesini zorunlu kılıyor. Bunun rehberleri `docs/architecture/` içindedir.
+- Çok daha fazla otomatik test artık pazarı, araçları, girişi, istemci adreslerini, Redis Cluster davranışını ve oturum yeniden denetimlerini kapsıyor.
+- Canlı Sohbet, mesajlarınız solda ve diğer gönderenler sağda olacak şekilde duyarlı bir mesaj düzeni kullanıyor. Panel hesap kimlikleri panel yazarlığını belirler. Oyun, Discord aktarma ve eski mesajlar, bağlı karakter adınız ile Discord kullanıcı adınız, görünen adınız veya sunucu takma adınız kullanılarak görsel olarak gruplanır; ad eşleşmeleri yalnızca sunumu etkiler ve asla hesap işlemlerine yetki vermez. Profil fotoğrafları, kaynak rozetleri, tarih ayırıcıları, zaman damgaları ve daha net bir yazma alanı, konuşmaları masaüstü ve mobilde takip etmeyi kolaylaştırıyor.
+- Sohbet, eski geçmiş yüklendiğinde yerinizi koruyor, yukarı kaydırdığınızda yeni mesajlara atlama sunuyor ve uzun süre açık kalan tarayıcı sekmesinde tutulan mesajları sınırlıyor. Hedef değiştirmek, önceki hedefin bayat geçmişini, gönderimlerini ve aboneliklerini atıyor.
+- Herkese açık sohbet yayın durumu artık `Sent`, `Sending`, `Not sent` veya `Unconfirmed` olarak okunuyor ve altyapı adları sayfada yer almıyor. Sent, gönderimin kabul edildiği anlamına gelir; oyunun mesajı gösterdiğini iddia etmez.
+- Doğrulanmış sohbet yayın hataları, kısa gecikmelerle ve tek bir sabit mesaj kimliğiyle toplamda en fazla üç deneme alıyor. Son hatadan sonra mesaj ortak konuşmadan çıkar ve yalnızca gönderenine `Dismiss message` düğmeli gizli bir `Not sent` bildirimi olarak görünür.
+- RabbitMQ yayıncı bağlantıları ve kanalları yeniden kullanılıyor. Aracı ve işçi kurtarması sınırlı geri çekilme kullanır, yeniden bağlandıktan sonra tüketici bağlamalarını geri yükler ve SIGINT veya SIGTERM ile panelle birlikte kapanır.
+- Panel tüketicisi, aracının ürettiği kendi özel kuyruğunu kullanarak Discord botuyla yarışmadan ve adlandırılmış dead-letter exchange gerektirmeden mevcut oyun aracısının izinlerine uyuyor. Kuyruk sayısı, mesaj yaşı, prefetch ve işleme yeniden denemeleri sınırlıdır.
+- Discord avatar depolaması, Cluster uyumlu, en fazla 512 görsellik sınırlı bir önbellek, en uzun süredir kullanılmayanı çıkarma ve 30 günlük hareketsizlik süresi kullanıyor. Saklanan görseller Discord kesintilerinde erişilebilir kalır ve avatar hash değişiklikleri, hesap yeniden doğrulandıktan sonra yeni görseli otomatik seçer.
+- Pazar yeri sahipliği artık HMAC tabanlı sahip anahtarlarını destekliyor; eski ilanlar için bir taşıma aracı var. Yayınlama, silme, depolama hesabı ve kota denetimleri Redis'te atomiktir.
+- Tam ekran üs önizlemeleri ve harita modelleri; malzeme katmanları ve pentashield kapsamı dahil yapı kataloğunu, araziyi ve yerel dönüşümleri paylaşıyor. İşleme yakındaki modellerle sınırlıdır ve görünüm ya da seçim değiştiğinde kaynaklar serbest bırakılır.
+- Belgeler `docs/` altında toplandı; kurulum, yapılandırma, özellikler, API'ler, entegrasyonlar, güvenlik, işletim, taşıma ve sorun gidermeyi kapsıyor. Depo envanterleri, yerleştirme kuralları ve yapay zekâ aracı adaptörleri tek bir yetkili proje sözleşmesini paylaşıyor.
+- GitHub Actions artık kaliteyi, belgeleri, asistan yapılandırmasını, iş akışı güvenliğini ve bağımlılıkları doğruluyor. Tarayıcı doğrulaması dört CI parçasında çalışır, üretim smoke testi yanında yürür ve ayrı tek kullanımlık Redis paketleri tekil ve Cluster davranışını kapsar.
+- Sürüm otomasyonu, `main` üzerinde bulunan kararlı bir sürüm için başarılı CI gerektiriyor. Tam kaynak arşivini, SHA-256 sağlama toplamını ve bir Pterodactyl egg'i yayınlar; kurulum aracı arşivi doğrular ve bütünlük bilgisi eksik ya da geçersizse varsayılan olarak kapalı kalır.
+- Solaris aktarımları taze bir bağlı karakter denetimi ve çevrimdışı bir karakter gerektiriyor. Bir Console ayarlaması, cüzdan ödemesinden önce tam para birimini, tutarı, çevrimdışı durumu ve beklenen son bakiyeyi doğrulamalıdır; belirsiz sonuçlar otomatik yeniden denenmek yerine karantinaya alınır. Kurtarma, yinelenen bakiye vermeden kesilen rezervasyonları ve tur ödemelerini işler.
+
+### Fixes
+
+- Sezon toplamlarındaki katılımcı sayıları artık takibin boş kayıt oluşturmasından değil, üyenin ilk kaydedilen etkinliğinden başlıyor.
+- Mevcut karakter seviyeleri ve tamamlanmış yolculuklar artık yeni bir sezonu anında tamamlamıyor.
+- Hesap bağlamı değiştiğinde envanter okumaları sıfırlanıyor, tablet işlemleri alt satıra geçiyor, görülen sohbet makbuzları doğrulanıyor ve komut gezinmesi masaüstü kırılım noktası sınırları içinde kalıyor.
+- Üs yükleme ızgaraları ve etiketler artık dar ekranlarda taşmıyor, depo ızgarası da telefon ekranlarına sığıyor.
+- Yedi sekmeli lonca gezinmesi genişliğine sığıyor ve sezon tarayıcı test verileri CI parçaları ve yeniden denemeler arasında yalıtılıyor.
+
+- Değişiklik günlüğü sayaçları sürüm güncellemelerini tekil değişikliklerden ayırıyor, böylece 2. sürüm tek güncelleme olarak gösteriliyor. Seçili metin kopyalama için görünür mavi vurgu kullanıyor.
+- Ortak Obsidian, Sand ve Spice CSS renk değişkenleri geri yüklendi; böylece birincil düğmeler, odak halkaları ve özellik stilleri amaçlanan renklerine tutarlı şekilde çözülüyor.
+- Başlık kontrolleri ve marka artık kullanılabilir dokunma hedeflerini koruyarak dar ekranlara uyum sağlıyor. Gezinme yatay taşma olmadan dar ekranlara uyuyor.
+- IPv6 adresleriyle yazılan Redis Cluster düğüm listelerinin yanlış sunucu ve port ile okunması düzeltildi.
+- Parolalı girişin yeniden denetlenmesi sırasındaki Discord kesintisi veya hız sınırı artık iptal edilmiş Discord bağlantısı sayılmıyor.
+- Pazar yükleme ızgarası artık tüm sayfayı ekrandan geniş itmek yerine mobil çalışma alanı içinde kayıyor.
+- Sohbet teslimat güncellemeleri artık mevcut bir Redis Stream kimliğini eklemeye çalışmıyor. Süresi dolan ayrı teslimat durumu kayıtları geçmişin üzerine bindiriliyor; böylece bir durum değişikliği kayıtlı mesajla çakışamaz veya onu kalıcı olarak beklemede bırakamaz.
+- Tarayıcı ağ hataları ve kaybolan yayın onayları artık kesin hata olarak bildirilmek yerine `Unconfirmed` kalıyor. Belirsiz gönderimler asla otomatik yeniden denenmez; bilinçli bir durum denetimi özgün tekrarsızlık anahtarını kullanır.
+- Aynı sohbet mesajı için yeniden denenen veya eşzamanlı istekler artık ikinci bir yayın dizisi başlatmıyor. Yeniden teslim edilen gelen olaylar canlı bildirimden önce atomik olarak tekilleştiriliyor.
+- SSE mutabakatı çözülmemiş teslimat durumlarını yeniliyor, bayat olayların yeni durumların üzerine yazmasını önlüyor, geçmişi yüklemeden önce abone oluyor ve istemciler ayrıldığında dinleyicileri temizliyor. Pub/Sub bildirimleri kaçtığında Streams kalıcı kurtarma kaynağı olmaya devam ediyor.
+- Geçersiz, süresi dolmuş veya hedefler arası Stream kayıtları geçmiş ve mutabakat okumalarında reddediliyor, sayfalama imleçleri yine de onları geçiyor. Önceki bir hedeften gelen geç olaylar yeni seçilen konuşmaya sızamaz.
+- Alım işçisi, mevcut oyun aracısının izin vermediği özel bir dead-letter exchange bildirmeye çalışırken artık başarısız olmuyor. Giden zarfı, büyük/küçük harfe duyarlı tam yönlendirme anahtarları ve AMQP özellikleri referans botla uyumlu kalıyor.
+- Kimlik doğrulamalı profil görselleri, Redis depolaması veya görsel yüklemesi kullanılamadığında gezinme, profiller veya sohbette bozuk görsel bırakmak yerine tutarlı bir baş harf yedeği kullanıyor.
+
+### Security
+
+- Yalnızca poker Activity sayfası, o da yalnızca Discord tarafından çerçeveye alınabilir; diğer tüm sayfalar çerçevelenemez kalır. Activity girişi üye rolünü ve Activity örneğini Discord ile doğrular.
+- Sezon ilerlemesi, talepler ve teslimatlar kanonik pawn ve controller kimliklerine bağlıdır, atomik CAS kayıtları kullanır ve istemcinin verdiği kanıt, tutar veya alıcıları asla kabul etmez.
+- Discord adaptörü token'ı Console API anahtarından ayrıdır ve ayrıcalıklı Console aktarımı HTTPS veya loopback gerektirir.
+- Moderatör, etkinlik inceleyicisi ve yedek görüntüleyici rolleri güncel Discord sunucu üyeliğine karşı bağımsız olarak doğrulanır ve hata halinde kapalı kalır. Vaka kanıtları, etkinlik jüriliği ve yedek kanıtları lonca lideri, yönetici veya birbirlerinin izinlerini asla devralmaz.
+
+- Discord sunucusundan ayrılan veya gerekli rolü kaybeden üyelerin oturumu artık 30 dakika içinde kapatılıyor. Discord'a ulaşılamazsa oturum son başarılı denetiminden sonra en fazla 6 saat geçerli kalır.
+- Parolalı giriş her seferinde Discord sunucusunu ve rolü yeniden denetliyor. Parolalar scrypt ile özetlenir, Discord yenileme token'ları saklanmadan önce şifrelenir ve hesaba yalnızca Discord'da doğrulanmış bir e-posta bağlanabilir.
+- Parolalı giriş e-posta başına, bağlantı başına ve e-posta-bağlantı çifti başına sınırlanıyor.
+- Hız sınırları artık yalnızca ters vekil sunucunuzun `X-Forwarded-For` başlığına eklediği adrese güveniyor; böylece sahte bir başlık farklı bir sınır kovası seçemiyor. `TRUSTED_PROXY_COUNT` ayarını panelin önündeki vekil sunucu sayısına yapın (varsayılan 1, doğrudan açıksa 0 kullanın).
+- Yüklemeler akış sırasında sayılıyor, görseller dosya adına değil içeriğine göre tanınıyor ve her yeni değişiklik isteği panelin kendisinden geldiği denetleniyor.
+- Discord duyuru istekleri otomatik etiketlemeleri kapatıyor, sabit bir HTTPS Discord API kaynağı kullanıyor, yönlendirmeleri reddediyor ve yapılandırılan kanalların panelin Discord sunucusuna ait olduğunu doğruluyor. Bot token'ları ve ham sağlayıcı hataları asla tarayıcıya veya duyuru önizlemelerine girmiyor.
+- Lonca ayarları, üye listesi değişiklikleri ve başvuru kararları taze doğrulanmış bağlı karakter liderliği gerektiriyor. İnceleme kiralamaları, nesil denetimleri ve tekrarsızlık, eşzamanlı kararları ve yeniden başvuruları korur; gizli konuşmalar amaçlanan katılımcılarla sınırlı kalır.
+- Sohbet geçmişi, gönderme ve SSE uç noktaları bağımsız olarak bir oturum ve yapılandırılmış bir hedef gerektiriyor. Gönderimler aynı kaynak denetimi, sınırlı metin ve üye başına ve hedef başına hız sınırları uygular; sohbet içeriği metin olarak işlenir.
+- RabbitMQ sertifika zinciri ve ana bilgisayar adı doğrulaması açık kalıyor. Satır içi PEM dosya yollarına göre önceliklidir; bozuk sertifikalar, eksik istemci kimlikleri ve uyumsuz anahtarlar sertifika içeriğini, özel anahtarları, parolaları veya kimlik bilgisi taşıyan bağlantı URL'lerini kaydetmeden güvenle başarısız olur.
+- Avatar indirmeleri yönlendirmesiz sabit bir HTTPS Discord uç noktası, iletilmeyen oturum kimlik bilgileri, beş saniyelik zaman aşımı, sıkı PNG denetimleri ve sınırlı görsel boyutları kullanıyor. Kimlik doğrulamalı önbellek ıskalamalarında üye başına ve kurulum genelinde sınırlar var ve eşzamanlı indirmeler sınırlanıyor.
+- Tarayıcı İçerik Güvenliği Politikası artık Discord'un CDN'ine görsel kaynağı olarak izin vermiyor. Profil görseli yanıtları özel, saklanmaz, `nosniff` ile korunur ve aynı kaynakla sınırlıdır.
+- Güvenlik denetim olayları karartılır ve sınırlanır; oturum dizinleri ham oturum token'larını açığa çıkarmadan iptali destekler. İş akışı izinleri, action sabitlemeleri ve sürüm kaynağı denetimleri ayrıcalıklı otomasyonu güvenilen sürüm yollarıyla sınırlar.
+- Kumarhane rotaları cüzdan sahipliğini oturumdan çıkarır ve açıklanmamış oyun durumunu sunucuda tutar. Belirsiz para ayarlamaları asla otomatik tekrarlanmaz ve belirsiz aktarımlar karantinaya alınır.
+- `DUNE_API_URL` herkese açık bir sunucuda düz HTTP kullanıyorsa başlangıçta uyarılır, çünkü Console API anahtarı şifrelenmeden gider. Poker Activity girişi adres başına olduğu gibi Activity başına da sınırlanır; böylece Discord vekil sunucusu arkasındaki oyuncular tek küçük bir bütçeyi paylaşmaz. 2026-11-26 lansman denetimi `docs/security/audit-2026-11-26.md` içindedir.
+
+### Privacy
+
+- Pazar yeri sahipliği, hesap kimliğini ilanın sahip anahtarı olarak açığa çıkarmak yerine opak bir yayıncı anahtarı kullanıyor.
+- E-posta adresiniz sunucuda kalır ve tarayıcınıza asla gönderilmez.
+- Profil resmi yüklemek artık üyenin tarayıcısını doğrudan Discord'un CDN'ine bağlamıyor. Panel sunucusu eksik görseli önbelleği için bir kez indirir ve saklandığı sürece sonraki istekleri Redis'ten sunar.
+- Bekleyen, başarısız ve belirsiz panel sohbet yükleri ortak geçmişten ve SSE'den çıkarılıyor. Kesin hatalar gönderenin açık konuşmasında yerel kalır; bir bildirimi kapatmak silme veya yeniden deneme isteği göndermez. Tekrarsızlık ve mutabakat için sınırlı dahili kayıtlar kalır.
+- Sohbet işletim kayıtları, sağlık denetimleri ve ölçümleri mesaj içeriklerini ve aracı kimlik bilgilerini içermiyor. Satır içi TLS özel anahtarları asla geçici sertifika dosyalarına yazılmıyor.
+- Topluluk etkinliği taslakları üye sayfalarından ve okuma API'lerinden çıkarılıyor. Discord bot token'ı sunucu tarafında kalıyor.
+
+### Removed
+
+- Panel artık Discord'da değişiklik günlüğü paylaşmıyor; tek değişiklik günlüğü yayıncısı Arrakis Control botudur ve `/api/v2/changelog` adresini okur. `CHANGELOG_CHANNEL_ID` ve `CHANGELOG_AUTO_ANNOUNCE` kaldırıldı. Topluluk etkinliği duyuruları değişmedi.
+- Overland harita sayfası, gezinme girdisi ve görseli: Console bunun için ne ilgi noktası ne de canlı konum bildiriyor.
+- Yönetici çalışma alanı, yönetici API'leri, ilgili yapılandırma ve elle mutabakat arayüzleri. Kapsamı sınırlı sunucu tarafı işçiler kurtarmayı yürütür ve belirsiz sonuçları karantinaya alır.
+- Araca özel proje rehberi ve doğrulaması; ortak kodlama ajanı talimatları `AGENTS.md` içinde.
+- Daha fazla gezinme menüsü, araç başına ajan kural klasörleri (Cursor, Windsurf, Cline, Roo, Continue, Codex, Copilot), Codex, Kimi ve Gemini eşlik dosyaları ve kaldırılan `CONSOLE_*`, `ADMIN_CONSOLE_API_KEY` ve `ADAPTER_TOKEN` değişkenleri.
+
+- Kök Docker derleme, Compose ve ignore dosyaları, kapsayıcı giriş betikleri ve özel uygulama imajı. Sürümler standart Pterodactyl Node.js çalışma zamanını kullanır ve isteğe bağlı sohbet, ek bir zorunlu süreç yöneticisi olmadan mevcut Node.js başlatıcısıyla başlar.
+- Üst çubuğun altında duran ikinci gezinme sırası.
+- Mevsimlik takvim temaları ve Announcify duyuru bileşeni.
+- Discord bağlantı önizleme kartı modülü, yerini standart sayfa üst verisi aldı.
+- `?view=` geçişli tek sayfalık portal, yerini kendi adresleri olan ayrı sayfalar aldı.
+- Teknik aracı adları ve yönlendirme anahtarları herkese açık sohbet görünümünden kaldırıldı; başarısız gönderimler artık ortak konuşma kaydı olarak kalmıyor ve otomatik yeniden gönderme eylemi sunmuyor.
+- Değişiklik günlüğü webhook teslimatı ve URL ayarının yerini ortak Discord bot token'ı ve yapılandırılmış kanal kimlikleri aldı. Mevcut webhook'a ait gönderiler bot tarafından sahiplenilmiyor veya düzenlenmiyor.
+- Kumarhane demo kredileri ve yeniden doldurma akışları kaldırıldı; Borsa gerçek Solaris ve açık sunucu tarafı etkinleştirme kapısını kullanıyor.
+
+### Upgrade Notes
+
+- `MODERATOR_DISCORD_ROLE_IDS` ayarını yalnızca moderatör vaka çalışma alanı için, `EVENT_REVIEWER_DISCORD_ROLE_IDS` ayarını ise etkinlik gönderimi incelemesi ve jüriliği için ayrıca yapın. Her biri güncel Discord sunucu rolü doğrulaması gerektirir ve başka ayrıcalık vermez.
+- `BACKUP_VIEWER_DISCORD_ROLE_IDS` ayarını yedek durumunu görmesine izin verilen ayrı Discord rollerine yapın ve Console anahtarına `backups:read` kapsamını verin. Yapılandırılan Discord botu sunucu üyelerini okuyabilmelidir.
+- `AUTH_SECRET` ayarını en az 32 rastgele karakter yapın. Üretimde zorunludur.
+- Discord geliştirici portalında OAuth2 yönlendirme URI'sini `<APP_URL>/api/auth/callback/discord` olarak değiştirin.
+- Panel durdurulmuşken deneme çalışması için `npm run redis:rekey`, mevcut Redis anahtarlarını yeniden adlandırmak için `npm run redis:rekey -- --apply` çalıştırın, ardından 2. sürümü başlatın. Verileri bir cluster'a ancak sonrasında taşıyın.
+- Yükseltmeden sonra herkesten bir kez yeniden giriş yapması istenir.
+- Discord duyurularını açmak için yalnızca sunucuya ait `DISCORD_BOT_TOKEN`, `CHANGELOG_CHANNEL_ID` ve `COMMUNITY_EVENTS_CHANNEL_ID` ayarlarını yapın. Mevcut ana bot yeniden kullanılabilir; ek bir bot süreci veya Gateway oturumu gerekmez. Eskimiş `CHANGELOG_WEBHOOK_URL` ayarını kaldırın. İsteğe bağlı olarak `CHANGELOG_AUTO_ANNOUNCE=true` ayarlayın; ilk çalışması eski sürümleri tekrar oynatmak yerine mevcut sürümü temel olarak kaydeder.
+- Bota yapılandırılan metin veya duyuru kanallarında Kanalı Görüntüle, Mesaj Gönder ve Mesaj Geçmişini Oku izinlerini verin. İki kanal da `DISCORD_GUILD_ID` sunucusuna ait olmalıdır; duyuru bağlantılarını herkese açık bir HTTPS `APP_URL` sağlar. Token'ı Git ve kayıtlardan uzak tutun ve Pterodactyl egg'ini kullanırken gizli sır ayarından girin.
+- Her kararlı sürüm artık GitHub Release'ine hazır bir Pterodactyl egg (`egg-arrakis-control-dashboard.json`) ekliyor. Egg en son sürümü indirip `/home/container` içinde derler; `SERVER_PORT` değerini barındırıcı sağlar.
+- Node.js 22 veya daha yenisini kullanın. `npm run build` ile derleyip `npm start` ile başlatın; `npm run dev` geliştirme başlatıcısını korur. Docker gerekmez.
+- Yayınlanmış pazar yeri ilanlarını saklamadan önce `OWNER_KEY_SECRET` değerini sabit ve diğer kimlik bilgilerinden ayrı tutun. Mevcut sahip anahtarlarını değiştirmeden önce `npm run marketplace:rekey` komutunu ve taşıma rehberini inceleyin; eski anahtarlar taşınana kadar kabul edilir.
+- Canlı Sohbet'i açmak için `CHAT_ENABLED=true`, `RABBITMQ_URL`, `CHAT_BRIDGE_FUNCOM_ID` ve büyük/küçük harfe duyarlı tam harita anahtarlarıyla `CHAT_SERVERS` ayarlarını yapın. Başlatıcı işçiyi otomatik başlatır; `npm run chat:bridge` bağımsız bir tanılama komutudur ve denetlenen işçinin yanında çalıştırılmamalıdır.
+- Sohbet aracısı hesabının mevcut `chat.map` exchange'ine ve aracının ürettiği `amq.gen-*` kuyrukları, bağlamaları ve yayınları için izinlere ihtiyacı var. `CHAT_BRIDGE_QUEUE` yalnızca uyumluluk için tutulur ve yok sayılır; adlandırılmış panel dead-letter kaynakları oluşturulmasına gerek yoktur.
+- RabbitMQ TLS için satır içi `RABBITMQ_TLS_CA`, isteğe bağlı eşli `RABBITMQ_TLS_CERT` ve `RABBITMQ_TLS_KEY` veya bunların `_PATH` alternatifleriyle `amqps://` kullanın. `RABBITMQ_CA_FILE` eski bir CA dosyası yedeği olarak kalır. Veren CA'ya veya açıkça güvenilen kendinden imzalı bir sunucu sertifikasına güvenin; sunucu sertifikası istemci kimliği değildir. Sertifikayla eşleşen bir ana bilgisayar adı kullanın ve doğrulamayı açık tutun.
+- Discord atfını açmak için `CHAT_DISCORD_BOT_FUNCOM_ID` ayarını yalnızca güvenilen aktarma botunun tam Funcom kimliğine yapın. `#` içeren ortam değerlerini tırnak içine alın. Mevcut avatar önbelleğini Redis otomatik sağlar; görsel dizini veya yeni avatar ortam ayarı gerekmez.
+- Mevcut Redis sohbet geçmişi saklandığı sürece panel yeniden başlatmalarından etkilenmez, ancak özel RabbitMQ alım kuyruğu çevrimdışı birikim toplamaz. Hiçbir panel tüketicisi bağlı değilken gönderilen mesajlar, önceden kalıcı hale getirilmedikçe Redis'ten kurtarılamaz. Yayıncı onayı oyun içi teslimatın kanıtı değildir.
+- Topluluk etkinlikleri ilk yarışmayı Redis deposu başına bir kez oluşturur ve yeniden başlatmalar arasında düzenlemeleri korur. Yayınlanan etkinlikler başlangıçta ve kayıtlardan sonra otomatik Discord duyurusu için değerlendirilir; bu davranışı üretimde açmadan önce botu ve kanalı yapılandırın.
+- Aktarım ve mutabakat iş akışı kurulumunuz için bağımsız olarak doğrulanana kadar `CASINO_SOLARIS_ENABLED=false` olarak tutun. Gerçek bahisleri açmadan önce `CASINO_MAX_WAGER` ve `CASINO_MAX_PAYOUT` değerlerini gözden geçirin; demo parası yedeği yoktur.
+- Bu notlar uygulanan kodu anlatır; her entegrasyonun üretimde doğrulandığı iddiası değildir. Canlı oyun teslimatı, tek kullanımlık tekil/Cluster Redis betikleri, Discord kanal izinleri ve gerçek Solaris aktarımları kendi altyapı denetimlerini gerektirir. Kalan sınırlamalar için `docs/` altındaki özellik ve ilerleme rehberlerine bakın.

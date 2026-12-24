@@ -7,7 +7,7 @@
  */
 
 /** ISO date of the last change to either document. */
-export const LEGAL_UPDATED = '2026-12-17';
+export const LEGAL_UPDATED = '2026-12-23';
 
 /** A paragraph, or a bulleted list when it is an array. `**bold**` lead-ins are rendered as strong text. */
 export type LegalBlock = string | readonly string[];
@@ -79,6 +79,8 @@ export const TERMS_OF_SERVICE: LegalDocument = {
       body: [
         'You keep ownership of what you write, upload or publish. You give us permission to store, display, relay and moderate it as needed to run the Service; for example, a game chat message is shown in Discord and on the dashboard, and a guild post is shown to that guild.',
         'Answers you give in public Discord channels can be learned by the bot’s chatbot and repeated, in your own words with a link back, to someone who asks a similar question. You can stop this with /chat optout, as described in the Privacy Policy.',
+        'You may ask the bot’s chatbot questions in Discord or, where it is switched on, by starting a game chat message with “Arrakis”. Its answers can be wrong; check anything that matters.',
+        'The Streaming page and the bot’s live alerts show public streams from Twitch. That content belongs to its creators and follows Twitch’s own terms.',
         'When someone posts a link to a thread or message in our Discord server, the bot may show a preview of it, including the message’s text, but only where everyone who can see the preview could already read the original.',
         'Staff may remove content and act on reports. Report verdicts recorded through the bot are kept as records; they never punish anyone automatically.',
       ],
@@ -191,16 +193,17 @@ export const PRIVACY_POLICY: LegalDocument = {
           'your private “My events” calendar link, if you create one (we keep a fingerprint of it and an encrypted copy so you can see it again; anyone you give the link to can see the events you joined until you reset or turn it off, and it ends after 90 days without use);',
           'help requests and their chat, player reports and moderation cases;',
           'player bank balances, transfers, trades and auctions, Solaris rewards and claims, bounties, casino history, achievements and login streaks;',
-          'chat messages you send to the game from the dashboard.',
+          'chat messages you send to the game from the dashboard;',
+          'pictures and videos staff attach to announcements, which the bot posts in Discord.',
         ],
-        'If you turn on browser push notifications, we keep the push subscription your browser gives us so we can send them. Colour themes, sound and similar display settings are kept in your own browser’s local storage. If you install the dashboard as an app, it keeps a copy of your last visit to the Portal, Holdings and Base upkeep pages on that device so it can show them without a connection; signing out deletes the copy. Your text size and reduce motion choices are saved on your account, and in a cookie on your browser, so they follow you to your other devices.',
+        'If you turn on browser push notifications, we keep the push subscription your browser gives us so we can send them. Colour themes, sound and similar display settings are kept in your own browser’s local storage, as is the list of inbox alerts that have already popped up, so each one appears once. If you install the dashboard as an app, it keeps a copy of your last visit to the Portal, Holdings and Base upkeep pages on that device so it can show them without a connection; signing out deletes the copy. Your text size and reduce motion choices are saved on your account, and in a cookie on your browser, so they follow you to your other devices.',
       ],
     },
     {
       id: 'chat',
       heading: 'Game chat',
       body: [
-        'Game chat is relayed between the game, our Discord server and the dashboard. Messages, the speaking character’s name and the channel are kept in a limited rolling history so members can read recent chat. Messages you post in a bridged Discord channel are shown in the game, and game messages are posted in Discord.',
+        'Game chat is relayed between the game, our Discord server and the dashboard. Messages, the speaking character’s name and the channel are kept in a limited rolling history so members can read recent chat. Messages you post in a bridged Discord channel are shown in the game, and game messages are posted in Discord. Where the game chat assistant is switched on, a message starting with “Arrakis” is read by the bot’s chatbot and answered in the same chat.',
       ],
     },
     {
@@ -211,6 +214,7 @@ export const PRIVACY_POLICY: LegalDocument = {
         [
           '**Message log:** for moderation, the bot records messages posted in our Discord server: content, author, channel, attachments and embeds, and the history of edits and deletions. Staff use this log to investigate reports and removed messages.',
           '**Chatbot:** questions and answers it learns from public channels (never private channels or threads), the Discord IDs of the people involved, and a small “rapport” score for how it gets on with you. Answers are repeated in the original words with a link back.',
+          '**Answer ratings:** where 👍 and 👎 are switched on, nothing is kept until you press one. Then the question, the answer, your rating, your Discord ID, where the answer was posted and the time are kept, and staff can read them to improve the chatbot.',
           '**Community levels:** XP, message counts, voice minutes and level achievements.',
           '**Tickets and applications:** what you enter in a support ticket or staff application, any linked character name, and the staff decision. When a ticket closes, a transcript of its channel is kept on the dashboard, where only you and staff can read it, and the staff archive post links to it.',
           '**Other features:** player reports and their verdicts, reminders you set, giveaway entries, suggestion posts, voice room settings, music queues, self-assigned roles, your preferred bot language, and records of accounts removed by the spam trap.',
@@ -241,6 +245,7 @@ export const PRIVACY_POLICY: LegalDocument = {
           '**Discord**, which hosts our server, delivers bot messages and handles sign-in under its own privacy policy.',
           '**Look-ups you ask for:** when you ask the chatbot something it cannot answer itself, the search words are sent to the Dune: Awakening wiki, the Dune wiki, Steam, DuckDuckGo or Wikipedia. Weather questions send the place name to Open-Meteo. These requests come from the bot, not from your device, and do not include your Discord identity.',
           '**Google Translate:** when the bot cannot translate a message itself, it offers an “Open in Google Translate” button. Pressing it opens the message text on Google’s site in your browser; nothing is sent until you press it.',
+          '**Twitch:** to show who is live, the dashboard and bot ask Twitch for public stream and channel information using our community’s channel list and the game’s name. No member data is sent, and the dashboard fetches the pictures itself, so opening the page does not connect your browser to Twitch.',
           '**Music:** songs you request are searched for and streamed through our music server from the source you choose.',
           '**Ko-fi:** if the donation button is shown, your browser loads it from Ko-fi, which then sees your visit like any website you open. Payments are handled entirely by Ko-fi.',
           '**Push notifications** pass through your browser maker’s push service.',
@@ -261,6 +266,8 @@ export const PRIVACY_POLICY: LegalDocument = {
           'Ko-fi payment records are kept for 400 days.',
           'Closed ticket transcripts on the dashboard are kept for 365 days unless our server sets a different period.',
           'The bot’s chatbot keeps a limited number of learned answers; the least used and oldest are dropped first.',
+          'Answer ratings are kept until the answer is deleted or you run /chat optout.',
+          'Files attached to announcements are deleted from the dashboard after about 32 days; the copy posted in Discord stays until the message is removed.',
           'The bot’s message log is kept until staff remove it or for the retention period set for our server.',
           'Your account record, bank and game ledgers, leaderboard history, tickets and applications are kept while the Service runs, so balances, rewards and records stay correct and cannot be paid twice.',
         ],
@@ -274,7 +281,7 @@ export const PRIVACY_POLICY: LegalDocument = {
           '**Export or erase your notes and plans:** use the Personal data page on the dashboard to download a copy or permanently erase them.',
           '**Sharing:** the Privacy center lets you unpublish any card and revoke every shared link.',
           '**Sign out everywhere:** from the Sessions page.',
-          '**Chatbot learning:** run /chat optout in Discord to stop the chatbot learning from you and erase what it learned from you, including its rapport score. /chat optin turns it back on. Deleting a message also makes the chatbot forget what it learned from it.',
+          '**Chatbot learning:** run /chat optout in Discord to stop the chatbot learning from you and erase what it learned from you, including its rapport score and your answer ratings. /chat optin turns it back on. Deleting a message also makes the chatbot forget what it learned from it.',
           '**Push notifications:** turn them off in your notification settings or your browser.',
           '**Everything else:** email support@crimson-skies.org or open a support ticket to ask what we hold about you, to correct it or to delete it. Some records, such as moderation records, financial ledgers and security logs, may be kept where we need them to protect the community or keep balances correct; we will tell you when that applies.',
         ],

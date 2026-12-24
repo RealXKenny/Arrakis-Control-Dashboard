@@ -6,204 +6,270 @@
 
 ### Added
 
-- Announcements sent from the dashboard can carry up to 4 pictures, GIFs or videos.
-- Welcome panel: set `WELCOME_PANEL_CHANNEL_ID` and the bot keeps it up to date, with a Translate button.
-- The bot has its own set of desert emoji and uses them in its panels and buttons. It uploads any that are missing when it starts.
-- Live bounty board: set `BOUNTY_BOARD_CHANNEL_ID` for one message that lists every active bounty with its target, reward and poster. Needs dashboard 3.0.3.
+- ダッシュボードから送信するお知らせに、画像、GIF、動画を最大4件まで添付できるようになりました。
+- ウェルカムパネル：`WELCOME_PANEL_CHANNEL_ID`を設定すると、ボットがパネルを常に最新の状態に保ちます。翻訳ボタンも付いています。
+- ボットに独自の砂漠の絵文字セットが追加され、パネルやボタンで使用されます。不足しているものは起動時にアップロードされます。
+- ライブ賞金ボード：`BOUNTY_BOARD_CHANNEL_ID`を設定すると、有効なすべての賞金首を対象・報酬・依頼者とともに一覧表示するメッセージが1件作られます。ダッシュボード3.0.3が必要です。
 
 ### Changed
 
-- Restarts no longer edit panels that already show the right information.
-- Updates now refresh the Pterodactyl egg when its description has no release number or an older one.
-- The Translate buttons use your Discord language when the bot language is set to English, instead of saying the post is already English.
-- **Before updating:** the RabbitMQ certificates no longer ship with the bot. If `RABBITMQ_CA_FILE` points into `certificates/`, upload your own copy (for example `rabbitmq-ca.pem`) and point the setting at it first.
-- Quieter console: a healthy `METRICS` line every 6 hours, single rate limits no longer warn, and repeated chat bridge and Console warnings print once.
-- Text messages from the bot, including command replies, notices and direct messages, now appear in one shared panel style.
-- Twitch live alerts are panels with a preview and a Watch button. `TWITCH_CHANNELS=all` or an empty list announces every Dune: Awakening stream; a list announces only those channels while they play it.
-- Panel artwork is redrawn as desert scenes with dunes, moons and drifting spice.
-- The FAQ's first step now points to the welcome channel.
+- すでに正しい情報を表示しているパネルは、再起動時に編集されなくなりました。
+- Pterodactylのeggの説明にリリース番号がない、または古い番号の場合、アップデート時にeggが更新されるようになりました。
+- ボットの言語が英語に設定されている場合、翻訳ボタンは投稿がすでに英語であると伝える代わりに、あなたのDiscordの言語を使用します。
+- **アップデート前にご確認ください：** RabbitMQの証明書はボットに同梱されなくなりました。`RABBITMQ_CA_FILE`が`certificates/`内を指している場合は、先にご自身の証明書（例：`rabbitmq-ca.pem`）をアップロードし、設定の参照先をそちらに変更してください。
+- コンソールが静かになりました：正常時の`METRICS`行は6時間ごとになり、単発のレート制限では警告が出なくなり、チャットブリッジとConsoleの繰り返し警告は一度だけ表示されます。
+- コマンドの返信、お知らせ、ダイレクトメッセージなど、ボットからのテキストメッセージは、共通の1つのパネルスタイルで表示されるようになりました。
+- Twitchの配信開始通知は、プレビューと視聴ボタン付きのパネルになりました。`TWITCH_CHANNELS=all`または空のリストの場合は、すべてのDune: Awakeningの配信を通知します。リストを指定した場合は、そのチャンネルがDune: Awakeningをプレイしている間のみ通知します。
+- パネルのアートワークを、砂丘や月、漂うスパイスを描いた砂漠の風景に描き直しました。
+- FAQの最初の手順が、ウェルカムチャンネルを案内するようになりました。
 
 ### Fixed
 
-- The "Players online" channel is no longer renamed by both the stat counters and the live player count, which made its icon flip and filled the audit log.
-- Accept and Decline on a `/duel` challenge could fail with "Unknown interaction", and other buttons could be answered twice.
-- Guild roster posts were not posted when the bot started.
-- Link reminders could not be sent.
-- A button press that Discord had already dropped was logged as an error.
-- The Discord invite link was replaced with the current one.
-- The dashboard changelog synchronization now includes the translation files, so its pull request can pass.
+- 「オンラインのプレイヤー」チャンネルが、統計カウンターとライブプレイヤー数の両方によって名前変更されることがなくなりました。これが原因でアイコンが入れ替わり、監査ログが埋まっていました。
+- `/duel`の挑戦に対する承諾と拒否が「Unknown interaction」で失敗することがあり、他のボタンには二重に応答することがありました。
+- ボットの起動時にギルド名簿の投稿が行われませんでした。
+- 連携リマインダーを送信できませんでした。
+- Discordがすでに破棄していたボタン操作がエラーとして記録されていました。
+- Discordの招待リンクを現在のものに差し替えました。
+- ダッシュボードの変更履歴の同期に翻訳ファイルも含まれるようになり、そのプルリクエストがチェックに合格できるようになりました。
 
 ## [3.0.2] - 2026-12-23
 
 ### Changed
 
-**Link reminder** (off by default): with `LINK_REMINDER=true`, newer members who have not linked a character get one DM.
+**連携リマインダー**（既定ではオフ）：`LINK_REMINDER=true`にすると、キャラクターを連携していない新しめのメンバーにDMが1通届きます。
 
-- **Two-staff bans** (off by default): with `BAN_SECOND_APPROVAL=true`, `/moderation ban` waits until a second staff member approves it.
-- The chatbot knows much more about the game: the AI model now reads whole wiki articles, not only their opening lines. On a new Pterodactyl server with the AI on, the installer downloads the model during install.
-- The chatbot's `large` AI model is now Qwen 3.5 9B (was Qwen 2.5 7B). With `CHATBOT_AI_MODEL=large` it downloads once, about 5.7 GB. Newer models no longer spend the whole reply on "thinking".
-- Chatbot answer feedback: with `CHATBOT_FEEDBACK=true`, members can rate answers with 👍 or 👎 and staff see the weak ones with `/chat feedback`.
+- **スタッフ2名によるBAN**（既定ではオフ）：`BAN_SECOND_APPROVAL=true`にすると、`/moderation ban`は2人目のスタッフが承認するまで実行されません。
+- チャットボットがゲームについてずっと詳しくなりました：AIモデルがwiki記事の冒頭だけでなく全文を読むようになりました。AIを有効にした新しいPterodactylサーバーでは、インストーラーがインストール中にモデルをダウンロードします。
+- チャットボットの`large` AIモデルがQwen 3.5 9Bになりました（以前はQwen 2.5 7B）。`CHATBOT_AI_MODEL=large`の場合、約5.7 GBのダウンロードが一度だけ行われます。新しいモデルは、返信全体を「思考」に費やすことがなくなりました。
+- チャットボットの回答フィードバック：`CHATBOT_FEEDBACK=true`にすると、メンバーは回答を👍または👎で評価でき、スタッフは`/chat feedback`で評価の低い回答を確認できます。
 
 ### Added
 
-- `npm run i18n:coverage` reports which bot texts are missing in each language (b202).
-- Snooze one kind of DM for a week from `/notify`, and wake it early the same way (b227).
-- `/gifts`: a secret holiday gift exchange. Members join with a wishlist, staff draw the names, and each member is sent who they are giving to (b238).
-- **Jobs board**: `/job` posts and takes contracts and crafting orders, shared with the dashboard's new Jobs page.
-- **Guild roster posts**: set `GUILD_ROSTER_CHANNEL_ID` and the bot keeps each guild's member list posted there.
-- **Resource report**: set `RESOURCE_REPORT_FILE` for a 30-day record of memory, processor and disk use, to plan hosting.
-- **`/unwrapped`**: your own year in review in Discord.
-- **Faster image cards**: avatars are downloaded once and reused.
-- **Game achievements**: `/achievements` also shows your dungeon runs and specialization levels from the game.
-- **Builds, loans, tournaments and clips**: `/build`, `/loan`, `/tournament` and `/clip`, shared with the dashboard.
-- **Awards and mentors**: `/award` votes in the community awards shared with the dashboard, and `/mentor` opens a help thread and pings your mentor role (`MENTOR_ROLE_ID`).
-- **Holiday giveaway series**: `/giveaway series` schedules one giveaway a day, up to twelve.
-- **Game news**: set `GAME_NEWS_CHANNEL_ID` to get official Dune: Awakening announcements from Steam in one channel.
-- **Task reminders**: members who opt in on the dashboard get due tasks and their goal progress by DM.
-- **Anniversaries**: with `ANNIVERSARY_DATE` set, each year is celebrated in the hall of fame channel.
-- Ticket desk: staff can reply to, claim, close and reopen tickets from the dashboard (3.0.2). Set `TICKET_DESK=false` to turn it off.
-- Chatbot answers (#231) end with a link to the dashboard page that covers the question.
-- `/server queue` (#136): see players online against the server's slots before logging in.
-- Chatbot patch notes (#201): the chatbot answers questions about Funcom's recent patch notes.
-- PvP kill feed (#176): set `PVP_FEED_CHANNEL_ID` to post new PvP kills in Discord.
-- New Year countdown (#240): set `NEW_YEAR_CHANNEL_ID` for a daily post from December 26.
-- Sound presets (#216): `/music sound` offers bass boost, clear highs, nightcore, slowed and 8D.
-- Weekly AutoMod summary (#199): set `AUTOMOD_SUMMARY_CHANNEL_ID` and staff get the week's counts every Monday.
-- Role menus with requirements (#198): `/roles add` takes a `min-level`, and members below it cannot pick that role.
-- Performance alerts (#232): the server health alerts now also say when the bot itself is slow or uses too much memory (`HEALTH_ALERT_REPLY_P95_MS`, `HEALTH_ALERT_BOT_MEMORY_MB`).
-- Moderation report (#332): cases by moderator, and the last 7 or 30 days.
-- Twitch announcements (#193): post when a listed Twitch channel goes live.
-- `/leaderboard rival` (#177): compare your character with another player and see who is ahead.
-- `/leaderboard friends` (#226): a private Solari ranking of only the players you follow.
-- A staff handbook in the guides (#97).
-- Weekly guild wars report (#119): set `GUILD_WARS_REPORT_CHANNEL_ID` for a Monday post of last week's top guilds and fiercest rivalries. Needs dashboard 3.0.2.
+- `npm run i18n:coverage`で、各言語で不足しているボットのテキストを確認できます（b202）。
+- `/notify`から特定の種類のDMを1週間停止でき、同じ方法で早めに再開することもできます（b227）。
+- `/gifts`：秘密のホリデーギフト交換。メンバーは欲しいものリストを添えて参加し、スタッフが抽選を行うと、各メンバーに贈り先が通知されます（b238）。
+- **ジョブボード**：`/job`で依頼や製作注文を投稿・受注できます。ダッシュボードの新しいJobsページと共有されます。
+- **ギルド名簿の投稿**：`GUILD_ROSTER_CHANNEL_ID`を設定すると、ボットが各ギルドのメンバー一覧をそこに投稿し、維持します。
+- **リソースレポート**：`RESOURCE_REPORT_FILE`を設定すると、メモリ、プロセッサ、ディスクの使用状況を30日分記録し、ホスティングの計画に役立てられます。
+- **`/unwrapped`**：Discordで見られる、あなた自身の1年の振り返り。
+- **画像カードの高速化**：アバターは一度だけダウンロードして再利用されます。
+- **ゲーム内実績**：`/achievements`にゲーム内のダンジョン挑戦と専門化レベルも表示されます。
+- **ビルド、貸付、トーナメント、クリップ**：`/build`、`/loan`、`/tournament`、`/clip`。ダッシュボードと共有されます。
+- **表彰とメンター**：`/award`でダッシュボードと共有するコミュニティ表彰に投票できます。`/mentor`は相談スレッドを開き、メンターロール（`MENTOR_ROLE_ID`）にメンションします。
+- **ホリデープレゼント企画シリーズ**：`/giveaway series`で、1日1件のプレゼント企画を最大12件まで予約できます。
+- **ゲームニュース**：`GAME_NEWS_CHANNEL_ID`を設定すると、SteamのDune: Awakening公式お知らせを1つのチャンネルで受け取れます。
+- **タスクリマインダー**：ダッシュボードで有効にしたメンバーには、期限のタスクと目標の進捗がDMで届きます。
+- **記念日**：`ANNIVERSARY_DATE`を設定すると、毎年の記念日が殿堂チャンネルで祝われます。
+- チケット窓口：スタッフはダッシュボードからチケットへの返信、担当、クローズ、再オープンができます（3.0.2）。無効にするには`TICKET_DESK=false`を設定してください。
+- チャットボットの回答（#231）の末尾に、質問に関連するダッシュボードページへのリンクが付きます。
+- `/server queue`（#136）：ログイン前に、サーバーの枠に対するオンラインのプレイヤー数を確認できます。
+- チャットボットのパッチノート対応（#201）：Funcomの最近のパッチノートに関する質問にチャットボットが答えます。
+- PvPキルフィード（#176）：`PVP_FEED_CHANNEL_ID`を設定すると、新しいPvPキルがDiscordに投稿されます。
+- 新年カウントダウン（#240）：`NEW_YEAR_CHANNEL_ID`を設定すると、12月26日から毎日投稿されます。
+- サウンドプリセット（#216）：`/music sound`で低音ブースト、高音クリア、ナイトコア、スロー、8Dを選べます。
+- 週間AutoModまとめ（#199）：`AUTOMOD_SUMMARY_CHANNEL_ID`を設定すると、毎週月曜日にその週の件数がスタッフに届きます。
+- 条件付きロールメニュー（#198）：`/roles add`で`min-level`を指定でき、そのレベル未満のメンバーはそのロールを選べません。
+- パフォーマンス警告（#232）：サーバー状態の警告で、ボット自体の応答が遅い場合やメモリを使いすぎている場合も通知されるようになりました（`HEALTH_ALERT_REPLY_P95_MS`、`HEALTH_ALERT_BOT_MEMORY_MB`）。
+- モデレーションレポート（#332）：モデレーター別のケースと、直近7日または30日の集計。
+- Twitch通知（#193）：登録されたTwitchチャンネルが配信を開始すると投稿します。
+- `/leaderboard rival`（#177）：自分のキャラクターを他のプレイヤーと比較して、どちらがリードしているか確認できます。
+- `/leaderboard friends`（#226）：フォローしているプレイヤーだけの、非公開のSolariランキング。
+- ガイドにスタッフハンドブックを追加しました（#97）。
+- 週間ギルド戦レポート（#119）：`GUILD_WARS_REPORT_CHANNEL_ID`を設定すると、月曜日に先週の上位ギルドと最も激しいライバル関係が投稿されます。ダッシュボード3.0.2が必要です。
 
 ## [3.0.1] - 2026-12-21
 
 ### Added
 
-- Staff ticket tools (#200, #230, #131): `/tickets queue`, `/tickets priority` and `/tickets similar`.
-- Cross-channel spam (#168): with `CROSS_CHANNEL_SPAM_CHANNELS` set, the same message in that many channels is removed and the sender timed out.
+- スタッフ向けチケットツール（#200、#230、#131）：`/tickets queue`、`/tickets priority`、`/tickets similar`。
+- クロスチャンネルスパム対策（#168）：`CROSS_CHANNEL_SPAM_CHANNELS`を設定すると、その数のチャンネルに投稿された同一メッセージは削除され、送信者はタイムアウトされます。
 - `/trivia` (#207), `/maintenance` (#197) and `/spotlight` (#192).
-- `/roadmap` now lists entries from the dashboard's roadmap file, which have no GitHub link.
-- Times are now New York time (ET): reminders, game chat, charts, message log dates, the daily cleanup and command counts. Slow mode schedules, the time counter and the daily tip default to America/New_York when no zone is set.
-- Blocked words and floods stay out of game chat (#185, #218): words in `AUTOMOD_BLOCKED_WORDS` are not relayed, and one member can send five messages per ten seconds from a channel.
-- `/friends online` (#217) lists which of the players you follow are in game.
-- Moderation evidence and yearly totals (#167, #243): `/moderation evidence` attaches a note or link to a case, and `/moderation report` counts a year's cases by kind.
-- `/duty on` and `/duty off` (#166) give staff the role set in `DUTY_ROLE_ID`.
-- `/answer` (#215): staff save replies and post them by name.
-- `/temprole` (#212): staff give a role that is taken back on time. Roles with staff powers are refused.
-- `/report-scam` (#213): members pass a scam direct message to staff privately, with its links disarmed.
-- `/lyrics` (#186) shows the lyrics of the song playing now.
-- Weekly hall of fame post (#181): set `HALL_OF_FAME_CHANNEL_ID`.
-- `BOT_TEXT_ONLY` (#132) leaves the generated banner pictures out of replies.
-- Slow database queries are logged without their values (#189); `DATABASE_SLOW_QUERY_MS` sets the limit.
-- `/bank history` (#121): your past deposits and withdrawals, ten to a page. Needs dashboard 3.0.1.
-- `/bounty mine` (#123): the bounties you posted, running ones first, then how the finished ones ended. Needs dashboard 3.0.1.
-- The bot is now published under the MIT license.
-- Daily market report (#124): set `MARKET_REPORT_CHANNEL_ID` for a daily post of the biggest price moves. Needs dashboard 3.0.1.
-- Custom rank cards (#126): `/level card` picks one of five colors for your `/level rank` card.
-- Secret achievements (#127): four hidden achievements on the `/achievements` board, shown as `???` until found.
-- Voice XP (#125): muted members no longer earn voice XP or count as company for someone else.
-- Duels (#122): `/duel` challenges a member to a coin flip or dice throw for equal stakes from your player banks, with no house cut. Needs dashboard 3.0.1.
-- Moderation case numbers (#128): every staff warn, unwarn, timeout, kick, ban and unban gets one. `/moderation case` looks one up and `/moderation cases` lists a member's. Needs the database.
+- `/roadmap`はダッシュボードのロードマップファイルの項目を表示するようになりました。これらの項目にはGitHubリンクがありません。
+- 時刻はニューヨーク時間（ET）になりました：リマインダー、ゲームチャット、グラフ、メッセージログの日付、毎日のクリーンアップ、コマンド数が対象です。低速モードのスケジュール、時間カウンター、毎日のヒントは、タイムゾーン未設定の場合America/New_Yorkが既定になります。
+- ブロックワードと連投はゲームチャットに届かなくなりました（#185、#218）：`AUTOMOD_BLOCKED_WORDS`の単語は中継されず、1人のメンバーがチャンネルから送れるのは10秒間に5件までです。
+- `/friends online`（#217）で、フォローしているプレイヤーのうちゲーム内にいる人を一覧表示します。
+- モデレーションの証拠と年間集計（#167、#243）：`/moderation evidence`でケースにメモやリンクを添付でき、`/moderation report`は1年分のケースを種類別に集計します。
+- `/duty on`と`/duty off`（#166）で、スタッフに`DUTY_ROLE_ID`で設定したロールが付きます。
+- `/answer`（#215）：スタッフは返信を保存し、名前を指定して投稿できます。
+- `/temprole`（#212）：スタッフが、期限になると自動で外れるロールを付与できます。スタッフ権限を持つロールは拒否されます。
+- `/report-scam`（#213）：メンバーは詐欺のダイレクトメッセージを、リンクを無効化した状態でスタッフに非公開で報告できます。
+- `/lyrics`（#186）で、再生中の曲の歌詞を表示します。
+- 週間殿堂投稿（#181）：`HALL_OF_FAME_CHANNEL_ID`を設定してください。
+- `BOT_TEXT_ONLY`（#132）で、返信から生成されたバナー画像を省きます。
+- 遅いデータベースクエリは値を含めずに記録されます（#189）。しきい値は`DATABASE_SLOW_QUERY_MS`で設定します。
+- `/bank history`（#121）：過去の預け入れと引き出しを1ページ10件で表示します。ダッシュボード3.0.1が必要です。
+- `/bounty mine`（#123）：自分が出した賞金首を、実施中のものを先に、続いて終了したものの結果とともに表示します。ダッシュボード3.0.1が必要です。
+- ボットはMITライセンスで公開されるようになりました。
+- 毎日のマーケットレポート（#124）：`MARKET_REPORT_CHANNEL_ID`を設定すると、最も大きな価格変動が毎日投稿されます。ダッシュボード3.0.1が必要です。
+- カスタムランクカード（#126）：`/level card`で、`/level rank`カードの色を5色から選べます。
+- シークレット実績（#127）：`/achievements`ボードに4つの隠し実績があり、見つけるまで`???`と表示されます。
+- ボイスXP（#125）：ミュート中のメンバーはボイスXPを獲得できなくなり、他の人の同席者としても数えられなくなりました。
+- 決闘（#122）：`/duel`で、プレイヤー銀行から同額を賭けたコイントスまたはサイコロ勝負をメンバーに挑めます。胴元の取り分はありません。ダッシュボード3.0.1が必要です。
+- モデレーションのケース番号（#128）：スタッフによる警告、警告の取り消し、タイムアウト、キック、BAN、BAN解除のすべてに番号が付きます。`/moderation case`で1件を検索し、`/moderation cases`でメンバーのケースを一覧表示します。データベースが必要です。
 
 ### Fixed
 
-- The monthly leaderboard recap now turns over at 12:00 AM New York time, and the daily market report posts from 8:00 AM New York time.
-- A dashboard too old for `/bank pay` is now reported as such, instead of "The bank did not answer".
+- 月間リーダーボードのまとめはニューヨーク時間の午前0時に切り替わり、毎日のマーケットレポートはニューヨーク時間の午前8時から投稿されるようになりました。
+- ダッシュボードが古くて`/bank pay`に対応していない場合、「銀行が応答しませんでした」ではなく、その旨が表示されるようになりました。
 
 ## [3.0.0] - 2026-12-21
 
 ### Added
 
-- `/bank pay` (#120): send Solaris from your player bank to another linked member, with an optional note. Large payments ask you to confirm, and both members get a receipt by DM. Needs dashboard 3.0.0.
-- Separate log channels for moderation, bot, member join, member leave, map, message, voice, AutoMod and system logs. Each is optional and an empty one keeps the previous channel; map and voice logs are new and off until set. See [guides/logging.md](https://github.com/RealXKenny/Arrakis-Control-Bot/blob/main/guides/logging.md).
-- `/bot restore-member-posts` (owner) re-posts missing welcome and goodbye cards without pinging anyone.
-- XP boosts and level roles from the dashboard (#88). Administrators schedule double XP and pick roles for community levels on the dashboard's **Discord bot** page; the bot announces each boost's start and end in `LEVEL_ANNOUNCEMENT_CHANNEL_ID` and gives and removes the level roles. Roles with moderation or admin permissions are never handed out. New tables `community_level_boosts` and `community_level_custom_roles`, created on start. Needs dashboard 3.0.0.
+- `/bank pay`（#120）：プレイヤー銀行から連携済みの他のメンバーへ、任意のメモ付きでSolarisを送れます。高額の支払いは確認が求められ、双方にDMで受領通知が届きます。ダッシュボード3.0.0が必要です。
+- モデレーション、ボット、メンバー参加、メンバー退出、マップ、メッセージ、ボイス、AutoMod、システムの各ログに別々のチャンネルを設定できます。いずれも任意で、空欄の場合は従来のチャンネルが使われます。マップとボイスのログは新機能で、設定するまで無効です。詳しくは[guides/logging.md](https://github.com/RealXKenny/Arrakis-Control-Bot/blob/main/guides/logging.md)をご覧ください。
+- `/bot restore-member-posts`（オーナー用）で、不足しているウェルカムカードと退出カードを、誰にもメンションせずに再投稿します。
+- ダッシュボードからのXPブーストとレベルロール（#88）。管理者はダッシュボードの**Discord bot**ページで、XP2倍期間の予約とコミュニティレベル用ロールの選択ができます。ボットは各ブーストの開始と終了を`LEVEL_ANNOUNCEMENT_CHANNEL_ID`で告知し、レベルロールの付与と解除を行います。モデレーション権限や管理者権限を持つロールが付与されることはありません。新しいテーブル`community_level_boosts`と`community_level_custom_roles`は起動時に作成されます。ダッシュボード3.0.0が必要です。
 
 ### Changed
 
-- Redesigned log, welcome and goodbye cards: a colour and icon per kind, the member's avatar, clickable mentions, and IDs in small print. The large welcome and goodbye banner images are gone, and command autocomplete is no longer logged.
+- ログ、ウェルカム、退出の各カードを刷新しました：種類ごとの色とアイコン、メンバーのアバター、クリックできるメンション、小さな文字のIDを表示します。大きなウェルカム・退出バナー画像は廃止し、コマンドの自動補完は記録されなくなりました。
 
 ## [2.1.2] - 2026-12-19
 
 ### Fixed
 
-- Prevent repeated Console requests and warning logs when guild or faction role sync cannot read Discord player links.
-- Strip inline HTML tags from MediaWiki summaries without leaking tag names into answers.
+- ギルドや派閥のロール同期がDiscordのプレイヤー連携を読み取れない場合に、Consoleへのリクエストと警告ログが繰り返されないようにしました。
+- MediaWikiの要約からインラインHTMLタグを除去し、タグ名が回答に混入しないようにしました。
 
 ## [2.1.1] - 2026-12-16
 
 ### Added
 
-- Monthly leaderboard recap (#59). Set `MONTHLY_RECAP_CHANNEL_ID` (also on the dashboard's Discord bot page) and on the first of each month the bot posts last month's top three and biggest climbers on the Solaris, PvP and playtime boards, plus the month's dungeon runs and new dungeon records, with links to the full boards on the dashboard. The bot keeps one snapshot of the boards per month in the new `bot_monthly_leaderboards` table (created on start), so the first recap comes a month after it is turned on. Needs `DATABASE_URL`. See [guides/features.md](https://github.com/RealXKenny/Arrakis-Control-Bot/blob/main/guides/features.md#monthly-leaderboard-recap).
-- Escalate unresolved health alerts (#66). A server health alert still open after `HEALTH_ALERT_ESCALATE_MINUTES` (default 15; 0 turns it off) is sent by DM to the server owner, or to `HEALTH_ALERT_ESCALATE_USER_IDS`, once, with a link to the alert; the channel gets a note saying who was told. When it clears they get a DM too, and the **Server health recovered** post now links each problem to its alert. A restart neither repeats the DM nor forgets it. See [guides/features.md](https://github.com/RealXKenny/Arrakis-Control-Bot/blob/main/guides/features.md#server-health-alerts).
-- Choose the chatbot channels (#57). Staff pick the channels the chatbot answers pings in on the dashboard's **Discord bot** page (**Chatbot channels**, up to 25), or with `CHATBOT_CHANNEL_IDS`. A ping in any other channel gets one short reply naming the chatbot channels the member can see, at most once every 10 minutes. The dashboard's Bot page now takes list settings; with a dashboard older than 2.1.1 the bot leaves them out and they stay environment-only. See [guides/chatbot.md](https://github.com/RealXKenny/Arrakis-Control-Bot/blob/main/guides/chatbot.md#choosing-the-chatbot-channels).
-- Event voice channels (#52). Set `EVENT_VOICE_CHANNELS=on` and each community event in the Discord Events tab (the dashboard puts its published events there) gets a voice channel named after it, opened 10 minutes before it starts in `EVENT_VOICE_CATEGORY_ID`. Once the event is over, the channel is removed 15 minutes after the last person leaves; a renamed event renames its channel. New table `bot_event_voice_channels`, created on start. Off by default; needs `DATABASE_URL` and Manage Channels. See [guides/features.md](https://github.com/RealXKenny/Arrakis-Control-Bot/blob/main/guides/features.md#event-voice-channels).
-- Ban appeals (#54). Set `BAN_APPEAL_CHANNEL_ID` and members banned with `/moderation ban` get a DM, just before the ban, with the reason and an **Appeal** button. Their appeal goes to that staff channel as a card with the ban, their warning points and earlier appeals, plus a thread to discuss it. **Accept and unban** or **Decline** (Ban Members, checked at the press) closes the card and DMs the member the decision. One appeal waits at a time, and a declined member can appeal again after `BAN_APPEAL_COOLDOWN_DAYS` (default 30; 0 makes the decision final). New tables `bot_appealable_bans` and `bot_ban_appeals`, created on start. Off by default; needs `DATABASE_URL`. See [guides/features.md](https://github.com/RealXKenny/Arrakis-Control-Bot/blob/main/guides/features.md#ban-appeals).
-- Chatbot remembers the conversation (#56). Follow-up questions within 10 minutes use your earlier question: after "how cold does the Deep Desert get at night?", "and what about the Polar Sink?" is answered as a question about the Polar Sink, in channels, threads, DMs and game chat. Answers that used earlier messages have a **Start fresh** button (only for the member asking), and "start over" does the same. Server members can now also chat with the bot by direct message under the same access rules (`CHATBOT_DMS`, on by default; this adds Discord's non-privileged Direct Messages gateway intent). See [guides/chatbot.md](https://github.com/RealXKenny/Arrakis-Control-Bot/blob/main/guides/chatbot.md#it-remembers-the-conversation).
-- Storm reminders by DM (#58). The storm panel and `/storm` have a **DM reminders** button: pick one or two times (10 minutes to 24 hours) and the bot DMs you that long before each Coriolis storm, with when it arrives and when the Deep Desert is wiped, in your Discord language. Each reminder is sent once per storm, even across restarts, and the `/notify` Storm switch mutes them. New `bot_storm_reminders` and `bot_storm_reminder_claims` tables, created on start; needs `DATABASE_URL`. See [guides/features.md](https://github.com/RealXKenny/Arrakis-Control-Bot/blob/main/guides/features.md#storm-reminders-by-dm).
-- Quiet-hour DMs (dashboard #131). When a member's quiet hours end, the dashboard sends the DMs it held during them as one message, and the bot writes it under its own heading, "Alerts from your quiet hours", in the member's language, with a link to change quiet hours.
-- Images in your language (#63). The `/level` rank card and leaderboard are drawn in the language of the member who ran the command, and spice alert maps in the server's language, from the same translations as the bot's text. The bot now carries its own Noto fonts (about 10 MB in `data/fonts/`), so Japanese, Korean, Chinese, Cyrillic and accented text draws correctly on hosts without those fonts, in every image the bot draws.
-- Switch your linked character (#65). Members who start a new character press **Switch Character** on the link panel, type its name and enter the code the game sends it: the link moves in one step, the old one stays until the code is accepted, and roles and the player bank stay with the member. Staff see each member's newest link changes (linked, switched from one character to another, unlinked) in `/userinfo` under **Link history**, kept in the new `bot_player_link_history` table (created on start, at most 25 entries per member).
-- A clearer `/help` (#147). Commands are now in 21 clearer categories (the large Community & World list is split into Your Character, Leaderboards, Market, Bank & Trading, Friends, Groups & Alerts, Voice & Music, Chatbot & Suggestions and Community Tools), every subcommand is listed (the leaderboard, music and voice subcommands and the right-click Apps commands were missing), each command shows a short example, and `/help search:` or the **Search** button finds commands by name and description. The old `community` category choice is gone; `/help` opens General instead. See [guides/features.md](https://github.com/RealXKenny/Arrakis-Control-Bot/blob/main/guides/features.md).
-- Pictures from Discord in game chat (#138). A message with pictures now reaches game chat as one line with who posted it and a short note: several pictures are counted (`[Discord] Kenny: our base [3 images]`), GIFs show as `[GIF]`, spoilered ones as `[spoiler image]`, and Tenor, Giphy or direct picture links become `[GIF]` or `[image]` instead of a shortened link. No image data, attachment link or file name is sent to the game. See [guides/rabbitmq-discord.md](https://github.com/RealXKenny/Arrakis-Control-Bot/blob/main/guides/rabbitmq-discord.md#bot-and-discord-configuration).
-- Command usage on the dashboard (#142). The bot counts how often each slash and context menu command is used per day (new table `bot_command_usage`, created at start) and sends the last 30 days with its five-minute staff numbers: every used command with its count, and the commands nobody used. The dashboard's **Discord bot** page shows them in a new **Command usage** card. Counts only, no member, channel or option data. Needs `DATABASE_URL`. See [guides/features.md](https://github.com/RealXKenny/Arrakis-Control-Bot/blob/main/guides/features.md).
-- Command reply times on the dashboard (#146). The bot measures how long every slash and context menu command takes, from when it starts running until it finishes, and sends the last hour (overall and the 15 most used commands, with median, 95th percentile and how many finished within one second) with its once-a-minute dashboard check-in. The dashboard's **Discord bot** page shows them in a new **Reply times** card against the goal of 95% within one second. Command names and numbers only. Update the dashboard first: an older dashboard refuses the new field, and the bot then checks in without it until it restarts. See [guides/features.md](https://github.com/RealXKenny/Arrakis-Control-Bot/blob/main/guides/features.md).
-- Crash reports for staff (#143). Set `CRASH_REPORT_CHANNEL_ID` (also on the dashboard's Discord bot page) and an unexpected command, button, menu, form or listener error posts a short report there: where it happened, when, the error and the bot's own stack lines. Member data is left out (ids, names, option values and message text), repeats of the same error edit the first report with a count instead of posting again, and at most five new reports go out every 10 minutes. Off while empty. See [guides/operations.md](https://github.com/RealXKenny/Arrakis-Control-Bot/blob/main/guides/operations.md#crash-reports-for-staff).
-- Server busy and quiet alerts with `/crowd-alerts` (#137). Ask for a DM when the number of players online drops to your "quiet" number (a good time to join) or reaches your "busy" number (often an event). You are told only when the count crosses your number, at most once a day, and `/crowd-alerts show` and `/crowd-alerts off` list and remove your alerts. New `bot_crowd_alerts` table, created on start; needs `DATABASE_URL`. See [guides/features.md](https://github.com/RealXKenny/Arrakis-Control-Bot/blob/main/guides/features.md#server-busy-and-quiet-alerts-crowd-alerts).
-- Friend online alerts with `/friends` (#67). Follow up to 20 players with `/friends add` and get a DM when one of them logs into the game, with a button to mute that friend or pause all friend alerts. `/friends list` shows who you follow and `/friends alerts` pauses or resumes alerts. Players who don't want to be followed use `/friends hide` (their linked character can no longer be followed, and existing follows are removed); `/friends show` undoes it. The dashboard's Friends DM switch is honoured. Needs `DATABASE_URL`.
-- AutoMod setup with one command (#55). `/moderation automod` creates or updates the bot's Discord AutoMod rules right away, without a restart and whatever `AUTOMOD_RULES` says, and can show or delete them. Its `alert-channel` option sends Discord's alert for every blocked message, with the member and the message, to a staff channel, and later starts keep that channel while `AUTOMOD_ALERT_CHANNEL_ID` is empty. Needs Manage Server. See [guides/features.md](https://github.com/RealXKenny/Arrakis-Control-Bot/blob/main/guides/features.md#discord-automod-rules).
-- Known scam link rule (#55). A new AutoMod rule blocks links that pretend to be Discord or Steam (fake Nitro gifts, look-alike login pages, "free Nitro" bait) without ever matching the real addresses. On by default (`AUTOMOD_SCAM_LINKS`); add your own with `AUTOMOD_SCAM_LINK_WORDS`.
-- Warning points (#53). `/moderation warn` gives 1 to 10 points; reaching a step in `WARN_TIMEOUT_STEPS` within `WARN_WINDOW_DAYS` (default 3 points: an hour, 5: a day, 8: a week, over 30 days) times the member out automatically, never shortening a longer timeout. The member gets a DM. `/moderation warnings` shows a member's history and `/moderation unwarn` takes a warning back. Warnings and removals appear on the dashboard member history (dashboard 2.1.1). See [guides/features.md](https://github.com/RealXKenny/Arrakis-Control-Bot/blob/main/guides/features.md#warning-points).
-- Raid mode (#79). `/moderation raid` turns raid mode on with one command: slowmode in text channels (30 seconds by default), paused invites and new members held for review. Held members don't get the verified role, or are timed out when the server has none. Staff let them in one by one with `/moderation raid action:admit`. `/moderation raid action:off` puts everything back. Held members are let in (or kicked, if staff choose), and anything staff changed by hand during the raid is kept. Raid mode survives a restart. An optional review channel shows a live card with the held members. See [guides/features.md](https://github.com/RealXKenny/Arrakis-Control-Bot/blob/main/guides/features.md#raid-mode).
-- Guild roles and channels match the server's look. Guild roles are named `🛡️・Sand Walkers` and each gets its own two-colour gradient picked from the guild's name (solid on servers below Boost Level 2), under a `───・🛡️ GUILDS・───` divider role and kept A–Z right below it: drag the divider where the section belongs and the roles follow. Guild chat channels are named `🛡️・sand-walkers` and kept A–Z in a `༺・🛡️ GUILDS・༻` category the bot makes (or your own `GUILD_CHAT_CATEGORY_ID`); older channels outside any category move into it. The bot never renames or moves the divider, the category or anything it did not make, and keeps a colour staff picked by hand. New settings `GUILD_ROLES_EMOJI`, `GUILD_ROLES_DIVIDER` and `GUILD_CHAT_CATEGORY_NAME` (`none` turns each off), and a new `bot_guild_layout` table, created on start. See [guides/features.md](https://github.com/RealXKenny/Arrakis-Control-Bot/blob/main/guides/features.md#how-the-guild-roles-look).
-- Guild chat channels (#81). Set `GUILD_CHAT_CHANNELS=on` (with `GUILD_ROLES=on`) and each in-game guild gets a private Discord channel that only its linked members can see, through the guild's role. The guild's game chat is posted there and messages from its members go back to the guild's game chat. Channels are made, renamed and removed with the guild roles every 5 minutes, optionally in `GUILD_CHAT_CATEGORY_ID`; `GUILD_CHAT_CHANNELS=remove` deletes them all. See [guides/rabbitmq-discord.md](https://github.com/RealXKenny/Arrakis-Control-Bot/blob/main/guides/rabbitmq-discord.md#guild-chat-channels).
-- Ticket transcripts on the dashboard (#78). When a ticket closes, its transcript goes to the dashboard and the archive post gets a **View transcript** button instead of an attached text file. Only the member who opened the ticket and staff can open it there, and the dashboard removes it after its data retention setting (`TICKET_TRANSCRIPT_RETENTION_DAYS`, default 365 days). Without the dashboard (or one older than 2.1.1) the file is attached as before. Needs `DASHBOARD_URL`, `DASHBOARD_API_TOKEN` and dashboard 2.1.1. New `tickets.transcript_url` column, added on start. See [guides/features.md](https://github.com/RealXKenny/Arrakis-Control-Bot/blob/main/guides/features.md#transcripts-on-the-dashboard).
-- Ticket category staff roles and answer timers (#77). Each ticket type (Account & Linking, Technical Support, Report a Player and the others) can have its own staff role with `TICKET_<TYPE>_ROLE_ID`, else `TICKET_STAFF_ROLE_ID`: that role can see the type's tickets and only it is pinged when one opens, or when the AI ticket helper hands one over. With `TICKET_WAIT_ALERT_MINUTES` and `TICKET_WAIT_ALERT_CHANNEL_ID`, a ticket that waits that long without a staff reply or claim is flagged once in that channel with how long it waited. New `bot_ticket_waits` table, created on start. See [guides/features.md](https://github.com/RealXKenny/Arrakis-Control-Bot/blob/main/guides/features.md#ticket-category-staff-roles-and-answer-timers).
-- Saved music playlists (#75). `/music playlist save` saves the playing song and the queue under a name, `/music playlist play` queues it again later, and `/music playlist list` and `delete` manage them; up to 10 per member. Each playlist has a short share code that anyone in the server can play. Playing a playlist follows the usual queue rules (music channel, queue limit). New `bot_music_playlists` table, created on start. See [guides/music.md](https://github.com/RealXKenny/Arrakis-Control-Bot/blob/main/guides/music.md#saved-playlists).
-- DJ role and vote skip (#76). Set `MUSIC_DJ_ROLE_ID` and members with that role can skip, pause, resume and change the volume of any song, and clear the queue or stop playback like the Owner role. Everyone else in the music channel can vote to skip a song they didn't request with `/music skip` or the **Skip** button; it skips once half of the listeners agree. Only members in the music channel who aren't deafened count, and votes start again with each song. See [guides/music.md](https://github.com/RealXKenny/Arrakis-Control-Bot/blob/main/guides/music.md#dj-role-and-vote-skip).
-- New account review (#80). Set `NEW_ACCOUNT_MIN_AGE_DAYS` and members whose Discord account is younger than that are held when they join: they get the limited role `NEW_ACCOUNT_HOLD_ROLE_ID` instead of the verified role, a DM in their language explains the wait, and a card with **Approve** and **Kick** buttons goes to `NEW_ACCOUNT_REVIEW_CHANNEL_ID`. Approve swaps the limited role for the verified role (Moderate Members); Kick removes them (Kick Members). The card shows who decided, or that the member left. Holds survive a restart (new `bot_new_account_holds` table, created on start). Off by default; needs `DATABASE_URL`. See [guides/features.md](https://github.com/RealXKenny/Arrakis-Control-Bot/blob/main/guides/features.md#new-account-review).
-- Choose your DMs with `/notify` (#85). One private panel with a switch for each kind of bot DM: base upkeep, market and bounties, reminders, storms, events and guild operations, friends and weekly summaries. These are the same switches as the new Discord DMs card in the dashboard's notification settings (dashboard 2.1.1), so a change in either place shows in both. Every DM from the dashboard now has a **Notification settings** button that opens the panel. Turning a kind on never starts alerts you have not set up (upkeep DMs still need `/base alerts on`, market DMs a price alert). Needs `DASHBOARD_URL` and `DASHBOARD_API_TOKEN`. See [guides/features.md](https://github.com/RealXKenny/Arrakis-Control-Bot/blob/main/guides/features.md#choose-your-dms-notify).
-- Faction roles (#71). Linked members get an Atreides or Harkonnen role for the House they have more reputation with, the same rule as the faction bar, and it changes when their reputation tips the other way. Members can hide theirs with `/factions role:Hide my faction role`, and staff turn it on or off with `/roles factions`. Off by default (`FACTION_ROLES`); needs `DATABASE_URL`, the Discord Adapter, the game server API and Manage Roles.
-- Guild roles (#70). Members whose linked character is in an in-game guild get a Discord role for that guild, created, renamed and removed automatically as guilds and memberships change, within 10 minutes. Only guilds with at least `GUILD_ROLES_MIN_MEMBERS` (default 3) members get a role. Off by default: set `GUILD_ROLES=on`. Staff turn it off for the server (deleting the roles), change the minimum or update now with `/roles guilds`. Only roles the bot made are ever touched, and a game server outage changes nothing. New tables `bot_guild_roles` and `bot_guild_role_settings` are created on startup. See [guides/features.md](https://github.com/RealXKenny/Arrakis-Control-Bot/blob/main/guides/features.md#guild-roles).
-- Market price alerts with `/market-watch` (#74). Add, list and remove price alerts from Discord: `/market-watch add` watches an item (names autocomplete as you type) and DMs you when its lowest asking price is at or below, or at or above, your price. The alerts are your dashboard Market planner watchlist, so they show on the dashboard and the other way round. Private, and in your language. Needs `DASHBOARD_URL`, `DASHBOARD_API_TOKEN` and dashboard 2.1.1. See [guides/features.md](https://github.com/RealXKenny/Arrakis-Control-Bot/blob/main/guides/features.md#market-price-alerts-market-watch).
-- Your guild at a glance with `/guild` (#69). See which guildmates are online, the guild bank balance, this week's guild wars standing and the next guild operations, all from the dashboard so it matches the Guild page. Private, and in your language. Needs `DASHBOARD_URL`, `DASHBOARD_API_TOKEN` and dashboard 2.1.1.
-- Daily streak with `/daily` (#72). See your daily login streak, the same one as on the dashboard's Daily streak tab, and collect its Solaris rewards into your player bank in one go. A streak day counts when you play in game; each day pays once, whether you collect it in Discord or on the website. Needs `DASHBOARD_URL`, `DASHBOARD_API_TOKEN` and dashboard 2.1.1.
-- Player trades with `/trade` (#68). Swap Solaris and items with another member through your player banks: `/trade offer` holds your side and gives you a code (and DMs it to `partner` if you name one), `/trade answer code:` shows both sides and holds yours once you press **Confirm**, and the first member accepts or cancels from the DM or `/trade list`. Nothing changes hands until both agree, and a cancelled or expired trade puts everything back. These are the dashboard's own trades (dashboard 2.1.1), so you can finish a trade on either side. Needs `DASHBOARD_URL` and `DASHBOARD_API_TOKEN`. See [guides/features.md](https://github.com/RealXKenny/Arrakis-Control-Bot/blob/main/guides/features.md#player-trades-trade).
-- Bounty claimed posts (#73). Set `BOUNTY_CLAIMS_CHANNEL_ID` and the bot posts every collected bounty there: who collected it, on whom and the reward, with a link to the bounty board. Character names only; the poster is never named and nobody is pinged. Empty or `off` turns it off, and the channel can be set from the dashboard's Discord bot page. Needs `DASHBOARD_URL`, `DASHBOARD_API_TOKEN`, `DATABASE_URL` and dashboard 2.1.1. See [guides/features.md](https://github.com/RealXKenny/Arrakis-Control-Bot/blob/main/guides/features.md#bounty-claimed-posts).
-- Scheduled slow mode (#107). `/moderation slowmode-schedule` turns slow mode on in a channel at set times on chosen days (such as Friday and Saturday 19:00 to 23:00) and back to the channel's earlier setting at the end time. Windows can run past midnight, each schedule has its own time zone (default `SLOWMODE_SCHEDULE_TIME_ZONE` or UTC), and a server can have up to 20. A channel that is already as slow is left alone, a change staff make during the window is kept, and schedules wait while raid mode is on. Needs Manage Channels and `DATABASE_URL` (new `bot_slowmode_schedules` table, created on start). See [guides/features.md](https://github.com/RealXKenny/Arrakis-Control-Bot/blob/main/guides/features.md#scheduled-slow-mode).
-- Link status for staff in `/userinfo` (#112). Staff who run `/userinfo` get a private card that also shows whether the member is linked, to which character (and whether it is online), since when, and when the Console last confirmed the link. Everyone else gets the usual public card, without the character name. The link time is recorded when a verification code is accepted through the bot, so earlier links and dashboard links show "Not recorded". New `bot_player_link_records` table (Discord user id and two times only), created on start; needs `DATABASE_URL`. See [guides/features.md](https://github.com/RealXKenny/Arrakis-Control-Bot/blob/main/guides/features.md#link-status-for-staff-userinfo).
-- Notice when DMs are closed (#116). Set `DM_FALLBACK_CHANNEL_ID` and when a reminder, base upkeep alert, dashboard notice or closed-ticket transcript cannot be DMed because the member's DMs are closed, the bot posts one quiet (`@silent`) mention there saying a DM could not reach them and how to open DMs. It never repeats what the DM said, is limited to one per member per hour, and members turn it off with **Stop these notices** under a notice or the new **Channel notices** switch in `/notify`. Needs `DATABASE_URL` (new `bot_dm_fallbacks` table, created on start). See [guides/features.md](https://github.com/RealXKenny/Arrakis-Control-Bot/blob/main/guides/features.md#notice-when-dms-are-closed).
-- Daily game tip (#110). Set `DAILY_TIP_CHANNEL_ID` and the bot posts one tip a day from its written game guides (game-tips and resources), with a link to the guide's forum post when the guide forums are set up. Tips are not repeated within 60 days. `DAILY_TIP_TIME` (default 12:00) and `DAILY_TIP_TIME_ZONE` (default UTC) set when. Needs `DATABASE_URL` (new `bot_daily_tips` table, created on start). See [guides/features.md](https://github.com/RealXKenny/Arrakis-Control-Bot/blob/main/guides/features.md#daily-game-tip).
-- Allowed links per channel (#108). `/moderation allowed-links` (Manage Channels) sets the websites that may be linked in a channel and its threads. Messages and edits linking anywhere else are removed with a short self-deleting notice and logged for staff with the original text. Staff, members with Manage Messages and `ALLOWED_LINKS_EXEMPT_ROLE_IDS` are exempt; Discord's own links are always allowed. Needs `DATABASE_URL` (new `bot_link_rules` table, created on start). See [guides/features.md](https://github.com/RealXKenny/Arrakis-Control-Bot/blob/main/guides/features.md#allowed-links-per-channel).
-- Deleted and edited message log (#106). Staff search the message archive with `/moderation message-log` by kind (deleted, edited or both), member, channel or thread, and a range of UTC days, five results a page, newest first. Each result shows the author, channel, time, attachment count and the removed text, or the text before and after an edit with a link to the message; mentions never ping. Replies are private and only staff roles can use it. Bot and webhook messages are not listed. Messages are kept as long as `MESSAGE_ARCHIVE_RETENTION_DAYS` says (unchanged default: kept). Reads the existing archive tables; needs `DATABASE_URL`. See [guides/features.md](https://github.com/RealXKenny/Arrakis-Control-Bot/blob/main/guides/features.md#deleted-and-edited-message-log).
-- `/lfg` templates (#103). `/lfg template:` autocompletes ready-made groups (Dungeon run, Deep Desert trip, PvP squad, Spice run) that fill in the activity, spots, title, note and open time; anything the member also fills in replaces the template's value. `activity` and `spots` are now optional when a template is picked. Staff add, change, list and remove a server's templates with `/server lfg-templates`, up to 25 per server; removing a ready-made template hides it. Needs `DATABASE_URL` (new `bot_lfg_templates` table, created on start). See [guides/features.md](https://github.com/RealXKenny/Arrakis-Control-Bot/blob/main/guides/features.md#group-templates).
-- Event check-in (#105). Set `EVENT_CHECK_IN_CHANNEL_ID` and when a dashboard community event starts, the bot posts a **Check in** button there. Members who signed up press it within 30 minutes to be marked present; the dashboard's attendance list shows them as **Checked in**, and they are paid with the other attendees when an administrator pays. Members who did not sign up are told so and not counted. The button is disabled when check-in ends. Needs `DATABASE_URL` (new `bot_event_check_ins` table, created on start), `DASHBOARD_URL`, `DASHBOARD_API_TOKEN` and dashboard 2.1.1 (new `GET /api/v1/bot/events/check-ins` and `POST /api/v1/bot/events/check-in`). See [guides/features.md](https://github.com/RealXKenny/Arrakis-Control-Bot/blob/main/guides/features.md#event-check-in).
-- Choose which game chats to relay (#114). `/server chat-relay` lets staff with Manage Channels choose, per chat bridge channel, whether it shows the game's map chat, whether it shows proximity chat, and whether messages written there go into the game, so a channel can show game chat without sending, or carry only proximity chat. Changes apply at once, without a restart; channels nobody changed relay everything as before. Needs `DATABASE_URL` (new `bot_chat_relay_settings` table, created on start). See [guides/rabbitmq-discord.md](https://github.com/RealXKenny/Arrakis-Control-Bot/blob/main/guides/rabbitmq-discord.md#choosing-which-chats-each-channel-relays).
-- Staff broadcast to every game chat (#139). `/server broadcast` sends one staff message, shown as `[Staff] <text>`, to the game chat of every bridged map at once, for restarts and events. It is previewed first and only sent after the same staff member presses **Send to game chat**; every broadcast is logged in the new `bot_game_broadcasts` table (created on start) and in the audit channel, and `/server broadcast action:history` lists the newest ones. Needs a staff role, the chat bridge and `DATABASE_URL`. See [guides/rabbitmq-discord.md](https://github.com/RealXKenny/Arrakis-Control-Bot/blob/main/guides/rabbitmq-discord.md#staff-broadcasts-to-every-game-chat).
-- Automatic cleanup of old data (#144). Once a day at a quiet hour (`DATA_CLEANUP_HOUR`, 4:00 UTC by default, or `off`), the bot removes ended giveaways and closed polls after 90 days, closed `/lfg` posts after 30 days and the staff broadcast log after 365 days, so the database stays small. Each keep period is a setting (`DATA_CLEANUP_GIVEAWAYS_DAYS`, `DATA_CLEANUP_POLLS_DAYS`, `DATA_CLEANUP_LFG_DAYS`, `DATA_CLEANUP_BROADCASTS_DAYS`; 0 keeps forever). Nothing still running is touched. New `bot_data_cleanup_runs` table, created on start; needs `DATABASE_URL`. See [guides/operations.md](https://github.com/RealXKenny/Arrakis-Control-Bot/blob/main/guides/operations.md#automatic-cleanup-of-old-data).
-- Your season pass in Discord (#134). `/season` privately shows your season pass level, points and next reward, and every reward you have unlocked marked claimed or ready to claim, in your language, with a button that opens the full track on the dashboard. It reads the dashboard's season pass (needs dashboard 2.1.1, `POST /api/v1/bot/season`) and never claims anything; rewards are still claimed on the dashboard.
-- Event results in Discord (#135). When staff publish a finished event's results on the dashboard, the bot posts them in the event channel (or `EVENT_RESULTS_CHANNEL_ID`; `off` turns it off): the places with medals, each Solaris prize marked paid or not paid yet, attendance and the staff note, a podium picture of the top three, and a **See the results** button to the dashboard results page with the photos. The post is edited when the results change or a prize is paid, and posted again if it was deleted. Nobody is pinged. Needs `DATABASE_URL` and dashboard 2.1.1 (`GET /api/v1/bot/events/results`).
-- Community polls (#104). Staff run polls with `/poll create`: 2 to 10 answers, an end time up to 30 days away and an optional role that members need to vote. Each member has one vote, which they can move until the poll closes. The post shows live results, and when the poll closes the bot posts the winner. Results also show on the dashboard's Community events page (needs dashboard 2.1.1, `POST /api/v1/bot/polls`). Needs `DATABASE_URL`.
-- Pick your language (#115). `/language` sets the language Arrakis Control answers you in, whatever your Discord is set to, or **Automatic** to follow Discord again. The choice is shared with the dashboard's **Language** menu, so picking it in either place changes both, and it is used for replies, Translate and DMs. Needs dashboard 2.1.1 (`POST /api/v1/bot/language`, `GET /api/v1/bot/languages`).
-- Where am I (#113). `/whereami` privately shows where your own character is: the nearest named place (Hagga Basin or Polar Sink region, Deep Desert sector with PvP or PvE, or the social hub), the map, the coordinates and a link to the dashboard's live map. It works only while you are online or for 15 minutes after you log out, and only for your own linked character. Needs dashboard 2.1.1 (`GET /api/v1/bot/whereami`).
-- Import playlists (#111). `/music playlist import link:` queues a whole Spotify, Apple Music, Deezer, SoundCloud, Bandcamp or YouTube playlist or album at once, up to 200 songs, as your own requests. Before queueing, it checks that each Spotify and Apple Music song has a playable copy and lists the songs it can't find instead of adding them; songs past the queue limit are counted. See [guides/music.md](https://github.com/RealXKenny/Arrakis-Control-Bot/blob/main/guides/music.md#importing-a-playlist).
-- Find a group (#51). `/lfg` posts a group for a dungeon, PvP, a Deep Desert trip or a spice run with the number of spots, an optional role ping and Join, Leave and Close buttons. The post shows who is in and closes when full (pinging the group once) or when its time runs out. See [guides/features.md](https://github.com/RealXKenny/Arrakis-Control-Bot/blob/main/guides/features.md#find-a-group-lfg).
-- Giveaway entry rules and single-winner rerolls (#89). `/giveaway start` takes `require_linked`, `min_level` and `required_role`, shown on the post as **Who can enter**; a member who doesn't qualify is told privately which rules they miss, and a member whose level or link can't be checked right now is asked to try again instead of being let in. `/giveaway reroll id: winner:@member` replaces just that winner and keeps the others; every reroll is logged in the new `bot_giveaway_rerolls` table with the staff member, the replaced winner and the new one, and a replaced winner is never drawn again. New columns and the table are created on startup. See [guides/features.md](https://github.com/RealXKenny/Arrakis-Control-Bot/blob/main/guides/features.md#giveaway-entry-rules-and-rerolls).
-- Squad voice room templates (#102). Staff with Manage Server pick a voice channel and run `/voice templates action:Add or change channel: name: players:` to make it a template such as Duo (2), Squad (4) or Raid (10). Members who join it get a temporary room named after the template with the player limit already set; it closes when empty like every other room, and Reset Settings returns it to the template's name and limit. Up to 10 per server, listed on the voice panel under **Or pick a squad size**. Needs `/voice setup` first. See [guides/voice-rooms.md](https://github.com/RealXKenny/Arrakis-Control-Bot/blob/main/guides/voice-rooms.md#squad-room-templates).
-- Welcome DM with quick-start buttons (#101). New members get a DM in their language (dashboard language, else their last Discord language, else the server's) with **Link your character**, **Pick your roles** and **Start here** buttons. **Don't send welcome DMs to this account again** turns it off for that account for good (alt accounts that rejoin stay quiet) and can be undone from the same DM. Not sent to bots, members held by raid mode, or twice within a day. Needs `DATABASE_URL` (new `bot_welcome_dms` table, created on start); `WELCOME_DM=off` turns it off. See [guides/features.md](https://github.com/RealXKenny/Arrakis-Control-Bot/blob/main/guides/features.md#welcome-dm).
-- Bot metrics for monitoring (#95). The once-a-minute dashboard check-in now also carries the number of commands run and command errors since the bot started (totals only). The dashboard 2.1.1 shows commands, errors, gateway ping and memory for the last 24 hours on its Service status page and serves them to Prometheus from its `/api/metrics` (behind `METRICS_TOKEN`); the bot still opens no port. A dashboard older than 2.1.1 refuses the totals, so the bot logs that once and checks in without them: update the dashboard first. See [guides/features.md](https://github.com/RealXKenny/Arrakis-Control-Bot/blob/main/guides/features.md#bot-metrics-for-monitoring).
-- Player chart in `/server status` (#90). The status card now shows the players online per hour over the last seven days as a chart, the week's peak and average, and the three busiest times of day in each member's own time zone. The counts come from the dashboard's player samples, so it needs `DASHBOARD_URL`, `DASHBOARD_API_TOKEN` and dashboard 2.1.1; without them the card shows as before. See [guides/features.md](https://github.com/RealXKenny/Arrakis-Control-Bot/blob/main/guides/features.md#server-status-player-chart).
-- Storm, Deep Desert wipe and reboot warnings in game chat (#92). With the game chat bridge on, every storm and reboot ping is also said in game chat in each bridged map, at the same time as the Discord ping and never twice. `GAME_CHAT_WARNINGS` turns each kind (`storm`, `wipe`, `reboot`) on or off; empty sends all three, `off` none. See [guides/features.md](https://github.com/RealXKenny/Arrakis-Control-Bot/blob/main/guides/features.md#game-chat-warnings).
-- Rotating honeypot channel name. The trap channel is renamed every 8 hours to a random name such as `🍯・spice-lounge`, so spam tools can't learn it by name. Renames happen at fixed times (midnight, 08:00 and 16:00 UTC by default) and survive restarts without storage. Only the name changes; the channel topic, permissions and position are never touched. Set `HONEYPOT_RENAME_HOURS` (0 to 168, default 8; 0 keeps the name). Needs Manage Channels in the trap channel. See [guides/honeypot.md](https://github.com/RealXKenny/Arrakis-Control-Bot/blob/main/guides/honeypot.md#options).
+- 月間リーダーボードのまとめ（#59）。`MONTHLY_RECAP_CHANNEL_ID`を設定すると（ダッシュボードのDiscord botページでも設定可能）、毎月1日にボットが前月のSolaris、PvP、プレイ時間の各ボードの上位3人と順位上昇の大きかったプレイヤー、さらにその月のダンジョン挑戦と新しいダンジョン記録を、ダッシュボードの全ボードへのリンク付きで投稿します。ボットは新しい`bot_monthly_leaderboards`テーブル（起動時に作成）に月1回ボードのスナップショットを保存するため、最初のまとめは有効化の1か月後になります。`DATABASE_URL`が必要です。詳しくは[guides/features.md](https://github.com/RealXKenny/Arrakis-Control-Bot/blob/main/guides/features.md#monthly-leaderboard-recap)をご覧ください。
+- 未解決の状態警告のエスカレーション（#66）。サーバー状態の警告が`HEALTH_ALERT_ESCALATE_MINUTES`（既定15、0で無効）経過後も解決していない場合、サーバーオーナーまたは`HEALTH_ALERT_ESCALATE_USER_IDS`に、警告へのリンク付きのDMが一度だけ送られ、チャンネルには誰に知らせたかが投稿されます。解消されると同じ相手にDMが届き、**Server health recovered**の投稿は各問題を元の警告にリンクするようになりました。再起動してもDMが再送されたり、忘れられたりすることはありません。詳しくは[guides/features.md](https://github.com/RealXKenny/Arrakis-Control-Bot/blob/main/guides/features.md#server-health-alerts)をご覧ください。
+- チャットボットのチャンネル選択（#57）。スタッフは、チャットボットがメンションに応答するチャンネルを、ダッシュボードの**Discord bot**ページ（**Chatbot channels**、最大25件）または`CHATBOT_CHANNEL_IDS`で指定できます。それ以外のチャンネルでメンションされた場合は、そのメンバーが閲覧できるチャットボット用チャンネルを案内する短い返信を、最大で10分に1回送ります。ダッシュボードのBotページはリスト形式の設定に対応しました。2.1.1より古いダッシュボードではボットがこれらを省くため、環境変数でのみ設定できます。詳しくは[guides/chatbot.md](https://github.com/RealXKenny/Arrakis-Control-Bot/blob/main/guides/chatbot.md#choosing-the-chatbot-channels)をご覧ください。
+- イベント用ボイスチャンネル（#52）。`EVENT_VOICE_CHANNELS=on`を設定すると、Discordのイベントタブにある各コミュニティイベント（ダッシュボードは公開したイベントをそこに登録します）に、同じ名前のボイスチャンネルが開始10分前に`EVENT_VOICE_CATEGORY_ID`内に作成されます。イベント終了後は、最後の人が退出してから15分後にチャンネルが削除されます。イベント名を変更するとチャンネル名も変わります。新しいテーブル`bot_event_voice_channels`は起動時に作成されます。既定ではオフです。`DATABASE_URL`とManage Channels権限が必要です。詳しくは[guides/features.md](https://github.com/RealXKenny/Arrakis-Control-Bot/blob/main/guides/features.md#event-voice-channels)をご覧ください。
+- BANの異議申し立て（#54）。`BAN_APPEAL_CHANNEL_ID`を設定すると、`/moderation ban`でBANされるメンバーには、BANの直前に、理由と**Appeal**ボタンが記載されたDMが届きます。申し立ては、BANの内容、警告ポイント、過去の申し立てをまとめたカードと議論用スレッドとして、指定のスタッフチャンネルに送られます。**Accept and unban**または**Decline**（Ban Members権限が必要で、押した時点で確認されます）でカードが閉じられ、結果がメンバーにDMされます。同時に審査待ちにできる申し立ては1件で、却下されたメンバーは`BAN_APPEAL_COOLDOWN_DAYS`（既定30、0で決定が最終となります）の経過後に再度申し立てできます。新しいテーブル`bot_appealable_bans`と`bot_ban_appeals`は起動時に作成されます。既定ではオフで、`DATABASE_URL`が必要です。詳しくは[guides/features.md](https://github.com/RealXKenny/Arrakis-Control-Bot/blob/main/guides/features.md#ban-appeals)をご覧ください。
+- チャットボットが会話を記憶するようになりました（#56）。10分以内の追加の質問には、直前の質問が反映されます。「how cold does the Deep Desert get at night?」の後の「and what about the Polar Sink?」は、Polar Sinkについての質問として回答されます。チャンネル、スレッド、DM、ゲームチャットで利用できます。以前のメッセージを使った回答には**Start fresh**ボタン（質問したメンバー専用）が付き、「start over」と送っても同じ効果があります。サーバーメンバーは、同じアクセスルールのもとでボットにダイレクトメッセージで話しかけることもできるようになりました（`CHATBOT_DMS`、既定でオン。Discordの非特権Direct Messagesゲートウェイインテントが追加されます）。詳しくは[guides/chatbot.md](https://github.com/RealXKenny/Arrakis-Control-Bot/blob/main/guides/chatbot.md#it-remembers-the-conversation)をご覧ください。
+- DMによる嵐のリマインダー（#58）。嵐パネルと`/storm`に**DM reminders**ボタンが追加されました。時間を1つか2つ（10分前から24時間前まで）選ぶと、各コリオリの嵐のその時間前に、到来時刻とDeep Desertがリセットされる時刻を、あなたのDiscordの言語でボットがDMします。各リマインダーは再起動をまたいでも嵐ごとに一度だけ送られ、`/notify`のStormスイッチでミュートできます。新しいテーブル`bot_storm_reminders`と`bot_storm_reminder_claims`は起動時に作成されます。`DATABASE_URL`が必要です。詳しくは[guides/features.md](https://github.com/RealXKenny/Arrakis-Control-Bot/blob/main/guides/features.md#storm-reminders-by-dm)をご覧ください。
+- おやすみ時間中のDM（ダッシュボード #131）。メンバーのおやすみ時間が終わると、ダッシュボードはその間保留していたDMを1件のメッセージにまとめて送信し、ボットはそれをメンバーの言語で「おやすみ時間中の通知」という独自の見出しを付けて、おやすみ時間の変更リンクとともに届けます。
+- あなたの言語の画像（#63）。`/level`のランクカードとリーダーボードはコマンドを実行したメンバーの言語で、スパイス警報マップはサーバーの言語で、ボットのテキストと同じ翻訳を使って描画されます。ボットは独自のNotoフォント（`data/fonts/`に約10 MB）を同梱するようになったため、これらのフォントがないホストでも、ボットが描画するすべての画像で日本語、韓国語、中国語、キリル文字、アクセント付き文字が正しく表示されます。
+- 連携キャラクターの切り替え（#65）。新しいキャラクターを始めたメンバーは、連携パネルの**Switch Character**を押してキャラクター名を入力し、ゲーム内に送られたコードを入力します。連携は一度の操作で移り、コードが受け付けられるまでは以前の連携が維持され、ロールとプレイヤー銀行はメンバーに残ります。スタッフは`/userinfo`の**Link history**で、各メンバーの最近の連携変更（連携、キャラクター間の切り替え、解除）を確認できます。これは新しい`bot_player_link_history`テーブル（起動時に作成、メンバーごとに最大25件）に保存されます。
+- `/help`がより分かりやすくなりました（#147）。コマンドは21の明確なカテゴリに整理され（大きかったCommunity & Worldの一覧はYour Character、Leaderboards、Market、Bank & Trading、Friends、Groups & Alerts、Voice & Music、Chatbot & Suggestions、Community Toolsに分割）、すべてのサブコマンドが掲載され（リーダーボード、音楽、ボイスのサブコマンドと右クリックのAppsコマンドが抜けていました）、各コマンドに短い使用例が表示され、`/help search:`または**Search**ボタンでコマンドを名前や説明から検索できます。以前の`community`カテゴリの選択肢は廃止され、`/help`は代わりにGeneralを開きます。詳しくは[guides/features.md](https://github.com/RealXKenny/Arrakis-Control-Bot/blob/main/guides/features.md)をご覧ください。
+- Discordの画像がゲームチャットに反映されるようになりました（#138）。画像付きのメッセージは、投稿者と短い注記を含む1行としてゲームチャットに届きます。複数の画像は枚数が表示され（`[Discord] Kenny: our base [3 images]`）、GIFは`[GIF]`、スポイラー指定は`[spoiler image]`と表示され、Tenor、Giphy、画像の直接リンクは短縮リンクではなく`[GIF]`または`[image]`になります。画像データ、添付リンク、ファイル名はゲームに送信されません。詳しくは[guides/rabbitmq-discord.md](https://github.com/RealXKenny/Arrakis-Control-Bot/blob/main/guides/rabbitmq-discord.md#bot-and-discord-configuration)をご覧ください。
+- ダッシュボードのコマンド使用状況（#142）。ボットは各スラッシュコマンドとコンテキストメニューコマンドの1日ごとの使用回数を数え（新しいテーブル`bot_command_usage`、起動時に作成）、直近30日分を5分ごとのスタッフ向け数値と一緒に送信します。使われた各コマンドとその回数、誰も使わなかったコマンドが含まれます。ダッシュボードの**Discord bot**ページの新しい**Command usage**カードに表示されます。回数のみで、メンバー、チャンネル、オプションのデータは含みません。`DATABASE_URL`が必要です。詳しくは[guides/features.md](https://github.com/RealXKenny/Arrakis-Control-Bot/blob/main/guides/features.md)をご覧ください。
+- ダッシュボードのコマンド応答時間（#146）。ボットはすべてのスラッシュコマンドとコンテキストメニューコマンドについて、実行開始から終了までの時間を計測し、直近1時間分（全体と使用回数上位15コマンドの中央値、95パーセンタイル、1秒以内に完了した件数）を、1分ごとのダッシュボードへのチェックインで送信します。ダッシュボードの**Discord bot**ページの新しい**Reply times**カードに、95%を1秒以内という目標と比較して表示されます。コマンド名と数値のみです。先にダッシュボードを更新してください。古いダッシュボードは新しい項目を拒否し、その場合ボットは再起動するまでその項目を省いてチェックインします。詳しくは[guides/features.md](https://github.com/RealXKenny/Arrakis-Control-Bot/blob/main/guides/features.md)をご覧ください。
+- スタッフ向けクラッシュレポート（#143）。`CRASH_REPORT_CHANNEL_ID`を設定すると（ダッシュボードのDiscord botページでも設定可能）、コマンド、ボタン、メニュー、フォーム、リスナーで予期しないエラーが起きたときに、発生場所、日時、エラー内容、ボット自身のスタック行を含む短いレポートがそこに投稿されます。メンバーのデータ（ID、名前、オプション値、メッセージ本文）は含まれません。同じエラーが繰り返された場合は再投稿せず最初のレポートに件数を追記し、新しいレポートは10分ごとに最大5件です。空欄の場合は無効です。詳しくは[guides/operations.md](https://github.com/RealXKenny/Arrakis-Control-Bot/blob/main/guides/operations.md#crash-reports-for-staff)をご覧ください。
+- `/crowd-alerts`によるサーバーの混雑・閑散通知（#137）。オンラインのプレイヤー数が「閑散」の値まで下がったとき（参加の好機）や「混雑」の値に達したとき（イベントが多い時間）にDMで通知を受け取れます。通知は人数が指定の値をまたいだときだけ、最大で1日1回です。`/crowd-alerts show`と`/crowd-alerts off`で通知の一覧表示と削除ができます。新しい`bot_crowd_alerts`テーブルは起動時に作成されます。`DATABASE_URL`が必要です。詳しくは[guides/features.md](https://github.com/RealXKenny/Arrakis-Control-Bot/blob/main/guides/features.md#server-busy-and-quiet-alerts-crowd-alerts)をご覧ください。
+- `/friends`によるフレンドのオンライン通知（#67）。`/friends add`で最大20人のプレイヤーをフォローすると、その人がゲームにログインしたときにDMが届き、そのフレンドのミュートや全フレンド通知の一時停止ができるボタンが付きます。`/friends list`でフォロー中の相手を確認し、`/friends alerts`で通知を一時停止・再開できます。フォローされたくないプレイヤーは`/friends hide`を使ってください（連携キャラクターはフォローできなくなり、既存のフォローは削除されます）。`/friends show`で元に戻せます。ダッシュボードのFriends DMスイッチの設定が反映されます。`DATABASE_URL`が必要です。
+- コマンド1つでAutoModを設定（#55）。`/moderation automod`は、再起動なしで、`AUTOMOD_RULES`の内容にかかわらず、ボットのDiscord AutoModルールをすぐに作成・更新し、表示や削除もできます。`alert-channel`オプションを指定すると、ブロックされたすべてのメッセージについて、メンバーとメッセージを含むDiscordの警告がスタッフチャンネルに送られ、`AUTOMOD_ALERT_CHANNEL_ID`が空の間は以降の起動でもそのチャンネルが維持されます。サーバー管理権限が必要です。詳しくは[guides/features.md](https://github.com/RealXKenny/Arrakis-Control-Bot/blob/main/guides/features.md#discord-automod-rules)をご覧ください。
+- 既知の詐欺リンクルール（#55）。新しいAutoModルールが、DiscordやSteamを装うリンク（偽のNitroギフト、そっくりなログインページ、「無料Nitro」の釣り）をブロックします。本物のアドレスに一致することはありません。既定でオンです（`AUTOMOD_SCAM_LINKS`）。独自の単語は`AUTOMOD_SCAM_LINK_WORDS`で追加できます。
+- 警告ポイント（#53）。`/moderation warn`は1～10ポイントを付与します。`WARN_WINDOW_DAYS`（30日）以内に`WARN_TIMEOUT_STEPS`の段階に達すると（既定は3ポイントで1時間、5で1日、8で1週間）、メンバーは自動的にタイムアウトされます。より長いタイムアウトが短縮されることはありません。メンバーにはDMが届きます。`/moderation warnings`でメンバーの履歴を表示し、`/moderation unwarn`で警告を取り消せます。警告と取り消しはダッシュボードのメンバー履歴に表示されます（ダッシュボード2.1.1）。詳しくは[guides/features.md](https://github.com/RealXKenny/Arrakis-Control-Bot/blob/main/guides/features.md#warning-points)をご覧ください。
+- レイドモード（#79）。`/moderation raid`はコマンド1つでレイドモードを有効にします。テキストチャンネルの低速モード（既定30秒）、招待の一時停止、新規メンバーの審査保留を行います。保留されたメンバーには認証ロールが付与されず、サーバーに認証ロールがない場合はタイムアウトされます。スタッフは`/moderation raid action:admit`で1人ずつ入場させます。`/moderation raid action:off`ですべて元に戻ります。保留中のメンバーは入場させ（スタッフの選択でキックも可能）、レイド中にスタッフが手動で変更した内容は維持されます。レイドモードは再起動後も継続します。任意の審査チャンネルには、保留中のメンバーを表示するライブカードが出ます。詳しくは[guides/features.md](https://github.com/RealXKenny/Arrakis-Control-Bot/blob/main/guides/features.md#raid-mode)をご覧ください。
+- ギルドロールとチャンネルがサーバーの見た目に合うようになりました。ギルドロールは`🛡️・Sand Walkers`のような名前になり、ギルド名から選ばれる独自の2色グラデーションが付きます（ブーストレベル2未満のサーバーでは単色）。区切りロール`───・🛡️ GUILDS・───`の下にA–Z順で保たれるので、区切りを好きな位置にドラッグすればロールも追従します。ギルドチャットチャンネルは`🛡️・sand-walkers`という名前で、ボットが作る`༺・🛡️ GUILDS・༻`カテゴリ（または独自の`GUILD_CHAT_CATEGORY_ID`）内にA–Z順で保たれ、どのカテゴリにも属さない古いチャンネルはそこへ移動されます。ボットは区切り、カテゴリ、自分が作っていないものを名前変更・移動せず、スタッフが手動で選んだ色は維持します。新しい設定`GUILD_ROLES_EMOJI`、`GUILD_ROLES_DIVIDER`、`GUILD_CHAT_CATEGORY_NAME`（`none`で各機能を無効化）と、起動時に作成される新しい`bot_guild_layout`テーブルがあります。詳しくは[guides/features.md](https://github.com/RealXKenny/Arrakis-Control-Bot/blob/main/guides/features.md#how-the-guild-roles-look)をご覧ください。
+- ギルドチャットチャンネル（#81）。`GUILD_CHAT_CHANNELS=on`（`GUILD_ROLES=on`と併用）を設定すると、ゲーム内の各ギルドに、ギルドロールを通じて連携済みメンバーだけが閲覧できる非公開のDiscordチャンネルが作られます。ギルドのゲーム内チャットがそこに投稿され、メンバーのメッセージはギルドのゲーム内チャットに届きます。チャンネルは5分ごとにギルドロールと一緒に作成、名前変更、削除され、`GUILD_CHAT_CATEGORY_ID`に配置することもできます。`GUILD_CHAT_CHANNELS=remove`ですべて削除します。詳しくは[guides/rabbitmq-discord.md](https://github.com/RealXKenny/Arrakis-Control-Bot/blob/main/guides/rabbitmq-discord.md#guild-chat-channels)をご覧ください。
+- ダッシュボードのチケット会話記録（#78）。チケットを閉じると会話記録がダッシュボードに送られ、アーカイブ投稿には添付テキストファイルの代わりに**View transcript**ボタンが付きます。ダッシュボードで開けるのはチケットを開いたメンバーとスタッフだけで、データ保持設定（`TICKET_TRANSCRIPT_RETENTION_DAYS`、既定365日）を過ぎると削除されます。ダッシュボードがない（または2.1.1より古い）場合は従来どおりファイルが添付されます。`DASHBOARD_URL`、`DASHBOARD_API_TOKEN`、ダッシュボード2.1.1が必要です。新しい`tickets.transcript_url`列は起動時に追加されます。詳しくは[guides/features.md](https://github.com/RealXKenny/Arrakis-Control-Bot/blob/main/guides/features.md#transcripts-on-the-dashboard)をご覧ください。
+- チケットカテゴリ別のスタッフロールと応答タイマー（#77）。各チケット種別（Account & Linking、Technical Support、Report a Playerなど）に`TICKET_<TYPE>_ROLE_ID`で専用のスタッフロールを設定でき、未設定の場合は`TICKET_STAFF_ROLE_ID`が使われます。そのロールはその種別のチケットを閲覧でき、チケットが開かれたときやAIチケットヘルパーが引き継いだときにメンションされるのはそのロールだけです。`TICKET_WAIT_ALERT_MINUTES`と`TICKET_WAIT_ALERT_CHANNEL_ID`を設定すると、スタッフの返信も担当もないままその時間が経過したチケットは、待ち時間とともにそのチャンネルで一度だけ通知されます。新しい`bot_ticket_waits`テーブルは起動時に作成されます。詳しくは[guides/features.md](https://github.com/RealXKenny/Arrakis-Control-Bot/blob/main/guides/features.md#ticket-category-staff-roles-and-answer-timers)をご覧ください。
+- 音楽プレイリストの保存（#75）。`/music playlist save`で再生中の曲とキューを名前を付けて保存し、`/music playlist play`で後から再びキューに追加でき、`/music playlist list`と`delete`で管理します。メンバー1人につき最大10件です。各プレイリストには短い共有コードがあり、サーバーの誰でも再生できます。プレイリストの再生には通常のキューのルール（音楽チャンネル、キュー上限）が適用されます。新しい`bot_music_playlists`テーブルは起動時に作成されます。詳しくは[guides/music.md](https://github.com/RealXKenny/Arrakis-Control-Bot/blob/main/guides/music.md#saved-playlists)をご覧ください。
+- DJロールとスキップ投票（#76）。`MUSIC_DJ_ROLE_ID`を設定すると、そのロールを持つメンバーはオーナーロールと同様に、どの曲でもスキップ、一時停止、再開、音量変更ができ、キューの消去や再生停止もできます。音楽チャンネルにいる他の人は、自分がリクエストしていない曲を`/music skip`または**Skip**ボタンでスキップ投票でき、リスナーの半数が賛成するとスキップされます。数えられるのは音楽チャンネルにいてスピーカーミュートしていないメンバーだけで、投票は曲ごとにやり直しになります。詳しくは[guides/music.md](https://github.com/RealXKenny/Arrakis-Control-Bot/blob/main/guides/music.md#dj-role-and-vote-skip)をご覧ください。
+- 新規アカウントの審査（#80）。`NEW_ACCOUNT_MIN_AGE_DAYS`を設定すると、Discordアカウントの作成からそれより日が浅いメンバーは参加時に保留されます。認証ロールの代わりに制限ロール`NEW_ACCOUNT_HOLD_ROLE_ID`が付与され、本人の言語で待機の理由を説明するDMが届き、**Approve**と**Kick**ボタン付きのカードが`NEW_ACCOUNT_REVIEW_CHANNEL_ID`に送られます。Approveは制限ロールを認証ロールに入れ替え（Moderate Members）、Kickはメンバーを追い出します（Kick Members）。カードには誰が判断したか、またはメンバーが退出したことが表示されます。保留は再起動後も維持されます（新しい`bot_new_account_holds`テーブル、起動時に作成）。既定ではオフで、`DATABASE_URL`が必要です。詳しくは[guides/features.md](https://github.com/RealXKenny/Arrakis-Control-Bot/blob/main/guides/features.md#new-account-review)をご覧ください。
+- `/notify`で受け取るDMを選択（#85）。ボットのDMの種類ごとにスイッチがある非公開パネルです：拠点の維持費、マーケットと賞金首、リマインダー、嵐、イベントとギルド作戦、フレンド、週間まとめ。ダッシュボードの通知設定にある新しいDiscord DMsカード（ダッシュボード2.1.1）と同じスイッチなので、どちらで変更しても両方に反映されます。ダッシュボードからのすべてのDMには、このパネルを開く**Notification settings**ボタンが付きます。種類をオンにしても、設定していない通知が始まることはありません（維持費のDMには`/base alerts on`、マーケットのDMには価格アラートが引き続き必要です）。`DASHBOARD_URL`と`DASHBOARD_API_TOKEN`が必要です。詳しくは[guides/features.md](https://github.com/RealXKenny/Arrakis-Control-Bot/blob/main/guides/features.md#choose-your-dms-notify)をご覧ください。
+- 派閥ロール（#71）。連携済みメンバーには、派閥バーと同じルールで、評判がより高い家門のAtreidesまたはHarkonnenロールが付与され、評判が逆転するとロールも切り替わります。メンバーは`/factions role:Hide my faction role`で非表示にでき、スタッフは`/roles factions`でオン・オフできます。既定ではオフです（`FACTION_ROLES`）。`DATABASE_URL`、Discord Adapter、ゲームサーバーAPI、ロールの管理権限が必要です。
+- ギルドロール（#70）。連携キャラクターがゲーム内ギルドに所属するメンバーには、そのギルドのDiscordロールが付与されます。ロールはギルドやメンバー構成の変化に合わせて、10分以内に自動で作成、名前変更、削除されます。ロールが付くのはメンバーが`GUILD_ROLES_MIN_MEMBERS`（既定3）人以上のギルドだけです。既定ではオフで、`GUILD_ROLES=on`を設定してください。スタッフは`/roles guilds`で、サーバー全体での無効化（ロール削除）、最小人数の変更、即時更新ができます。変更するのはボットが作ったロールだけで、ゲームサーバーの停止中は何も変わりません。新しいテーブル`bot_guild_roles`と`bot_guild_role_settings`は起動時に作成されます。詳しくは[guides/features.md](https://github.com/RealXKenny/Arrakis-Control-Bot/blob/main/guides/features.md#guild-roles)をご覧ください。
+- `/market-watch`によるマーケット価格アラート（#74）。Discordから価格アラートの追加、一覧表示、削除ができます。`/market-watch add`はアイテムを監視し（名前は入力中に自動補完）、最安の売値が指定価格以下または以上になるとDMで知らせます。アラートはダッシュボードのMarket plannerのウォッチリストそのものなので、ダッシュボードにも表示され、逆も同様です。非公開で、あなたの言語で表示されます。`DASHBOARD_URL`、`DASHBOARD_API_TOKEN`、ダッシュボード2.1.1が必要です。詳しくは[guides/features.md](https://github.com/RealXKenny/Arrakis-Control-Bot/blob/main/guides/features.md#market-price-alerts-market-watch)をご覧ください。
+- `/guild`でギルドをひと目で確認（#69）。オンラインのギルドメンバー、ギルド銀行の残高、今週のギルド戦の順位、次のギルド作戦を確認できます。すべてダッシュボードから取得するのでGuildページと一致します。非公開で、あなたの言語で表示されます。`DASHBOARD_URL`、`DASHBOARD_API_TOKEN`、ダッシュボード2.1.1が必要です。
+- `/daily`で連続ログイン（#72）。ダッシュボードのDaily streakタブと同じ連続ログイン記録を確認し、Solaris報酬をまとめてプレイヤー銀行に受け取れます。ゲーム内でプレイした日が連続日数に数えられ、Discordとウェブサイトのどちらで受け取っても、各日の支払いは一度だけです。`DASHBOARD_URL`、`DASHBOARD_API_TOKEN`、ダッシュボード2.1.1が必要です。
+- `/trade`によるプレイヤー間取引（#68）。プレイヤー銀行を通じて、他のメンバーとSolarisやアイテムを交換できます。`/trade offer`は自分の品を預かってコードを発行し（`partner`を指定すれば相手にDMします）、`/trade answer code:`は双方の内容を表示して、**Confirm**を押すと相手側の品を預かり、最初のメンバーはDMか`/trade list`から承諾またはキャンセルします。双方が合意するまで何も移動せず、キャンセルや期限切れの取引はすべて元に戻ります。ダッシュボード自体の取引（ダッシュボード2.1.1）なので、どちらからでも取引を完了できます。`DASHBOARD_URL`と`DASHBOARD_API_TOKEN`が必要です。詳しくは[guides/features.md](https://github.com/RealXKenny/Arrakis-Control-Bot/blob/main/guides/features.md#player-trades-trade)をご覧ください。
+- 賞金首の達成投稿（#73）。`BOUNTY_CLAIMS_CHANNEL_ID`を設定すると、ボットは回収されたすべての賞金首を、誰が回収したか、対象、報酬、賞金首ボードへのリンクとともに投稿します。キャラクター名のみで、依頼者の名前は出ず、誰もメンションされません。空欄または`off`で無効になり、チャンネルはダッシュボードのDiscord botページからも設定できます。`DASHBOARD_URL`、`DASHBOARD_API_TOKEN`、`DATABASE_URL`、ダッシュボード2.1.1が必要です。詳しくは[guides/features.md](https://github.com/RealXKenny/Arrakis-Control-Bot/blob/main/guides/features.md#bounty-claimed-posts)をご覧ください。
+- 低速モードの予約（#107）。`/moderation slowmode-schedule`は、選んだ曜日の指定時刻（金曜と土曜の19:00～23:00など）にチャンネルの低速モードをオンにし、終了時刻に以前の設定へ戻します。時間帯は深夜をまたげます。各予約には独自のタイムゾーン（既定は`SLOWMODE_SCHEDULE_TIME_ZONE`またはUTC）があり、サーバーごとに最大20件です。すでに同等以上に低速のチャンネルはそのままにし、時間帯中のスタッフによる変更は維持され、レイドモード中は予約は待機します。チャンネル管理権限と`DATABASE_URL`が必要です（新しい`bot_slowmode_schedules`テーブル、起動時に作成）。詳しくは[guides/features.md](https://github.com/RealXKenny/Arrakis-Control-Bot/blob/main/guides/features.md#scheduled-slow-mode)をご覧ください。
+- `/userinfo`でスタッフ向けの連携状況（#112）。スタッフが`/userinfo`を実行すると、メンバーが連携しているか、どのキャラクターか（オンラインかどうかも）、いつからか、Consoleが最後に連携を確認した日時も表示する非公開カードが届きます。それ以外の人には、キャラクター名のない通常の公開カードが表示されます。連携日時はボット経由で認証コードが受け付けられたときに記録されるため、以前の連携やダッシュボードでの連携は「Not recorded」と表示されます。新しい`bot_player_link_records`テーブル（DiscordユーザーIDと2つの日時のみ）は起動時に作成されます。`DATABASE_URL`が必要です。詳しくは[guides/features.md](https://github.com/RealXKenny/Arrakis-Control-Bot/blob/main/guides/features.md#link-status-for-staff-userinfo)をご覧ください。
+- DMが閉じられているときのお知らせ（#116）。`DM_FALLBACK_CHANNEL_ID`を設定すると、メンバーがDMを閉じているためにリマインダー、拠点維持費の通知、ダッシュボードのお知らせ、閉じたチケットの会話記録をDMできない場合、ボットはDMが届かなかったことと開き方を伝える静かな（`@silent`）メンションをそこに1件投稿します。DMの内容は繰り返さず、メンバー1人につき1時間に1回までで、メンバーはお知らせの下の**Stop these notices**または`/notify`の新しい**Channel notices**スイッチで無効にできます。`DATABASE_URL`が必要です（新しい`bot_dm_fallbacks`テーブル、起動時に作成）。詳しくは[guides/features.md](https://github.com/RealXKenny/Arrakis-Control-Bot/blob/main/guides/features.md#notice-when-dms-are-closed)をご覧ください。
+- 毎日のゲームのヒント（#110）。`DAILY_TIP_CHANNEL_ID`を設定すると、ボットは自身のゲームガイド（game-tipsとresources）から1日1件のヒントを投稿します。ガイドのフォーラムが設定されている場合は、ガイドのフォーラム投稿へのリンクも付きます。ヒントは60日以内には繰り返されません。`DAILY_TIP_TIME`（既定12:00）と`DAILY_TIP_TIME_ZONE`（既定UTC）で時刻を設定します。`DATABASE_URL`が必要です（新しい`bot_daily_tips`テーブル、起動時に作成）。詳しくは[guides/features.md](https://github.com/RealXKenny/Arrakis-Control-Bot/blob/main/guides/features.md#daily-game-tip)をご覧ください。
+- チャンネルごとの許可リンク（#108）。`/moderation allowed-links`（チャンネル管理権限）で、チャンネルとそのスレッドに貼れるウェブサイトを設定します。それ以外へのリンクを含むメッセージや編集は、自動で消える短い通知とともに削除され、元の本文とともにスタッフ向けに記録されます。スタッフ、メッセージ管理権限を持つメンバー、`ALLOWED_LINKS_EXEMPT_ROLE_IDS`は対象外で、Discord自身のリンクは常に許可されます。`DATABASE_URL`が必要です（新しい`bot_link_rules`テーブル、起動時に作成）。詳しくは[guides/features.md](https://github.com/RealXKenny/Arrakis-Control-Bot/blob/main/guides/features.md#allowed-links-per-channel)をご覧ください。
+- 削除・編集されたメッセージのログ（#106）。スタッフは`/moderation message-log`で、種類（削除、編集、両方）、メンバー、チャンネルまたはスレッド、UTC日付の範囲を指定してメッセージアーカイブを検索でき、1ページ5件を新しい順に表示します。各結果には投稿者、チャンネル、時刻、添付ファイル数、削除された本文、または編集前後の本文とメッセージへのリンクが表示されます。メンションで通知されることはありません。返信は非公開で、スタッフロールのみが使用できます。ボットとWebhookのメッセージは含まれません。メッセージの保持期間は`MESSAGE_ARCHIVE_RETENTION_DAYS`に従います（既定は変更なし：保持）。既存のアーカイブテーブルを読み取ります。`DATABASE_URL`が必要です。詳しくは[guides/features.md](https://github.com/RealXKenny/Arrakis-Control-Bot/blob/main/guides/features.md#deleted-and-edited-message-log)をご覧ください。
+- `/lfg`テンプレート（#103）。`/lfg template:`は用意されたグループ（Dungeon run、Deep Desert trip、PvP squad、Spice run）を自動補完し、アクティビティ、人数、タイトル、メモ、募集時間を入力します。メンバーが自分で入力した項目はテンプレートの値より優先されます。テンプレートを選んだ場合、`activity`と`spots`は省略できます。スタッフは`/server lfg-templates`でサーバーのテンプレートの追加、変更、一覧表示、削除ができます（サーバーごとに最大25件）。用意されたテンプレートは削除すると非表示になります。`DATABASE_URL`が必要です（新しい`bot_lfg_templates`テーブル、起動時に作成）。詳しくは[guides/features.md](https://github.com/RealXKenny/Arrakis-Control-Bot/blob/main/guides/features.md#group-templates)をご覧ください。
+- イベントのチェックイン（#105）。`EVENT_CHECK_IN_CHANNEL_ID`を設定すると、ダッシュボードのコミュニティイベントが始まるときに、ボットがそこに**Check in**ボタンを投稿します。参加登録したメンバーが30分以内に押すと出席として記録され、ダッシュボードの出席リストに**Checked in**と表示され、管理者が支払いを行うと他の出席者と一緒に支払われます。登録していないメンバーにはその旨が伝えられ、数に含まれません。チェックイン終了後はボタンが無効になります。`DATABASE_URL`（新しい`bot_event_check_ins`テーブル、起動時に作成）、`DASHBOARD_URL`、`DASHBOARD_API_TOKEN`、ダッシュボード2.1.1（新しい`GET /api/v1/bot/events/check-ins`と`POST /api/v1/bot/events/check-in`）が必要です。詳しくは[guides/features.md](https://github.com/RealXKenny/Arrakis-Control-Bot/blob/main/guides/features.md#event-check-in)をご覧ください。
+- 中継するゲームチャットの選択（#114）。`/server chat-relay`で、チャンネル管理権限を持つスタッフは、チャットブリッジのチャンネルごとに、ゲームのマップチャットを表示するか、近接チャットを表示するか、そこに書かれたメッセージをゲームに送るかを選べます。送信せずにゲームチャットだけを表示したり、近接チャットだけを流したりできます。変更は再起動なしで即時反映されます。何も変更していないチャンネルは従来どおりすべて中継します。`DATABASE_URL`が必要です（新しい`bot_chat_relay_settings`テーブル、起動時に作成）。詳しくは[guides/rabbitmq-discord.md](https://github.com/RealXKenny/Arrakis-Control-Bot/blob/main/guides/rabbitmq-discord.md#choosing-which-chats-each-channel-relays)をご覧ください。
+- すべてのゲームチャットへのスタッフ一斉通知（#139）。`/server broadcast`は、再起動やイベントの際に、ブリッジされたすべてのマップのゲームチャットに、`[Staff] <text>`と表示されるスタッフメッセージを一度に送ります。まずプレビューが表示され、同じスタッフが**Send to game chat**を押した後にのみ送信されます。すべての一斉通知は新しい`bot_game_broadcasts`テーブル（起動時に作成）と監査チャンネルに記録され、`/server broadcast action:history`で最新のものを一覧表示します。スタッフロール、チャットブリッジ、`DATABASE_URL`が必要です。詳しくは[guides/rabbitmq-discord.md](https://github.com/RealXKenny/Arrakis-Control-Bot/blob/main/guides/rabbitmq-discord.md#staff-broadcasts-to-every-game-chat)をご覧ください。
+- 古いデータの自動クリーンアップ（#144）。ボットは1日1回、利用の少ない時間帯（`DATA_CLEANUP_HOUR`、既定はUTC 4:00、または`off`）に、終了したプレゼント企画と締め切った投票は90日後、閉じた`/lfg`投稿は30日後、スタッフ一斉通知の記録は365日後に削除し、データベースを小さく保ちます。各保持期間は設定できます（`DATA_CLEANUP_GIVEAWAYS_DAYS`、`DATA_CLEANUP_POLLS_DAYS`、`DATA_CLEANUP_LFG_DAYS`、`DATA_CLEANUP_BROADCASTS_DAYS`。0で永久保持）。実行中のものには手を付けません。新しい`bot_data_cleanup_runs`テーブルは起動時に作成されます。`DATABASE_URL`が必要です。詳しくは[guides/operations.md](https://github.com/RealXKenny/Arrakis-Control-Bot/blob/main/guides/operations.md#automatic-cleanup-of-old-data)をご覧ください。
+- Discordでシーズンパスを確認（#134）。`/season`は、シーズンパスのレベル、ポイント、次の報酬と、解除したすべての報酬（受取済みか受取可能かを表示）を、あなたの言語で非公開表示し、ダッシュボードで全トラックを開くボタンも付きます。ダッシュボードのシーズンパスを読み取るだけで（ダッシュボード2.1.1の`POST /api/v1/bot/season`が必要）、何も受け取りません。報酬は引き続きダッシュボードで受け取ります。
+- Discordでイベント結果を表示（#135）。スタッフがダッシュボードで終了したイベントの結果を公開すると、ボットはイベントチャンネル（または`EVENT_RESULTS_CHANNEL_ID`。`off`で無効）に投稿します。内容はメダル付きの順位、各Solaris賞金の支払済み・未払いの表示、出席状況、スタッフのメモ、上位3人の表彰台画像、写真付きの結果ページを開く**See the results**ボタンです。結果の変更や賞金の支払いがあると投稿は編集され、削除された場合は再投稿されます。誰もメンションされません。`DATABASE_URL`とダッシュボード2.1.1（`GET /api/v1/bot/events/results`）が必要です。
+- コミュニティ投票（#104）。スタッフは`/poll create`で投票を実施できます。回答は2～10個、終了時刻は最大30日先まで、投票に必要なロールも任意で指定できます。メンバーは1人1票で、締め切りまで変更できます。投稿には途中経過が表示され、締め切り時にボットが勝者を投稿します。結果はダッシュボードのCommunity eventsページにも表示されます（ダッシュボード2.1.1の`POST /api/v1/bot/polls`が必要）。`DATABASE_URL`が必要です。
+- 言語の選択（#115）。`/language`で、Discordの設定にかかわらずArrakis Controlが応答する言語を設定するか、**Automatic**で再びDiscordに合わせます。この選択はダッシュボードの**Language**メニューと共有されるため、どちらで選んでも両方が変わり、返信、翻訳、DMに使われます。ダッシュボード2.1.1（`POST /api/v1/bot/language`、`GET /api/v1/bot/languages`）が必要です。
+- 現在地の確認（#113）。`/whereami`は、自分のキャラクターの現在地（最寄りの地名（Hagga BasinまたはPolar Sinkの地域、PvPまたはPvEのDeep Desertセクター、またはソーシャルハブ）、マップ、座標、ダッシュボードのライブマップへのリンク）を非公開で表示します。オンライン中またはログアウト後15分間のみ使え、対象は自分の連携キャラクターだけです。ダッシュボード2.1.1（`GET /api/v1/bot/whereami`）が必要です。
+- プレイリストの取り込み（#111）。`/music playlist import link:`で、Spotify、Apple Music、Deezer、SoundCloud、Bandcamp、YouTubeのプレイリストやアルバム全体を、あなた自身のリクエストとして一度に最大200曲までキューに追加できます。追加前に、SpotifyとApple Musicの各曲に再生可能な音源があるかを確認し、見つからない曲は追加せずに一覧表示します。キュー上限を超えた曲は件数が示されます。詳しくは[guides/music.md](https://github.com/RealXKenny/Arrakis-Control-Bot/blob/main/guides/music.md#importing-a-playlist)をご覧ください。
+- グループ募集（#51）。`/lfg`は、ダンジョン、PvP、Deep Desert遠征、スパイス採集のグループを、募集人数、任意のロールメンション、参加・退出・締め切りボタン付きで投稿します。投稿には参加者が表示され、満員になる（グループに一度だけメンション）か時間切れになると締め切られます。詳しくは[guides/features.md](https://github.com/RealXKenny/Arrakis-Control-Bot/blob/main/guides/features.md#find-a-group-lfg)をご覧ください。
+- プレゼント企画の参加条件と当選者1人の再抽選（#89）。`/giveaway start`は`require_linked`、`min_level`、`required_role`を指定でき、投稿に**Who can enter**として表示されます。条件を満たさないメンバーには不足している条件が非公開で伝えられ、レベルや連携を今は確認できないメンバーは、参加させずに再試行をお願いします。`/giveaway reroll id: winner:@member`はその当選者だけを入れ替え、他の当選者は維持します。すべての再抽選は、スタッフ、入れ替えられた当選者、新しい当選者とともに新しい`bot_giveaway_rerolls`テーブルに記録され、入れ替えられた当選者は二度と抽選されません。新しい列とテーブルは起動時に作成されます。詳しくは[guides/features.md](https://github.com/RealXKenny/Arrakis-Control-Bot/blob/main/guides/features.md#giveaway-entry-rules-and-rerolls)をご覧ください。
+- 分隊用ボイスルームのテンプレート（#102）。サーバー管理権限を持つスタッフは、ボイスチャンネルを選んで`/voice templates action:Add or change channel: name: players:`を実行し、Duo (2)、Squad (4)、Raid (10)などのテンプレートにできます。参加したメンバーには、テンプレート名と人数上限が設定済みの一時ルームが作られます。他のルームと同様に空になると閉じ、Reset Settingsでテンプレートの名前と上限に戻ります。サーバーごとに最大10件で、ボイスパネルの**Or pick a squad size**に一覧表示されます。先に`/voice setup`が必要です。詳しくは[guides/voice-rooms.md](https://github.com/RealXKenny/Arrakis-Control-Bot/blob/main/guides/voice-rooms.md#squad-room-templates)をご覧ください。
+- クイックスタートボタン付きのウェルカムDM（#101）。新規メンバーには本人の言語（ダッシュボードの言語、なければ直近のDiscordの言語、なければサーバーの言語）で、**Link your character**、**Pick your roles**、**Start here**ボタン付きのDMが届きます。**Don't send welcome DMs to this account again**を押すと、そのアカウントには今後ずっと送られなくなり（再参加するサブアカウントにも送られません）、同じDMから取り消せます。ボット、レイドモードで保留中のメンバーには送られず、1日に2回送ることもありません。`DATABASE_URL`が必要です（新しい`bot_welcome_dms`テーブル、起動時に作成）。`WELCOME_DM=off`で無効にできます。詳しくは[guides/features.md](https://github.com/RealXKenny/Arrakis-Control-Bot/blob/main/guides/features.md#welcome-dm)をご覧ください。
+- 監視用のボット指標（#95）。1分ごとのダッシュボードへのチェックインに、ボット起動以降に実行されたコマンド数とコマンドエラー数（合計のみ）も含まれるようになりました。ダッシュボード2.1.1は、直近24時間のコマンド、エラー、ゲートウェイping、メモリをService statusページに表示し、`/api/metrics`（`METRICS_TOKEN`で保護）からPrometheusに提供します。ボットは引き続きポートを開きません。2.1.1より古いダッシュボードは合計値を拒否するため、ボットはそれを一度記録して、合計値なしでチェックインします。先にダッシュボードを更新してください。詳しくは[guides/features.md](https://github.com/RealXKenny/Arrakis-Control-Bot/blob/main/guides/features.md#bot-metrics-for-monitoring)をご覧ください。
+- `/server status`にプレイヤー数グラフ（#90）。ステータスカードに、過去7日間の1時間ごとのオンラインプレイヤー数のグラフ、週のピークと平均、メンバーごとのタイムゾーンでの最も混雑する3つの時間帯が表示されるようになりました。数値はダッシュボードのプレイヤーサンプルから取得するため、`DASHBOARD_URL`、`DASHBOARD_API_TOKEN`、ダッシュボード2.1.1が必要です。ない場合は従来どおりの表示になります。詳しくは[guides/features.md](https://github.com/RealXKenny/Arrakis-Control-Bot/blob/main/guides/features.md#server-status-player-chart)をご覧ください。
+- ゲームチャットでの嵐、Deep Desertリセット、再起動の警告（#92）。ゲームチャットブリッジがオンの場合、嵐と再起動のすべての通知が、Discordの通知と同時に、ブリッジされた各マップのゲームチャットにも一度だけ流れます。`GAME_CHAT_WARNINGS`で各種類（`storm`、`wipe`、`reboot`）のオン・オフを設定します。空欄は3種類すべてを送信し、`off`は何も送りません。詳しくは[guides/features.md](https://github.com/RealXKenny/Arrakis-Control-Bot/blob/main/guides/features.md#game-chat-warnings)をご覧ください。
+- ハニーポットチャンネル名のローテーション。罠チャンネルは8時間ごとに`🍯・spice-lounge`のようなランダムな名前に変更されるため、スパムツールが名前で覚えることができません。名前変更は決まった時刻（既定はUTCの0:00、08:00、16:00）に行われ、保存領域なしで再起動後も継続します。変わるのは名前だけで、トピック、権限、位置は変更されません。`HONEYPOT_RENAME_HOURS`（0～168、既定8。0で名前を固定）を設定してください。罠チャンネルのチャンネル管理権限が必要です。詳しくは[guides/honeypot.md](https://github.com/RealXKenny/Arrakis-Control-Bot/blob/main/guides/honeypot.md#options)をご覧ください。
 
 ## [2.1.0] - 2026-12-15
 
 ### 変更
 
-- サーバーのワイプ後に Discord のチャットをゲームに戻す方法。ゲームサーバーのワイプや再インストールでブリッジのチャットペルソナがゲームデータベースから消えると、ゲームのチャットは Discord に届き続けますが、Discord のメッセージはゲームに表示されなくなり、RabbitMQ はすべての送信を確認し続けるため、ボット側では何も問題がないように見えます。RabbitMQ ガイドに **Persona missing after a server wipe** セクションを追加し、その確認方法とサーバーの新しい ID の見つけ方を説明しました。また `guides/sql/restore-chat-persona.sql` を追加しました。これは元の ID のままペルソナを復元するので、RabbitMQ ユーザーとボットの設定はそのままです。このスクリプトはすべてを変更するか何も変更せず、最後にゲーム自身の検索でペルソナが見つからなければ自動的に元に戻ります。ボットのコードや設定は変更していません。[guides/rabbitmq-discord.md](https://github.com/RealXKenny/Arrakis-Control-Bot/blob/main/guides/rabbitmq-discord.md#persona-missing-after-a-server-wipe) を参照してください。
+- チャットボットはまずサーバールールから回答します (#83)。このサーバーのルール、設定、倍率に関する質問には、一般的なゲーム知識より先に、サーバー独自のルールブック（ダッシュボードのもの、または内蔵ルール）と現在の設定をもとに回答します。ルールは番号付きで一字一句そのまま引用され、設定は現在の値と公式のデフォルト値を表示し、ダッシュボードで保存した変更はリリースなしで5分以内に反映されます。[guides/chatbot.md](https://github.com/RealXKenny/Arrakis-Control-Bot/blob/main/guides/chatbot.md#server-rules-and-settings-first) を参照してください。
+- ボットのすべての画像に説明を追加しました (#84)。ボットが投稿するすべての画像にスクリーンリーダー向けの代替テキストが付き、グラフやマップには表示している数値も含まれます。オンラインプレイヤーのグラフはピーク・平均・最新の人数、スパイスマップはフィールドの数・サイズ・セクター、`/server usage` は各リソースの最新値とピーク値です。これまで説明がなかったリリースバナーやリンクプレビュー内の画像にも説明が付きました。[guides/features.md](https://github.com/RealXKenny/Arrakis-Control-Bot/blob/main/guides/features.md#image-descriptions) を参照してください。
+- ゲーム内チャットで Discord のメッセージが読みやすくなりました (#82)。Discord からゲームに中継されるメッセージに、生の ID やマークアップが表示されなくなりました。カスタム絵文字は `:name:` として表示され、メンションは表示名、チャンネル名、ロール名で表示され、リンクはサイト名に短縮され、Discord のタイムスタンプは UTC 時刻になり、書式記号は削除されます。テキストなしで投稿された画像、ファイル、スタンプは、スキップされずに `[image]`、`[file]`、`[sticker: name]` としてゲームに届きます。[guides/rabbitmq-discord.md](https://github.com/RealXKenny/Arrakis-Control-Bot/blob/main/guides/rabbitmq-discord.md) を参照してください。
+- サーバーワイプ後に Discord チャットをゲームに復活させる方法。ゲームサーバーのワイプや再インストールでブリッジのチャットペルソナがゲームデータベースから削除されると、ゲームのチャットは引き続き Discord に届きますが、Discord のメッセージはゲーム内に表示されなくなります。しかも RabbitMQ はすべての送信を確認し続けるため、ボット側では何も問題がないように見えます。RabbitMQ ガイドに **Persona missing after a server wipe** セクションが追加され、この状態の確認方法とサーバーの新しい ID の調べ方を説明しています。また `guides/sql/restore-chat-persona.sql` も追加されました。これはペルソナを元の ID のまま復元するため、RabbitMQ ユーザーとボットの設定はそのままで済みます。このスクリプトは全部変更するか何も変更しないかのどちらかで、最後にゲーム自体の検索でペルソナが見つからなければ自動で元に戻します。ボットのコードや設定は変更されていません。[guides/rabbitmq-discord.md](https://github.com/RealXKenny/Arrakis-Control-Bot/blob/main/guides/rabbitmq-discord.md#persona-missing-after-a-server-wipe) を参照してください。
+- すべてのコマンドとボタンをリリース前にテストするようになりました (#62)。新しいテストは、すべてのスラッシュコマンド（各サブコマンドを含む）、両方の Apps コマンド、すべてのボタンとメニューを、Discord の代役を使って実際のボットに送り、応答がない、エラーが発生する、拒否される、のいずれかがあれば失敗します。テストケースは各コマンドの登録情報から生成されるため、新しいコマンドも自動的に対象になります。単独で実行するには `npm run build && npm run smoke:interactions` を使います。
+- プレイヤー連携やチケットが未設定の場合に、わかりやすいメッセージを表示します。連携パネルの **Link**、**Unlink**、**キャラクターを切り替え** ボタン（および連携、コード、設計図のフォーム）は、Discord Adapter が未設定の場合、これまでは汎用エラーカードで失敗し、ダッシュボードでボットのエラーとして数えられていました。今後はキャラクター連携が利用できないことと、スタッフに知らせるよう案内します。チケットの **Close** ボタンも、チケットの保存先（`DATABASE_URL`）がない場合は同様です。新しいインタラクションテストで見つかりました。
+- 起動時のメモリを削減しました (#61)。スペイン語、イタリア語、日本語、韓国語、ポーランド語、ポルトガル語、ロシア語、トルコ語、中国語の翻訳は、その言語が初めて使われるときに読み込まれ、同梱の管理者向けゲームカタログ（アイテム、スキル、乗り物、ジャーニーなど約 2 MB）は、管理者コマンドや名前検索で初めて必要になったときに読み込まれるようになりました。すべてのコマンドを読み込んだテスト起動では、ボットの JavaScript ヒープが 42.1 MB から 36.1 MB（約 14% 減）に、常駐メモリが約 154 MB から 145 MB になりました（各 6 回の平均）。英語、ドイツ語、フランス語しか使わないサーバーでは、他のカタログは一切読み込まれません。返信内容は変わりません。19,520 件のテストフレーズすべてが、どの言語でも同じように翻訳されます。Wiki のスナップショットとフォーラムガイドは、以前から初めて必要になったときにのみ読み込まれていました。
+- 再起動後の音楽再生 (#60)。アップデートや再起動の後、音楽プレイヤーはこれまでもチャンネルに再参加し、保存した曲を保存した位置から残りのキューと一緒に再開していました。今後はまず音楽チャンネルに誰がいるかを確認します。ボットの停止中に退出したメンバーが追加した曲は削除され（稼働中の退出と同じルール）、保存された曲を追加した人が誰もいなければ、何も再開せず、保存されたキューは消去されます。[guides/music.md](https://github.com/RealXKenny/Arrakis-Control-Bot/blob/main/guides/music.md) を参照してください。
+
+## [2.0.34] - 2026-12-15
+
+### Added
+
+- オンライン復帰通知。オフライン通知の後、アカウントが戻ると、ボットは「**name** (@name) is back online after 1h 5m offline (since 9:12 PM).」のように、オフラインだった時間を含む2通目のDMを送るようになりました。退席中と取り込み中はオンライン扱いです。その期間についてオフラインDMが送られた場合にのみ送信されるため、短い切断では何も送られません。既定でオンです。オフラインDMだけにするには新しい`PRESENCE_ALERT_BACK_ONLINE=false`を設定してください。詳しくは[guides/features.md](https://github.com/RealXKenny/Arrakis-Control-Bot/blob/main/guides/features.md#offline-alerts)をご覧ください。
+
+## [2.0.33] - 2026-12-15
+
+### Added
+
+- オフライン通知。`PRESENCE_ALERT_USER_IDS`に1つ以上のDiscordユーザーIDを設定すると、そのアカウントがオフラインになったときに「**name** (@name) went offline 2 minutes ago.」のようなDMを送ります。まず`PRESENCE_ALERT_OFFLINE_MINUTES`（既定2）の間オフラインが続く必要があるため、すぐに再接続した場合は何も送られず、オフライン期間ごとにDMは1通です。`PRESENCE_ALERT_DM_USER_IDS`で受取人を選びます。空欄の場合は監視対象のアカウント自身に送ります。`DISCORD_PRESENCE_INTENT=true`が必要です（ない場合、ボットは起動時に警告して何も送りません）。Discordは不可視のメンバーをオフラインとして表示するため、不可視にした場合もDMが送られます。詳しくは[guides/features.md](https://github.com/RealXKenny/Arrakis-Control-Bot/blob/main/guides/features.md#offline-alerts)をご覧ください。
+
+### Fixed
+
+- eggの更新でPterodactylにサインインできない場合の理由を明確化しました。パネルの管理画面経由の自動egg更新では、何が起きても「the panel refused the admin sign-in (500); check the admin user and password」と記録されていました。500はパスワードの誤りではなくパネル側の失敗です。Pterodactyl 1.xはreCAPTCHAが有効なとき（既定で有効）にこの応答を返します。アップデーターはサインインページを読み取り、reCAPTCHAが有効な場合はパスワードを送る前に停止して、Admin → Settings → Advancedで無効にするよう案内します。その他の失敗も実際の原因で示されます：ユーザー名またはパスワードの誤り、セッションの拒否、レート制限、パネルのサーバーエラー（パネルのエラー種別付き。これはパスワードとは無関係です）。詳しくは[guides/automatic-updates.md](https://github.com/RealXKenny/Arrakis-Control-Bot/blob/main/guides/automatic-updates.md)をご覧ください。
+
+## [2.0.32] - 2026-12-14
+
+### Added
+
+- ダッシュボードと共有するリクエストID。ボットからダッシュボードへのすべての呼び出しに固有のリクエストID（`X-Request-ID`、例：`bot-3f2a9c1e-…`）が付くようになり、ダッシュボードはこれを保持して記録するため、1つの失敗を両方のコンソールで追跡できます。呼び出しが失敗すると、本番環境でもボットのログ行にIDが記載され、`/server event-attendance`、`/bank`、`/bounty`、イベント参加ボタン、拠点インポートの非公開エラー返信の末尾には、スタッフが検索できる小さな「Request id」行が付きます。ダッシュボード自身が理由を説明する拒否は変わりません。新しい設定は不要で、すべてのダッシュボードのバージョンで動作します（古いものはヘッダーを無視します）。詳しくは[guides/operations.md](https://github.com/RealXKenny/Arrakis-Control-Bot/blob/main/guides/operations.md#tracing-a-dashboard-call)をご覧ください。
+- ダッシュボードのルールブックからのルール表示。ルールチャンネルの投稿は、管理者がダッシュボードの新しい**Admin → Rule book**ページ（ダッシュボード2.0.43）で編集するルールブックから作成されるようになりました：序文、番号付きの各節とルール、処分の手順、即時永久BANとなる違反、締めの言葉。ダッシュボードで保存すると約15秒以内にDiscordに反映され、ボットは5分ごとにも確認します。テキストが変わった部分だけが編集され、ルールブックが短くなって不要になった部分は削除されます。ルールブックが初めて保存されるまで、または古いダッシュボードの場合は、ボットは内蔵ルールを投稿し続けます。
+- ルール変更のお知らせ。管理者が**Post a change notice**を付けてルールブックを保存すると、ボットはルールの下に、要約と変更されたルール番号（「Changed rule 3.2」など）を含む「Rules updated」メッセージを、誰にもメンションせずに1件投稿し、以前のお知らせは削除します。
+
+- ダッシュボードのお知らせのリンクボタン。ダッシュボードの**Discord bot**ページで作成するお知らせに、最大5つのリンクボタン（それぞれ独自の文字と`https://`リンク）を付けられるようになりました。ボットは本文内の生のリンクの代わりに、お知らせ本文の下に1列のクリック可能なボタンとして投稿します。ボタンのないお知らせは従来どおりです。ダッシュボード2.0.43が必要で、新しい設定はありません。詳しくは[guides/features.md](https://github.com/RealXKenny/Arrakis-Control-Bot/blob/main/guides/features.md)をご覧ください。
+
+- ダッシュボードのお知らせの翻訳ボタン。ダッシュボードの**Discord bot**ページから送るお知らせの末尾に、**Translate**ボタンが付くようになりました。押したメンバーには、ボット自身のAIモデル（`CHATBOT_AI`）が自分のDiscordの言語に翻訳したお知らせが非公開で届きます。翻訳は言語ごとに保存されるため、何人が押してもモデルの処理は言語ごとに一度だけです。モデルがない場合は、代わりにGoogle翻訳のリンクが届きます。スタッフはダッシュボードの新しいチェックボックスでボタンを外せます（ダッシュボード2.0.43）。古いダッシュボードからのお知らせにはボタンが付きます。新しい設定はありません。
+
+- プレゼント企画の予約。`/giveaway start`に新しい`starts:`オプションが追加され、12月18日から24日まで1日1件のクリスマスプレゼント週間のように、事前に企画を設定できます。`2d`のような遅延時間、または`12-18 6pm`のような東部時間の日時を、最大60日先まで指定できます。ボットは開始から30秒以内に各企画を投稿し、そこから`duration:`の期間実施して、通常どおりプレゼント企画チャンネルで当選者を発表します。`/giveaway list`は予約中の企画を開始時刻とともに表示し、`/giveaway end`は未投稿の企画をキャンセルします。2つの新しい列は起動時に追加されます。新しい設定はありません。
+
+- 最後のアドベントの扉のリマインダー。12月24日、ボットはアドベントの扉を1つでも開けたメンバー全員にDMを送ります。最後の扉は東部時間の午前0時に開くことを、本人の時刻と言語で、カレンダーへのリンクとともに知らせます。受取人はダッシュボードが決め（メンバーはカレンダーの下で無効にできます）、ボットは各自に一度だけ送ります。ダッシュボード2.0.43が必要で、新しい設定はありません。
+
+- `/moderation unban`。BAN解除がBANと同じ方法になりました。スタッフがメンバーを選ぶ（またはユーザーIDを貼り付ける）と、ボットはDiscordのBANと連携キャラクターのゲーム内BANをまとめて解除します。ゲーム内BANを先に解除するため、Discordの監査ログのBAN解除理由の末尾にはゲーム内で起きたこと（「game ban lifted (player 42)」など）が記載され、ダッシュボードは他のBAN解除と同様にメンバーの履歴に表示します。連携キャラクターのないメンバーはDiscordのBANのみ解除されます。Consoleが拒否した場合もDiscordの解除は実行され、スタッフには`/player actions unban`を実行するよう案内されます。新しい設定はありません。
+
+- 嵐のカウントダウン統計カウンター。`STAT_COUNTERS`に`storm`を追加すると、次のコリオリの嵐までをカウントダウンするロックされたボイスチャンネルが作られます（「🌪️ Storm in 2d 5h」など。Communinetの警告が出ると⚠️）。嵐が発生するとDeep Desertのリセットまでをカウントダウンし（「🔴 Deep Desert wipe in 3h 20m」）、その後6時間は「🟢 Deep Desert reset」と表示します。`/storm`と同じタイミング（ゲームコンソールの周期、なければ`STORM_FALLBACK_SCHEDULE`）を使います。1日を超える場合は時間単位、1日未満は10分刻みなので、Discordの名前変更制限内に収まります。
+
+- 取引相場パネルの価格変動。出品数上位10アイテムに、最安の売値が昨日（東部時間の前日の最後の値）からどれだけSolari変動したかを▲または▼で表示するようになりました。昨日の価格がないアイテムや価格が同じアイテムには矢印が出ません。ボットは起動時に作成される新しい`bot_trade_prices`テーブルに8日分の日次価格を保持します。`DATABASE_URL`がない場合は稼働中のみ記憶します。新しい設定はありません。
+
+- スパイス通知の静音時間。`SPICE_ALERT_QUIET_HOURS`（東部時間、例：`23:00-07:00`）を設定すると、夜間はスパイスフィールドのメンションが止まります。静音時間が終わると、夜の間に出現したフィールドのセクター、サイズ、マップをまとめた投稿を、メンションなしで1件送ります。空欄の場合は時間を問わずメンションします。
+
+- 期限付きの固定メモ。`/sticky set`に任意の`ends:`オプションが追加されました（`3d`のような遅延時間、または`12-31 6pm`のような東部時間の日時、最大1年先まで）。その時刻にボットはメモを削除し、最後のコピーも消します。ボット停止中に期限が切れたメモは次回起動時に削除されます。`ends:never`で期限を解除し、`/sticky list`で各メモの期限を表示します。新しい`ends_at`列は起動時に追加されます。新しい設定はありません。
+
+- パッチノートスレッドのタグ。更新情報のフォーラムチャンネルで、パッチノートスレッドに、**Patch notes**や**Test client**に加えて、更新のタイトルから選ばれる**Hotfix**、**Update**、**Chapter**のタグが付くようになり、メンバーが絞り込めます。ボットはタグを作成し（チャンネル管理権限）、次回起動時に以前投稿したスレッドにもタグを付けます。スタッフが追加したタグは維持されます。新しい設定はありません。
+
+- 起動ごとの重複スレッドチェック。起動から約10分後、ボットはコントロールパネルの**Duplicate Threads**ボタンと同じ方法で、自動的に重複スレッドを探します。見つかった場合はボット管理チャンネルに**Review duplicates**ボタン付きの要約を1件投稿します。スタッフが**Remove N duplicates**を押すまで何も削除されません。見つからない場合は何も投稿しません。`BOT_CONTROL_CHANNEL_ID`が必要で、新しい設定はありません。
+
+- Ko-fi支援者向けのサポーターロール。`KOFI_SUPPORTER_ROLE_ID`を設定すると、DiscordアカウントをKo-fiに連携し、支払いを公開にしてサーバーを支援したメンバーにそのロールが付与され、お礼のDMが届きます。DMには**Remove supporter role**ボタンがあり、押すとロールが外れて、ボットは二度と付与しません。非公開の支払いやテスト支払いでは付与されません。新しい`bot_supporter_role_optouts`テーブルは起動時に追加されます。そのロールより上位の位置でロール管理権限が必要です。
+
+- 週間まとめに銀行と賞金首。週間結果チャンネル（`WEEKLY_RECAP_CHANNEL_ID`）に**Weekly bank and bounties**投稿も届きます：先週の預け入れと引き出し、それらで動いたおおよそのSolari額、最大の単一の預け入れと引き出し、達成・支払いされた賞金首。金額は1.5Mのように丸められ、名前は出ません。ダッシュボードの銀行が有効な場合のみです（ダッシュボード2.0.43）。新しい設定はありません。
+
+### Changed
+
+- ボットAPIの契約がすべてのプルリクエストで検証されるようになりました。新しいBot API Contractワークフローは、すべてのプルリクエストと`main`へのプッシュで、ボットのダッシュボードAPI契約テストとダッシュボード側の契約テストを、`tests/fixtures/bot-api/`の共有サンプルに対して実行します。ダッシュボードは`main`ブランチ、または同じサンプルを含むオープン中のダッシュボードのプルリクエストの先頭でテストされるため、ダッシュボードが対応できないボットのルートのリクエストや応答の変更は、ダッシュボードだけでなくボット側でも失敗するようになりました。両テストは約1分で終わります。このチェックは必須チェックに含まれないため、ダッシュボードのリポジトリで保留中の変更が無関係なボットのプルリクエストを止めることはありません。設定の変更はありません。
+
+### Fixed
+
+- ゲームガイドのヘッダーが再び素のYAMLになりました。コロンを含むタイトル（「Early and midgame build (Hagga Basin): melee and ranged setups」など）は引用符で囲み、複数の出典を持つガイドは一覧にしたため、エディターやドキュメントサイトは修正なしでヘッダーを読めます。ボットは新旧両方の形式を読み、再投稿は行わず、テストがすべてのガイドのヘッダーを検証するようになりました。
+- ハウツーガイドは、2.0.31で廃止された**Verify**ボタンを押してcaptchaを解くようメンバーに案内しなくなりました。_Start here_は参加時（またはDiscordのルール画面への同意時）にアクセスが自動で付与されると案内し、_Sign in to the dashboard_はロールがない場合の対処を説明し、早見表からはVerifyボタンを削除しました。ボットは次回起動時に3件のガイド投稿を編集します。
 
 ## [2.0.31] - 2026-12-14
 
@@ -515,3 +581,238 @@
 ### 変更
 
 - `/leaderboard solaris` は、プレイヤーが所有する拠点に保管された Solaris コインも数え、銀行と所持中の Solaris の横に「拠点内」として表示します。共同所有の拠点は所有者の分だけ数えるので、二重に数えられることはありません。
+
+## [2.0.10] - 2026-12-02
+
+### Added
+
+- `/changelog`は、ボットやダッシュボードのリリースノートをDiscord内で表示します。バージョンを指定しなければ最新リリースを表示し、入力中にバージョンを候補表示し、完全なノートとGitHubリリースへのリンクを付けます。ダッシュボードのノートは`product`で**Dashboard**を選んでください。
+- `/roadmap`は、ボットとダッシュボードで開発中、テスト中、計画中の内容を、新しい変更順に各項目へのリンク付きで表示します。`status`を選ぶと、リリース済みを含む特定の段階を表示します。どちらのコマンドもダッシュボードを読み取り、`DASHBOARD_URL`が必要です。
+
+### Fixed
+
+- リマインダーが言葉で書かれた時間を理解するようになりました：「remind me in an hour to check the spice」、`/remind me in:half an hour`、「a day」や「one week」が、拒否されずに使えます。
+
+## [2.0.9] - 2026-12-01
+
+### Added
+
+- ダッシュボードからのDiscordリマインダー。`DASHBOARD_URL`、`DASHBOARD_API_TOKEN`（ダッシュボードの`BOT_API_TOKEN`）、`DATABASE_URL`が設定されていると、ボットはギルドリーダーがダッシュボードの**Guild → Operations → Discord reminders**で有効にしたリマインダーを送ります：ギルド作戦前のリマインダー（参加登録者全員へのDM、または指定チャンネルでメンション）、作戦の時刻や集合場所の変更・中止の通知、ギルド投票の開始と締め切り、登録したコミュニティイベント前のDM。再起動後も各通知は一度だけ送られ、停止していたボットが復帰しても古いリマインダーは送りません。
+- リリースはインストール前に検証されます。インストーラーと自動アップデーターは、チェックサム確認に加えて、GitHubの署名付きビルド来歴記録により、リリースアーカイブがこのリポジトリのリリースワークフローで`main`上でビルドされたことをインストール前に確認するようになりました。2.0.9以降のリリースにはこの署名付き記録があります。サーバーがGitHub APIに接続できない場合にのみ`AUTO_UPDATE_ATTESTATION=off`を設定してください。
+
+## [2.0.7] - 2026-11-28
+
+### Added
+
+- リマインダーのスヌーズボタン。チャンネルに投稿されるリマインダーに**Snooze 10 min**と**Snooze 1 h**ボタンが付き、入力し直さずに後回しにできます。使えるのはリマインダーの対象メンバーだけで、スヌーズするとボタンは消えます。
+- `/remind clear`で、待機中のリマインダーをすべて一度に取り消せます。
+- ダイレクトメッセージで送られるリマインダーにもスヌーズボタンが付き、スヌーズしたものはダイレクトメッセージで再び届きます。
+- チャットボットにリマインダーを頼めます。ボットにメンション（または`/chat ask`）して「remind me in 10m to check the harvester」や「remind me to refuel in 2 hours」と伝えると、`/remind me`と同じ実際のリマインダーを設定し、番号を教えてくれます。
+- 嵐の通知を複数回出せるようになりました。`STORM_ALERT_MINUTES`に`60,10`のようにカンマ区切りで最大3つの時間を設定すると、嵐の1時間前と10分前にロールがメンションされます。各警告は再起動後も一度だけ送られ、遅れて起動したボットは期限の来ている最新の警告のみを送り、新しい警告はチャンネル内の前の警告を置き換えます。単一の数値も従来どおり使えます。
+
+### Changed
+
+- `/remind cancel`は、入力中に待機中のリマインダーを時刻と本文付きで表示するようになり、番号を調べるために先に`/remind list`を実行する必要がなくなりました。
+
+## [2.0.6] - 2026-11-28
+
+### Added
+
+- 嵐の通知。`STORM_ALERT_ROLE_ID`にロールを設定すると、ボットは各コリオリの嵐の開始前（既定は60分前、`STORM_ALERT_MINUTES`、5～720）に、嵐チャンネルで一度だけそのロールにメンションします。嵐パネルと`/storm`にはロールを付け外しする**Storm alerts**ボタンが付き、通知を受けるかどうかをメンバーが選べます。各嵐の通知は再起動後も一度だけで、次の通知が出ると前の通知は削除されます。ボットにはロール管理権限と、通知ロールより上位のロールが必要です。いずれかの設定値が誤っていると通知のみが無効になりコンソールに警告が出ます。嵐パネルは引き続き動作します。
+- `/remind`：個人リマインダー。`/remind me in:2h30m what:Refuel the ornithopter`は時間になると同じチャンネルでメンションし、`private:true`ならダイレクトメッセージを送ります。時間は`10m`、`2h30m`、`1d 4h`、`1 week`または分数で、1分から365日まで指定できます。`/remind list`で待機中のリマインダーを表示し、`/remind cancel`で削除します。リマインダーはPostgreSQLに保存されるため再起動後も残り、ボット停止中に期限が来たものは復帰時に遅延と記して送られます。各メンバーの待機中は最大25件で、リマインダーは設定した本人にのみ通知します。
+
+### Fixed
+
+- ボット起動後に音楽がボイスチャンネルに参加できないことがありました。Discordは再起動前のままボットがチャンネルにいると表示することがあり、その上から参加するとタイムアウトする場合がありました。ボットは残った接続を先に切ってから参加します。中途半端な参加がその後の試行を妨げることもなくなり、起動時にサーバーがまだ読み込まれていない場合は、Lavalinkの再接続を待たず30秒後に再確認します。コンソールには参加できない理由（一度、その後失敗が続く間は5分ごと）と参加できたことが表示され、ボットは自動で再試行し続けます。
+
+## [2.0.5] - 2026-11-27
+
+### Added
+
+- `/leaderboard dungeons`：ダンジョンと難易度ごとの最速記録を、パーティーと集計した挑戦回数とともに表示します。ダッシュボードのダンジョンリーダーボードと同じConsoleの記録を使います。Solariランキングは`/leaderboard solaris`になりました。
+- 完了した提案はロックされます。提案が追加済みになると、スレッドの更新で投稿がロックされたことを伝え、ボットは投稿をロックして閉じます。スタッフがボタン、コマンド、手動のAddedタグのいずれを使っても、GitHubの自動処理が移動しても同じです。起動時に、すでにAddedだった古い投稿にも一度だけ適用します。スタッフ自身がロックした投稿はそのままで、Addedから戻すと再び開きます。`SUGGESTIONS_LOCK_ADDED=false`で無効にできます。
+- 提案用のスタッフパネルチャンネル。`SUGGESTIONS_STAFF_CHANNEL_ID`に非公開チャンネルを設定すると、すべての提案について、タイトル、投稿者、ステータス、本文の冒頭、ステータスボタンを含むパネルがそこに作られ、スタッフは投稿を開かずに提案を変更できます。パネルからの変更は、投稿内のボタンと同じようにスレッドに投稿されます。パネルはスレッドや自動処理による変更にもすべて追従します。古い提案は起動時にパネルが作られ、削除された投稿のパネルは削除されます。
+
+### Changed
+
+- 変更履歴の投稿はバージョン順になり、各リリースのボットとダッシュボードの投稿が並ぶようになりました：Bot 2.0.0、Dashboard 2.0.0、Bot 2.0.1、Dashboard 2.0.1、以下同様です。投稿に失敗するとボットは停止してそこから再試行するため、新しいリリースが古いものより上に投稿されることはありません。順序を保つため、変更履歴フォーラムは作成日順に並びます。
+- 変更履歴の投稿がすっきりしました：タイトルにリリースの見出しを表示し、カードには1行でリリースの種類と日付、引用形式の見出し、短い「In this release」の概要（例：`✨ Added 3 · 🐛 Fixed 2`）、完全な変更履歴とGitHubリリースへのリンクを表示します。各セクションにはアイコンが付き、1ページだけのノートに「part 1 of 1」と表示されなくなりました。
+- 2.0.5は初回起動時に、以前変更履歴チャンネルに投稿したリリース投稿を削除し、すべてのリリースを新しい順序とレイアウトで再投稿します。削除するのはボット自身のリリース投稿だけで、メンバーの投稿やボットの他の投稿には触れません。これにはスレッド管理（フォーラム）またはメッセージ管理（テキストチャンネル）の権限が必要です。古い投稿を削除できるようになるまで新しい投稿はせず、不足している権限をログに記録します。
+- チャットボットのAIモデルは、最初のメッセージではなくボット起動直後にダウンロード（未取得の場合）と読み込みを行うため、誰かが質問する前に準備が整います。ダウンロード中もボットはオンラインで、ルールに基づいて回答します。
+
+### Fixed
+
+- 近接チャットを、ゲームが実際に送る方法で取得するようになりました。ゲームは近接チャットを`chat.proximity`にリダイレクトしており、ブリッジは、`chat.proximity`宛てのコピーだけを通す非公開のheaders exchange経由でブローカーの`chat.intercept`フィードを受信するため、ウィスパー、ギルド、パーティーチャットがボットに届くことはありません。発言者はブローカーで認証されたユーザーから判定し、コピーは統合して各メッセージを一度だけ投稿します。`CHAT_BRIDGE_PROXIMITY=on`であればリスナーは既定でオンです。**ボットのRabbitMQユーザーには、`arrakis-chat-filter-*` exchangeと`chat.intercept`への新しい権限が必要です。** コマンドは`guides/rabbitmq-discord.md`の「Proximity chat」に記載しています。
+- チャットボットのAIモデルは、ボット稼働中は完全にメモリに保持されます（必要時にディスクから読まなくなり、アイドル中にシステムがページアウトできなくなりました）。モデルの読み込み中に届いたメッセージは、AIを飛ばさず読み込み完了を待ちます（最大45秒、「typing…」を表示）。読み込み前にボットは、すでに使用している分に加えて実際に空いているメモリを確認するため、モデルの読み込みでサーバーがメモリ不足になり再起動されることはありません。
+- `/leaderboard`に誰も表示されませんでした。Consoleのプレイヤー一覧で`player_id`を探していましたが、一覧ではキャラクターIDが`actor_id`という名前のため、全プレイヤーが除外されていました。正しいIDを読むようになり、使えるIDがないプレイヤー一覧は、空のランキングではなくエラーとして報告されます。
+- `/leaderboard solaris`（およびチャットボットの「who's the richest?」）は、銀行に預けたSolariも数えるようになりました。プレイヤーの合計は銀行のSolari Creditと所持しているSolarisコインの和で、各行に両方を表示します。
+- チャットボットのAIモデルは、自身の古い記憶から回答していました（「I'm not aware of a release date for Dune Part 3」）。世間話以外のメッセージ（疑問符のある質問に限りません）では、まず検索するようになりました。上位のWikipedia記事の冒頭とゲームwikiの上位結果を読み、記憶よりもそれらを信頼するよう指示され、返信の下に出典を表示します。出典に答えがない場合にのみ「分からない」と答えます。
+
+- `CHATBOT_AI`がオンで、`CHATBOT_AI_MODEL`が引用符付きの`"small"`のような認識できない値の場合、2.0.4が起動に失敗することがありました（アップデーターは2.0.3に戻しました）。チャットボットのAI設定の誤りは、AIモデルのみを無効にして、設定名を示す警告をコンソールに出すようになりました。ボットとチャットボットの他の機能は通常どおり起動します。
+- AI設定は、パネルや`.env`ファイルの書き方に合わせて読み取るようになりました：前後の引用符と末尾の`# comment`は無視し、`CHATBOT_AI`は`1`/`0`、`yes`/`no`、`on`/`off`も受け付け、`CHATBOT_AI_MODEL`は`3b`/`8b`、`hf:owner/repo:quant`、huggingface.coのファイルリンクも受け付けます。
+
+## [2.0.4] - 2026-11-27
+
+### Added
+
+- Discordチャットブリッジの近接チャット。`CHAT_BRIDGE_PROXIMITY=on`で有効にすると、ゲーム内の周囲のチャットが`[Hagga Basin · Proximity]`のラベル付きで、各マップのブリッジチャンネル、または`CHAT_BRIDGE_PROXIMITY_ROUTES`で指定した専用チャンネルに表示されます。受信専用で、既定ではオフです。ブリッジは`chat.map`から取得し、任意で`CHAT_BRIDGE_PROXIMITY_INTERCEPT=on`によりブローカーの`chat.intercept`フィードからも取得します。ウィスパー、ギルド、パーティーチャットは中継されません。
+- チャットブリッジは、各ゲームチャット種別を初めて確認したときに記録します（本文は記録しません）。そのため、お使いのゲームが近接チャットをRabbitMQ経由で送っているかを確認できます。`guides/rabbitmq-discord.md`の「Proximity chat」をご覧ください。
+- チャットボットが独自のAIモデルを実行できるようになりました。`CHATBOT_AI=true`を設定すると、ボットはHugging Faceからモデルを一度ダウンロードし、SHA-256と照合して、llama.cppによりCPU上で自ら実行します。外部のAIサービスもAPIキーも不要です。モデルはボットがすでに知っていること（FAQ、教えた回答や学習した回答、ウェブ検索結果）、気分、直近の数件のメッセージを受け取るため、本当の会話ができます。FAQとスタッフが教えた回答は引き続き一字一句そのまま返し、リアルタイム情報（レベル、嵐、サーバー状態、天気）は引き続き実際の情報源から取得します。モデルが読み込めない、メモリが不足する、`CHATBOT_AI_TIMEOUT_SECONDS`より時間がかかる場合は、ルールに基づいて回答します。`CHATBOT_AI_MODEL`は`small`（Llama 3.2 3B：サーバーに約8 GBのメモリが必要、返信は約4～10秒）または`large`（Qwen 2.5 7B：約12 GB、約12～30秒）です。その他の設定：`CHATBOT_AI_MODEL_SHA256`、`CHATBOT_AI_MODEL_DIR`、`CHATBOT_AI_THREADS`、`CHATBOT_AI_CONTEXT`、`CHATBOT_AI_MAX_TOKENS`。
+- チャットボットに聞けることが増えました。すべて無料でAPIキー不要です：単語の定義（`define melange`、Wiktionaryから）、世界各地の天気（`weather in London`、Open-Meteoから）、ニュースの見出し（`tech news`、BBC Newsから）、価格とプレイ人数付きのSteamゲーム情報（`steam Dune Awakening`）、通貨換算（`100 usd to eur`、欧州中央銀行のレート）、新しいジョーク。
+
+### Fixed
+
+- チャットボットは、検索する前に何を聞かれているのかを判断するようになりました。「Who is IShowSpeed from youtube google it」は、登録者数の多いYouTubeチャンネル一覧ではなくIShowSpeedを調べます。「google」「search for」「who is」「the youtuber」などの言い回しが検索語に混ざることもなくなりました。
+- ウェブからの回答は、ページが本当に質問した内容に関するものである場合にのみ返します。それ以外の場合、チャットボットは明確な情報が見つからなかったと伝えます。回答は短くなり、チャットの返信らしい文体になりました。
+- チャットボットは同じメッセージに二度返信しなくなりました。
+- 起動はしたものの準備完了の行を出力しなかったアップデートがあると、更新スーパーバイザーが永久に待ち続け、そのサーバーは再起動するまで更新を確認しなくなっていました。スーパーバイザーは、`AUTO_UPDATE_HEALTH_SECONDS`の2倍が経過すると、そのバージョンをロールバックするようになりました。これが2.0.1から2.0.2に更新したダッシュボードが再び更新されなかった原因です（2.0.2はeggが待つ準備完了の行を出力しませんでした）。アップデーターはダッシュボードと共有しています。
+
+## [2.0.3] - 2026-11-27
+
+### Added
+
+- 独自の記憶と感情を持つ自作チャットボット。外部AIやAPIキーを使わず、完全にボット内で動作します。ボットにメンションするか、回答に返信するか、`/chat ask`で話しかけてください。メンションには必ず返信します。FAQパネルからサーバーの質問に答え、どのコマンドが何をするかを説明し、あなたのレベル、レベルとSolariのリーダーボード、次のコリオリの嵐、ゲームサーバーの状態、最新リリースの新機能を調べます。簡単な計算、サイコロ、コイントス、雑談もでき、知らないことは知らないと言います。
+- チャットボットはチャットから学習します。公開チャンネルでメンバーが誰かの質問に答えると（返信、または3分以内）、その質問と回答をPostgreSQLに記憶し、再起動後も保持します。後で知っていることを聞かれると、メンバーに15秒の先行時間を与えてから自分で答え、他の誰かが先に答えた場合や自信がない場合は黙っています。学習した回答には元のメッセージへのリンクが付きます。メッセージを削除するとそこから学んだことを忘れ、`/chat optout`であなたからの学習を止めて学習済みの内容を忘れます。スタッフは`/chat learned`、`/chat unlearn`、`/chat purge`で学習内容を確認・削除でき、`/chat teach`で直接回答を教えることもできます。
+- チャットボットには感情があります。優しくされると元気になり、失礼な態度を取られると落ち込みます（傷つきますが、言い返すことはなく手助けを続けます）。気分は数時間かけて穏やかな状態に戻ります。「how are you?」には今の気持ちで答え、好きなメンバーにはより温かく挨拶し、`/chat mood`で気分を確認できます。気分と親密度は保存されるため再起動後も残ります。
+- チャットボットはオンラインで調べ物ができます。答えが分からないときや「search for …」と言われたときは、ゲームwiki、DuckDuckGoのインスタントアンサー（厳格なセーフサーチ）、Wikipediaを確認し、短い要約と出典リンクを返信します。無料でキーは不要です。これらの決まったサイトに検索語を送るだけで、メンバーが投稿したリンクを開くことはなく、露骨または有害な検索は拒否し、結果をキャッシュし、1分あたり20件に制限しています。設定：`CHATBOT_WEB`、`CHATBOT_WEB_WIKI_URL`、`CHATBOT_WEB_PER_MINUTE`、`CHATBOT_WEB_AUTO`（オフのため、頼まれていない回答はオフラインのままです）。
+- チャットボットの設定：`CHATBOT_ACCESS`（既定は全員）、`CHATBOT_CHANNEL_IDS`、`CHATBOT_LEARN`、`CHATBOT_LEARN_CHANNEL_IDS`、`CHATBOT_LEARN_LIMIT`、`CHATBOT_AUTO_REPLY`、`CHATBOT_AUTO_CHANNEL_IDS`、`CHATBOT_AUTO_CONFIDENCE`、`CHATBOT_AUTO_DELAY_SECONDS`、`CHATBOT_AUTO_COOLDOWN_SECONDS`。詳しくは`guides/chatbot.md`をご覧ください。
+
+### Fixed
+
+- 自動更新が`Conflict: package-lock.json (modified locally since it was installed)`で停止することがありました。このファイルはnpmが自動で書き換えるもので（eggの再インストール時など）、あなたが加えた変更ではありません。アップデーターは停止せず、常に`package-lock.json`と`npm-shrinkwrap.json`をリリース版に置き換えるようになりました。あなた自身が編集したファイルは引き続き保護されます。
+
+- すべてのコンソール行が共通のレイアウトを保つようになりました。コンソール幅（幅を報告しないPterodactyl内では120桁）より長いメッセージは、タイムスタンプの下に折り返さず、自身のスコープの下のインデントされた行に続くため、メトリクス行が読みやすいままになります。12文字の列より長いスコープは短い名前で表示されます（`SHARD MANAGER`は`SHARDS`になりました）。素の`[updater] Update to 2.0.2 is healthy.`の行は、2.0.2をインストールした2.0.1の更新スーパーバイザーが出力したものです。2.0.2以降、スーパーバイザーは共通のスタイルで出力します。
+
+### Upgrading
+
+- この競合で2.0.1から進めないサーバーは2.0.1のアップデーターで動いているため、まだこの修正がありません。パネルのFile Managerで`package-lock.json`を削除し、サーバーを一度再起動してください。その後、更新により最新リリースとそのロックファイルがインストールされます。
+
+## [2.0.2] - 2026-11-27
+
+### Added
+
+- 即時更新：更新スーパーバイザーは、新しいリリースを公開から約30秒以内にインストールできます。`AUTO_UPDATE_SIGNAL_URL`にダッシュボードの`https://<your dashboard>/api/v2/updates/signal`を設定すると（ダッシュボードは署名付きのGitHub Webhookでリリースを知ります）、`AUTO_UPDATE_SIGNAL_SECONDS`（既定30）ごとに確認します。このシグナルは確認を早めるだけで、リリースは引き続きGitHubから取得して検証し、チャンネル、バージョン固定、メンテナンス時間帯、スキップしたバージョン、ロールバックも適用されます。設定しない場合は、従来どおり定期確認します。
+- 提案アシスタントが自動で動くようになりました。15分ごとにボットとダッシュボードのGitHubリポジトリを読み取り（読み取り専用、GitHubのレート制限を守るキャッシュ付きリクエスト）、一致する提案を先へ進めます：オープンなissueがあればPlanned、プルリクエストやコミットがあればIn Progress、リリースされればImplementedになります。移動のたびに作業へのリンク付きの返信を投稿し、パネルに一覧表示します。スタッフのボタンは上書き手段として残ります：自動処理はBack burner、Not doing、Addedを変更せず、投稿を後戻りさせることもありません。設定：`SUGGESTIONS_AUTOPILOT`、`SUGGESTIONS_GITHUB_REPOS`、`SUGGESTIONS_GITHUB_TOKEN`、`SUGGESTIONS_GITHUB_INTERVAL_MINUTES`、`SUGGESTIONS_AUTOPILOT_THRESHOLD`。
+- 提案アシスタントと会話できます。提案の投稿でメンションし、進捗、似た投稿、要約、意見を自分の言葉で尋ねてください。投稿のステータス、リンクされたGitHubの作業、議論をもとに答え、日付を勝手に作ることはなく、質問した人にのみメンションします。新規投稿への返信は投稿の要点を引用し、よく似た以前の投稿を示し、投稿が短い場合は追加の質問をします。要約は平易な一文のまとめから始まります。
+- 古い提案は起動時に一度だけ追いつきます：アシスタントパネルがない投稿に、誰にもメンションせず、カテゴリとUnder Reviewのタグとパネルが付きます（`SUGGESTIONS_CATCHUP`）。
+
+### Changed
+
+- ボット、ダッシュボード、更新スーパーバイザーのコンソールスタイルを統一しました：同じ`date time ● LEVEL SCOPE │ message · key = value`形式の行、スコープの色、バナー（バージョン付き）です。ターミナルやPterodactylでは起動時にコンソールが消去され、更新スーパーバイザーの行（`UPDATES`）も`[updater] ...`ではなく他と同じ見た目になりました。より多くの種類のフィールドで秘密情報が隠され、同じオブジェクトが繰り返されてもログ行が崩れなくなりました。
+
+### Fixed
+
+- Pterodactylでコンソールの色が戻りました。2.0.1以降、更新スーパーバイザーがボットの出力を中継するため、ボットがターミナルを認識できず色を無効にしていました。Pterodactylコンテナ内では色が有効のままになります。`LOG_COLOR=never`または`NO_COLOR`で無効にできます。
+
+- 2.0.0でインストールしたサーバーは自動更新に移行できませんでした：ファイルにアップデーターがなく、`package.json`にアップデーターが読み取るリリース設定がないためです。このようなサーバーをパネルから再インストールすると、検証済みのアップデーターファイルと`.arrakis/bootstrap.json`（リリース設定）のみが追加され、既存のファイルは変更されず、設定すべき起動コマンドが案内されます。その後、アップデーターは次回起動時に最新リリースをインストールし、`.env`、証明書、あなた自身のファイルは保持されます。
+
+### Upgrading
+
+- 2.0.0のまま稼働しているサーバーの場合：PostgreSQLをバックアップし、新しいeggをインポートして**Reinstall Server**を選び、**Admin → Servers → Startup**で起動コマンドを`cd /home/container && exec node scripts/updater/supervisor.mjs`に設定して再起動してください。eggをインポートしても既存サーバーの起動コマンドは変わりません。手順は`guides/automatic-updates.md`にあります。
+- すでにアップデーター付きの2.0.1を使っているサーバーは、自動で更新されます。
+
+## [2.0.1] - 2026-11-26
+
+### Added
+
+- Pterodactylの自動更新。eggは更新スーパーバイザーを起動し、起動時と定期的に検証済みリリースをインストールします：安定版またはプレリリースチャンネル、`RELEASE_TAG`によるバージョン固定、確認間隔、任意のUTCメンテナンス時間帯、任意の読み取り専用GitHubトークン（`AUTO_UPDATE_*`）。各リリースはチェックサム、GitHubのダイジェスト、新しいファイル単位のマニフェストで検証され、ボットを停止する前にステージングフォルダーでビルドされ（ネイティブの`canvas`確認を含む）、起動しない場合はロールバックされます。`.env`、証明書、独自フォルダーなど、あなたが変更・追加したファイルは上書きされません。競合する更新はスキップされ、各パスが記録されます。
+- `CONSOLE_TIMEOUT_MS`でDune Consoleへのリクエストのタイムアウトを設定します（既定30秒）。
+- フォーラムチャンネルの変更履歴。`ANNOUNCEMENT_CHANNEL_ID`をフォーラムに指定すると、各リリースが`Bot v2.0.1 release notes`のようなタイトルの個別の投稿になります：バージョン、日付、要約、リンクを含む短いカードの後に、完全なノートが必要な数のメッセージに分割されて順に続きます。投稿には製品（`Bot`、`Dashboard`）とリリース種別（`Major`、`Minor`、`Patch`）のタグが付き、ボットは起動時に既存のタグを重複させずに不足分を作成します。テキストチャンネルやアナウンスチャンネルも引き続き使えます：短いカードが投稿され、完全なノートはそのスレッドに入ります。ボットのリリースは引き続きダッシュボードのリリースより先に投稿されます。
+- 提案フォーラムアシスタント：新しい提案投稿にタグを付け、さまざまな言い回しで提案者に返信し、似た投稿を一覧表示し、長い議論を要約し、各投稿にスタッフ専用のステータスパネル（Planned、Working on it、Back burner、Not doing、Added）を追加します。有料AIサービスなしでローカル動作します。
+- `/suggestions`コマンド：`similar`、`summary`、`status`、`panel`に加え、`feature start`、`link`、`done`、`list`で、ある作業が対象とするすべての提案をIn Progress、次いでImplementedに移せます。
+- 新しい任意の設定`SUGGESTIONS_FORUM_CHANNEL_ID`、`SUGGESTIONS_AUTO_TAG`、`SUGGESTIONS_STATUS_PANEL`、`SUGGESTIONS_NOTIFY_AUTHOR`、`SUGGESTIONS_CREATE_TAGS`、`SUGGESTIONS_DUPLICATE_THRESHOLD`、`SUGGESTIONS_AUTO_SUMMARY_MESSAGES`、`SUGGESTIONS_BACKFILL_LIMIT`。詳しくは`guides/suggestions.md`をご覧ください。
+
+### Fixed
+
+- Discord Activitiesを有効にした後も、スラッシュコマンドが再び登録されるようになりました。DiscordはActivity用にEntry Pointコマンドを追加し、それを含まないボットのグローバルコマンド同期を拒否していた（エラー50240）ため、`/poker`や新規・変更されたコマンドが同期されませんでした。ボットは同期時にEntry Pointコマンドを維持するようになりました。
+- 長い変更履歴が途中で切れなくなりました。起動のたびにボットは投稿済みのリリースを確認し、ノートを含んでいた古いカード（Dashboard v2.0.0など）からリリースのスレッドや投稿へノートを移し、不足部分を追加し、変更された部分を修正します。正しい投稿はそのままで、リリースが二度告知されることはありません。
+- リリースワークフローの公開ジョブが、`gh release create`にリポジトリ名を指定するようになりました。チェックアウトがないため、2.0.0のリリースはビルド成功後に「not a git repository」で失敗していました。
+
+### Changed
+
+- ログが読みやすくなりました。エラーはスタック付きのJSONブロックではなく、`Name: message`の1行で表示されます。スタックトレースを見るには`LOG_LEVEL=DEBUG`を設定してください。Discord APIのエラーメッセージは本番環境でも表示されます。
+- `METRICS`行は1分ごとではなく30分ごとに出力されます（`LOG_LEVEL=DEBUG`では引き続きすべてのサンプルを表示）。ゲートウェイやPostgreSQLの停止、クエリの接続待ち、イベントループの遅延、Discordのレート制限、サーキットの開放、状態の変化があるときは、引き続き警告とともに即時出力されます。`HEALTH_FILE`は毎回の間隔で更新されます。
+- RabbitMQチャットは、再試行のたびではなく異なる接続の問題ごとに一度だけ警告し、10回ごとに短い要約を繰り返し、復旧に要した試行回数を示します。
+- 起動ログに、サーバー、ハニーポットチャンネル、チケットパネルチャンネルの名前がIDと並んで表示され、dotenvは独自のバナーを出力しなくなりました。
+- 依存関係の更新：discord.js 14.28.1、amqplib 2.4.1、pg 8.23.1、dotenv 18、ESLint 10、Vitest 5.1、最新のGitHub Actionsバージョン。
+- Dune Consoleの停止時のログが静かで分かりやすくなりました：個々の読み取りの失敗や再試行はDEBUGで記録し、停止が続く場合は警告を1件（要約は最大10分に1回）、復旧は1行で記録します。書き込みの失敗は引き続き警告し、再試行はしません。記録されるルートにプレイヤーIDやアカウントIDは含まれなくなりました。
+- Consoleの読み取りは、ジッター付きの指数バックオフで再試行し、短い`Retry-After`に従います。
+- Pterodactylのeggは、認証情報の変数（`TOKEN`、`CONSOLE_API_KEY`、`ADAPTER_TOKEN`、`API_KEY`、`DATABASE_URL`、`RABBITMQ_URL`、`LAVALINK_PASSWORD`、`AUTO_UPDATE_GITHUB_TOKEN`）をサーバーオーナーとサブユーザーから隠します。入力はパネル管理者が行います。既存の環境への再インストールでファイルが変更されることはなくなりました。
+- READMEはダッシュボードと同じ構成になりました。詳細な機能ドキュメントは`guides/features.md`に移し、`guides/README.md`にすべてのガイドを一覧にしています。
+- 動作を変えないコード整理：未使用のエクスポートと未使用のリクエストロガーを削除し、重複していたcanvas、記録チェック、チケットのテキストエスケープの補助関数を共通化し、不要な`@types/amqplib`を削除し（amqplibは型を同梱）、ボットがすでにインポートしていた`@sapphire/utilities`を依存関係に宣言しました。
+- 信頼できないデータの扱いを厳格化：ゲーム内チャットのメッセージ、`CHAT_BRIDGE_ROUTES`、プレイヤー一覧の行は、型のないJSONとして読むのではなく、フィールドごとに検証します。JSONの数値で書かれたルートIDは拒否されるようになりました。18桁の数値はJSONで精度が失われるため、文字列で書いてください。監査ログポーラーのタイマーは、Discord.jsが通常のコールバックを期待する箇所にpromiseを渡さなくなり、パネルは共通のアクセントカラー補助関数を使います。
+- リリースワークフローは`main`のCI実行に対してのみ開始するため、プルリクエストやリリースブランチへのプッシュで、スキップされたリリース実行が作られなくなりました。
+- リリース履歴は2.0.0から始まります：データベース移行2は、1.x以前のリリースの保存済み変更履歴告知レコードを削除します。他のデータには触れません。
+
+### Upgrading from 2.0.0
+
+- `RELEASE_TAG`を`v2.0.1`または`latest`にして再インストールしてください。新しい設定は任意です。
+- データベース移行2は初回起動時に実行され、1.xリリースの変更履歴告知レコードを削除します。実行後は2.0.0がそのデータベースに対して起動を拒否するため、ロールバックの可能性がある場合は先にバックアップを取ってください。
+- 初回起動後、ログに`50240`エラーなしで`Global application commands synchronized`が表示され、Discordに`/poker`が現れることを確認してください。
+- 自動更新を利用するには、新しいeggをインポートし（または起動コマンドを`node scripts/updater/supervisor.mjs`に変更し）、`guides/automatic-updates.md`に従ってください。先にデータベースのバックアップを取ってください：データベース移行を含むリリースは、アップデーターだけではロールバックできません。
+- 変更履歴フォーラムを使うには、フォーラムチャンネルを作成して`ANNOUNCEMENT_CHANNEL_ID`に設定し、ボットにView Channel、Send Messages（Create Posts）、Send Messages in Threads、Read Message History、Attach Files、Embed Links、Manage Channels（タグ用）の権限を与えてください。新しいチャンネルには両アプリの2.0.xの各リリースが1投稿ずつ、ボットから先に投稿されます。古いチャンネルの投稿はそのまま残ります。
+- eggを再インポートすると認証情報の変数は非表示になります。パネル管理者が**Admin → Servers → Startup**で確認してください。
+
+## [2.0.0] - 2026-11-25
+
+### Highlights
+
+- 1つの利用の多いサーバーで安定して動くように作られています：データベースプールの分離、アーカイブの一括書き込み、上限付きキャッシュ、遅いサービス向けのサーキットブレーカーとクールダウン、PostgreSQLの停止中も動き続けるボット。
+- 全面的な監査後のセキュリティ強化：ボットは許可されたサーバーのみを対象とし、ネットワークポートを開かず、認証情報付きリクエストのリダイレクトを拒否し、外部からの応答に上限を設け、既定ではメンションしません。
+- 新しい`/poker`は、ダッシュボードがホストするプレイマネー式のテキサスホールデムDiscord Activity、Arrakis Hold'emを起動します。新しい`/leaderboard`はプレイヤーをSolariで順位付けします。
+- ボットとダッシュボードのリリース告知は、ダッシュボードの変更履歴APIから製品名付きで取得するようになり、Discordへの投稿はボットのみが行います。
+- すべてのパネルが統一感のある新しい見た目になり、公開済みのパネルはその場で更新されます。
+- リリースはコンテナイメージではなく、チェックサム付きのソースアーカイブとNode.js 24のPterodactyl eggとして提供されます。
+
+### Upgrading from 1.11.7
+
+- まずPostgreSQLデータベースとサーバーの`.env`をバックアップしてください（[guides/operations.md](https://github.com/RealXKenny/Arrakis-Control-Bot/blob/main/guides/operations.md)）。
+- 新しいPterodactylのeggをインポートし、`RELEASE_TAG`を`v2.0.0`または`latest`にして再インストールしてください。GHCRイメージは公開されなくなったため、イメージ方式のサーバーは設定を新しいeggに移行する必要があります。
+- `DASHBOARD_URL`に、`/api/v2/changelog`を提供するダッシュボードのHTTPSオリジンを設定してください。リリース告知には引き続きPostgreSQLが必要です。
+- 任意の設定：`ALLOWED_GUILD_IDS`（既定は`GUILD_ID`）、`DATABASE_POOL_MAX`、`DATABASE_BACKGROUND_POOL_MAX`、`DATABASE_STATEMENT_TIMEOUT_MS`、`RUNTIME_METRICS_INTERVAL_SECONDS`、`HEALTH_FILE`、`MESSAGE_ARCHIVE_RETENTION_DAYS`（既定はオフ。削除は元に戻せません）。詳しくは`.env.example`をご覧ください。
+- `/poker`を使うには、ボットのDiscordアプリケーションでActivitiesを有効にし、ルートURLをダッシュボードのホストにマッピングして、ダッシュボードで`POKER_ACTIVITY_ENABLED=true`を設定してください（[guides/poker.md](https://github.com/RealXKenny/Arrakis-Control-Bot/blob/main/guides/poker.md)）。
+- 初回起動時、移行はアドバイザリロックのもとで一度だけ実行され、ボットはより新しいスキーマに対する起動を拒否します。`METRICS`のログ行が`ready=yes`を示すことを確認してください。ロールバックする場合は、手順書に従ってアップグレード前のバックアップを復元してください。
+
+### Added
+
+- ランタイム指標：`RUNTIME_METRICS_INTERVAL_SECONDS`（既定60）ごとに、イベントループの遅延、メモリ、ゲートウェイping、データベースへの到達性とプールの逼迫度、アーカイブバッファの量、Discordのレート制限、開いている外部サーキットを1行にまとめた状態要約と警告を出力します。`HEALTH_FILE`を設定すると、コンテナのヘルスチェック用にJSONでも書き出します。ボットは引き続きポートを開きません。
+- バージョン管理されたデータベース移行：`schema_migrations`テーブル、アドバイザリロックのもとで一度だけ適用される順序付き移行、より新しいリリースのスキーマに対する起動の拒否。
+- レイテンシ予算を持つ負荷テストと長時間テスト（`npm run test:load`、CIでも実行）、週次でグループ化されたDependabot更新、バックアップ、復元訓練、状態指標、ロールバック手順を含む[運用手順書](https://github.com/RealXKenny/Arrakis-Control-Bot/blob/main/guides/operations.md)。
+- `/poker`を追加しました。Arrakis Control Dashboardがホストするプレイマネー式のテキサスホールデムDiscord Activity、Arrakis Hold'emを開き、最大4人でAI対戦相手も任意で参加できます。チップはSolariではありません。ボットはActivityを起動するだけで、Discordが拒否した場合はメンバーに非公開で通知します。ボットのアプリケーションでActivitiesとURLマッピング、ダッシュボードで`POKER_ACTIVITY_ENABLED=true`が必要です。詳しくは[guides/poker.md](https://github.com/RealXKenny/Arrakis-Control-Bot/blob/main/guides/poker.md)をご覧ください。
+- ダッシュボード向けに、日付付きのボットリリース履歴の決定的なエクスポートを追加しました（`scripts/sync-dashboard-changelog.mjs`）。形式の検証と、無関係なファイルを上書きしない保護が付いています。公開ノートを人が確認できるよう、意図的に手動にしています。詳しくは[guides/changelog-synchronization.md](https://github.com/RealXKenny/Arrakis-Control-Bot/blob/main/guides/changelog-synchronization.md)をご覧ください。
+- ページ送り付きの公開Solariリーダーボード`/leaderboard`を追加しました。Dune Consoleのプレイヤー一覧とプレイヤーごとの`solaris-coin`合計でプレイヤーを順位付けし、残高は10進文字列で保持し、順位を5分間キャッシュし、First/Previous/Next/Lastの操作は15分間、実行者に限定されます。`/help`のCommunity & Worldに掲載されています。
+
+### Changed
+
+- 既定では1シャードで動作します（`TOTAL_SHARDS=1`）。`auto`も引き続き指定できます。1つのサーバーは常に1つのシャードが担当します。
+- 時間のかかる処理の前にインタラクションを受け付けます。グループ化コマンドのロール確認はRESTで取得せず、インタラクションと一緒にDiscordが送るロールを読み、`/bot reload`は先に保留応答し、フォームを開く前に必要な検索（チケット、チケットレビュー、プレイヤー連携、ボイスの名前と上限）には2秒の制限があります。
+- Dune Consoleとホスティングパネルの呼び出しは、API領域ごとのサーキットブレーカー（5回失敗で30秒開放）、上限付きキューを持つ同時実行制限、実行中の同一読み取りの共有を使います。`/server status`と嵐マップの読み取りは10～15秒キャッシュされます。
+- 遅いサービスを呼び出すコマンドにユーザーごとのクールダウンを設けました：`/server status`、`/server vps`、`/player list`、`/player profile`、`/backup list`は10秒、更新確認は30秒、バックアップの作成、インポート、ダウンロードは60秒。
+- レベル、リーダーボード、実績、メンバーの各カードはワーカースレッドでPNGをエンコードし、静的なパネルバナーはキャッシュされるため、画像処理がゲートウェイを妨げなくなりました。
+- PostgreSQLの停止でボットが止まらなくなりました。起動時は待機してバックオフしながら再試行し、稼働中に切れた接続は記録され、次のクエリで置き換えられます。
+- リリース告知は、ボットのすべての新リリースを必ずダッシュボードより先に、各製品は古い順に投稿するため、最新リリースがチャンネルの一番下になり、毎回同じ順序で投稿されます。Discordの1メッセージに収まらないノートは、途中で切らずに最大4件の続きのメッセージ（「part 2 of 3」）で続きます。1件の受領記録がリリース全体を対象とするため、再投稿されることはありません。
+- 1つの利用の多いギルド向けの安定性：サイズとステートメントタイムアウトを設定できる対話用とバックグラウンド用のPostgreSQLプールの分離（`DATABASE_POOL_MAX`、`DATABASE_BACKGROUND_POOL_MAX`、`DATABASE_STATEMENT_TIMEOUT_MS`）、編集・削除・終了の前にフラッシュされる上限付きバッファによるメッセージアーカイブの一括挿入、メンバーごとのクールダウン中のXPのデータベース処理の省略、スイーパーによるDiscordメッセージキャッシュの制限、任意のアーカイブ保持期間の追加（`MESSAGE_ARCHIVE_RETENTION_DAYS`、既定はオフ）。
+- CIとリリースのセキュリティをダッシュボードに合わせました：アクションのバージョンを固定し、マージキューとV2のプッシュを検証し、別の公開ジョブに書き込み権限を与える前にチェックサム付きのソース成果物を検証します。
+- ボット固有のGHCRイメージのリリースとeggを、チェックサム付きのソースアーカイブとNode.js 24のPterodactylインストーラーに置き換えました。イメージ方式の既存の環境は、新しいeggをインポートして再インストールするか、設定を移行する必要があります。
+- リリース告知をGitHubではなくダッシュボードの公開変更履歴APIから読み取るようになりました。`DASHBOARD_URL`を設定し、APIを備えたダッシュボードをデプロイしてください。データが古い、不完全、または利用できない場合は、投稿と再実行を一時停止します。既存のPostgreSQLの受領記録は引き続き使われます。
+- 変更履歴の処理をすべて、1つの製品レジストリを持つ`modules/changelog/`に移しました。各Discord投稿は見出しの下に製品名（DiscordボットまたはWebダッシュボード）を示し、製品ごとのアクセントカラーを使い、両製品のDiscordへの投稿はボットのみが行います。既存の見出し、受領記録、履歴の取り込みは変わらないため、再投稿はありません。リリースカードは次回のパネル更新で新しいレイアウトになります。
+- ダッシュボードのリリース応答を検証して上限を設け、HTTPタイムアウトと上限付きキャッシュを適用し、最後に正常だったデータには古いことを示します。チャンネルロック、永続的な告知の受領記録、削除済みメッセージの記録、再実行の保護は維持します。GitHubの変更履歴への代替取得はありません。
+- リリース自動化は、packageとlockfileのバージョンを確認し、mainブランチのCI成功後に、各新リリースへSHA-256チェックサム付きのバージョン別ソースアーカイブを添付します。
+- すべてのDiscordパネルをモダンな見た目に再設計しました：共通の藍色パレットと意味に応じた状態色（`panelStyle.ts`）、文頭のみ大文字のバナー文字、Dune風の文言や絵文字の代わりの中立的な表現、`data/images/`の全31画像の新しいグラデーションアートワーク（`node scripts/generate-panel-artwork.mjs`で再現可能）。画像ファイル名、パネルキー、カスタムID、コマンド名、ゲーム内のブリッジ名は変わらないため、公開済みパネルはその場で更新されます。ロール、ルール、ボット管理の見出しは変更されましたが、履歴の取り込みでは以前の見出しも認識されます。レベルカード、リーダーボードカード、告知カードは同じパレットを使います。`createDuneBanner`は`createPanelBanner`になりました。
+- レベルロールの階級名と実績名は、既存のサーバーロールと対応しているため変更していません。
+
+### Fixed
+
+- セキュリティ：ボットは`ALLOWED_GUILD_IDS`（既定は`GUILD_ID`）以外のギルドから退出するようになりました。ただし、許可されたギルドが1つも存在しない場合は、どこからも退出しません。スラッシュコマンドは、ギルドへのインストールとギルド内の利用に限定して登録されます。
+- セキュリティ：Dune Consoleのルートパラメーターの`.`と`..`を拒否し、認証情報付きおよび添付ファイルのリクエストのリダイレクトを拒否し、Dune Console、Discord Adapter、Convoyの応答サイズを制限し、設計図の監査ダウンロードをDiscordのCDNに限定し、ギルド外では`StaffOnly`の事前条件を拒否側にし、クライアントの既定を`allowedMentions: { parse: [] }`にしました。詳しくは[guides/security-audit.md](https://github.com/RealXKenny/Arrakis-Control-Bot/blob/main/guides/security-audit.md)をご覧ください。
+- マネージャーの起動中に後続のシャードが失敗した場合、すでに実行中のシャードプロセスを停止します。
+- 一度だけ行うリリース告知履歴の取り込みを10,000件のメッセージに制限しました。上限に達した場合は、不完全なスキャンによる重複のおそれを避けるため、取り込み完了とせず、告知も投稿せずに停止します。
+
+### Removed
+
+- 攻撃対象領域を減らすため、公開前にボット内の管理ダッシュボード機能（OAuth、セッション、レート制限、フレームワークブリッジ、ゲートウェイ）を削除しました。ボットはHTTPポートを一切待ち受けず、Discord-Dashboardベータ版にも依存しません。コードは、将来別途レビューして公開するためにgit履歴に残っています。リリース告知は引き続き`DASHBOARD_URL`経由でダッシュボードの公開変更履歴APIを読み取ります。
+
+### Verification
+
+- ビルド、lint、型チェック、全テストスイート、負荷テストと長時間テスト、本番依存関係の監査は、Node.js 24のCIで合格しています。
+- 実際のDiscord（分割されたリリース投稿を含む）、PostgreSQL、Dune Console、Node.js 24でのPterodactylインストール、ポーカーのActivity起動、リリース公開は、リリース前に検証されていません。
