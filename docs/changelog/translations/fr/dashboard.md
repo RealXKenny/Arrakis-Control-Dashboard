@@ -2,6 +2,12 @@
 
 <!-- Traduction de docs/changelog/dashboard.md. Mêmes sections et même nombre de points que l'original, sinon la traduction n'est pas utilisée. -->
 
+## [3.0.6] - 2026-12-25
+
+### Améliorations
+
+- **Émojis personnalisés sur Discord** : les annonces d'événements, rapports et alertes envoyés par le tableau de bord utilisent les émojis du désert du bot.
+
 ## [3.0.5] - 2026-12-24
 
 ### Améliorations

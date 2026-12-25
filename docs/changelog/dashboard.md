@@ -2,6 +2,12 @@
 
 All notable changes to Arrakis Control Dashboard are documented here.
 
+## [3.0.6] - 2026-12-25
+
+### Improvements
+
+- **Custom emoji on Discord posts**: event announcements, reports and alerts sent by the dashboard use the bot's desert emoji (needs Bot 3.0.6 for the new ones).
+
 ## [3.0.5] - 2026-12-24
 
 ### Improvements

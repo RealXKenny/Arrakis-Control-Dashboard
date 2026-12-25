@@ -2,6 +2,12 @@
 
 <!-- docs/changelog/dashboard.md çevirisi. Orijinalle aynı bölümler ve aynı sayıda madde olmalı; yoksa çeviri kullanılmaz. -->
 
+## [3.0.6] - 2026-12-25
+
+### İyileştirmeler
+
+- **Discord gönderilerinde özel emojiler**: panelin gönderdiği etkinlik duyuruları, raporlar ve uyarılar botun çöl emojilerini kullanıyor.
+
 ## [3.0.5] - 2026-12-24
 
 ### İyileştirmeler

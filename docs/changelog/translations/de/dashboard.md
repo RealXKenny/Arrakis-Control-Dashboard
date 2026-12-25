@@ -2,6 +2,12 @@
 
 <!-- Übersetzung von docs/changelog/dashboard.md. Gleiche Abschnitte und gleich viele Punkte wie das Original, sonst wird die Übersetzung nicht genutzt. -->
 
+## [3.0.6] - 2026-12-25
+
+### Verbesserungen
+
+- **Eigene Emojis in Discord-Beiträgen**: Vom Dashboard gesendete Eventankündigungen, Berichte und Warnungen nutzen die Wüsten-Emojis des Bots.
+
 ## [3.0.5] - 2026-12-24
 
 ### Verbesserungen

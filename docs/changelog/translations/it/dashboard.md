@@ -2,6 +2,12 @@
 
 <!-- Traduzione di docs/changelog/dashboard.md. Stesse sezioni e stesso numero di punti dell'originale, altrimenti la traduzione non viene usata. -->
 
+## [3.0.6] - 2026-12-25
+
+### Miglioramenti
+
+- **Emoji personalizzate nei post Discord**: annunci di eventi, report e avvisi inviati dalla dashboard usano le emoji desertiche del bot.
+
 ## [3.0.5] - 2026-12-24
 
 ### Miglioramenti

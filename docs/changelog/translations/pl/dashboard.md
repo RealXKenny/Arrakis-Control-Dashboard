@@ -2,6 +2,12 @@
 
 <!-- Tłumaczenie docs/changelog/dashboard.md. Te same sekcje i tyle samo punktów co w oryginale, inaczej tłumaczenie nie jest używane. -->
 
+## [3.0.6] - 2026-12-25
+
+### Ulepszenia
+
+- **Własne emoji w postach na Discordzie**: ogłoszenia wydarzeń, raporty i alerty z panelu używają pustynnych emoji bota.
+
 ## [3.0.5] - 2026-12-24
 
 ### Ulepszenia

@@ -3,14 +3,14 @@ import { test, expect } from '../helpers/browser-test';
 test('public changelog previews sections, expands notes, filters and searches the full release', async ({ page }) => {
   await page.goto('/changelog');
   await expect(page.getByRole('heading', { name: 'Changelog.', exact: true })).toBeVisible();
-  await expect(page.getByRole('heading', { name: 'Version 3.0.5', exact: true })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Version 3.0.6', exact: true })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Version 3.0.4', exact: true })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Version 3.0.3', exact: true })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Version 3.0.2', exact: true })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Version 3.0.1', exact: true })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Version 3.0.0', exact: true })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Version 2.1.1', exact: true })).toBeVisible();
-  await expect(page.getByRole('heading', { name: 'Version 2.1.0', exact: true })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Version 2.1.0', exact: true })).toHaveCount(0);
   await expect(page.getByRole('heading', { name: 'Version 2.0.46', exact: true })).toHaveCount(0);
   await expect(page.getByRole('heading', { name: 'Version 2.0.45', exact: true })).toHaveCount(0);
   await expect(page.getByRole('heading', { name: 'Version 2.0.44', exact: true })).toHaveCount(0);
@@ -57,13 +57,13 @@ test('public changelog previews sections, expands notes, filters and searches th
   await expect(page.getByRole('heading', { name: 'Version 2.0.2', exact: true })).toHaveCount(0);
   await expect(page.getByRole('heading', { name: 'Version 2.0.1', exact: true })).toHaveCount(0);
   await expect(page.getByRole('heading', { name: 'Version 2.0.0', exact: true })).toHaveCount(0);
-  await expect(page.getByRole('link', { name: 'Show all 53 releases', exact: true })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Show all 54 releases', exact: true })).toBeVisible();
   await expect(page.getByRole('status')).toHaveText('8 updates to explore');
   await expect(
     page.getByRole('button', { name: 'All updates', exact: true }).locator('[aria-hidden="true"]'),
   ).toHaveText('8');
   // Every release is listed now, including 2.0.0.
-  await page.getByRole('link', { name: 'Show all 53 releases', exact: true }).click();
+  await page.getByRole('link', { name: 'Show all 54 releases', exact: true }).click();
   await expect(page.getByRole('heading', { name: 'Version 2.0.0', exact: true })).toBeVisible();
   // 2.0.24 has more new features than the preview shows, so its section exercises the "View all" control.
   const release = page
@@ -138,7 +138,7 @@ test('bot history is separate from dashboard releases', async ({ page }) => {
   await expect(page.getByRole('heading', { name: 'Version 2.1.1', exact: true })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Version 2.1.0', exact: true })).toHaveCount(0);
   await page.getByRole('link', { name: /^Show all \d+ releases$/ }).click();
-  await expect(page.getByRole('heading', { name: 'Version 2.1.0', exact: true })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Version 2.1.0', exact: true })).toHaveCount(0);
   await expect(page.getByRole('heading', { name: 'Version 2.0.34', exact: true })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Version 2.0.33', exact: true })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Version 2.0.32', exact: true })).toBeVisible();

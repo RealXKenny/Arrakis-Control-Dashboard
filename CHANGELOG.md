@@ -1,5 +1,11 @@
 # Changelog
 
+## Patch Notes v3.0.6
+
+### Improvements
+
+- **Custom emoji on Discord posts**: event announcements, reports and alerts sent by the dashboard use the bot's desert emoji (needs Bot 3.0.6 for the new ones).
+
 ## Patch Notes v3.0.5
 
 ### Improvements

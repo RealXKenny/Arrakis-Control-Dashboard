@@ -2,6 +2,12 @@
 
 <!-- Traducción de docs/changelog/dashboard.md. Mismas secciones y mismo número de puntos que el original; si no, la traducción no se usa. -->
 
+## [3.0.6] - 2026-12-25
+
+### Mejoras
+
+- **Emojis propios en las publicaciones de Discord**: los anuncios de eventos, informes y alertas enviados por el panel usan los emojis desérticos del bot.
+
 ## [3.0.5] - 2026-12-24
 
 ### Mejoras

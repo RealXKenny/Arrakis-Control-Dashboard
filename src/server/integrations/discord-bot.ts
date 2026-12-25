@@ -5,6 +5,7 @@ import { getRedisClient } from '../../lib/redis/client';
 import { AppError } from '../../lib/errors';
 import { readBoundedText } from '../../lib/http/response';
 import type { DiscordContainerPayload } from '../../lib/discord-components';
+import { withDuneEmoji } from './discord-emoji';
 
 const KEEP_SECONDS = 365 * 86400;
 const RELEASE = `if redis.call('GET', KEYS[1]) == ARGV[1] then return redis.call('DEL', KEYS[1]) end return 0`;
@@ -26,11 +27,14 @@ export async function discordBotRequest(path: string, method = 'GET', body?: unk
   const token = getServerEnv().DISCORD_BOT_TOKEN;
   if (!token)
     throw new AppError('Set DISCORD_BOT_TOKEN to enable announcements.', 503, 'DISCORD_BOT_NOT_CONFIGURED', true);
+  // Messages are sent with the bot's own emoji.
+  const sent =
+    body && /^\/channels\/\d+\/messages(\/\d+)?$/.test(path) ? await withDuneEmoji(body, discordBotRequest) : body;
   try {
     return await fetch(`https://discord.com/api/v10${path}`, {
       method,
       headers: { Authorization: `Bot ${token}`, 'Content-Type': 'application/json' },
-      ...(body ? { body: JSON.stringify(body) } : {}),
+      ...(sent ? { body: JSON.stringify(sent) } : {}),
       redirect: 'error',
       cache: 'no-store',
       signal: AbortSignal.timeout(8000),
